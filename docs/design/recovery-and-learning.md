@@ -1,0 +1,415 @@
+# Recovery and learning in the simulator: the arm never stays stuck
+
+- Status: design, for review; owner decisions D1–D3 of 2026-11-28 are applied. No code, flights or experiments are authorized by this note itself; each build PR below is its own change.
+- Date: 2026-11-28
+- Issues: #213 (checked retreat, REST re-seat, override), #214 (drag on release, rotated and fallen parts, learning mode, memory), #215 (head follows the arm), and the top-down cylinder grasp for #227. Layer (b) of #181.
+- Baseline: `main` at `59940e7` (PR #225).
+- Owner decision (2026-11-27): the visually confirmed checked retreat is authorized **in the simulator only**. On the robot it stays gated by reachy-tabletop-ai#66 (the arm gate). Recorded in `docs/roadmap/continuous-whole-arm-protection.md`.
+- Decisions log:
+  - 2026-11-27: the visually confirmed checked retreat is authorized in the simulator only (above).
+  - 2026-11-28 D1: `normal` mode also gets the REST re-seat (§1) and the checked retreat (§2), each with its operator confirm and every check passing. `learning` mode adds the override, alternative strategies, ratings and learned edges. All recovery motion stays sim-only.
+  - 2026-11-28 D2: every unmeasured numeric default in this note is provisional and lives in one config module (§0.1), checked against the acceptance set A1–A10.
+  - 2026-11-28 D3: build order accepted as #215, then #213, then #214 a–c; S3 opens the #214a–c sub-issues when it reaches them (§9).
+
+## 0. The problem, and what does not change
+
+The arm gets stuck in two ways today, and both are correct refusals with no way out:
+
+- **No posture.** `tasks/rig_motion.travel()` raises `RecoveryNeeded` when `rig_routes.posture_of()` finds no named posture. That check allows 8° on the four `GROSS_JOINTS`. The message is: "I will not guess a path from here." A REST that physics pulled out of tolerance, for example the forearm and gripper sagging, is refused in the same way as an arm in the middle of the board.
+- **No way out.** `crane_pick_live.withdraw()` raises `_Halt("withdrawal refused …")` when `plan_way_out` finds no direct, sideways or separating way out (ADR-0008). The open hand is then left beside the part until a simulator reset. The 2026-10-07 case is one example: 0.46 mm of finger clearance against a 0.494 mm allowance.
+
+This note adds **checked ways out** (the re-seat and the checked retreat, in both modes) and, in learning mode only, an **operator override**, **alternative strategies** and a **memory** of the ones that work. Three rules hold throughout:
+
+1. **Layer (a) stays the safety layer.** Planned routes, preflight, the whole-arm check, the contact rules and the evaluators are unchanged. With the learning mode at `normal` (the default, §6), the system behaves as it does today **except for the checked recovery paths**: the REST re-seat (§1) and the checked retreat (§2). Each is offered with its operator confirm, and it flies only if every check passes: the model check including the #55 rule, the look, and the contact monitor during the slow flight. Every other refusal and every non-recovery path is unchanged. The override, alternative strategies, ratings and learned edges exist only in `learning` mode. A recovery never loosens a threshold, in either mode. The release force (`CraneSpec.release_force_n` = 0.5 N), the prediction tolerance, `WHOLE_ARM_MARGIN_M` = 0 and D6 all stay as they are.
+2. **Simulator only, in either mode.** Every new motion path refuses unless the backend is `mujoco-remote` and the run's `SimulatorIdentity` names a simulator. The robot uses none of this until reachy-tabletop-ai#66 opens it explicitly.
+3. **Truth is labelled, never substituted.** Until the perceived scene (P3) exists, the checks run against the scene model with the simulator's live poses. Any input taken from simulator truth is recorded as `input_source: sim_truth`. The camera look (§2.4) is graded against truth, not fed by it. When perception arrives, perceived obstacles may only **add** refusals. Perceived free space never overrides the model.
+
+### 0.1 Provisional defaults and their one config file
+
+Every numeric default this note introduces without a measurement is **provisional**. They all live in one new module, `src/reachy_ai/tasks/recovery_defaults.py`, as named constants. No other file carries these numbers, and the sections below point to the constant by name. The values in force are written into every run manifest and every record.
+
+Each value is checked against the acceptance set A1–A10 (§8), and is changed only by a PR that records the A1–A10 evidence for the old and the new value.
+
+| Constant | Provisional value | Unit | Used in | Checked against |
+|---|---|---|---|---|
+| `RESEAT_RADIUS_DEG` | 20 | deg per gross joint | §1 | A1 (9–20° out must re-seat), A2 (beyond 20° must go to the retreat) |
+| `RESEAT_LANDING_MARGIN_DEG` | 2 | deg | §1 | A1: `posture_of` recognises the posture after every seeded re-seat |
+| `RECOVER_SPEED_DEG_S` | 10 | deg/s, gross joints | §2.5 | A1–A3, A9: no spurious tracking stop, time to recover |
+| `RECOVER_LEG_MAX_DEG` | 5 | deg per leg | §2.5 | A1–A3, A9: a stop takes effect within one leg |
+| `RETREAT_LIFT_STEPS_M` | (0.05, 0.10, 0.15) | m | §2.1 | A2, A3: which `lift_traverse` candidates pass; 0.05 is the existing `POINT_LIFT_STEP` |
+| `LOOK_MAX_POSES` | 4 | neck poses | §2.4 | A1–A3, A9: look coverage reaches full, or the candidate is refused |
+| `ORIENTATION_UPRIGHT_MAX_DEG` | 15 | deg from vertical | §4.2 | A5 (rotated blocks stay `upright`), A6–A8 (class chosen as expected) |
+| `ORIENTATION_LYING_MIN_DEG` | 75 | deg from vertical | §4.2 | A6, A7 (lying parts are classed `lying`) |
+| `START_CLUSTER_BIN_DEG` | 5 | deg | §5.2 | A10, A1, A2: seeded repeats share a context key, different starts do not |
+| `SEED_POSE_JITTER_MM` | 5 | mm | §4.6 | A10 |
+| `SEED_YAW_JITTER_DEG` | 5 | deg | §4.6 | A10 |
+| `HEAD_FOLLOW_SPEED_DEG_S` | 40 | deg/s, neck | §7 | A1–A10: "in both frames" rate at the per-phase confirmations |
+| `HEAD_FOLLOW_RATE_HZ` | 5 | Hz | §7 | A1–A10, as above |
+| `HEAD_FOLLOW_DEADBAND_DEG` | 2 | deg | §7 | A1–A10, as above |
+
+`PROMOTION_K` = 3 (§5.4) is read from the same module so that there is one place to look, but it is an **owner-set value, not a tunable**. It is not in the table, and an evidence PR does not change it. Existing constants such as the 8° posture recognition tolerance, `TRACK_TOL`, `FEEDBACK_STALE_S`, `OBJECT_DRIFT_TOL` and the `CraneLimits` values are not touched by this module.
+
+## 1. REST re-seat: the minimum correction
+
+Available in `normal` and `learning` mode.
+
+**When.** `posture_of()` returns None, but for one named posture P (REST or PRESENT) every gross joint is within the **re-seat radius**.
+- Provisional default: 20° per gross joint (`RESEAT_RADIUS_DEG`, §0.1).
+- If more than one posture qualifies, take the nearest by the largest gross-joint error.
+- Outside the radius for every posture, go to the checked retreat (§2).
+
+**Registered tolerance.** This is the posture's own recognition tolerance, 8° on `GROSS_JOINTS`. It is the number `posture_of` uses, and the reason `LIFT_TO_PRESENT`'s 8° waypoint tolerance matches it. The re-seat must land where `posture_of` will recognise P, not merely where a route would accept it.
+
+**The minimum correction.** It is the smallest joint move that brings the arm inside the registered tolerance with room to spare:
+- **Gross joints.** Let `e_j = present_j − P_j`. A joint with `|e_j| ≤ 8 − δ` does not move. Any other joint moves to `P_j + sign(e_j)·(8 − δ)`. The landing margin δ is a provisional 2° (`RESEAT_LANDING_MARGIN_DEG`, §0.1). It allows for the final tracking error that `fly_route`'s re-stream passes leave, so that a re-seat which arrives is also recognised. This is the lesson recorded on `_PRESENT_GUARD`: "a route that says it got there and a posture check that says it did not".
+- **Gripper.** It moves to P's aperture only if the hand is wider than that. REST is SHUT (`rig_routes.SHUT`), and the footprint guard sizes the hand to its aperture, so an open hand on the margin is the wide hand it assumes away. Shutting a hand only narrows it.
+- **Forearm yaw, wrist pitch and wrist roll** are held. They do not decide the posture, and moving them is not part of a minimum correction. They are still in the clearance model, because the hand's shape at its present angles is what gets checked.
+
+**Sequence.**
+1. Check the correction path: the #55 rule (§2.3) over the whole arm.
+2. Look (§2.4).
+3. One operator confirm.
+4. Slow flight with the contact monitor (§2.5).
+5. `posture_of` must now return P, otherwise the re-seat failed and is recorded as such.
+6. The original instruction continues through `travel()`, unchanged.
+
+In `normal` mode all of steps 1–5 apply as written. A failed check at step 1 or 2 refuses the re-seat, and the refusal is today's.
+
+**Contacts.** A re-seat onto REST ends with the forearm and the hand's palm and back on the board margin, as `LOWER_TO_REST` does. Two rows are added to `contact_rules.ROUTE_EXCEPTIONS` for route `RESEAT_REST`: `r_forearm` and `r_gripper_thumb` on SUPPORT, at pose `rest` only, with the same reasons as the `LOWER_TO_REST` rows. A re-seat onto PRESENT declares no exception.
+
+## 2. Checked retreat from anywhere
+
+Available in `normal` and `learning` mode, with the operator confirm and every check below passing in both. The modes differ only in what happens when no candidate passes: `normal` ends in today's refusal, and `learning` offers the override (§3).
+
+### 2.1 Targets and candidates
+
+The targets are the nearest safe postures: **REST_OUT, PRESENT and REST**.
+- REST_OUT is a waypoint, not a posture. A retreat that ends there finishes on the remaining measured legs: REST_OUT → REST, the tail of `LOWER_TO_REST`, or REST_OUT → PRESENT_SHUT → PRESENT, the tail of `LIFT_TO_PRESENT`. Those legs are flown as recorded, through the #82 footprint check.
+
+There are three kinds of candidate path, each built for every target:
+
+| Kind | Path | Built with |
+|---|---|---|
+| `joint` | straight joint-space interpolation to the target | `G.densify` |
+| `lift_traverse` | the tip raised straight up by 5, 10 or 15 cm (the `POINT_LIFT_STEP` pattern; the steps are provisional, `RETREAT_LIFT_STEPS_M`), then joint interpolation to the target | `planner.solve(…, maximise_clearance=True, from_joints=…)`: the planner's IK, scored on whole-arm clearance, as `point_at` uses it |
+| `reverse` | the interrupted ability's own commanded path, reversed back to its last checked rung, then that ability's onward route to PRESENT | the crane's `st["cmd"]` history and `_onward(plan)`; the side-on grasp's equivalent |
+
+Every path starts at the **measured** pose. Where the arm has a last commanded pose, the prediction includes the measured joint offset (`grasp_alignment.joint_offset`), as the crane's withdrawal does. Sampling follows `check_arm_path`: ≤ 2° joint steps, and 0.25° where the pad OBBs are judged.
+
+### 2.2 The model check
+
+For every sample:
+- the whole-arm clearance against every obstacle (`planner.path_clearances` / `check_arm_path`, `include_static=True`), with the object poses updated from the live state (`SceneModel.update_poses`) and the hand at the aperture it will have during that leg;
+- when the hand is beside a part, the thumb and finger OBBs against the part's measured box (`grasp_alignment.obb_separation`, as `_pad_series` does) and the table clearance (`G.table_clearance`).
+
+The allowances are the existing ones, and none is re-derived here: the prediction tolerance (`prediction_tolerance`, at most 0.494 mm) for the pads, and `WHOLE_ARM_MARGIN_M` = 0 for the links. Item 4 of the roadmap's deferred list, the margin assessment, still stands.
+
+### 2.3 The #55 rule
+
+This is the rule proposed in the roadmap's "Deferred under #55" entry. It generalises ADR-0008's separating retreat (`judge_way_out(separating=…)`, `CraneLimits.separation_start_floor_m`) from two pads to every checked pair of the arm.
+
+Let `c_i(s)` be the clearance of pair *i* (link or pad, against an obstacle) at sample *s*, and `A_i` its allowance. Let `V = { i : c_i(0) < A_i }` be the pairs that start under their allowance. A candidate passes only if:
+
+1. **No deep start:** for every *i* in V, `c_i(0) ≥ −separation_start_floor_m` (0.5 mm). An arm already further into something is not retreated automatically. In learning mode on the simulator only the override (§3) can move it. In `normal` mode it stays refused.
+2. **Strictly separating:** for every *i* in V, `c_i(s+1) > c_i(s)` at every sample until `c_i ≥ A_i`, and `c_i ≥ A_i` from then on.
+3. **Nothing else gets worse than allowed:** for every *i* not in V, `c_i(s) ≥ A_i` at every sample.
+4. **The table:** no arm link below the table surface (`table_clearance ≥ 0`), except the declared REST contacts at the end of a REST target (§1).
+
+Re-applying the unchanged clearance rule to the start state is not a check. It rejects the start again, which is the deadlock being fixed. The rule is versioned (`retreat_rule_version`, starting at 1) and recorded with every verdict.
+
+**Ranking.** Among passing candidates, the target the original instruction needs comes first, for example PRESENT when the instruction was a wave. Then the shortest swept joint length, then the largest minimum clearance after V has cleared. In learning mode, a stored strategy for the same context (§5) is ranked ahead of the defaults when it passes. `normal` mode has no stored strategies.
+
+### 2.4 The look: unseen space is not free space
+
+The look runs before the confirm, and the confirm shows what was seen.
+
+1. **Swept volume.** Sample `kinematics.link_capsules` along the chosen path at the check's sample spacing: each capsule's end points and a ring of surface points at its radius. These are the points that must be seen.
+2. **Zoom OUT.** Send `ZoomCommand` with `out`, the widest field. Zoom changes the focal length, so the projection must use **OUT intrinsics** derived from `zoom.fov_y_for_level`. `gaze.CAMERAS` holds the measured INTER focal lengths and must not be reused at OUT. The pitch bias (`PITCH_BIAS_DEG`) is a parallax correction and does not depend on zoom. The distortion profile at OUT is approximate (`native_mujoco/zoom.py`), and the record says so.
+3. **Neck poses.** Use a greedy cover. Search neck (pitch, yaw) inside `PITCH_LIMITS`/`YAW_LIMITS`, as `gaze.board_view_pose` does, and pick the pose that puts the most remaining points in both frames (`frame_margin` ≥ 0). Repeat, up to 4 poses (provisional, `LOOK_MAX_POSES`). Aim only through `gaze` (`neck_angles_for` and direct neck joint goals), never through the SDK's head IK, which still has the old error (#222).
+4. **Seen means in both frames and not hidden.** A point the cameras cannot reach is unseen, and so is a point hidden behind another body, including the arm itself. In the sim, "hidden" is graded from MuJoCo depth and segmentation at the same `sim_step` as the stereo pair. This grading is recorded and never fed back as obstacle data.
+5. **Decision.** Every point seen: proceed to the confirm. Some point unseen: look again with another pose, and if none is left, **refuse** the candidate and try the next one. An unseen point is not assumed free. The coverage fraction, the poses and the stereo pairs go into the record.
+
+Until P3 exists the look does not add obstacle data. Its job in the sim is to prove that the operator, and later perception, could see the swept space, and to keep the views. Once P3 exists, any perceived occupancy inside the swept volume that the model lacks becomes a refusal.
+
+### 2.5 Slow flight with the contact monitor
+
+- **Speed.** At most 10°/s on the gross joints (provisional, `RECOVER_SPEED_DEG_S`). That is slower than the measured routes: `REST_OUT` takes 3.0 s for about 25–40°. The path is flown in legs of at most 5° (provisional, `RECOVER_LEG_MAX_DEG`), with `rig_motion.sdk_move` (the SDK's minimum-jerk `goto`) and `fly_route`'s re-stream passes, so a stop takes effect within one leg.
+- **Monitor.** `native_mujoco/contact_accumulator.ContactAccumulator` runs during every recovery flight. Today it is gated behind the server's `--record`, so a runtime switch is added for the recovery window. It also covers only arm/object pairs, so the arm/support pairs (`table_top`, `board`) are added. The cost per step stays the ID-filtered path (`add_step_from_data`).
+- **Judging.** Each drained window is judged by `contact_rules.judge` under a new `Phase.RECOVER`. No rule allows anything new in RECOVER, so only the REST exceptions (§1) apply.
+- **What stops the flight:**
+  - a contact that is not allowed;
+  - any pad force above `CraneLimits.contact_force_n` (0 N);
+  - any tracked object moving more than `CraneLimits.object_moved_m` (0.2 mm);
+  - live feedback older than `FEEDBACK_STALE_S` (0.5 s);
+  - a waypoint that does not converge (`RouteError`).
+- **A stop** halts streaming and holds the commanded pose. There is no automatic replan. The outcome is recorded. In `normal` mode the refusal stands and nothing further is offered. In learning mode a new proposal set is offered (§6).
+- **Arrival.** The flight has arrived only when `posture_of` recognises the target, or for REST_OUT, when the remaining measured legs have been flown.
+
+## 3. Operator override to PRESENT or REST (simulator only)
+
+**When.** Learning mode, simulator backend, and no candidate of §1 or §2 passes. The target is **PRESENT or REST** only, never an arbitrary pose. The override is **learning-mode only and sim-only**: in `normal` mode it is not offered and its endpoint refuses, and a failed §1/§2 search ends in today's refusal.
+
+**What the panel shows:**
+- the best failing candidate, chosen by the fewest failing checks, then the smallest worst violation;
+- each failing check with its numbers: the pair, the minimum clearance against its allowance, the sample, and which of rules 1–4 failed;
+- the predicted contacts, as links and objects with their predicted depths;
+- the stereo views from the look, with the unseen points marked.
+
+**What the operator does.** A second, explicit confirmation: "move despite the consequence". The first confirm only selects the candidate.
+
+**How it flies.** As §2.5, with one difference: contacts that were **predicted** for this candidate are recorded rather than stopping the flight. Any contact that was not predicted (another link, another object), any tracking departure, and stale feedback still stop it.
+
+**What is recorded:**
+- `override: true`, and the operator's confirm time;
+- the failing checks and the predicted consequences;
+- the **measured consequences:**
+  - every contact pair the monitor saw, with its steps, maximum normal force and minimum distance;
+  - each object's displacement, from its pose before against after;
+  - whether the board was disturbed beyond `rig_routes.OBJECT_DRIFT_TOL` (0.02 m);
+- the final posture, the views and the operator's rating (§5).
+
+**Limits.** An override never counts toward promotion (§5), and it is never offered on the robot.
+
+## 4. Recovery scenarios
+
+The strategies in this section (the re-pick and re-place, the orientation classes, the rotated-block grasp, the top-down cylinder grasp) are **alternative strategies**, offered in learning mode only. In `normal` mode these cases refuse as today. The one exception is the checked retreat (§2), which is available in both modes and can free the arm from a refused withdrawal (§4.1, step 1).
+
+### 4.1 Drag on release
+
+After a release, and again after the withdrawal, re-read the part's pose. In development this is simulator truth, labelled `input_source: sim_truth`; perception comes later.
+
+"Beyond tolerance" means the ability's own success criterion fails on the re-read pose:
+- for a place (#174), D6: the centre within 1 cm of the cell centre;
+- for a lift's put-back, the lift evaluator's criterion.
+
+The release drag itself is reported, as today. Then, each step with its own confirm:
+1. **Authorize the withdrawal anyway**, if it was refused, by the checked retreat (§2, both modes) or, failing that, the override (§3, learning mode only).
+2. **Re-read** the part's new pose once the hand is clear.
+3. **Re-pick and re-place:** plan a fresh pick from the new pose and a place at the intended cell (the `place_on_cell` ability), through the full checks.
+
+### 4.2 Orientation classes
+
+The class comes from the part's quaternion `[w, x, y, z]`, using the angle between the part's own axis and the world vertical:
+
+| Class | Axis from vertical | Grasp |
+|---|---|---|
+| `upright` | ≤ 15° | today's grasps: the crane for blocks, side-on for tall cylinders (ADR-0011), the top-down grasp (§4.4) for short cylinders |
+| `lying` | ≥ 75° | blocks: the crane with the roll aligned (§4.3); cylinders: the top-down grasp (§4.4) |
+| `tilted` | between | refused, with a proposal for an operator move in the sim (`placed_by: operator_sim`, as the #216 twin does) |
+
+The 15° band from vertical for `upright` (and so 75° for `lying`) is a provisional default (`ORIENTATION_UPRIGHT_MAX_DEG`, `ORIENTATION_LYING_MIN_DEG`, §0.1), recorded per run.
+
+### 4.3 A yaw-rotated block
+
+Use the crane grasp with the wrist roll aligned to the block's yaw. Fold the yaw by the footprint's symmetry: 90° for a square footprint, 180° for a rectangular one. Then choose the equivalent closing direction whose wrist roll is nearest the middle of its travel. The closing direction still goes through the existing attitude set and the planner's starting guesses, so a rotated block is planned and checked like any other.
+
+Perceived yaw does not exist yet: the perceived scene's OD-5 refuses a box of unknown yaw. Development runs therefore use truth-fed yaw, labelled.
+
+### 4.4 The top-down grasp across a cylinder (short and lying)
+
+The owner decided this is **one grasp for two cases** (#214 comment of 2026-11-27, #227): the short upright cylinders PART210/211, and any lying cylinder. Neither can be grasped today:
+- side-on needs the part's top at least 4 mm above its 34 mm pad height (`side_grasp_live.SideSpec.grasp_height_m` = 0.034, which keeps the level forearm off the table);
+- the crane refuses every cylinder, because it closes on two flat faces.
+
+**The grasp.** The hand comes down from above, as the crane does. The jaw closes **across a diameter**: the closing axis passes through the cylinder's axis and is perpendicular to it. The pad contact band is centred on that diameter.
+
+| | Short upright (PART210/211: 25.4 mm tall, about 49.2 mm across) | Lying |
+|---|---|---|
+| Closing direction | **Free in yaw** (rotational symmetry) | Perpendicular to the cylinder's axis; yaw fixed modulo 180° |
+| Contact height | Inside the part's height, with the pad bottoms clear of the table | At or just above the axis height |
+| Binding constraints | Pads and palm against the table; palm above the part's top (`CraneSpec.palm_clearance_m`, 2 mm) | The same, plus the pads must clear the table on both sides of the curve |
+
+**Free yaw is the useful property.** For an upright cylinder the closing yaw is a solver parameter, not a fixed input. That widens the set of start guesses that failed for the 25.4 mm blocks ("no grasp pose in the bounded start set", #227). It does not prove reach.
+
+**Reach comes first.** Before any flight, build a reach map: IK at the grasp height on all 9 cells, saving the planner's `plan_grasp_starts` event (starts tried, converged within 1°, gap-centred) and the stage, rung and target of each refusal. This is also #227's first diagnostic task. The design is only worth flying where the map shows reach.
+
+**Contact model.** The pads meet a curved surface along a line, not a face. Closure is judged by the pad OBBs against the cylinder's measured pose. Centring error across the closing axis is checked against the pad clearance allowance, so the pads do not land on the curve's flank and push the part sideways.
+
+**Forearm.** In this grasp the forearm is above the hand, not level 34 mm above the table, so side-on's forearm-to-table constraint does not carry over. The whole-arm check still runs. It is re-checked when the #210 forearm measurement arrives.
+
+**No tuning against the current hand.** The sim hand's geometry is known to be off (#210). Parameters are not adjusted to make the current hand pass, and results are labelled "pending #210".
+
+### 4.5 A fallen tall part
+
+Choose by class (§4.2): a lying tall cylinder (PART220/221) gets the top-down grasp, a block on its side (PART120/121) gets the crane with the roll aligned, and a tilted part gets the operator move. Each still meets its own blockers: PART120/121 meet the palm collision of #210.
+
+### 4.6 PART220 repeats
+
+Five runs with seeded variations of the start pose, about ±5 mm and ±5° yaw (provisional, `SEED_POSE_JITTER_MM`, `SEED_YAW_JITTER_DEG`), with the seeds recorded (#227's owner decision). Identical offline repeats prove nothing new, and the release threshold is **not** loosened.
+
+## 5. The experience store: records, context keys, ratings, promotion
+
+Everything in this section is **learning mode only**. In `normal` mode nothing is written to the experience store, there are no ratings, and no learned edge exists (§6).
+
+### 5.1 One record per attempt
+
+Every pick, place, re-seat, retreat and override attempt in learning mode writes one `TrialRecord` through `experience.store.ExperienceStore`, with `live_interactive=1`. The record is written after the lease and motion lock are released, as `web/panel_episodes.py` already does. The task spec is a new `RecoveryTaskSpec`, which adds optional fields only, so the store's schema version does not change. It records:
+
+- **trigger**: the refusal's code and text (`RecoveryNeeded`, `withdrawal refused`, D6 failed after release, and so on);
+- **start**: the seven arm joints and the three neck joints, the nearest posture and its error;
+- **target posture**, and the **strategy** (`reseat`, `retreat:joint`, `retreat:lift_traverse`, `retreat:reverse`, `override`, or a grasp strategy such as `grasp:topdown_cylinder`) with its parameters;
+- **path**: the commanded samples, as an artifact (`attach_artifact`);
+- **checks**: for each pair, its minimum clearance and whether it was in V; the #55 verdict per rule; `retreat_rule_version`;
+- **look**: neck poses, zoom, coverage fraction, unseen points, and the stereo pairs as artifacts, each carrying its `sim_step`;
+- **confirms**: what was confirmed and when;
+- **flight**: contacts (§2.5), stops and their reasons;
+- **outcome**: the posture reached and each object's displacement;
+- **flags**: `override`, `rating`, `input_source`, `learning_mode`.
+
+### 5.2 Context keys
+
+One canonical string, so that "the same situation" means the same thing in every query:
+
+```
+<design id or kind>@<cell>|<orientation class>|<geometry scene>
+e.g.  PART210@r2c2|upright|FWDCenterLabSivaPool
+```
+
+- The geometry scene is `rig_routes.geometry_scene(scene)`, so a scene that differs only in colours shares the key (#212).
+- A recovery adds the trigger code and a **start-pose cluster**: the nearest posture, plus the gross-joint error rounded to 5° bins (provisional, `START_CLUSTER_BIN_DEG`).
+- A key match is necessary but not sufficient. Retrieval also requires every `experience.compatibility.IDENTITY_FIELDS` field to match and the same recorded obstacle set ("not recorded is not empty").
+
+### 5.3 Operator ratings
+
+`good`, `acceptable` or `bad`, with an optional note. In learning mode the panel asks for a rating after every outcome. An unrated attempt is never clean (§5.4).
+
+**Ranking** uses the existing lexicographic tiers (`evaluation/ranking.py`: valid, safe, successful, accuracy, effort, duration). The rating is inserted as a tier after `is_successful`, and `bad` takes a strategy out of the candidates for that context. Stored strategies for the same context are proposed before the defaults.
+
+### 5.4 Promotion to a measured edge: K = 3 plus approval
+
+K = 3 is an owner-set value (`PROMOTION_K`), not a provisional default and not a tunable (§0.1).
+
+**A clean attempt** meets all of the following:
+- no override;
+- no contact the rules disallow;
+- the #55 rule passed;
+- full look coverage;
+- the target posture reached;
+- no object moved beyond the ability's tolerance (`OBJECT_DRIFT_TOL` for bystanders);
+- rated `good`.
+
+**The rule.** The **last 3** attempts of the same strategy in the same context key and identity are clean. Any unclean attempt resets the count. The operator then approves in the panel. Those three trials and the new edge are marked `promoted`.
+
+**What promotion creates is a learned edge** of the posture graph, as data:
+- a **learned start posture**: the centroid of the three start poses' gross joints, with the same 8° recognition tolerance. It exists only if all three starts lie within 8° of the centroid, otherwise there is nothing recurring to name;
+- the path as `rig_routes.Waypoint`s (tolerance `TRACK_TOL`, guard `CRITICAL_JOINTS`), and the target posture;
+- the evidence trial ids, the mount (`CURRENT_MOUNT`), the geometry scene, the identity fields and the promotion policy version.
+
+**How it is used, and its limits:**
+- Learned edges live in the store and are loaded beside `POSTURE_TRANSITIONS`, tagged `learned` and **sim only**. `posture_of` and `path()` see them only in learning mode on a sim backend.
+- They are **not** written into `ROUTE_COMPATIBILITY`. A move into code is a reviewed PR with its own evidence, because a one-line edit there would undo that module's safety argument.
+- Every flight of a learned edge still gets the live swept check (as `FOOTPRINT_LEGS` gets) and the look. Any unclean flight demotes the edge, and the count starts again.
+
+**Two store changes come with this:**
+- a promotion policy, a new `ReusePolicy.policy_version`, which admits live-interactive evidence under this rule only (today `allow_live_interactive` is False);
+- `prune_live_interactive` (`DEFAULT_KEEP` = 2000) must skip trials referenced by a candidate or promoted edge, so evidence is never pruned out from under a promotion.
+
+## 6. The panel's learning-mode switch
+
+- **Two values.** `normal` is the default. Both modes offer the checked recovery paths, and `learning` adds the adaptive ones:
+
+  | Capability | `normal` | `learning` |
+  |---|---|---|
+  | REST re-seat (§1), with confirm and all checks | yes | yes |
+  | Checked retreat (§2), with confirm and all checks (model check incl. #55 rule, look, contact monitor) | yes | yes |
+  | Operator override (§3) | no | yes (sim only) |
+  | Stored or alternative retry strategies (§4, §5.2) | no | yes |
+  | Operator ratings (§5.3) | no | yes |
+  | Experience-store records and learned edges, promotion (§5) | no | yes |
+  | A refusal no candidate can resolve | today's refusal | proposal set ending in the override |
+
+  In `learning`, a refusal becomes a **proposal set**: re-seat, retreat candidates, retry with a stored or alternative strategy, and the override as the last entry. The set is ranked as in §2.3 and §5.3, each proposal needs its own confirm, and every outcome is rated. In `normal`, the proposal set holds only the re-seat and checked-retreat candidates that passed, each with its confirm.
+- **Normal-mode records.** A re-seat or retreat in `normal` mode is logged to the run log and the run manifest with the checks, look, confirm and flight fields of §5.1. It is not written to the experience store.
+- **Where it lives.** In the panel server's state, per session, not in browser storage. It is shown on the page and recorded in every record.
+- **Guards.** The switch is forced to `normal` and disabled on any backend that is not the simulator, and on such a backend neither mode runs any recovery motion (§0, rule 2). It cannot change while a motion runs. A change applies from the next proposal.
+- **Normal is today, plus the checked recovery.** With `normal`, the only new code paths are the re-seat and the checked retreat. They are entered only at the two refusals of §0, only on the simulator, and only after the operator confirms. No override, alternative strategy, rating, learned edge or store write is reachable in `normal` mode. Everything else is identical to today. #181 says "with adaptation off, behaviour is identical to (a)"; this note reads *adaptation* as the override, the alternative strategies, the ratings and the learned edges. The checked recovery loosens nothing and adapts nothing (owner decision D1, 2026-11-28).
+- **Other front ends.** The proposal set is one JSON shape, so the stereo viewer (tabletop #66 A3, when it drives the sim arm) and the tabletop decision panel's learning mode (reachy-tabletop-ai#83) can mirror it. That mirroring is out of scope here.
+
+## 7. Head follows the arm (#215)
+
+Head follow is not a recovery path and is not governed by the learning mode. It has its own enable switch, and the normal-mode regression check of §8 runs with it disabled, so that it compares arm behaviour only. The numbers below are provisional (§0.1).
+
+- **Aim.** The tip position (`kinematics.tip_pose`, the URDF `right_tip` frame, in world coordinates) goes to `gaze.neck_angles_for`, and the neck joints are commanded directly with compliance off, as `primitives.look_at` does. Not `head.look_at()` (#222). #208's yaw-order fix has merged, so `gaze` is valid off-centre, including the hand at REST at a yaw near −38°.
+- **Rate and limits:**
+  - updates at most **5 Hz** (`HEAD_FOLLOW_RATE_HZ`), with a 2° deadband (`HEAD_FOLLOW_DEADBAND_DEG`);
+  - neck speed at most **40°/s** (`HEAD_FOLLOW_SPEED_DEG_S`), so at most 8° per update at those values;
+  - clamped to `PITCH_LIMITS` (−45°, +64°) and `YAW_LIMITS` (±159°). A clamped aim reports "tip outside the gaze's reach" and holds at the limit. The near board row is already at the pitch limit (#213 comment).
+- **Zoom OUT** while tracking, for the wider field. Projections use the OUT intrinsics, as in §2.4.
+- **One mover.** The head goals come from the same motion worker as the arm (`web/motion_worker.py`), between arm stream legs, as goal writes that never block the arm's streaming. There is no second SDK client.
+- **The wave.** The swing is 1.8 s, faster than a 5 Hz head can follow smoothly. If the tip positions at both apexes (`WAVE_A`, `WAVE_B`) fit one OUT view with `frame_margin` ≥ 0, hold that gaze, lifted to keep the gripper in view. Otherwise track.
+- **Per-phase visual confirmation.** At each phase boundary (approach, close, lift, transport, release, withdrawal, and the wave apex), save into the episode record:
+  - a stereo pair from **one `sim_step`**;
+  - the tip projected into each eye (`gaze.project` with OUT intrinsics);
+  - the phase, sim step and sim time, neck angles and zoom;
+  - **in both frames** (yes or no) and **hidden** (yes or no), with hidden graded from sim depth and segmentation.
+- **Gate or report.** For #215 the confirmation is a report. The same machinery is the **gate** of §2.4.
+- **The robot.** Head-follows-gripper there is tabletop #66 §6, once per leg. Continuous tracking stays sim only.
+
+## 8. Acceptance: the scenario set and its metrics
+
+Scenarios run in the simulator with the old pool objects and the PART set (#212), in both `learning` and `normal` mode. Each scenario has 5 seeded runs per mode, with the seeds recorded.
+
+| # | Scenario | Exercises |
+|---|---|---|
+| A1 | REST pulled 9–20° out of tolerance | the re-seat (§1) |
+| A2 | REST pulled more than 20° | the retreat (§2) |
+| A3 | Withdrawal refused beside a part (the 2026-10-07 case, reproduced) | the retreat from beside a part, the #55 rule on the pads |
+| A4 | Drag on release beyond tolerance | §4.1 |
+| A5 | Block rotated 15°, 30°, 45° | §4.3 |
+| A6 | Lying cylinder (pool cylinder; PART220/221 lying) | §4.4 |
+| A7 | Fallen tall part (PART120, PART220 lying) | §4.5 |
+| A8 | Short upright cylinders PART210/211 | §4.4 |
+| A9 | Constructed no-candidate case (the arm wedged between parts) | the override (§3) |
+| A10 | PART220 seeded repeats | §4.6 |
+
+**Stuck run.** The run ends with the arm at neither PRESENT nor REST while no proposal is available to the operator, or it needs a simulator reset. **Target in `learning` mode: 0 stuck runs in every scenario. Target in `normal` mode: 0 stuck runs in A1–A3**, where the re-seat and the checked retreat apply. In A4–A10 the `normal` stuck count is reported and must equal today's, because those cases refuse as today (A9 has no candidate by construction).
+
+**Reported per scenario:**
+- stuck runs;
+- recoveries by kind (re-seat, each retreat kind, override);
+- overrides;
+- unexpected contacts, with pair and maximum normal force;
+- object displacement, and grasp or place successes;
+- look coverage, confirms, and time to recover;
+- what was stored: record ids, and candidate and promoted edges.
+
+**Regression.** `normal` mode is today's behaviour **except the checked recovery paths** (the re-seat and the checked retreat). Those loosen no threshold: the release force, `prediction_tolerance`, `WHOLE_ARM_MARGIN_M` and D6's 1 cm stay as they are. Outside A1–A3's recovery paths, the same scenarios in `normal` mode give today's refusals and no new motion.
+
+**Normal-mode acceptance checks**, all in the same run set:
+- **N1, recovery runs with every check.** In A1–A3, `normal` mode recovers by re-seat or checked retreat. The log shows the operator confirm, the model check with the #55 verdict, the look (coverage and stereo views), and the contact monitor during the flight, and a failing check refuses the candidate. A test pins the unchanged thresholds listed above.
+- **N2, nothing adaptive is offered.** Across A1–A10 in `normal` mode, no override, alternative strategy, rating prompt, learned edge or experience-store write is offered or created. The proposal set holds only re-seat and checked-retreat entries, and the override endpoint refuses.
+- **N3, everything else is today's.** For non-recovery behaviour (the original motion examples, and every refusal that is not the two of §0), `normal` mode gives the same refusals and the same commanded joint streams as a baseline recorded from `main` at `59940e7`, with head follow disabled (§7).
+- **N4, sim only.** On a non-simulator backend neither mode runs a recovery motion.
+
+Each provisional constant of §0.1 is reported with the scenarios that exercise it, as in that table, and the values in force are in the run manifest.
+
+Results are reported as raw run output plus a summary, with seeds and scene/model hashes (the CLAUDE.md research hygiene). Nothing in this set runs on the robot.
+
+## 9. Build order for S3: one PR per issue
+
+"S3" is not defined elsewhere in this repository. Here it names this recovery-and-learning stage. Each PR is one issue, or a sub-issue opened when that PR starts.
+
+**The owner accepted this order on 2026-11-28 (D3): #215 first, then #213, then #214 (a–c).** S3 opens the #214a–c sub-issues when it reaches them, and not before. The one-PR-per-issue structure stays.
+
+| PR | Issue | Contents | Depends on |
+|---|---|---|---|
+| 0 | #213, #214, #215 (refs) | this note; the owner decisions in the roadmap | — |
+| 1 | #215 | OUT intrinsics in `gaze` projection; one-step stereo capture; head follow; per-phase confirmation records; creates `src/reachy_ai/tasks/recovery_defaults.py` with the `HEAD_FOLLOW_*` constants (§0.1) | #208 (merged) |
+| 2 | #213 | re-seat; retreat candidates; the #55 rule over all links; the look gate; runtime contact monitor (arm/support pairs, `Phase.RECOVER`); recovery records; the `normal`-mode acceptance checks N1–N4; the override flight, built but reachable only once PR 3 supplies the switch (until then the mode is fixed at `normal`); adds its constants to the defaults module | PR 1 |
+| 3 | #214a *(to open)* | learning-mode switch; `RecoveryTaskSpec`; context keys; ratings and ranking; K = 3 promotion; learned edges; the pruning exemption | PR 2 |
+| 4 | #214b *(to open)* | drag on release (§4.1) | PR 3 |
+| 5 | #214c *(to open)* with #227 | orientation classes; rotated block; reach map; top-down cylinder grasp (short and lying) | PR 3; #210 for the final forearm check |
+| 6 | #214 / #227 | PART220 seeded repeats; the acceptance run and report (§8), including the per-constant A1–A10 evidence for §0.1 | PRs 1–5 |
+
+- **#210** (hand geometry) blocks only the tall blocks and the final forearm check of the top-down grasp.
+- **#222** (the fake head IK) is not a prerequisite, as long as aiming goes through `gaze`.
+- **#224** (the container suite not green) is pre-existing. Each PR reports host and container results separately.
+
+## 10. Out of scope
+
+- Anything on the robot.
+- Re-deriving `CLEAR_Z`, `CARRY_HZ` or the whole-arm margin.
+- Perception-fed obstacles (Milestone C, #182).
+- Clearance-optimal replanning.
+- Grasp tuning against the current hand.
+- Loosening any threshold.
