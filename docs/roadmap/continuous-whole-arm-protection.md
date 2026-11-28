@@ -105,7 +105,7 @@ That is a refusal at the model's boundary, not a detected collision. Recovery wa
 
 **What a general "checked retreat" would need.** A principled rule for leaving a poorly cleared starting state. For example, a start below the allowance could be accepted only if the motion strictly increases the violating clearance from the first step, keeps every other clearance at or above the allowance, and keeps the contact monitor on. Re-applying the unchanged clearance rule to the start state simply rejects it again.
 
-**Status.** Deferred; not implemented, and nothing here authorizes it. Prevention, meaning not accepting a release whose own withdrawal cannot start, is proposed separately under #55.
+**Owner decision (2026-11-27).** The visually confirmed checked retreat is **authorized in the simulator only**. That means the #55 rule above, the camera look over the swept space (unseen space is not free space), one operator confirm, and a slow flight with the contact monitor on. **The robot stays gated by reachy-tabletop-ai#66** (the arm gate): nothing here authorizes a checked retreat, re-seat or override on the physical robot. The design is in `docs/design/recovery-and-learning.md`, and the work is tracked in #213, #214 and #215. Prevention, meaning not accepting a release whose own withdrawal cannot start, is proposed separately under #55, and ADR-0008 implements part of it.
 
 ## Source references
 
@@ -140,7 +140,7 @@ Recorded by owner decision. Simulator only.
   - aborts back to the pickup.
 
   The live check covered only r2c2 → r2c1, with the 60 mm red cube, at the place's own grasp attitude (tilt 63°, lean 65°): 10 of 10 placed, 3.2–4.1 mm from the cell centre, full cycle. That set-down stands 1.0–2.3° from the shoulder-roll stop, and every other pair is planned and refused when a check fails.
-- **Robust withdrawal and recovery:** the release currently drags the cube (quasi-static, about 7.6–9.7 mm recorded), and a withdrawal can be refused at the model boundary, leaving the open hand held beside the object until a simulator reset. Prevention (release/withdrawal continuity) and general checked retreat (above) are both unfinished.
+- **Robust withdrawal and recovery:** the release currently drags the cube (quasi-static, about 7.6–9.7 mm recorded), and a withdrawal can be refused at the model boundary, leaving the open hand held beside the object until a simulator reset. Prevention (release/withdrawal continuity) and the general checked retreat (above) are both unfinished. The checked retreat is now authorized in the simulator only (owner decision 2026-11-27, above), and is designed in `docs/design/recovery-and-learning.md` (#213, #214).
 - **Observation-delivery delay on the panel → motion-worker path — RESOLVED (2026-10-09).** In the 2026-10-08 five-attempt measurement (attempt 5), the crane lift's live-feedback guard (`FEEDBACK_STALE_S` = 0.5 s) halted during the gated descent because an observation reached the motion worker 0.67 s old.
   - The simulator's own state stream showed no gap over 0.13 s in that window, so the delay arose on the panel's observation path (SimLink snapshot → feed → worker pipe).
   - The halt was safe: before any pad contact, the cube unmoved, a checked retreat to PRESENT, then the stow.
