@@ -1,6 +1,6 @@
 # Recovery and learning in the simulator: the arm never stays stuck
 
-- Status: design, for review; owner decisions D1–D3 of 2026-11-28 are applied. No code, flights or experiments are authorized by this note itself; each build PR below is its own change.
+- Status: design, for review; owner decisions D1–D3 and the amendments of 2026-11-28 are applied. No code, flights or experiments are authorized by this note itself; each build PR below is its own change.
 - Date: 2026-11-28
 - Issues: #213 (checked retreat, REST re-seat, override), #214 (drag on release, rotated and fallen parts, learning mode, memory), #215 (head follows the arm), and the top-down cylinder grasp for #227. Layer (b) of #181.
 - Baseline: `main` at `59940e7` (PR #225).
@@ -10,6 +10,7 @@
   - 2026-11-28 D1: `normal` mode also gets the REST re-seat (§1) and the checked retreat (§2), each with its operator confirm and every check passing. `learning` mode adds the override, alternative strategies, ratings and learned edges. All recovery motion stays sim-only.
   - 2026-11-28 D2: every unmeasured numeric default in this note is provisional and lives in one config module (§0.1), checked against the acceptance set A1–A10.
   - 2026-11-28 D3: build order accepted as #215, then #213, then #214 a–c; S3 opens the #214a–c sub-issues when it reaches them (§9).
+  - 2026-11-28 (amendments): (1) the §4 strategies (re-pick and re-place, rotated-block grasp, top-down cylinder grasp, and the orientation classes they use) stay in learning mode at first. Each moves into normal mode only after it has passed its acceptance scenarios and the owner has promoted it (`PROMOTION_K` clean runs plus owner approval). Promotion is stored as a promoted-strategy record, shown in the panel and the run manifest, and reverted by any unclean normal-mode run (§4, §5.5, §6). (3) Head follow keeps its own switch, ON by default in the sim once #215 is merged, OFF in the normal-mode regression, and never applies to the robot (§7). (4) Normal-mode recoveries are also written to the experience store, tagged `mode: normal` and unrated; unrated records never count toward promotion (§5.4, §6, §8 N2). (5) Stuck-run targets: normal mode 0 in A1–A3 and today's count in A4–A10, learning mode 0 in all ten, and the normal-mode targets tighten as strategies are promoted (§8). Accepted as written: (2) the override is reachable only after #214a (§3), and (6) the config path `src/reachy_ai/tasks/recovery_defaults.py` with `PROMOTION_K` = 3 as an owner setting (§0.1).
 
 ## 0. The problem, and what does not change
 
@@ -18,9 +19,9 @@ The arm gets stuck in two ways today, and both are correct refusals with no way 
 - **No posture.** `tasks/rig_motion.travel()` raises `RecoveryNeeded` when `rig_routes.posture_of()` finds no named posture. That check allows 8° on the four `GROSS_JOINTS`. The message is: "I will not guess a path from here." A REST that physics pulled out of tolerance, for example the forearm and gripper sagging, is refused in the same way as an arm in the middle of the board.
 - **No way out.** `crane_pick_live.withdraw()` raises `_Halt("withdrawal refused …")` when `plan_way_out` finds no direct, sideways or separating way out (ADR-0008). The open hand is then left beside the part until a simulator reset. The 2026-10-07 case is one example: 0.46 mm of finger clearance against a 0.494 mm allowance.
 
-This note adds **checked ways out** (the re-seat and the checked retreat, in both modes) and, in learning mode only, an **operator override**, **alternative strategies** and a **memory** of the ones that work. Three rules hold throughout:
+This note adds **checked ways out** (the re-seat and the checked retreat, in both modes) and, in learning mode, an **operator override**, **alternative strategies** and a **memory** of the ones that work. An alternative strategy that the owner has promoted (§5.5) also becomes available in normal mode. Three rules hold throughout:
 
-1. **Layer (a) stays the safety layer.** Planned routes, preflight, the whole-arm check, the contact rules and the evaluators are unchanged. With the learning mode at `normal` (the default, §6), the system behaves as it does today **except for the checked recovery paths**: the REST re-seat (§1) and the checked retreat (§2). Each is offered with its operator confirm, and it flies only if every check passes: the model check including the #55 rule, the look, and the contact monitor during the slow flight. Every other refusal and every non-recovery path is unchanged. The override, alternative strategies, ratings and learned edges exist only in `learning` mode. A recovery never loosens a threshold, in either mode. The release force (`CraneSpec.release_force_n` = 0.5 N), the prediction tolerance, `WHOLE_ARM_MARGIN_M` = 0 and D6 all stay as they are.
+1. **Layer (a) stays the safety layer.** Planned routes, preflight, the whole-arm check, the contact rules and the evaluators are unchanged. With the learning mode at `normal` (the default, §6), the system behaves as it does today **except for the checked recovery paths** (the REST re-seat (§1) and the checked retreat (§2)) **and any strategy the owner has promoted** (§5.5). Each of the two recovery paths is offered with its operator confirm, and it flies only if every check passes: the model check including the #55 rule, the look, and the contact monitor during the slow flight. Every other refusal and every non-recovery path is unchanged, except a case that a promoted strategy now takes, which flies only after that strategy's own checks and the operator confirm. The override, ratings and learned edges exist only in `learning` mode, and so does every alternative strategy that has not been promoted. Neither a recovery nor a promoted strategy loosens a threshold, in either mode. The release force (`CraneSpec.release_force_n` = 0.5 N), the prediction tolerance, `WHOLE_ARM_MARGIN_M` = 0 and D6 all stay as they are.
 2. **Simulator only, in either mode.** Every new motion path refuses unless the backend is `mujoco-remote` and the run's `SimulatorIdentity` names a simulator. The robot uses none of this until reachy-tabletop-ai#66 opens it explicitly.
 3. **Truth is labelled, never substituted.** Until the perceived scene (P3) exists, the checks run against the scene model with the simulator's live poses. Any input taken from simulator truth is recorded as `input_source: sim_truth`. The camera look (§2.4) is graded against truth, not fed by it. When perception arrives, perceived obstacles may only **add** refusals. Perceived free space never overrides the model.
 
@@ -47,7 +48,7 @@ Each value is checked against the acceptance set A1–A10 (§8), and is changed 
 | `HEAD_FOLLOW_RATE_HZ` | 5 | Hz | §7 | A1–A10, as above |
 | `HEAD_FOLLOW_DEADBAND_DEG` | 2 | deg | §7 | A1–A10, as above |
 
-`PROMOTION_K` = 3 (§5.4) is read from the same module so that there is one place to look, but it is an **owner-set value, not a tunable**. It is not in the table, and an evidence PR does not change it. Existing constants such as the 8° posture recognition tolerance, `TRACK_TOL`, `FEEDBACK_STALE_S`, `OBJECT_DRIFT_TOL` and the `CraneLimits` values are not touched by this module.
+`PROMOTION_K` = 3 (§5.4, §5.5) is read from the same module so that there is one place to look, but it is an **owner-set value, not a tunable** (the module path and this value were accepted by the owner on 2026-11-28). It is not in the table, and an evidence PR does not change it. Existing constants such as the 8° posture recognition tolerance, `TRACK_TOL`, `FEEDBACK_STALE_S`, `OBJECT_DRIFT_TOL` and the `CraneLimits` values are not touched by this module.
 
 ## 1. REST re-seat: the minimum correction
 
@@ -117,7 +118,7 @@ Let `c_i(s)` be the clearance of pair *i* (link or pad, against an obstacle) at 
 
 Re-applying the unchanged clearance rule to the start state is not a check. It rejects the start again, which is the deadlock being fixed. The rule is versioned (`retreat_rule_version`, starting at 1) and recorded with every verdict.
 
-**Ranking.** Among passing candidates, the target the original instruction needs comes first, for example PRESENT when the instruction was a wave. Then the shortest swept joint length, then the largest minimum clearance after V has cleared. In learning mode, a stored strategy for the same context (§5) is ranked ahead of the defaults when it passes. `normal` mode has no stored strategies.
+**Ranking.** Among passing candidates, the target the original instruction needs comes first, for example PRESENT when the instruction was a wave. Then the shortest swept joint length, then the largest minimum clearance after V has cleared. In learning mode, a stored strategy for the same context (§5) is ranked ahead of the defaults when it passes. `normal` mode ranks no stored strategy. The strategies promoted under §5.5 are separate proposals in `normal` mode, not retreat candidates.
 
 ### 2.4 The look: unseen space is not free space
 
@@ -147,7 +148,7 @@ Until P3 exists the look does not add obstacle data. Its job in the sim is to pr
 
 ## 3. Operator override to PRESENT or REST (simulator only)
 
-**When.** Learning mode, simulator backend, and no candidate of §1 or §2 passes. The target is **PRESENT or REST** only, never an arbitrary pose. The override is **learning-mode only and sim-only**: in `normal` mode it is not offered and its endpoint refuses, and a failed §1/§2 search ends in today's refusal.
+**When.** Learning mode, simulator backend, and no candidate of §1 or §2 passes. The target is **PRESENT or REST** only, never an arbitrary pose. The override is **learning-mode only and sim-only**: in `normal` mode it is not offered and its endpoint refuses, and a failed §1/§2 search ends in today's refusal. The override is also **reachable only after #214a** (PR 3 of §9) has supplied the learning-mode switch. Until then the mode is fixed at `normal` and the override cannot be offered, even though its flight code (PR 2) may already exist.
 
 **What the panel shows:**
 - the best failing candidate, chosen by the fewest failing checks, then the smallest worst violation;
@@ -168,11 +169,22 @@ Until P3 exists the look does not add obstacle data. Its job in the sim is to pr
   - whether the board was disturbed beyond `rig_routes.OBJECT_DRIFT_TOL` (0.02 m);
 - the final posture, the views and the operator's rating (§5).
 
-**Limits.** An override never counts toward promotion (§5), and it is never offered on the robot.
+**Limits.** An override never counts toward promotion (§5), it can never be promoted into normal mode (§5.5), and it is never offered on the robot.
 
 ## 4. Recovery scenarios
 
-The strategies in this section (the re-pick and re-place, the orientation classes, the rotated-block grasp, the top-down cylinder grasp) are **alternative strategies**, offered in learning mode only. In `normal` mode these cases refuse as today. The one exception is the checked retreat (§2), which is available in both modes and can free the arm from a refused withdrawal (§4.1, step 1).
+The strategies in this section (the re-pick and re-place, the orientation classes, the rotated-block grasp, the top-down cylinder grasp) are **alternative strategies**. They stay in learning mode at first, and in `normal` mode these cases refuse as today. The one exception that needs no promotion is the checked retreat (§2), which is available in both modes and can free the arm from a refused withdrawal (§4.1, step 1).
+
+A strategy moves into `normal` mode only when it has **passed its acceptance scenarios** (§8) and has been **promoted** (§5.5): `PROMOTION_K` clean learning-mode runs plus owner approval. A promoted strategy is offered in `normal` mode inside its recorded scope, with the same checks and its own operator confirm, loosens no threshold, and goes back to learning-only on any unclean `normal`-mode run. Its record, panel display and manifest entry are in §5.5. The strategy ids below are new names, used in the records.
+
+| Strategy (new id) | Section | Orientation classes it depends on | Acceptance scenarios (§8) |
+|---|---|---|---|
+| Re-pick and re-place (`repick_replace`) | §4.1, step 3 | the class of the re-read pose, so it uses only a grasp that is itself promoted for that class | A4 |
+| Rotated-block grasp (`grasp:rotated_block`) | §4.3 | `upright` | A5 |
+| Top-down cylinder grasp (`grasp:topdown_cylinder`) | §4.4, §4.5 | `upright` (short cylinders) and `lying` | A6, A7 (the lying PART220 runs), A8 |
+| Roll-aligned crane on a lying block (`grasp:lying_block`) | §4.5 | `lying` | A7 (the PART120 runs) |
+
+The orientation classes (§4.2) are not promoted on their own. In `normal` mode a class is used only as part of a promoted strategy that depends on it, today's `upright` grasps are unchanged, and a `tilted` part is refused as today. A strategy that depends on a class or on another strategy is promoted only together with, or after, what it depends on.
 
 ### 4.1 Drag on release
 
@@ -239,11 +251,11 @@ Five runs with seeded variations of the start pose, about ±5 mm and ±5° yaw (
 
 ## 5. The experience store: records, context keys, ratings, promotion
 
-Everything in this section is **learning mode only**. In `normal` mode nothing is written to the experience store, there are no ratings, and no learned edge exists (§6).
+Ratings, the clean-run count, promotion and learned edges are **learning mode only**. `normal` mode writes only a record tagged `mode: normal` and unrated for each recovery (§6), asks for no rating, and creates no learned edge. The one thing that carries from learning mode into `normal` mode is a strategy that the owner has promoted (§5.5).
 
 ### 5.1 One record per attempt
 
-Every pick, place, re-seat, retreat and override attempt in learning mode writes one `TrialRecord` through `experience.store.ExperienceStore`, with `live_interactive=1`. The record is written after the lease and motion lock are released, as `web/panel_episodes.py` already does. The task spec is a new `RecoveryTaskSpec`, which adds optional fields only, so the store's schema version does not change. It records:
+Every pick, place, re-seat, retreat and override attempt in learning mode, and every re-seat, retreat and promoted-strategy attempt in `normal` mode (§6), writes one `TrialRecord` through `experience.store.ExperienceStore`, with `live_interactive=1`. The record is written after the lease and motion lock are released, as `web/panel_episodes.py` already does. The task spec is a new `RecoveryTaskSpec`, which adds optional fields only, so the store's schema version does not change. It records:
 
 - **trigger**: the refusal's code and text (`RecoveryNeeded`, `withdrawal refused`, D6 failed after release, and so on);
 - **start**: the seven arm joints and the three neck joints, the nearest posture and its error;
@@ -254,7 +266,7 @@ Every pick, place, re-seat, retreat and override attempt in learning mode writes
 - **confirms**: what was confirmed and when;
 - **flight**: contacts (§2.5), stops and their reasons;
 - **outcome**: the posture reached and each object's displacement;
-- **flags**: `override`, `rating`, `input_source`, `learning_mode`.
+- **flags**: `override`, `rating`, `input_source`, and `mode` (`normal` or `learning`; a new field). A `normal` record has `mode: normal` and no rating.
 
 ### 5.2 Context keys
 
@@ -271,7 +283,7 @@ e.g.  PART210@r2c2|upright|FWDCenterLabSivaPool
 
 ### 5.3 Operator ratings
 
-`good`, `acceptable` or `bad`, with an optional note. In learning mode the panel asks for a rating after every outcome. An unrated attempt is never clean (§5.4).
+`good`, `acceptable` or `bad`, with an optional note. In learning mode the panel asks for a rating after every outcome. An unrated attempt is never clean and never counts toward promotion (§5.4). `normal` mode asks for no rating, so its records stay unrated (§6).
 
 **Ranking** uses the existing lexicographic tiers (`evaluation/ranking.py`: valid, safe, successful, accuracy, effort, duration). The rating is inserted as a tier after `is_successful`, and `bad` takes a strategy out of the candidates for that context. Stored strategies for the same context are proposed before the defaults.
 
@@ -290,6 +302,8 @@ K = 3 is an owner-set value (`PROMOTION_K`), not a provisional default and not a
 
 **The rule.** The **last 3** attempts of the same strategy in the same context key and identity are clean. Any unclean attempt resets the count. The operator then approves in the panel. Those three trials and the new edge are marked `promoted`.
 
+**Only learning-mode attempts are counted.** An unrated record, which includes every `mode: normal` record, is never clean and never counts toward promotion. It neither adds to the count nor resets it. Promoting a strategy into `normal` mode is a separate step with its own conditions (§5.5).
+
 **What promotion creates is a learned edge** of the posture graph, as data:
 - a **learned start posture**: the centroid of the three start poses' gross joints, with the same 8° recognition tolerance. It exists only if all three starts lie within 8° of the centroid, otherwise there is nothing recurring to name;
 - the path as `rig_routes.Waypoint`s (tolerance `TRACK_TOL`, guard `CRITICAL_JOINTS`), and the target posture;
@@ -301,8 +315,40 @@ K = 3 is an owner-set value (`PROMOTION_K`), not a provisional default and not a
 - Every flight of a learned edge still gets the live swept check (as `FOOTPRINT_LEGS` gets) and the look. Any unclean flight demotes the edge, and the count starts again.
 
 **Two store changes come with this:**
-- a promotion policy, a new `ReusePolicy.policy_version`, which admits live-interactive evidence under this rule only (today `allow_live_interactive` is False);
-- `prune_live_interactive` (`DEFAULT_KEEP` = 2000) must skip trials referenced by a candidate or promoted edge, so evidence is never pruned out from under a promotion.
+- a promotion policy, a new `ReusePolicy.policy_version`, which admits live-interactive evidence under this rule and the rule of §5.5 only (today `allow_live_interactive` is False);
+- `prune_live_interactive` (`DEFAULT_KEEP` = 2000) must skip trials referenced by a candidate or promoted edge, or by a promoted-strategy record (§5.5), so evidence is never pruned out from under a promotion. Other live-interactive records, including the unrated `mode: normal` ones, are pruned as today.
+
+### 5.5 Promoting a strategy into normal mode
+
+The §4 strategies start in learning mode only. **Promotion** is the only way one reaches `normal` mode. It is separate from the learned edge of §5.4, which is a path in the posture graph and stays in learning mode. Both use the clean-run rule and share the pruning exemption.
+
+**The rule.** For one strategy in one context scope, all three of:
+1. **Acceptance scenarios passed.** The strategy's scenarios (the table in §4) were run in learning mode as in §8, with 5 seeded runs each. The runs that use the strategy end with its success criterion met, with no stuck run and no disallowed contact. A scenario that exercises two strategies (A7) counts for each one on the runs that used it.
+2. **`PROMOTION_K` clean runs.** The last `PROMOTION_K` (3) learning-mode attempts of the strategy in that scope and identity are clean (§5.4). Any unclean attempt resets the count.
+3. **Owner approval**, given in the panel and recorded with the approver and the date. The operator's per-attempt confirm and `good` rating are not approval.
+
+**The record.** A promoted strategy is stored in the experience store as a new `PromotedStrategyRecord`. It has optional fields only, like `RecoveryTaskSpec`, so the store's schema version does not change. It holds:
+- the strategy id (§4);
+- the **context scope**: the context keys (§5.2) the evidence and the acceptance runs covered, as design ids or kinds, cells, orientation classes and geometry scene, with the `IDENTITY_FIELDS` and the mount (`CURRENT_MOUNT`);
+- the **evidence trial ids**: the `PROMOTION_K` clean trials;
+- the **acceptance-run reference**: run manifest id, scenario ids, seeds and the scene and model hashes;
+- the approver and the approval date;
+- `policy_version`: the promotion policy of §5.4;
+- `promoted_mode: normal`;
+- `status`: `promoted`, or `demoted` with the demoting trial id and date.
+
+**Use.** At the start of a session the records with status `promoted` are loaded into the `normal`-mode capability set, beside the learned edges of §5.4 and sim only. In `normal` mode the strategy is offered as a proposal only inside its scope, with its own operator confirm and the checks, look and contact monitor that it has in learning mode. It is not written into `ROUTE_COMPATIBILITY` or any other code. A move into code is a reviewed PR with its own evidence. A change to the strategy's parameters or code is a new strategy version, which starts unpromoted.
+
+**Shown.**
+- In the panel, a proposal for a promoted strategy carries a "promoted" badge with a link to its evidence (the trial ids and the acceptance-run reference).
+- The panel also lists every promoted strategy, with its scope, approver and date, policy version and status, demoted ones included.
+- The run manifest lists the promoted-strategy records in force at the start of the run (id and `policy_version`) and any demotion during it.
+
+**Demotion.** A `normal`-mode run of a promoted strategy that is unclean demotes it at once. "Unclean" uses the criteria of §5.4 other than the rating, which `normal` mode does not collect: no disallowed contact, the #55 rule passed where it applies, full look coverage, the target reached, and no object moved beyond tolerance. The record's status becomes `demoted` with the trial id. From the next proposal the strategy is learning-only again, and it needs the whole rule again, counting from zero, to be re-promoted. A refusal by a check before any motion is not an unclean run, because nothing moved. Marking a strategy demoted is the one write that `normal` mode makes to promotion data.
+
+**Pruning.** The trials that a promoted-strategy record references (its evidence and the demoting trial) are exempt from `prune_live_interactive`.
+
+**Limits.** A promoted strategy loosens no threshold, runs only on the simulator, and is never offered on the robot. The override is not a strategy and can never be promoted (§3).
 
 ## 6. The panel's learning-mode switch
 
@@ -313,21 +359,23 @@ K = 3 is an owner-set value (`PROMOTION_K`), not a provisional default and not a
   | REST re-seat (§1), with confirm and all checks | yes | yes |
   | Checked retreat (§2), with confirm and all checks (model check incl. #55 rule, look, contact monitor) | yes | yes |
   | Operator override (§3) | no | yes (sim only) |
-  | Stored or alternative retry strategies (§4, §5.2) | no | yes |
+  | Stored or alternative retry strategies (§4, §5.2) | only promoted strategies (§5.5), inside their scope | yes |
   | Operator ratings (§5.3) | no | yes |
-  | Experience-store records and learned edges, promotion (§5) | no | yes |
+  | Experience-store records (§5.1) | yes, tagged `mode: normal` and unrated, never counted toward promotion | yes, rated |
+  | Learned edges and promotion (§5.4, §5.5) | no; the one write is marking a promoted strategy demoted | yes (strategy promotion needs owner approval) |
   | A refusal no candidate can resolve | today's refusal | proposal set ending in the override |
 
-  In `learning`, a refusal becomes a **proposal set**: re-seat, retreat candidates, retry with a stored or alternative strategy, and the override as the last entry. The set is ranked as in §2.3 and §5.3, each proposal needs its own confirm, and every outcome is rated. In `normal`, the proposal set holds only the re-seat and checked-retreat candidates that passed, each with its confirm.
-- **Normal-mode records.** A re-seat or retreat in `normal` mode is logged to the run log and the run manifest with the checks, look, confirm and flight fields of §5.1. It is not written to the experience store.
+  In `learning`, a refusal becomes a **proposal set**: re-seat, retreat candidates, retry with a stored or alternative strategy, and the override as the last entry. The set is ranked as in §2.3 and §5.3, each proposal needs its own confirm, and every outcome is rated. In `normal`, the proposal set holds only the re-seat and checked-retreat candidates that passed, and any promoted strategy whose scope matches (with its "promoted" badge and evidence link, §5.5), each with its confirm.
+- **Normal-mode records.** A re-seat, retreat or promoted-strategy attempt in `normal` mode is logged to the run log and the run manifest with the checks, look, confirm and flight fields of §5.1. It is **also written to the experience store** as a `TrialRecord`, after the lease and motion lock are released as in §5.1, tagged `mode: normal` and **unrated** (no rating is asked or stored). Unrated records never count toward promotion (§5.4), are not used for ranking, and create no learned edge. They serve as the audit trail and as the evidence for the demotion check of §5.5.
+- **Promoted strategies in the panel.** The panel lists the promoted strategies and badges their proposals (§5.5). The list is the same in both modes.
 - **Where it lives.** In the panel server's state, per session, not in browser storage. It is shown on the page and recorded in every record.
 - **Guards.** The switch is forced to `normal` and disabled on any backend that is not the simulator, and on such a backend neither mode runs any recovery motion (§0, rule 2). It cannot change while a motion runs. A change applies from the next proposal.
-- **Normal is today, plus the checked recovery.** With `normal`, the only new code paths are the re-seat and the checked retreat. They are entered only at the two refusals of §0, only on the simulator, and only after the operator confirms. No override, alternative strategy, rating, learned edge or store write is reachable in `normal` mode. Everything else is identical to today. #181 says "with adaptation off, behaviour is identical to (a)"; this note reads *adaptation* as the override, the alternative strategies, the ratings and the learned edges. The checked recovery loosens nothing and adapts nothing (owner decision D1, 2026-11-28).
+- **Normal is today, plus the checked recovery and the strategies the owner has promoted.** With `normal`, the only new code paths are the re-seat, the checked retreat and the promoted strategies. The first two are entered only at the two refusals of §0. A promoted strategy is entered only at the §4 case and inside the scope it was promoted for. All three run only on the simulator, and only after the operator confirms. No override, unpromoted alternative strategy, rating or learned edge is reachable in `normal` mode, and its only writes to the experience store are the tagged unrated records above and the demotion mark of §5.5. Everything else is identical to today. #181 says "with adaptation off, behaviour is identical to (a)"; this note reads *adaptation* as the override, the alternative strategies that have not been promoted, the ratings and the learned edges. The checked recovery loosens nothing and adapts nothing (owner decision D1, 2026-11-28). A promoted strategy is a fixed, owner-approved capability that does not change at run time, and it loosens no threshold.
 - **Other front ends.** The proposal set is one JSON shape, so the stereo viewer (tabletop #66 A3, when it drives the sim arm) and the tabletop decision panel's learning mode (reachy-tabletop-ai#83) can mirror it. That mirroring is out of scope here.
 
 ## 7. Head follows the arm (#215)
 
-Head follow is not a recovery path and is not governed by the learning mode. It has its own enable switch, and the normal-mode regression check of §8 runs with it disabled, so that it compares arm behaviour only. The numbers below are provisional (§0.1).
+Head follow is not a recovery path and is not governed by the learning mode. It keeps **its own enable switch**, which **defaults to ON in the simulator once #215 is merged**. The normal-mode regression of §8 (N3) runs with it **OFF**, so that it compares arm behaviour only, and every run manifest records its state. It never applies to the robot. The numbers below are provisional (§0.1).
 
 - **Aim.** The tip position (`kinematics.tip_pose`, the URDF `right_tip` frame, in world coordinates) goes to `gaze.neck_angles_for`, and the neck joints are commanded directly with compliance off, as `primitives.look_at` does. Not `head.look_at()` (#222). #208's yaw-order fix has merged, so `gaze` is valid off-centre, including the hand at REST at a yaw near −38°.
 - **Rate and limits:**
@@ -343,11 +391,11 @@ Head follow is not a recovery path and is not governed by the learning mode. It 
   - the phase, sim step and sim time, neck angles and zoom;
   - **in both frames** (yes or no) and **hidden** (yes or no), with hidden graded from sim depth and segmentation.
 - **Gate or report.** For #215 the confirmation is a report. The same machinery is the **gate** of §2.4.
-- **The robot.** Head-follows-gripper there is tabletop #66 §6, once per leg. Continuous tracking stays sim only.
+- **The robot.** Continuous head follow never runs on the robot. The switch is forced off on a backend that is not the simulator, whatever its default. The per-leg head-follows-gripper confirmation on the robot is separate: it is tabletop #66 §6, once per leg.
 
 ## 8. Acceptance: the scenario set and its metrics
 
-Scenarios run in the simulator with the old pool objects and the PART set (#212), in both `learning` and `normal` mode. Each scenario has 5 seeded runs per mode, with the seeds recorded.
+Scenarios run in the simulator with the old pool objects and the PART set (#212), in both `learning` and `normal` mode. Each scenario has 5 seeded runs per mode, with the seeds recorded. The head-follow state (§7) is recorded for every run.
 
 | # | Scenario | Exercises |
 |---|---|---|
@@ -362,7 +410,9 @@ Scenarios run in the simulator with the old pool objects and the PART set (#212)
 | A9 | Constructed no-candidate case (the arm wedged between parts) | the override (§3) |
 | A10 | PART220 seeded repeats | §4.6 |
 
-**Stuck run.** The run ends with the arm at neither PRESENT nor REST while no proposal is available to the operator, or it needs a simulator reset. **Target in `learning` mode: 0 stuck runs in every scenario. Target in `normal` mode: 0 stuck runs in A1–A3**, where the re-seat and the checked retreat apply. In A4–A10 the `normal` stuck count is reported and must equal today's, because those cases refuse as today (A9 has no candidate by construction).
+**Stuck run.** The run ends with the arm at neither PRESENT nor REST while no proposal is available to the operator, or it needs a simulator reset. **Target in `learning` mode: 0 stuck runs in every scenario (A1–A10). Target in `normal` mode: 0 stuck runs in A1–A3**, where the re-seat and the checked retreat apply. In A4–A10 the `normal` stuck count is reported and must equal today's, because those cases refuse as today (A9 has no candidate by construction).
+
+**The `normal` targets tighten as strategies are promoted (§5.5).** When a strategy is promoted, the scenarios it was accepted on move to a `normal`-mode target of 0 stuck runs: A4 for `repick_replace`, A5 for `grasp:rotated_block`, A6 and A8 for `grasp:topdown_cylinder`. A scenario that uses two strategies (A7: `grasp:topdown_cylinder` and `grasp:lying_block`; A10: whichever strategies its seeded runs use) moves only when all of them are promoted. A9 stays at today's count, because the override is never promoted. Until a strategy is promoted, its scenarios keep today's count.
 
 **Reported per scenario:**
 - stuck runs;
@@ -371,15 +421,16 @@ Scenarios run in the simulator with the old pool objects and the PART set (#212)
 - unexpected contacts, with pair and maximum normal force;
 - object displacement, and grasp or place successes;
 - look coverage, confirms, and time to recover;
-- what was stored: record ids, and candidate and promoted edges.
+- what was stored: record ids, the `mode: normal` records, candidate and promoted edges, and the promoted strategies in force, with any demotion.
 
-**Regression.** `normal` mode is today's behaviour **except the checked recovery paths** (the re-seat and the checked retreat). Those loosen no threshold: the release force, `prediction_tolerance`, `WHOLE_ARM_MARGIN_M` and D6's 1 cm stay as they are. Outside A1–A3's recovery paths, the same scenarios in `normal` mode give today's refusals and no new motion.
+**Regression.** `normal` mode is today's behaviour **except the checked recovery paths** (the re-seat and the checked retreat) **and any promoted strategy** (§5.5). None of them loosens a threshold: the release force, `prediction_tolerance`, `WHOLE_ARM_MARGIN_M` and D6's 1 cm stay as they are. With no strategy promoted, the same scenarios outside A1–A3's recovery paths give today's refusals and no new motion in `normal` mode.
 
 **Normal-mode acceptance checks**, all in the same run set:
 - **N1, recovery runs with every check.** In A1–A3, `normal` mode recovers by re-seat or checked retreat. The log shows the operator confirm, the model check with the #55 verdict, the look (coverage and stereo views), and the contact monitor during the flight, and a failing check refuses the candidate. A test pins the unchanged thresholds listed above.
-- **N2, nothing adaptive is offered.** Across A1–A10 in `normal` mode, no override, alternative strategy, rating prompt, learned edge or experience-store write is offered or created. The proposal set holds only re-seat and checked-retreat entries, and the override endpoint refuses.
-- **N3, everything else is today's.** For non-recovery behaviour (the original motion examples, and every refusal that is not the two of §0), `normal` mode gives the same refusals and the same commanded joint streams as a baseline recorded from `main` at `59940e7`, with head follow disabled (§7).
+- **N2, nothing adaptive is offered.** Across A1–A10 in `normal` mode, no override, unpromoted alternative strategy, rating prompt or learned edge is offered or created. The experience-store writes are limited to the records of §6: each tagged `mode: normal`, unrated (no rating field set), and never counted toward promotion, plus the demotion mark of §5.5. The proposal set holds only re-seat and checked-retreat entries, and entries for promoted strategies in scope (none when no strategy is promoted). The override endpoint refuses.
+- **N3, everything else is today's.** For non-recovery behaviour (the original motion examples, and every refusal that is not the two of §0), `normal` mode gives the same refusals and the same commanded joint streams as a baseline recorded from `main` at `59940e7`, with head follow switched OFF (§7) and no promoted strategy loaded.
 - **N4, sim only.** On a non-simulator backend neither mode runs a recovery motion.
+- **N5, a promoted strategy in `normal` mode.** With a promoted-strategy record loaded, the strategy is offered only inside its recorded scope, with its "promoted" badge and evidence link, and it flies with the full checks and its own operator confirm at unchanged thresholds. The manifest lists the record. An unclean `normal` run demotes it, and the next proposal no longer offers it in `normal` mode. With no record loaded, the strategy is absent.
 
 Each provisional constant of §0.1 is reported with the scenarios that exercise it, as in that table, and the values in force are in the run manifest.
 
@@ -394,13 +445,14 @@ Results are reported as raw run output plus a summary, with seeds and scene/mode
 | PR | Issue | Contents | Depends on |
 |---|---|---|---|
 | 0 | #213, #214, #215 (refs) | this note; the owner decisions in the roadmap | — |
-| 1 | #215 | OUT intrinsics in `gaze` projection; one-step stereo capture; head follow; per-phase confirmation records; creates `src/reachy_ai/tasks/recovery_defaults.py` with the `HEAD_FOLLOW_*` constants (§0.1) | #208 (merged) |
-| 2 | #213 | re-seat; retreat candidates; the #55 rule over all links; the look gate; runtime contact monitor (arm/support pairs, `Phase.RECOVER`); recovery records; the `normal`-mode acceptance checks N1–N4; the override flight, built but reachable only once PR 3 supplies the switch (until then the mode is fixed at `normal`); adds its constants to the defaults module | PR 1 |
-| 3 | #214a *(to open)* | learning-mode switch; `RecoveryTaskSpec`; context keys; ratings and ranking; K = 3 promotion; learned edges; the pruning exemption | PR 2 |
+| 1 | #215 | OUT intrinsics in `gaze` projection; one-step stereo capture; head follow with its own switch (default ON in the sim once merged, never on the robot); per-phase confirmation records; creates `src/reachy_ai/tasks/recovery_defaults.py` with the `HEAD_FOLLOW_*` constants (§0.1) | #208 (merged) |
+| 2 | #213 | re-seat; retreat candidates; the #55 rule over all links; the look gate; runtime contact monitor (arm/support pairs, `Phase.RECOVER`); recovery records, including the `normal`-mode experience-store record tagged `mode: normal` and unrated, with `RecoveryTaskSpec` and the context key (moved here from PR 3 because PR 2 writes that record); the `normal`-mode acceptance checks N1–N4; the override flight, built but reachable only once PR 3 supplies the switch (until then the mode is fixed at `normal`); adds its constants to the defaults module | PR 1 |
+| 3 | #214a *(to open)* | learning-mode switch; ratings and ranking; K = 3 promotion; learned edges; the promoted-strategy record, its loading into the `normal`-mode set, panel badge and list, manifest entry and demotion (§5.5); the pruning exemption | PR 2 |
 | 4 | #214b *(to open)* | drag on release (§4.1) | PR 3 |
 | 5 | #214c *(to open)* with #227 | orientation classes; rotated block; reach map; top-down cylinder grasp (short and lying) | PR 3; #210 for the final forearm check |
 | 6 | #214 / #227 | PART220 seeded repeats; the acceptance run and report (§8), including the per-constant A1–A10 evidence for §0.1 | PRs 1–5 |
 
+- **Promoting a strategy** is an owner action taken after the strategy's PR (4 or 5) and its acceptance scenarios have run (§5.5). It is not a deliverable of any PR, and until it happens `normal` mode carries no §4 strategy.
 - **#210** (hand geometry) blocks only the tall blocks and the final forearm check of the top-down grasp.
 - **#222** (the fake head IK) is not a prerequisite, as long as aiming goes through `gaze`.
 - **#224** (the container suite not green) is pre-existing. Each PR reports host and container results separately.
