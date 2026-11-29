@@ -282,22 +282,32 @@ class TestFrameFileWriter:
         left_path = str(tmp_path / "left.jpg")
         right_path = str(tmp_path / "right.jpg")
 
+        # #226: the test used to check for .tmp files while the writer thread
+        # was still running, and could catch it between writing a .tmp file
+        # and renaming it.  Now the writer is stopped and joined first, so the
+        # check sees only what a finished writer leaves behind.  No sleeps:
+        # the frames are rendered up front, and a stop that is already set
+        # lets the writer complete exactly one pass and return.
         f = CameraFixture(fps=30.0, width=80, height=60)
-        f.start()
+        f.render_single_frame(LEFT)
+        f.render_single_frame(RIGHT)
 
+        stop = threading.Event()
+        stop.set()
         writer = threading.Thread(
             target=frame_file_writer,
             args=(f,),
             kwargs={"left_path": left_path, "right_path": right_path,
-                    "meta_path": str(tmp_path / "meta.json")},
+                    "meta_path": str(tmp_path / "meta.json"),
+                    "stop_event": stop},
             daemon=True,
         )
         writer.start()
+        writer.join(timeout=10.0)
+        assert not writer.is_alive(), "frame writer did not stop"
 
-        time.sleep(0.3)
-        f.stop()
-
-        # Tmp files should be atomically renamed away
+        # Both frames were written, and the tmp files renamed away.
+        assert os.path.exists(left_path) and os.path.exists(right_path)
         assert not os.path.exists(left_path + ".tmp"), "tmp file leaked"
         assert not os.path.exists(right_path + ".tmp"), "tmp file leaked"
 

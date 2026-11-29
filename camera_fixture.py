@@ -208,10 +208,14 @@ def frame_file_writer(
     left_path: Optional[str] = None,
     right_path: Optional[str] = None,
     meta_path: Optional[str] = None,
+    stop_event: Optional[threading.Event] = None,
 ) -> None:
     """Write left/right JPEG frames to files via atomic rename at ~15 Hz.
 
-    Runs forever (designed to be a daemon thread).  Each write is:
+    Runs forever (designed to be a daemon thread) unless `stop_event` is given:
+    then it returns once the event is set, at the end of a pass, so it never
+    stops between writing a `.tmp` file and renaming it.  It always completes
+    at least one pass.  Each write is:
         open(tmp) → write → os.replace(tmp, dest)
     which is POSIX-atomic and prevents external readers from seeing partial data.
     """
@@ -239,4 +243,7 @@ def frame_file_writer(
                 last_seqs[cam_id] = frame.sequence
 
         _write_frame_meta("fixture", meta_path)
-        time.sleep(dt)
+        if stop_event is None:
+            time.sleep(dt)
+        elif stop_event.wait(dt):
+            return
