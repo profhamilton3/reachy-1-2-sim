@@ -1,0 +1,2 @@
+ 7:40  up 25 days,  8:12, 3 users, load averages: 4.37 4.00 3.28
+ 7:42  up 25 days,  8:15, 3 users, load averages: 4.83 4.56 3.65

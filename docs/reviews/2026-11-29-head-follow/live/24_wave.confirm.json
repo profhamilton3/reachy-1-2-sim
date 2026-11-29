@@ -1,0 +1,68 @@
+{
+ "body": {
+  "cancel_requested": false,
+  "capabilities": {
+   "execution_mode": "live_simulation",
+   "live_execution": true,
+   "max_text_chars": 2000,
+   "semantic_source": "scene_data"
+  },
+  "detail": "Executing in simulation.",
+  "events": [
+   {
+    "at": 1795967584.556,
+    "role": "user",
+    "text": "wave"
+   },
+   {
+    "at": 1795967586.169,
+    "role": "reachy",
+    "text": "Executing in simulation."
+   }
+  ],
+  "execution_evidence": {},
+  "mode": "live_simulation",
+  "proposal": {
+   "arm": "right",
+   "brief_reason": "WAVE with my right arm, ending present",
+   "cell": null,
+   "destination": null,
+   "destination_kind": "",
+   "destination_label": "",
+   "end_posture": "present",
+   "execution_mode": "live_simulation",
+   "expected_start_posture": "present",
+   "interpreted_by": "registry",
+   "legacy_destination": null,
+   "object_id": null,
+   "plan_id": "0da0e18b7ded4c7d812e775001799166",
+   "plan_version": 1,
+   "recipe_id": "",
+   "recipe_parameters": {},
+   "recipe_policy_version": 0,
+   "recipe_trial_id": "",
+   "recipe_version": 0,
+   "requires_confirmation": true,
+   "route": "WAVE",
+   "route_version": 2,
+   "scene_name": "FWDCenterLabSivaPool",
+   "semantic_source": "scene_data",
+   "state_evidence": {
+    "action": "wave",
+    "arm": "right",
+    "live": true,
+    "route": "WAVE",
+    "route_version": 2,
+    "scene_revision": "initial"
+   },
+   "summary": "wave, and finish with the arm raised",
+   "target_id": null,
+   "task_type": "wave"
+  },
+  "question_id": "",
+  "state": "executing",
+  "task_id": "65808fecdac94967921f7350b6fe01d7",
+  "version": 3
+ },
+ "http": 200
+}

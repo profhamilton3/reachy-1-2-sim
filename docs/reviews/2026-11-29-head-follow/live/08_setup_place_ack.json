@@ -1,0 +1,1 @@
+{"type": "place_ack", "request_id": "live-setup-9f81760d", "accepted": true, "placement": {"object_id": "part221_a", "cell": "r2c2", "position": [0.4318, 0.0, 0.776925], "quat_wxyz": [1.0, 0.0, 0.0, 0.0], "yaw_deg": 0.0, "stowed": false}, "sim_step": 25700, "error": ""}

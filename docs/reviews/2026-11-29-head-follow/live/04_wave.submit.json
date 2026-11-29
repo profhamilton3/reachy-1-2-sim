@@ -1,0 +1,27 @@
+{
+ "body": {
+  "cancel_requested": false,
+  "capabilities": {
+   "execution_mode": "live_simulation",
+   "live_execution": true,
+   "max_text_chars": 2000,
+   "semantic_source": "scene_data"
+  },
+  "detail": "",
+  "events": [
+   {
+    "at": 1795966517.904,
+    "role": "user",
+    "text": "wave"
+   }
+  ],
+  "execution_evidence": {},
+  "mode": "live_simulation",
+  "proposal": null,
+  "question_id": "",
+  "state": "planning",
+  "task_id": "c2700168ab1d45728a0904be4db0dcd4",
+  "version": 1
+ },
+ "http": 202
+}

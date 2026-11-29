@@ -1,0 +1,1 @@
+REACHY_SIM_SERVER_LOG=$PWD/docs/reviews/2026-11-29-head-follow/live/native_server.log REACHY_PANEL_EXECUTOR=1 REACHY_SIM_SCENE=FWDCenterLabSivaPool ./scripts/start_sim.sh
