@@ -101,6 +101,15 @@ COPY native_mujoco/scene_io.py /opt/scene_io.py
 # drifts the first time the board moves.  Its mujoco import is optional; only
 # the pure geometry half is used here.
 COPY native_mujoco/placement.py /opt/placement.py
+# The disposition consumer (#216, web/panel_disposition.py): the vendored contract, the spec files it grades
+# against, the strict spec reader and grader, the twin/outcome module and the read-only truth builder.  All pure
+# Python 3.8, no new wheel.  The spec files stay in a directory beside disposition_grade.py: a decision names its
+# spec by the SHA-256 of these exact bytes.
+COPY native_mujoco/disposition_contract.py /opt/disposition_contract.py
+COPY native_mujoco/disposition_grade.py /opt/disposition_grade.py
+COPY native_mujoco/disposition_twin.py /opt/disposition_twin.py
+COPY native_mujoco/truth_export.py /opt/truth_export.py
+COPY native_mujoco/disposition_spec/ /opt/disposition_spec/
 COPY camera_fixture.py /opt/camera_fixture.py
 COPY web/ /opt/web/
 

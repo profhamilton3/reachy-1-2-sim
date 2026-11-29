@@ -1,0 +1,122 @@
+{
+ "schema_version": "part_capability.v1",
+ "evidence_set": "docs/reviews/2026-11-27-part-grasps (offline flights, PR #225; issue #227) for arm_pickable and pairs; docs/reviews/2026-11-28-disposition-bins (bin sweep, #216) for pairs only",
+ "designs": [
+  {
+   "design": "PART110",
+   "arm_pickable": false,
+   "grasp": "crane",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json",
+   "cell_pairs_flown": [],
+   "cell_pairs_refused": [
+    {"origin": "r3c2", "dest": "r3c3", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c2", "dest": "r2c3", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c3", "dest": "r2c2", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no pose for rung +13"},
+    {"origin": "r3c3", "dest": "r3c2", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r1c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c1", "dest": "r3c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part110.json", "reason": "plan: IK found no grasp pose in the bounded start set"}
+   ],
+   "reason": "not flown: planning refused 7 pair(s), e.g. plan: IK found no grasp pose in the bounded start set"
+  },
+  {
+   "design": "PART111",
+   "arm_pickable": false,
+   "grasp": "crane",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json",
+   "cell_pairs_flown": [],
+   "cell_pairs_refused": [
+    {"origin": "r3c2", "dest": "r3c3", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c2", "dest": "r2c3", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c3", "dest": "r2c2", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no pose for rung +13"},
+    {"origin": "r3c3", "dest": "r3c2", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r1c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no grasp pose in the bounded start set"},
+    {"origin": "r2c1", "dest": "r3c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part111.json", "reason": "plan: IK found no grasp pose in the bounded start set"}
+   ],
+   "reason": "not flown: planning refused 7 pair(s), e.g. plan: IK found no grasp pose in the bounded start set"
+  },
+  {
+   "design": "PART120",
+   "arm_pickable": false,
+   "grasp": "crane",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part120.json",
+   "cell_pairs_flown": [],
+   "cell_pairs_refused": [
+    {"origin": "r3c2", "dest": "r3c3", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part120.json", "reason": "palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9; refused at the hover -- palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9"}
+   ],
+   "reason": "flown r3c2 -> r3c3, not complete: palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9; refused at the hover -- palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9"
+  },
+  {
+   "design": "PART121",
+   "arm_pickable": false,
+   "grasp": "crane",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part121.json",
+   "cell_pairs_flown": [],
+   "cell_pairs_refused": [
+    {"origin": "r3c2", "dest": "r3c3", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part121.json", "reason": "palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9; refused at the hover -- palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9"}
+   ],
+   "reason": "flown r3c2 -> r3c3, not complete: palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9; refused at the hover -- palm_route: palm route clearance -6.13 mm < 0.494 mm from rung +9"
+  },
+  {
+   "design": "PART210",
+   "arm_pickable": false,
+   "grasp": "side",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part210.json",
+   "cell_pairs_flown": [],
+   "cell_pairs_refused": [
+    {"origin": "r2c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part210.json", "reason": "plan: part210_a is 25 mm tall; the pads at 34 mm would not be 4 mm below its top"}
+   ],
+   "reason": "not flown: planning refused 1 pair(s), e.g. plan: part210_a is 25 mm tall; the pads at 34 mm would not be 4 mm below its top (the refusal does not depend on the cell)"
+  },
+  {
+   "design": "PART211",
+   "arm_pickable": false,
+   "grasp": "side",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part211.json",
+   "cell_pairs_flown": [],
+   "cell_pairs_refused": [
+    {"origin": "r2c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-27-part-grasps/results/part211.json", "reason": "plan: part211_a is 25 mm tall; the pads at 34 mm would not be 4 mm below its top"}
+   ],
+   "reason": "not flown: planning refused 1 pair(s), e.g. plan: part211_a is 25 mm tall; the pads at 34 mm would not be 4 mm below its top (the refusal does not depend on the cell)"
+  },
+  {
+   "design": "PART220",
+   "arm_pickable": false,
+   "grasp": "side",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part220.json",
+   "cell_pairs_flown": [
+    {"origin": "r2c2", "dest": "r1c2", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl"},
+    {"origin": "r2c2", "dest": "r2c1", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl"},
+    {"origin": "r2c2", "dest": "r2c3", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl"}
+   ],
+   "cell_pairs_refused": [
+    {"origin": "r2c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl", "reason": "failed clean_placement, clean_withdrawal, returned_to_present; the grip did not let go: 0.5 N still on part220_a with the hand open to -44 deg (the plan's opening), so the hand was not opened further"},
+    {"origin": "r2c2", "dest": "r1c3", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl", "reason": "failed placed_on_target, retained_height, slip_within_resolution; object did not follow the lift: hand up 2 cm, object up 0.9 mm; not carried: the lift did not hold"},
+    {"origin": "r2c2", "dest": "r3c1", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl", "reason": "refused before the flight: destination: IK found no level pose that sets the object down on the target"},
+    {"origin": "r2c2", "dest": "r3c2", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl", "reason": "failed clean_placement, clean_withdrawal, returned_to_present; the grip did not let go: 0.6 N still on part220_a with the hand open to -44 deg (the plan's opening), so the hand was not opened further"},
+    {"origin": "r2c2", "dest": "r3c3", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part220_a_from_r2c2.jsonl", "reason": "failed clean_placement, clean_withdrawal, returned_to_present; the grip did not let go: 0.5 N still on part220_a with the hand open to -44 deg (the plan's opening), so the hand was not opened further"}
+   ],
+   "reason": "flown r2c2 -> r1c1, not complete: failed clean_placement, clean_withdrawal, returned_to_present; the grip did not let go: 0.5 N still on part220_a with the hand open to -44 deg (the plan's opening), so the hand was not opened further"
+  },
+  {
+   "design": "PART221",
+   "arm_pickable": true,
+   "grasp": "side",
+   "evidence": "docs/reviews/2026-11-27-part-grasps/results/part221.json",
+   "cell_pairs_flown": [
+    {"origin": "r2c2", "dest": "r1c1", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl"},
+    {"origin": "r2c2", "dest": "r1c2", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl"},
+    {"origin": "r2c2", "dest": "r1c3", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl"},
+    {"origin": "r2c2", "dest": "r2c1", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl"}
+   ],
+   "cell_pairs_refused": [
+    {"origin": "r2c2", "dest": "r2c3", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl", "reason": "failed clean_placement, clean_withdrawal, placed_on_target, returned_to_present; the grip did not let go: 0.6 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further; correction: IK found no corrected pose at rung +17"},
+    {"origin": "r2c2", "dest": "r3c1", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl", "reason": "refused before the flight: destination: IK found no level pose that sets the object down on the target"},
+    {"origin": "r2c2", "dest": "r3c2", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl", "reason": "failed clean_placement, clean_withdrawal, returned_to_present; the grip did not let go: 0.7 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further"},
+    {"origin": "r2c2", "dest": "r3c3", "evidence": "docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl", "reason": "failed clean_placement, clean_withdrawal, returned_to_present; the grip did not let go: 0.6 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further"}
+   ],
+   "reason": "flown r2c2 -> r1c1, side grasp: all 6 criteria met, back at PRESENT"
+  }
+ ]
+}

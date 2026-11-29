@@ -1,0 +1,4 @@
+outcomes/disposition_outcome_live-07a2_PART221-A_accept_retry_none.json  VALID | request=live-07a2_PART221-A_accept_retry placed=False placed_by=None arm_feasible=True grade.correct=True
+outcomes/disposition_outcome_live-07a_PART221-A_accept_none.json  VALID | request=live-07a_PART221-A_accept placed=False placed_by=None arm_feasible=True grade.correct=True
+outcomes/disposition_outcome_live-07b_PART210-A_reject_operator_sim.json  VALID | request=live-07b_PART210-A_reject placed=True placed_by=operator_sim arm_feasible=False grade.correct=True
+outcomes/disposition_outcome_live-16c_PART221-A_refusal_spec_unknown_none.json  VALID | request=live-16c_PART221-A_refusal_spec_unknown placed=False placed_by=None arm_feasible=None grade.correct=False

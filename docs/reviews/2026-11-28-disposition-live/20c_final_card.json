@@ -1,0 +1,169 @@
+{
+ "arm_attempt": null,
+ "arm_available": null,
+ "arm_blocked": "",
+ "arm_pickable": true,
+ "artifacts": [
+  "/opt/artifacts/disposition_outcome_live-16c_PART221-A_refusal_spec_unknown_none.json"
+ ],
+ "bin_cell": null,
+ "can_confirm": [],
+ "capability_reason": "flown r2c2 -> r1c1, side grasp: all 6 criteria met, back at PRESENT",
+ "design": "PART221",
+ "destination": "none",
+ "feasibility": {
+  "left_tray": true,
+  "rework_tray": true,
+  "right_tray": true
+ },
+ "feasibility_sources": {
+  "left_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c1",
+  "rework_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r2c1",
+  "right_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c2"
+ },
+ "grade": {
+  "correct": false,
+  "cost": 1.0,
+  "cost_key": "unnecessary_referral",
+  "decision": "refusal:spec_unknown",
+  "reference_disposition": "accept",
+  "reference_source": "sim_truth",
+  "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+  "spec_version": "spec_v2",
+  "status": "graded",
+  "truth_design": "PART221"
+ },
+ "grasp": "side",
+ "mode": "none",
+ "object_id": "part221_a",
+ "operator_move_available": false,
+ "origin_cell": "r2c2",
+ "outcomes": [
+  {
+   "arm_attempt": null,
+   "arm_feasible": null,
+   "bin_cell": null,
+   "capability": {
+    "arm_pickable": true,
+    "evidence": "docs/reviews/2026-11-27-part-grasps/results/part221.json",
+    "grasp": "side"
+   },
+   "case": {
+    "case_id": "case-live-16c_PART221-A_refusal_spec_unknown",
+    "expected_design_id": "PART221",
+    "instance_id": "PART221-A"
+   },
+   "contacts": {
+    "max_force_n": null,
+    "pairs": [],
+    "source": "none_operator_move"
+   },
+   "decision": {
+    "code_sha": "abcdef1",
+    "configuration": "E",
+    "destination": "none",
+    "disposition": null,
+    "policy": {
+     "prompt_sha256": null,
+     "rules_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+     "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+     "split_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "refusal": "spec_unknown",
+    "remeasure_route": null
+   },
+   "destination": "none",
+   "feasibility_sources": {
+    "left_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c1",
+    "rework_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r2c1",
+    "right_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c2"
+   },
+   "final_pose": {
+    "cell": "r2c2",
+    "frame": "torso: scene minus arm_base_in_world, metres, quaternion [w, x, y, z]",
+    "position_m": [
+     0.22580000016832444,
+     -1.4894196904109198e-10,
+     -0.37508063352801746
+    ],
+    "quat_wxyz": [
+     1.0,
+     8.055057796053826e-17,
+     -3.8991997152198614e-17,
+     2.686734120297131e-09
+    ]
+   },
+   "grade": {
+    "correct": false,
+    "cost": 1.0,
+    "cost_key": "unnecessary_referral",
+    "decision": "refusal:spec_unknown",
+    "reference_disposition": "accept",
+    "reference_source": "sim_truth",
+    "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+    "spec_version": "spec_v2",
+    "status": "graded",
+    "truth_design": "PART221"
+   },
+   "input_source": "sim_truth",
+   "object_id": "part221_a",
+   "operator_move_offered": false,
+   "placed": false,
+   "placed_by": null,
+   "recorded_utc": "2026-11-29T00:04:44Z",
+   "request_id": "live-16c_PART221-A_refusal_spec_unknown",
+   "schema_version": "disposition_twin_outcome.v1",
+   "sim": {
+    "scene_revision": "initial",
+    "sim_step": 498440,
+    "sim_time_s": 996.8799999902507
+   },
+   "truth_design": "PART221",
+   "twin_block": {
+    "part_pose": {
+     "position_m": [
+      0.22580000016832444,
+      -1.489420587866226e-10,
+      -0.3750806335280482
+     ],
+     "quat_wxyz": [
+      1.0,
+      1.852545685098732e-17,
+      -2.053502055419046e-17,
+      2.686734126322837e-09
+     ]
+    },
+    "path_feasibility": {
+     "left_tray": true,
+     "rework_tray": true,
+     "right_tray": true
+    }
+   }
+  }
+ ],
+ "phase": "",
+ "plan_id": "c175a7dbf59145cfb0a0e588e33ae104",
+ "request_id": "live-16c_PART221-A_refusal_spec_unknown",
+ "state": "done",
+ "summary": "No motion.",
+ "twin": {
+  "part_pose": {
+   "position_m": [
+    0.22580000016832444,
+    -1.4894196904109198e-10,
+    -0.37508063352801746
+   ],
+   "quat_wxyz": [
+    1.0,
+    8.055057796053826e-17,
+    -3.8991997152198614e-17,
+    2.686734120297131e-09
+   ]
+  },
+  "path_feasibility": {
+   "left_tray": true,
+   "rework_tray": true,
+   "right_tray": true
+  }
+ }
+}

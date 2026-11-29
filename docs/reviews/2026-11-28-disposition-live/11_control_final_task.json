@@ -1,0 +1,127 @@
+{
+ "cancel_requested": false,
+ "capabilities": {
+  "execution_mode": "live_simulation",
+  "live_execution": true,
+  "max_text_chars": 2000,
+  "semantic_source": "scene_data"
+ },
+ "detail": "the move did not finish within 300 seconds, so I stopped it. My arm is wherever it stopped, and I will not guess a path from there.",
+ "events": [
+  {
+   "at": 1795910131.03,
+   "role": "user",
+   "text": "move part221_a to r1c1"
+  },
+  {
+   "at": 1795910339.414,
+   "role": "reachy",
+   "text": "Executing in simulation."
+  },
+  {
+   "at": 1795910651.122,
+   "role": "reachy",
+   "text": "the move did not finish within 300 seconds, so I stopped it. My arm is wherever it stopped, and I will not guess a path from there."
+  }
+ ],
+ "execution_evidence": {
+  "command_poll_fixed": null,
+  "contact_model": {
+   "cone": "pyramidal",
+   "impratio": 1.0,
+   "iterations": 50,
+   "model_default_noslip_iterations": 10,
+   "noslip_iterations": 10,
+   "noslip_tolerance": 1e-06,
+   "solver": "Newton",
+   "source": "model"
+  },
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "recovery_needed": true,
+  "sim_step_end": 488760,
+  "sim_step_start": 317850,
+  "timed_out": true
+ },
+ "mode": "live_simulation",
+ "proposal": {
+  "arm": "right",
+  "brief_reason": "part221_a is a cylinder in this scene. It is on r2c2 now. CRANE_PLACE with my right arm to r1c1, ending present.",
+  "cell": "r1c1",
+  "destination": "cell:r1c1",
+  "destination_kind": "cell",
+  "destination_label": "grid cell r1c1",
+  "end_posture": "present",
+  "execution_mode": "live_simulation",
+  "expected_start_posture": "present",
+  "interpreted_by": "registry",
+  "legacy_destination": null,
+  "object_id": "part221_a",
+  "plan_id": "914dcf102b2444fb91d649559937dca2",
+  "plan_version": 1,
+  "recipe_id": "",
+  "recipe_parameters": {},
+  "recipe_policy_version": 0,
+  "recipe_trial_id": "",
+  "recipe_version": 0,
+  "requires_confirmation": true,
+  "route": "CRANE_PLACE",
+  "route_version": 1,
+  "scene_name": "FWDCenterLabSivaPool",
+  "semantic_source": "scene_data",
+  "state_evidence": {
+   "action": "place_on_cell",
+   "arm": "right",
+   "cell": "r1c1",
+   "destination_occupant": null,
+   "live": true,
+   "object_id": "part221_a",
+   "object_position": [
+    0.4318000001683244,
+    -1.4894920351395508e-10,
+    0.7749193664720572
+   ],
+   "route": "CRANE_PLACE",
+   "route_version": 1,
+   "scene_revision": "initial",
+   "target_cell": "r2c2"
+  },
+  "summary": "move part221_a to r1c1",
+  "target_id": "part221_a",
+  "task_type": "place_on_cell"
+ },
+ "question_id": "",
+ "state": "failed",
+ "task_id": "726fbb51ddd94c65a2672575669563dc",
+ "version": 7
+}

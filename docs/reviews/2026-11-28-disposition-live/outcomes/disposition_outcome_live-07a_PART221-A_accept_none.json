@@ -1,0 +1,104 @@
+{
+  "arm_attempt": {
+    "detail": "the move did not finish within 300 seconds, so I stopped it. My arm is wherever it stopped, and I will not guess a path from there.",
+    "status": "failed"
+  },
+  "arm_feasible": true,
+  "bin_cell": "r1c1",
+  "capability": {
+    "arm_pickable": true,
+    "evidence": "docs/reviews/2026-11-27-part-grasps/results/part221.json",
+    "grasp": "side"
+  },
+  "case": {
+    "case_id": "case-live-07a_PART221-A_accept",
+    "expected_design_id": "PART221",
+    "instance_id": "PART221-A"
+  },
+  "contacts": {
+    "max_force_n": null,
+    "pairs": [],
+    "source": "not_recorded"
+  },
+  "decision": {
+    "code_sha": "abcdef1",
+    "configuration": "E",
+    "destination": "left_tray",
+    "disposition": "accept",
+    "policy": {
+      "prompt_sha256": null,
+      "rules_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+      "split_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "refusal": null,
+    "remeasure_route": null
+  },
+  "destination": "left_tray",
+  "feasibility_sources": {
+    "left_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c1",
+    "rework_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r2c1",
+    "right_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c2"
+  },
+  "final_pose": {
+    "cell": "r2c2",
+    "frame": "torso: scene minus arm_base_in_world, metres, quaternion [w, x, y, z]",
+    "position_m": [
+      0.22580000016832444,
+      -1.4895291199757102e-10,
+      -0.37508063352794985
+    ],
+    "quat_wxyz": [
+      1.0,
+      1.0374226422695544e-16,
+      -1.1503816019484401e-17,
+      2.6867341557720944e-09
+    ]
+  },
+  "grade": {
+    "correct": true,
+    "cost": 0.0,
+    "cost_key": "correct_decision_or_justified_abstention",
+    "decision": "accept",
+    "reference_disposition": "accept",
+    "reference_source": "sim_truth",
+    "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+    "spec_version": "spec_v2",
+    "status": "graded",
+    "truth_design": "PART221"
+  },
+  "input_source": "sim_truth",
+  "object_id": "part221_a",
+  "operator_move_offered": true,
+  "placed": false,
+  "placed_by": null,
+  "recorded_utc": "2026-11-28T23:49:25Z",
+  "request_id": "live-07a_PART221-A_accept",
+  "schema_version": "disposition_twin_outcome.v1",
+  "sim": {
+    "scene_revision": "initial",
+    "sim_step": 147300,
+    "sim_time_s": 294.60000000067856
+  },
+  "truth_design": "PART221",
+  "twin_block": {
+    "part_pose": {
+      "position_m": [
+        0.22580000016832444,
+        -1.489568323844669e-10,
+        -0.37508063352796883
+      ],
+      "quat_wxyz": [
+        1.0,
+        1.1953781342111113e-16,
+        -4.112854903953919e-17,
+        2.686733837580962e-09
+      ]
+    },
+    "path_feasibility": {
+      "left_tray": true,
+      "rework_tray": true,
+      "right_tray": true
+    }
+  }
+}

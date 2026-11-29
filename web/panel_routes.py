@@ -39,6 +39,10 @@ SESSION_COOKIE = "reachy_panel_session"
 #: Largest task request body accepted.  A command is ~2 KB of text at most.
 MAX_BODY_BYTES = 8 * 1024
 
+#: The disposition routes (#216) carry a whole request AND a whole decision (reasons, an adjudication record), so
+#: they get their own bound.  Still bounded: the contract validator reads all of it.
+DISPOSITION_MAX_BODY_BYTES = 64 * 1024
+
 Response = Tuple[int, Dict[str, Any]]
 
 
@@ -59,10 +63,13 @@ class PanelRoutes:
                  capabilities: Optional[Capabilities] = None,
                  link: Any = None, executor: Any = None,
                  scene_file: str = "", recipes: Any = DEFAULT_RECIPES,
-                 language: Any = DEFAULT_LANGUAGE) -> None:
+                 language: Any = DEFAULT_LANGUAGE, disposition: Any = None) -> None:
         self.capabilities = capabilities or Capabilities()
         self.link = link
         self.executor = executor
+        # The disposition consumer (#216), or None when this deployment has none.  Built by the caller, because it
+        # needs the truth provider and the simulator mover, which are deployment wiring, not routing.
+        self.disposition = disposition
         # Promoted recipes, if this deployment has any (#90).  Built here
         # rather than inside the planner so a planner under test opens no
         # database, and passed at construction so retrieval happens while the
@@ -165,6 +172,9 @@ class PanelRoutes:
         if path == "/capabilities":
             return 200, self._capabilities_payload()
 
+        if path.startswith("/disposition"):
+            return self._disposition_get(path, session_id)
+
         task_id = self._task_id(path)
         if task_id is None:
             return None
@@ -180,6 +190,9 @@ class PanelRoutes:
                     payload: Any) -> Optional[Response]:
         if not isinstance(payload, dict):
             return 400, {"error": "Expected a JSON object.", "code": "bad_body"}
+
+        if path.startswith("/disposition"):
+            return self._disposition_post(path, session_id, payload)
 
         try:
             if path == "/tasks":
@@ -219,7 +232,55 @@ class PanelRoutes:
 
         return None
 
+    # -- disposition (#216) -------------------------------------------------
+
+    @staticmethod
+    def _disposition_id(path: str, suffix: str = "") -> Optional[str]:
+        """The plan id in /disposition/<id> or /disposition/<id>/<suffix>."""
+        parts = [p for p in path.strip("/").split("/") if p]
+        if not parts or parts[0] != "disposition":
+            return None
+        if suffix:
+            return parts[1] if len(parts) == 3 and parts[2] == suffix else None
+        return parts[1] if len(parts) == 2 else None
+
+    def _disposition_get(self, path: str, session_id: str) -> Optional[Response]:
+        if self.disposition is None:
+            return 404, {"error": "No disposition consumer is installed here.", "code": "not_installed"}
+        plan_id = self._disposition_id(path)
+        if plan_id is None or plan_id in ("twin", "plan"):
+            return None
+        try:
+            return 200, self.disposition.get(session_id, plan_id)
+        except Exception as exc:
+            return _disposition_error(exc)
+
+    def _disposition_post(self, path: str, session_id: str, payload: dict) -> Optional[Response]:
+        if self.disposition is None:
+            return 404, {"error": "No disposition consumer is installed here.", "code": "not_installed"}
+        try:
+            if path == "/disposition/twin":
+                return 200, self.disposition.twin_for(str(payload.get("instance_id", "")))
+            if path == "/disposition/plan":
+                if "request" not in payload or "decision" not in payload:
+                    return 400, {"error": "Expected a request and a decision.", "code": "bad_body"}
+                return 200, self.disposition.plan(session_id, payload["request"], payload["decision"])
+            plan_id = self._disposition_id(path, "confirm")
+            if plan_id:
+                if str(payload.get("plan_id", "")) != plan_id:
+                    return 409, {"error": "That confirmation is for a different plan.", "code": "plan_mismatch"}
+                status, card = self.disposition.confirm(session_id, plan_id, str(payload.get("mode", "")))
+                return status, card
+            plan_id = self._disposition_id(path, "cancel")
+            if plan_id:
+                return 200, self.disposition.cancel(session_id, plan_id)
+        except Exception as exc:
+            return _disposition_error(exc)
+        return None
+
     def shutdown(self) -> None:
+        if self.disposition is not None:
+            self.disposition.shutdown()
         self.coordinator.shutdown()
         if self.link is not None:
             self.link.stop()
@@ -229,9 +290,19 @@ def _error(exc: TaskError) -> Response:
     return exc.status, {"error": exc.message, "code": exc.code}
 
 
-def parse_body(raw: bytes) -> Any:
+def _disposition_error(exc: Exception) -> Response:
+    """A DispositionError carries its own status and code; anything else is a 500 that names no internals."""
+    status, code, message = getattr(exc, "status", None), getattr(exc, "code", None), getattr(exc, "message", None)
+    if isinstance(status, int) and isinstance(code, str) and isinstance(message, str):
+        return status, {"error": message, "code": code}
+    import logging
+    logging.getLogger("reachy12.panel.routes").exception("a disposition route failed")
+    return 500, {"error": "The disposition action failed.", "code": "internal"}
+
+
+def parse_body(raw: bytes, limit: int = MAX_BODY_BYTES) -> Any:
     """Decode a request body, or raise TaskError with a readable message."""
-    if len(raw) > MAX_BODY_BYTES:
+    if len(raw) > limit:
         raise TaskError("That request is too large.", 413, "body_too_large")
     if not raw:
         raise TaskError("Expected a JSON body.", 400, "bad_body")

@@ -1,0 +1,82 @@
+{
+ "case": {
+  "case_id": "case-live-07a2_PART221-A_accept_retry",
+  "expected_design_id": "PART221",
+  "instance_id": "PART221-A",
+  "lot": "fixture-lot",
+  "split": "development"
+ },
+ "created_utc": "2026-11-27T12:00:00Z",
+ "degradation": [
+  "occluded"
+ ],
+ "health": {
+  "cell_ready": true,
+  "precapture": {
+   "checked_utc": "2026-11-27T11:59:58Z",
+   "failed": [],
+   "format_version": 1,
+   "passed": true
+  }
+ },
+ "input_source": "sim_truth",
+ "observation": {
+  "bundle": null,
+  "colour": {
+   "confidence": 0.75,
+   "lab_median": [
+    56.0,
+    -38.0,
+    36.0
+   ],
+   "name": "green",
+   "reliable": false
+  },
+  "height_mm": {
+   "bound": 1.5,
+   "value": 69.85
+  },
+  "hole": {
+   "diameter_mm": null,
+   "state": "unknown"
+  },
+  "kind": "cylinder",
+  "orientation": "upright",
+  "sufficiency": {
+   "blurred": false,
+   "depth_insufficient": false,
+   "feature_not_visible": false,
+   "lens_unverified": false,
+   "occluded": true,
+   "stale": false
+  },
+  "width_mm": {
+   "bound": 1.5,
+   "value": 49.2
+  }
+ },
+ "reobservation_count": 1,
+ "request_id": "live-07a2_PART221-A_accept_retry",
+ "schema_version": "disposition_decision.v1",
+ "source": "sim",
+ "twin": {
+  "part_pose": {
+   "position_m": [
+    0.22580000016832444,
+    -1.489568323844669e-10,
+    -0.37508063352796883
+   ],
+   "quat_wxyz": [
+    1.0,
+    1.1953781342111113e-16,
+    -4.112854903953919e-17,
+    2.686733837580962e-09
+   ]
+  },
+  "path_feasibility": {
+   "left_tray": true,
+   "rework_tray": true,
+   "right_tray": true
+  }
+ }
+}

@@ -1,0 +1,3 @@
+851 bash -c pgrep -fa motion_worker; ls /proc/$(pgrep -f camera_server.py | head -1)/task | wc -l; ps aux | grep -c defunct
+4
+2
