@@ -22,6 +22,16 @@ sys.path.insert(0, os.path.join(_HERE, "../../src"))
 import motion_worker as W  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _stub_arms_take_the_offline_mover(monkeypatch):
+    """`primitives._stream` uses reachy_sdk's `goto` when reachy_sdk is importable
+    and falls back to `smooth_move` for stub arms only when it is not.  On the
+    host it is not installed; in the container it is, and its `goto` refuses
+    these stub joints ("goal_positions keys should be Joint!", #224).  Hiding
+    the trajectory module gives both environments the stub-arm path."""
+    monkeypatch.setitem(sys.modules, "reachy_sdk.trajectory", None)
+
+
 class _FakeJoint:
     present_position = 0.0
     goal_position = 0.0

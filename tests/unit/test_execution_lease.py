@@ -58,6 +58,9 @@ class _Server:
 
 @pytest.fixture
 def srv():
+    # native_mujoco/server.py imports mujoco at module level; the wire-shape tests
+    # below need only protocol.py and still run without it.
+    pytest.importorskip("mujoco", reason="native MuJoCo not available (e.g. the Python 3.8 container, #224)")
     return _Server()
 
 

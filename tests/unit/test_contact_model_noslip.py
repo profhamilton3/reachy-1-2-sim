@@ -19,7 +19,7 @@ for _p in (_ROOT / "native_mujoco", _ROOT / "src", _ROOT / "web"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-import mujoco  # noqa: E402
+mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available (e.g. the Python 3.8 container, #224)")
 
 import contact_model as cm  # noqa: E402
 import server as native_server  # noqa: E402

@@ -2,11 +2,22 @@
 #
 # Generated 2026-11-29 from the linux/amd64 image `reachy-1-2-sim:latest` built 2026-11-28 at
 # cfa5806 (`python3 -m pip list --path /usr/local/lib/python3.8/dist-packages --format=freeze`):
-# every package pip installed there, at the version it resolved.  The Dockerfile installs
-# `requirements.txt` with this file as a constraint (`pip3 install -c`), so an arm64 build gets
-# the same versions instead of whatever the ranges in requirements.txt resolve to that day.
+# every package pip installed there, at the version it resolved.  The Dockerfile installs this
+# file exactly, without dependency resolution (`--no-deps`), on both platforms, and then runs
+# `pip check`, so the build fails if this set is not dependency-consistent.
 # Apt-installed Python packages (/usr/lib/python3/dist-packages) are not listed; the ROS 2 Foxy
 # apt repositories fix those.  To change a version, change it here and rebuild both platforms.
+#
+# #224 changes (2026-11-28):
+# - grpcio/grpcio-tools 1.70.0 -> 1.62.2 and protobuf 5.29.6 -> 4.25.3: mobile-base-sdk 1.0.2
+#   (required by reachy-sdk 0.7.0, which imports it at module level) asks grpcio<=1.62.2 and
+#   protobuf<=4.25.3; the 1.70.0 set had been installed by pip 20's legacy resolver without
+#   enforcing that.  reachy-sdk-api 0.7.3 and reachy2-sdk-api 1.0.21 accept both versions.
+#   grpcio-tools 1.62.2 asks protobuf<5, which 4.25.3 meets.
+# - pytest 8.3.5 (the last series for Python 3.8) with iniconfig, pluggy and packaging: the apt
+#   pytest 4.6.9 lacks `pytest.MonkeyPatch`, which the suite uses.
+# - packaging 24.2 and python-dateutil 2.9.0.post0 replace the apt 20.3 and 2.7.3, below the
+#   minimums of jupyter-server, jupyterlab-server and jupyter-client.
 anyio==4.5.2
 argon2-cffi==25.1.0
 argon2-cffi-bindings==21.2.0
@@ -30,14 +41,15 @@ exceptiongroup==1.3.1
 executing==2.2.1
 fastjsonschema==2.21.2
 fonttools==4.57.0
-grpcio==1.70.0
-grpcio-tools==1.70.0
+grpcio==1.62.2
+grpcio-tools==1.62.2
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
 idna==3.15
 importlib-metadata==8.5.0
 importlib-resources==6.4.5
+iniconfig==2.0.0
 ipykernel==6.29.5
 ipython==8.12.3
 ipywidgets==8.1.9
@@ -70,6 +82,7 @@ notebook-shim==0.2.4
 numpy==1.24.4
 opencv-python==5.0.0.93
 overrides==7.7.0
+packaging==24.2
 pandocfilters==1.5.1
 parso==0.8.7
 pexpect==4.9.0
@@ -77,9 +90,10 @@ pickleshare==0.7.5
 pillow==10.4.0
 pkgutil-resolve-name==1.3.10
 platformdirs==4.3.6
+pluggy==1.5.0
 prometheus-client==0.21.1
 prompt-toolkit==3.0.52
-protobuf==5.29.6
+protobuf==4.25.3
 psutil==7.2.2
 ptyprocess==0.7.0
 pure-eval==0.2.3
@@ -87,6 +101,8 @@ pycparser==2.23
 pygame==2.6.1
 pygments==2.19.2
 pyquaternion==0.9.9
+pytest==8.3.5
+python-dateutil==2.9.0.post0
 python-json-logger==4.0.0
 pytz==2026.3.post1
 PyYAML==6.0.3

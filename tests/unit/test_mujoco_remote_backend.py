@@ -719,7 +719,14 @@ class TestResetRefusalUnderStateTraffic:
             assert result == "7"
             assert not ack.exists(), \
                 "a refused reset must not publish a success ack"
-            assert backend.connection_state == ConnectionState.ABORTED
+            # The timeout fired and settled the reset as failed.  ABORTED
+            # itself is transient here: the stub's 50 Hz state traffic sets
+            # READY again on the next state (`_ingest_state`), so asserting the
+            # connection state raced that state under load (#224, seen in the
+            # container: READY one state after the abort).
+            with backend._lock:
+                assert backend._reset_ok is False
+                assert backend._pending_reset_id is None
 
             # Commands submitted after the refusal must not be held forever:
             # the next state re-seeds the baseline once _awaiting_reset is

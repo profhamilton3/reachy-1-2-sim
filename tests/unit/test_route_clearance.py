@@ -10,9 +10,10 @@ import json
 import math
 import pathlib
 
-import mujoco
 import numpy as np
 import pytest
+
+mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available (e.g. the Python 3.8 container, #224)")
 
 from tools.route_clearance import arm_route_hash, evaluate as E, flight, geometry as G, record, route as R
 from tools.route_clearance.limits import ARM_LIMITS_DEG

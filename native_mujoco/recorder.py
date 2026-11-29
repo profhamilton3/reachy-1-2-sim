@@ -66,7 +66,7 @@ class Recorder:
         self._manifest_path = run_dir / "manifest.json"
         self._manifest_meta = {
             "format_version": _FORMAT_VERSION,
-            "started_at": datetime.datetime.now(datetime.UTC).isoformat(),
+            "started_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             **_code_provenance(),
             **manifest_meta,
         }
@@ -79,7 +79,7 @@ class Recorder:
         manifest_meta: Optional[Dict[str, Any]] = None,
     ) -> "Recorder":
         """Create a new timestamped run directory under run_root."""
-        ts = datetime.datetime.now(datetime.UTC).strftime("%Y%m%d_%H%M%S")
+        ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M%S")
         run_dir = pathlib.Path(run_root) / f"run_{ts}"
         return cls(run_dir, manifest_meta or {})
 

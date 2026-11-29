@@ -14,6 +14,7 @@ Exit gate (R12-300):
 from __future__ import annotations
 
 import io
+import time
 from unittest.mock import MagicMock
 
 import pytest
@@ -119,14 +120,18 @@ class TestStreamImage:
             )
         )
         ctx = _make_context()
-        # Cancel after 3 frames
-        call_count = [0]
-        def is_active():
-            call_count[0] += 1
-            return call_count[0] <= 3
-        ctx.is_active.side_effect = is_active
+        # Cancel once 3 frames have been received.  Counting is_active() calls
+        # instead (3 calls = 3 frames) raced the fixture's first frame: a poll
+        # before the camera thread has produced one yields nothing, and the
+        # container run got 2 frames (#224).  The deadline keeps a stalled
+        # fixture from hanging the test.
+        frames = []
+        deadline = time.monotonic() + 10.0
+        ctx.is_active.side_effect = (
+            lambda: len(frames) < 3 and time.monotonic() < deadline)
 
-        frames = list(svc.StreamImage(request, ctx))
+        for frame in svc.StreamImage(request, ctx):
+            frames.append(frame)
         assert len(frames) == 3
         assert all(len(f.data) > 0 for f in frames)
 
