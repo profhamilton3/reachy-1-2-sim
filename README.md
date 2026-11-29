@@ -66,7 +66,7 @@ Exits 0 on success, nonzero on failure. Safe to run against the live container �
 The gRPC service on port 50051 is a **custom Python fake server** (`fake_reachy_server.py`), not Pollen's `reachy_sdk_server` running in fake mode. It implements the Reachy v1 gRPC API with kinematic joint simulation (no physics or camera rendering).
 
 ```
-Docker container (linux/amd64, Ubuntu 20.04, ROS 2 Foxy)
+Docker container (linux/arm64 native on Apple Silicon, or linux/amd64; Ubuntu 20.04, ROS 2 Foxy)
 ├── Xvfb :1              virtual display
 ├── Fluxbox              window manager
 ├── x11vnc → port 5900

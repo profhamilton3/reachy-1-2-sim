@@ -5,7 +5,11 @@ services:
       dockerfile: Dockerfile
     image: reachy-1-2-sim:latest
     container_name: reachy-1-2-sim
-    platform: linux/amd64
+    # linux/arm64 runs natively on Apple Silicon (#235): under the old
+    # linux/amd64 default the container ran under Rosetta, ~2.7x slower in
+    # arm planning (docs/reviews/2026-11-28-arm-planning-timing).  On an x86
+    # host, or to compare, set REACHY_SIM_PLATFORM=linux/amd64 and rebuild.
+    platform: ${REACHY_SIM_PLATFORM:-linux/arm64}
     ports:
       - "127.0.0.1:8888:8888"    # JupyterLab
       - "127.0.0.1:6080:6080"    # noVNC → RViz2

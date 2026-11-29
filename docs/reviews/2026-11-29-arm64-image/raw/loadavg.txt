@@ -1,0 +1,5 @@
+19:55  up 24 days, 20:28, 3 users, load averages: 4.07 6.82 16.64
+19:56  up 24 days, 20:29, 3 users, load averages: 7.40 7.24 16.18
+19:57  up 24 days, 20:30, 3 users, load averages: 7.88 7.39 15.87
+19:57  up 24 days, 20:30, 3 users, load averages: 7.88 7.40 15.78
+19:58  up 24 days, 20:30, 3 users, load averages: 6.80 7.21 15.28

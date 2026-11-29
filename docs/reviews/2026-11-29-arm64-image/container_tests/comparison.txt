@@ -1,0 +1,4 @@
+out_main_amd64 {'passed': 3049, 'skipped': 139, 'error': 60, 'failed': 117} total 3365
+out_branch_arm64 {'passed': 3054, 'skipped': 139, 'error': 60, 'failed': 117} total 3370
+B failing where A did not: 0
+A failing, B passing: 0

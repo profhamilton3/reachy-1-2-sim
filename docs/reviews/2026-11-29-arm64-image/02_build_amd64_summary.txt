@@ -1,0 +1,12 @@
+docker build --platform linux/amd64 --progress=plain -t reachy-1-2-sim:amd64-check .   (Dockerfile at b8bdd64)
+start 2026-11-29T04:09:25Z  end 2026-11-29T04:10:50Z
+#5 [ 1/33] FROM docker.io/library/ros:foxy@sha256:34fbe32f5b1cd3eb25f6becaaa1d293bad754d64c31d96e638e4b30ed82f9f8e
+#7 [ 2/33] RUN apt-get update && apt-get install -y --no-install-recommends     python3-pip     python3-colcon-common-extensions     python3-rosdep     ros-foxy-rviz2     ros-foxy-robot-state-publishe
+#8 [ 3/33] RUN git clone https://github.com/novnc/noVNC /opt/novnc     && git -C /opt/novnc checkout 7c36fabe599e053c5a81e98e091ac636f6c1e174     && ln -sf /opt/novnc/vnc.html /opt/novnc/index.html
+#11 [ 6/33] RUN if [ "$(dpkg --print-architecture)" = "arm64" ]; then         python3 -m pip install --no-cache-dir "pip==24.3.1" &&         python3 -m pip install --no-cache-dir --no-deps --ignore-in
+#12 [ 7/33] RUN mkdir -p /opt/reachy_ws/src &&     cd /opt/reachy_ws/src &&     git clone https://github.com/pollen-robotics/reachy_sdk_server_2021.git &&     git -C reachy_sdk_server_2021 checkout 42
+#13 [ 8/33] RUN . /opt/ros/foxy/setup.sh &&     rosdep update --rosdistro foxy &&     rosdep install --from-paths /opt/reachy_ws/src --ignore-src -r -y         --skip-keys "gazebo gazebo11 rviz" &&   
+#35 [30/33] RUN mkdir -p /opt/artifacts
+#38 [33/33] RUN chmod +x /entrypoint.sh
+exit=0
+image arch=amd64 id=sha256:25e6d8938023c074de41f4967cbfda9bd6776d5fc0b3d2fb6944b89992daea78

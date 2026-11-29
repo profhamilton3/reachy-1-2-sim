@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     image: reachy-1-2-sim:scene-vision
     container_name: reachy-1-2-sim
-    platform: linux/amd64
+    platform: ${REACHY_SIM_PLATFORM:-linux/arm64}   # ADR 0012 (#235)
     ports:
       - "127.0.0.1:8888:8888"   # JupyterLab
       - "127.0.0.1:6080:6080"   # noVNC / RViz
