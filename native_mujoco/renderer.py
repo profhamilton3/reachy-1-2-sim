@@ -14,10 +14,12 @@ Segmentation output (R12-601):
   Body ID 0 = world/background, and also what MuJoCo's -1 "nothing here"
   is mapped to.
 
-  MuJoCo's own segmentation pixel is [object_id, object_TYPE], and for a
-  scene render the type is uniformly mjOBJ_GEOM — so the raw buffer holds
-  GEOM ids.  _encode_seg maps them through model.geom_bodyid, so one object
-  gets one label even when it is built from several geoms.  See _encode_seg.
+  MuJoCo's own segmentation pixel is [object_id, object_TYPE]: the type is
+  mjOBJ_GEOM for a geom and mjOBJ_SITE for a visible site (a site renders in the
+  default group), so the raw buffer holds geom ids and site ids.  _encode_seg
+  maps each pixel by its type (geom -> geom_bodyid, site -> site_bodyid, else
+  the world), so one object gets one label even when it is built from several
+  geoms.  See _encode_seg.
 
 Design constraints (from ADR-0001 and CLAUDE.md):
   * Do not hold the state mutation lock while encoding images.
@@ -211,6 +213,14 @@ class StereoRenderer:
 
         depth = seg = None
         if distorter is None:
+            # Depth and segmentation see PHYSICAL GEOMS only: every site group
+            # is off, so a site (the visible `r_tip` sphere) is neither an
+            # occluder nor a mislabelled pixel.  The RGB above is rendered as
+            # the periodic frames are, with the sites.
+            grading_opt = mujoco.MjvOption()
+            grading_opt.sitegroup[:] = 0
+            self._renderer.update_scene(data, camera=cam_name,
+                                        scene_option=grading_opt)
             self._renderer.enable_depth_rendering()
             try:
                 depth = np.array(self._renderer.render(), dtype=np.float32)
@@ -362,9 +372,10 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
     """Encode MuJoCo's segmentation render as a base64 uint16 BODY-ID map.
 
     MuJoCo's segmentation pixel is [object_id, object_TYPE] — not
-    [body_id, geom_id], as this function previously assumed.  For a normal
-    scene render object_type is uniformly mjOBJ_GEOM (5), so channel 0 holds
-    GEOM ids.  Emitting those raw was wrong in two ways:
+    [body_id, geom_id], as this function previously assumed.  The type is
+    mjOBJ_GEOM (5) for a geom and mjOBJ_SITE (6) for a visible site, so channel
+    0 holds GEOM ids for most pixels and SITE ids for the pixels of a site.
+    Emitting those raw was wrong in two ways:
 
       * a body built from several geoms produced several different labels for
         one object.  Every robot link is such a body, and so is any scene
@@ -373,9 +384,11 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
       * the ids happened to coincide with body ids for the late-declared scene
         objects, which is why it looked correct when spot-checked on a cube.
 
-    Mapping geom -> body via model.geom_bodyid fixes both.  Background is -1
-    from MuJoCo and is emitted as 0 (the world body), so an unobserved pixel
-    and the world read the same, as callers already assume.
+    Mapping by TYPE (see `_seg_body_ids`: geom -> geom_bodyid, site ->
+    site_bodyid, anything else -> world) fixes both, and the site case that a
+    geom-only mapping got wrong.  Background is -1 from MuJoCo and is emitted
+    as 0 (the world body), so an unobserved pixel and the world read the same,
+    as callers already assume.
 
     model may be None only for pre-mapped input (tests); then channel 0 is
     passed through unchanged.
@@ -385,15 +398,27 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
 
 
 def _seg_body_ids(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> np.ndarray:
-    """The H×W uint16 body-id map `_encode_seg` encodes (see its docstring)."""
+    """The H×W uint16 body-id map `_encode_seg` encodes.
+
+    Each pixel is mapped by its object TYPE (channel 1): a geom through
+    ``geom_bodyid``, a site through ``site_bodyid``, anything else (background,
+    -1, or another object type) to the world body 0.  Indexing ``geom_bodyid``
+    with a SITE id, as this once did for every pixel, labelled a visible site
+    with whichever body owns the geom of that number.
+
+    ``model`` may be None only for pre-mapped input (tests); then channel 0 is
+    passed through unchanged.
+    """
     obj_ids = seg_raw[:, :, 0]
-    if model is not None:
-        # -1 (background) must not index geom_bodyid; send it to world (0).
-        safe = np.where(obj_ids >= 0, obj_ids, 0)
-        body_ids = np.asarray(model.geom_bodyid)[safe]
-        body_ids = np.where(obj_ids >= 0, body_ids, 0)
-    else:
-        body_ids = np.where(obj_ids >= 0, obj_ids, 0)
+    if model is None:
+        return np.where(obj_ids >= 0, obj_ids, 0).astype(np.uint16)
+    types = seg_raw[:, :, 1]
+    body_ids = np.zeros(obj_ids.shape, dtype=np.int64)
+    for obj_type, table in ((int(mujoco.mjtObj.mjOBJ_GEOM), model.geom_bodyid),
+                            (int(mujoco.mjtObj.mjOBJ_SITE), model.site_bodyid)):
+        mask = (types == obj_type) & (obj_ids >= 0) & (obj_ids < len(table))
+        if np.any(mask):
+            body_ids[mask] = np.asarray(table)[obj_ids[mask]]
     return body_ids.astype(np.uint16)
 
 

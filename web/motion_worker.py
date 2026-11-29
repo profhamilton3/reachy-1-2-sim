@@ -160,7 +160,16 @@ class Connection:
             # command (see sdk_compat).
             self.command_poll_fixed = fix_command_poll()
             cls = ReachySDK
-        self._robot = cls(host=self._host, sdk_port=self._port)
+        kwargs = {"host": self._host, "sdk_port": self._port}
+        if self._sdk_class is None:
+            # THE CAMERA SERVICE IS ON THE SAME PORT (#215).  The fake server
+            # serves joints and cameras from one gRPC server (its PORT); the
+            # SDK's default camera_port, 50057, is the robot's separate camera
+            # server, which the sim does not run, so zoom was refused live.
+            # The SDK starts no image stream until a frame is read, and this
+            # process reads none: this adds zoom RPCs only.
+            kwargs["camera_port"] = self._port
+        self._robot = cls(**kwargs)
         time.sleep(CONNECT_SETTLE_S)
         return self._robot
 

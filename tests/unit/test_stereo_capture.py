@@ -150,60 +150,80 @@ class TestGrading:
                           self.WIN, 0.04)
         assert g["window_px"] == 6
 
-    def test_visible_when_the_hand_is_at_the_points_depth(self):
+    def test_a_hand_pixel_sees_the_point_whatever_its_depth(self):
+        pos, mat = _camera()
+        depth, seg = _scene()
+        depth[:, :], seg[:, :] = 1.0, OTHER                     # all nearer than the point
+        depth[20:28, 28:36], seg[20:28, 28:36] = 1.5, HAND      # a hand pixel in front
+        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
+                          self.WIN, 0.04, {HAND: "hand", OTHER: "box"})
+        assert g["hidden"] is False and g["in_frame"] is True
+        assert g["hand_pixels"] > 0 and g["clear_pixels"] == 0
+        assert g["visible_pixels"] == g["hand_pixels"] + g["clear_pixels"]
+
+    def test_the_hand_at_the_points_depth_is_seen(self):
         pos, mat = _camera()
         depth, seg = _scene()
         depth[20:28, 28:36], seg[20:28, 28:36] = 2.0, HAND
         g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
                           self.WIN, 0.04, {HAND: "hand"})
-        assert g["hidden"] is False and g["in_frame"] is True
-        assert g["visible_pixels"] > 0 and g["seg_body"] == "hand"
+        assert g["hidden"] is False and g["seg_body"] == "hand"
 
-    def test_hidden_by_another_body_in_front(self):
+    def test_background_behind_the_point_lets_it_be_seen(self):
+        """The tip is a point in the open jaw: the line of sight passes beside
+        the fingers to the board behind it."""
         pos, mat = _camera()
-        depth, seg = _scene()
-        depth[20:28, 28:36], seg[20:28, 28:36] = 2.0, HAND      # the hand ...
-        depth[16:32, 24:40], seg[16:32, 24:40] = 1.2, OTHER     # ... behind a box
-        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
-                          self.WIN, 0.04, {HAND: "hand", OTHER: "box"})
-        assert g["hidden"] is True and g["visible_pixels"] == 0
-        assert g["seg_body"] == "box"
-
-    def test_a_hand_pixel_in_front_of_the_point_counts(self):
-        """The tip is a point in the open jaw: the hand seen in front of it is
-        the hand seen at the tip."""
-        pos, mat = _camera()
-        depth, seg = _scene()
-        depth[20:28, 28:36], seg[20:28, 28:36] = 1.5, HAND      # 0.5 m in front
-        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
-                          self.WIN, 0.04)
-        assert g["hidden"] is False and g["visible_pixels"] > 0
-
-    def test_a_hand_pixel_behind_the_point_by_more_than_tol_does_not(self):
-        pos, mat = _camera()
-        depth, seg = _scene()
-        depth[20:28, 28:36], seg[20:28, 28:36] = 2.05, HAND     # 0.05 behind > 0.04
-        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
-                          self.WIN, 0.04)
-        assert g["hidden"] is True
-        depth[20:28, 28:36] = 2.03                              # within the tolerance
+        depth, seg = _scene()                                    # 5 m of nothing
         g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
                           self.WIN, 0.04)
         assert g["hidden"] is False
+        assert g["hand_pixels"] == 0 and g["clear_pixels"] > 0
+        assert g["nearest_occluder"] is None
 
-    def test_the_hand_behind_a_nearer_other_body_is_hidden_even_if_in_front_of_tol(self):
-        # another body is nearest across the window, hand pixels only far behind
+    def test_another_body_in_front_by_more_than_tol_hides_it_and_is_named(self):
         pos, mat = _camera()
         depth, seg = _scene()
-        depth[:, :], seg[:, :] = 1.0, OTHER
-        depth[22:26, 30:34], seg[22:26, 30:34] = 3.0, HAND
+        depth[16:32, 24:40], seg[16:32, 24:40] = 1.2, OTHER     # a box, well in front
+        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
+                          self.WIN, 0.04, {HAND: "hand", OTHER: "box"})
+        assert g["hidden"] is True and g["visible_pixels"] == 0
+        assert g["hand_pixels"] == 0 and g["clear_pixels"] == 0
+        assert g["nearest_occluder"] == "box" and g["seg_body"] == "box"
+
+    def test_a_surface_in_front_by_less_than_tol_still_lets_it_be_seen(self):
+        pos, mat = _camera()
+        depth, seg = _scene()
+        depth[16:32, 24:40], seg[16:32, 24:40] = 1.97, OTHER     # 3 cm in front < 4 cm
+        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
+                          self.WIN, 0.04, {HAND: "hand", OTHER: "box"})
+        assert g["hidden"] is False and g["clear_pixels"] > 0
+        depth[16:32, 24:40] = 1.95                               # 5 cm in front > 4 cm
         g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
                           self.WIN, 0.04)
         assert g["hidden"] is True
+
+    def test_one_clear_pixel_in_the_window_is_enough(self):
+        pos, mat = _camera()
+        depth, seg = _scene()
+        depth[:, :], seg[:, :] = 1.0, OTHER
+        depth[24, 33] = 4.0                                      # a gap, 1 px
+        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
+                          self.WIN, 0.04)
+        assert g["hidden"] is False and g["clear_pixels"] == 1
+
+    def test_the_most_common_occluder_is_named(self):
+        pos, mat = _camera()
+        depth, seg = _scene()
+        depth[:, :], seg[:, :] = 1.0, OTHER
+        depth[24:26, 30:33], seg[24:26, 30:33] = 1.0, 7          # a few pixels of another
+        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
+                          self.WIN, 0.04, {OTHER: "box", 7: "pole"})
+        assert g["hidden"] is True and g["nearest_occluder"] == "box"
 
     def test_only_pixels_inside_the_window_count(self):
         pos, mat = _camera()
         depth, seg = _scene()
+        depth[:, :], seg[:, :] = 1.0, OTHER
         depth[0:3, 0:3], seg[0:3, 0:3] = 2.0, HAND               # far from (32, 24)
         g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
                           self.WIN, 0.04)
@@ -215,6 +235,7 @@ class TestGrading:
     def test_the_same_metric_window_reaches_further_in_pixels_when_closer(self):
         pos, mat = _camera()
         depth, seg = _scene()
+        depth[:, :], seg[:, :] = 0.5, OTHER
         depth[24:26, 40:42], seg[24:26, 40:42] = 1.0, HAND       # 8 px to the right
         near = G.grade_point(depth, seg, (1.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
                              0.28, 0.04)                         # r = 12 px at 1 m
@@ -222,14 +243,6 @@ class TestGrading:
                             0.28, 0.04)                          # r = 6 px at 2 m
         assert near["window_px"] == 12 and far["window_px"] == 6
         assert near["hidden"] is False and far["hidden"] is True
-
-    def test_another_body_at_the_same_depth_is_not_the_hand(self):
-        pos, mat = _camera()
-        depth, seg = _scene()
-        depth[20:28, 28:36], seg[20:28, 28:36] = 2.0, OTHER
-        g = G.grade_point(depth, seg, (2.0, 0.0, 0.0), pos, mat, FOVY, {HAND},
-                          self.WIN, 0.04)
-        assert g["hidden"] is True
 
     def test_out_of_frame_is_not_graded(self):
         pos, mat = _camera()
@@ -377,6 +390,7 @@ class TestServerCapture:
         assert reply["input_source"] == "sim_truth"
         assert reply["sim_step"] == world[1]._sim.step
         assert reply["distortion"] is False and reply["zoom_level"] == "inter"
+        assert reply["sites_in_grading"] is False
         assert set(reply["cameras"]) == {"left_camera", "right_camera"}
         for cam in reply["cameras"].values():
             assert cam["jpeg_b64"] and (cam["width"], cam["height"]) == (640, 480)
@@ -475,3 +489,155 @@ class TestServerCapture:
         while not srv._capture_requests.empty():
             srv._capture_requests.get_nowait()
         srv._capture_pending.clear()
+
+
+# -- segmentation labels by object type; sites; an occluder ---------------------
+
+def _model_path():
+    return os.path.join(_ROOT, "native_mujoco", "model", "reachy_1_2.xml")
+
+
+class TestSegLabels:
+    def test_each_pixel_is_mapped_by_its_object_type(self):
+        mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available")
+        from renderer import _encode_seg, _seg_body_ids, decode_seg
+        m = mujoco.MjModel.from_xml_path(_model_path())
+        site = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, "r_tip")
+        geom = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "r_thumb_body")
+        thumb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "r_gripper_thumb")
+        assert m.site_bodyid[site] == thumb and m.geom_bodyid[geom] == thumb
+        # the old (geom-only) mapping would have labelled the site pixels with
+        # geom_bodyid[site], whichever body owns the geom of that number
+        assert m.geom_bodyid[site] != thumb
+        raw = np.zeros((2, 4, 2), dtype=np.int32)
+        raw[0, 0] = (geom, int(mujoco.mjtObj.mjOBJ_GEOM))
+        raw[0, 1] = (site, int(mujoco.mjtObj.mjOBJ_SITE))
+        raw[0, 2] = (-1, 0)                                  # background
+        raw[0, 3] = (3, int(mujoco.mjtObj.mjOBJ_BODY))       # some other object type
+        raw[1, 0] = (site + 10000, int(mujoco.mjtObj.mjOBJ_SITE))   # out of range
+        out = _seg_body_ids(raw, m)
+        assert out.dtype == np.uint16
+        assert (out[0, 0], out[0, 1], out[0, 2], out[0, 3]) == (thumb, thumb, 0, 0)
+        assert out[1, 0] == 0
+        enc = decode_seg(_encode_seg(raw, m), 2, 4)
+        np.testing.assert_array_equal(enc, out)
+
+    def test_the_model_free_path_is_unchanged(self):
+        pytest.importorskip("mujoco", reason="native MuJoCo not available")
+        from renderer import _seg_body_ids
+        raw = np.zeros((2, 2, 2), dtype=np.int32)
+        raw[0, 0, 0], raw[0, 1, 0] = 5, -1
+        out = _seg_body_ids(raw)
+        assert out[0, 0] == 5 and out[0, 1] == 0
+
+
+def _aimed_data(mujoco, model, pose):
+    from reachy_ai.motion import head_follow as HF
+    d = mujoco.MjData(model)
+    mujoco.mj_resetData(model, d)
+    d.qpos[:] = model.key("home").qpos
+    tip = HF.tip_world_from_pose(pose)
+    p, y, _ = HF.aim_for_tip(tip)
+    for name in HF.K.R_ARM_JOINTS + ["r_gripper"]:
+        jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+        d.qpos[model.jnt_qposadr[jid]] = math.radians(pose[name])
+    for name, deg in (("neck_pitch", p), ("neck_yaw", y)):
+        jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+        d.qpos[model.jnt_qposadr[jid]] = math.radians(deg)
+    mujoco.mj_forward(model, d)
+    return d, tip
+
+
+class TestSitesAndOcclusion:
+    def test_a_visible_sites_pixels_map_to_its_body_in_the_periodic_channel(self):
+        """The `r_tip` sphere renders in the default group; with the periodic
+        segmentation on, its pixels carry the body that owns the site."""
+        mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available")
+        from reachy_ai.motion import rig_routes as R
+        from renderer import StereoRenderer, decode_seg
+        m = mujoco.MjModel.from_xml_path(_model_path())
+        d, tip = _aimed_data(mujoco, m, R.WAVE_A)
+        thumb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "r_gripper_thumb")
+        r = StereoRenderer(m, 640, 480, enable_seg=True)
+        try:
+            frame = r.render_stereo(d)["left_camera"]
+            cap = r.render_capture(d)["left_camera"]
+        finally:
+            r.close()
+        seg = decode_seg(frame.seg_b64, 480, 640)
+        pr = G.project_point(tip, cap.cam_pos, cap.cam_mat, cap.fovy_deg, 640, 480)
+        assert int(seg[int(pr["v"]), int(pr["u"])]) == thumb      # the site, labelled right
+        # the CAPTURE's own segmentation was rendered with sites off: the
+        # sphere is not in it, so the tip pixel is whatever is physically there
+        assert cap.seg is not None and cap.depth is not None
+
+    def test_the_capture_ignores_the_site_but_the_jpeg_keeps_it(self):
+        mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available")
+        from reachy_ai.motion import rig_routes as R
+        from renderer import StereoRenderer
+        m = mujoco.MjModel.from_xml_path(_model_path())
+        d, tip = _aimed_data(mujoco, m, R.WAVE_A)
+        site = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, "r_tip")
+        r = StereoRenderer(m, 640, 480)
+        try:
+            cap = r.render_capture(d)["left_camera"]
+            plain = r.render_stereo(d)["left_camera"]
+        finally:
+            r.close()
+        assert cap.jpeg_bytes == plain.jpeg_bytes            # RGB as the periodic frames
+        # The sphere is in a depth render made WITH sites and gone from the
+        # capture's: pixels around the tip that show it (depth < 5 m) show the
+        # background behind the open jaw in the capture (far clip, tens of m).
+        from renderer import StereoRenderer as _SR, decode_depth
+        r2 = _SR(m, 640, 480, enable_depth=True)
+        try:
+            with_sites = decode_depth(r2.render_stereo(d)["left_camera"].depth_b64,
+                                      480, 640)
+        finally:
+            r2.close()
+        pr = G.project_point(tip, cap.cam_pos, cap.cam_mat, cap.fovy_deg, 640, 480)
+        ix, iy = int(pr["u"]), int(pr["v"])
+        win = (slice(iy - 15, iy + 16), slice(ix - 15, ix + 16))
+        gone = (with_sites[win] < 5.0) & (cap.depth[win] > 50.0)
+        assert int(np.count_nonzero(gone)) > 20
+        assert site >= 0
+
+    def test_a_box_between_the_eye_and_the_tip_hides_it_and_is_the_occluder(self):
+        """A box geom added with MjSpec at the midpoint between the left eye and
+        the tip: the tip grades hidden in the left eye, with the box as its
+        nearest occluder (the model has no free object to move)."""
+        mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available")
+        if not hasattr(mujoco, "MjSpec"):
+            pytest.skip("this MuJoCo has no MjSpec")
+        from reachy_ai.motion import head_follow as HF
+        from reachy_ai.motion import rig_routes as R
+        from renderer import StereoRenderer
+        base = mujoco.MjModel.from_xml_path(_model_path())
+        d0, tip = _aimed_data(mujoco, base, R.WAVE_A)
+        cid = mujoco.mj_name2id(base, mujoco.mjtObj.mjOBJ_CAMERA, "left_camera")
+        eye = np.array(d0.cam_xpos[cid])
+        mid = (eye + np.array(tip)) / 2.0
+        spec = mujoco.MjSpec.from_file(_model_path())
+        body = spec.worldbody.add_body()
+        body.name = "occluder_box"
+        body.pos = [float(v) for v in mid]
+        geom = body.add_geom()
+        geom.type = mujoco.mjtGeom.mjGEOM_BOX
+        geom.size = [0.08, 0.08, 0.08]
+        model = spec.compile()
+        d, tip = _aimed_data(mujoco, model, R.WAVE_A)
+        names = {i: mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, i)
+                 for i in range(model.nbody)}
+        by_name = {n: i for i, n in names.items() if n}
+        own = G.subtree_body_ids(HF.DEFAULT_OWN_BODIES, by_name, model.body_parentid)
+        r = StereoRenderer(model, 640, 480)
+        try:
+            cap = r.render_capture(d)["left_camera"]
+        finally:
+            r.close()
+        (g,) = G.grade_points(cap.depth, cap.seg, [{"name": "tip", "xyz": list(tip)}],
+                              cap.cam_pos, cap.cam_mat, cap.fovy_deg, own,
+                              0.015, 0.04, names)
+        assert g["in_frame"] is True and g["hidden"] is True, g
+        assert g["nearest_occluder"] == "occluder_box"
+        assert g["visible_pixels"] == 0

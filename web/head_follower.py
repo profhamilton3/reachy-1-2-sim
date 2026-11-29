@@ -65,6 +65,12 @@ MAX_CONFIRMS = 24
 #: How long `stop()` waits for the follower thread.
 JOIN_TIMEOUT_S = 2.0
 
+#: Before restoring the zoom, the follower waits until at least this long after
+#: the last confirmation it emitted, so that confirmation's capture renders at
+#: the follow zoom and not at the restored one.  The capture lag measured live
+#: was 35-95 ms; this is several times that.  Bounded: never more than this.
+CONFIRM_SETTLE_S = 0.5
+
 #: The only joints this module ever writes.
 NECK_JOINTS = ("neck_roll", "neck_pitch", "neck_yaw")
 
@@ -82,7 +88,8 @@ def head_follow_allowed(job: Dict[str, Any], env: Optional[Dict[str, str]] = Non
     env = os.environ if env is None else env
     block = job.get("head_follow") or {}
     if not block.get("enabled"):
-        return False, "off: " + str(block.get("reason") or "the job did not enable head follow")
+        why = str(block.get("reason") or "the job did not enable head follow")
+        return False, (why if why.startswith("off") else "off: " + why)
     if job.get("task_type") not in FOLLOWED_TASKS:
         return False, "off: head follow applies to the wave and pick-and-place only"
     backend = str(env.get(BACKEND_ENV, "")).strip().lower()
@@ -90,7 +97,8 @@ def head_follow_allowed(job: Dict[str, Any], env: Optional[Dict[str, str]] = Non
         return False, ("off: the backend is not the simulator "
                        f"({BACKEND_ENV}={backend or 'unset'}); head follow never "
                        "runs on a robot")
-    return True, "on: " + str(block.get("reason") or "enabled")
+    why = str(block.get("reason") or "enabled")
+    return True, (why if why.startswith("on") else "on: " + why)
 
 
 # -- zoom through the SDK camera API ------------------------------------------
@@ -180,6 +188,8 @@ class HeadFollowSession:
         self.confirms = 0
         self.confirms_dropped = 0
         self.joined = None                           # None until stop()
+        self._last_confirm_at: Optional[float] = None
+        self.zoom_restore_delayed_s = 0.0
         self._prev_zoom: Dict[str, Any] = {}
         self._values = dict(values or {})
 
@@ -264,6 +274,14 @@ class HeadFollowSession:
     def _restore_zoom(self) -> None:
         if self.zoom.get("state") != "out":
             return
+        # Let the last confirmation's capture render at the follow zoom.
+        delay = 0.0
+        if self._last_confirm_at is not None:
+            delay = min(CONFIRM_SETTLE_S, max(
+                0.0, self._last_confirm_at + CONFIRM_SETTLE_S - self._clock()))
+        if delay > 0.0:
+            time.sleep(delay)
+        self.zoom_restore_delayed_s = round(delay, 3)
         restored = []
         for cam, raw in self._prev_zoom.values():
             if raw is None:
@@ -369,12 +387,12 @@ class HeadFollowSession:
             yaw = neck.get("neck_yaw")
             predicted: Dict[str, Any] = {}
             if pitch is not None and yaw is not None:
+                # BOTH, always (cheap): the capture's own zoom decides which
+                # one the panel compares it with, so a capture that rendered
+                # at another zoom than the follow zoom is not held to the
+                # wrong prediction.
                 predicted["out"] = HF.predicted_pixels(tip, pitch, yaw, "out")
-                # Until the zoom is KNOWN to be OUT the INTER prediction is
-                # given too, so a confirmation never claims a field of view the
-                # camera may not have had.
-                if self.zoom.get("state") != "out":
-                    predicted["inter"] = HF.predicted_pixels(tip, pitch, yaw, "inter")
+                predicted["inter"] = HF.predicted_pixels(tip, pitch, yaw, "inter")
             line = {
                 "phase": phase,
                 "detail": detail or None,
@@ -391,6 +409,7 @@ class HeadFollowSession:
                            "clamped": self.clamped},
             }
             self.confirms += 1
+            self._last_confirm_at = self._clock()
             self._emit(line)
         except Exception as exc:                     # noqa: BLE001
             self._error(f"confirm {phase}: {exc!r}")
@@ -404,6 +423,7 @@ class HeadFollowSession:
             "state_at_end": self.state,
             "wave": self.wave,
             "zoom": self.zoom,
+            "zoom_restore_delayed_s": self.zoom_restore_delayed_s,
             "updates": self.updates,
             "clamped_updates": self.clamped_updates,
             "clamped_note": (self._HF.OUT_OF_REACH if self.clamped_updates else None),

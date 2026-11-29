@@ -185,7 +185,7 @@ def _conn(robot):
 def _job(task_type="wave", enabled=True, **kw):
     base = dict(kind="ability", task_type=task_type, route="X",
                 expected_start_posture="present", scene="TestScene",
-                head_follow={"enabled": enabled, "reason": "default on in the simulator",
+                head_follow={"enabled": enabled, "reason": "on: default in the simulator" if enabled else "off: switched off by the operator",
                              "values": D.values_in_force()})
     base.update(kw)
     return base
@@ -456,12 +456,50 @@ class TestConfirm:
         assert c["follow"]["state"] in (HF.STATE_TRACKING, HF.STATE_CLAMPED)
         assert rec["confirms"] == 1
 
-    def test_inter_is_predicted_too_until_zoom_out_is_known(self):
-        robot, lines = _Robot(cameras=False), []
+    def test_both_predictions_are_always_given(self):
+        for cameras in (False, True):
+            robot, lines = _Robot(cameras=cameras), []
+            s = HFR.HeadFollowSession(robot, robot.r_arm, task_type="lift_object",
+                                      emit_confirm=lines.append)
+            s.confirm("approach")
+            assert set(lines[0]["predicted_px"]) == {"out", "inter"}
+            assert lines[0]["predicted_px"]["out"] != lines[0]["predicted_px"]["inter"]
+
+    def test_the_zoom_is_restored_only_after_the_settle_time_since_the_last_confirm(self):
+        robot, lines = _Robot(), []
         s = HFR.HeadFollowSession(robot, robot.r_arm, task_type="lift_object",
-                                  emit_confirm=lines.append)
-        s.confirm("approach")
-        assert set(lines[0]["predicted_px"]) == {"out", "inter"}
+                                  emit_confirm=lines.append, stream_hz=100.0)
+        s.start()
+        time.sleep(0.4)
+        s.confirm("release")
+        t_confirm = time.monotonic()
+        rec = s.stop()
+        homed = [e for e in robot.log if e[0] == "homing"]
+        assert homed
+        assert rec["zoom_restore_delayed_s"] > 0.2
+        assert rec["zoom_restore_delayed_s"] <= HFR.CONFIRM_SETTLE_S
+        assert rec["zoom"]["state"] == "out" and rec["zoom"]["restored"]
+        # `stop()` returned no earlier than the settle time after the confirm
+        assert time.monotonic() - t_confirm >= HFR.CONFIRM_SETTLE_S - 0.05
+        assert robot.left_camera.zoom_level == ZoomLevel.ZERO
+
+    def test_no_wait_when_nothing_was_confirmed_or_the_confirm_was_long_ago(self):
+        robot = _Robot()
+        s = HFR.HeadFollowSession(robot, robot.r_arm, task_type="lift_object",
+                                  emit_confirm=lambda line: None, stream_hz=100.0)
+        s.start()
+        time.sleep(0.15)
+        t0 = time.monotonic()
+        rec = s.stop()
+        assert time.monotonic() - t0 < 0.4 and rec["zoom_restore_delayed_s"] == 0.0
+        s2 = HFR.HeadFollowSession(_Robot(), _Robot().r_arm, task_type="lift_object",
+                                   emit_confirm=lambda line: None)
+        s2._last_confirm_at = time.monotonic() - 10.0
+        assert s2.record()["zoom_restore_delayed_s"] == 0.0
+
+    def test_the_settle_is_documented_and_bounded(self):
+        assert HFR.CONFIRM_SETTLE_S == 0.5
+        assert HFR.CONFIRM_SETTLE_S < HFR.JOIN_TIMEOUT_S
 
     def test_a_failing_emit_never_raises_into_the_job(self):
         robot = _Robot()
@@ -713,7 +751,47 @@ class TestSwitch:
         ok, body = sw.set(True)
         assert not ok and body["code"] == "forced_off"
         assert sw.job_block()["enabled"] is False
-        assert "not the simulator" in sw.job_block()["reason"]
+        assert sw.job_block()["reason"] == (
+            "off (forced): backend is %s, not the simulator" % (backend or "unset"))
+
+    def test_the_reason_describes_the_current_value_and_where_it_came_from(self):
+        sw = PHF.HeadFollowSwitch(env=SIM)
+        assert sw.status()["reason"] == "on: default in the simulator"
+        assert sw.job_block()["reason"] == "on: default in the simulator"
+        ok, st = sw.set(False)
+        assert ok and st["reason"] == "off: switched off by the operator"
+        assert sw.job_block()["reason"] == "off: switched off by the operator"
+        assert sw.job_block()["enabled"] is False
+        ok, st = sw.set(True)
+        assert ok and st["reason"] == "on: switched on by the operator"
+        assert sw.job_block()["reason"] == "on: switched on by the operator"
+        off = PHF.HeadFollowSwitch(env=dict(SIM, REACHY_PANEL_HEAD_FOLLOW="0"))
+        assert off.status()["reason"] == "off: REACHY_PANEL_HEAD_FOLLOW=0"
+        assert off.job_block()["reason"] == "off: REACHY_PANEL_HEAD_FOLLOW=0"
+        on = PHF.HeadFollowSwitch(env=dict(SIM, REACHY_PANEL_HEAD_FOLLOW="1"))
+        assert on.status()["reason"] == "on: REACHY_PANEL_HEAD_FOLLOW=1"
+        # an operator change replaces the env source
+        assert off.set(True)[1]["reason"] == "on: switched on by the operator"
+        forced = PHF.HeadFollowSwitch(env={"REACHY_SIM_BACKEND": "kinematic"})
+        assert forced.status()["reason"] == \
+            "off (forced): backend is kinematic, not the simulator"
+        unset = PHF.HeadFollowSwitch(env={})
+        assert unset.status()["reason"] == "off (forced): backend is unset, not the simulator"
+        # the forced reason also wins over an env "1"
+        both = PHF.HeadFollowSwitch(env={"REACHY_SIM_BACKEND": "fixture",
+                                         "REACHY_PANEL_HEAD_FOLLOW": "1"})
+        assert both.status()["reason"].startswith("off (forced)")
+
+    def test_the_worker_carries_the_switchs_reason_without_doubling_the_prefix(self):
+        sw = PHF.HeadFollowSwitch(env=SIM)
+        sw.set(False)
+        job = {"task_type": "wave", "head_follow": sw.job_block()}
+        ok, why = HFR.head_follow_allowed(job, SIM)
+        assert not ok and why == "off: switched off by the operator"
+        sw.set(True)
+        job = {"task_type": "wave", "head_follow": sw.job_block()}
+        ok, why = HFR.head_follow_allowed(job, SIM)
+        assert ok and why == "on: switched on by the operator"
 
     def test_it_can_be_turned_off_and_on_in_the_simulator(self):
         sw = PHF.HeadFollowSwitch(env=SIM)
@@ -737,7 +815,7 @@ class TestSwitch:
     def test_the_env_override_sets_the_start_value(self):
         sw = PHF.HeadFollowSwitch(env=dict(SIM, REACHY_PANEL_HEAD_FOLLOW="0"))
         assert sw.enabled() is False
-        assert sw.status()["reason"].startswith("set by REACHY_PANEL_HEAD_FOLLOW")
+        assert sw.status()["reason"] == "off: REACHY_PANEL_HEAD_FOLLOW=0"
         assert sw.set(True)[0] and sw.enabled() is True
         sw = PHF.HeadFollowSwitch(env=dict(SIM, REACHY_PANEL_HEAD_FOLLOW="1"))
         assert sw.enabled() is True
@@ -784,7 +862,8 @@ def _confirm(phase="approach", mono=None):
             "arm_joints_deg": {"r_shoulder_pitch": 1.0},
             "neck_deg": {"neck_roll": 0.0, "neck_pitch": -12.0, "neck_yaw": -39.0},
             "tip_world_m": [0.62, -0.35, 1.33],
-            "predicted_px": {"out": {"left": [300.0, 200.0], "right": [250.0, 200.0]}},
+            "predicted_px": {"out": {"left": [300.0, 200.0], "right": [250.0, 200.0]},
+                             "inter": {"left": [330.0, 210.0], "right": [270.0, 210.0]}},
             "zoom": {"state": "out"},
             "follow": {"state": "tracking", "mode": "track", "clamped": False}}
 
@@ -795,11 +874,16 @@ def _capture_reply(hidden=False, in_frame=True, zoom="out"):
                 "width": 640, "height": 480,
                 "points": [{"name": "tip", "u": u, "v": 203.0, "depth_m": 0.6,
                             "in_frame": in_frame, "hidden": hidden if in_frame else None,
-                            "visible_pixels": 0 if hidden else 20, "window_px": 6,
+                            "visible_pixels": 0 if hidden else 20,
+                            "hand_pixels": 0 if hidden else 12,
+                            "clear_pixels": 0 if hidden else 8,
+                            "nearest_occluder": "box" if hidden else None,
+                            "window_px": 6,
                             "seg_body": "r_gripper_thumb", "reason": None}]}
     return {"ok": True, "type": "stereo_capture", "sim_step": 4321, "sim_time_s": 8.6,
             "scene_revision": "rev-1", "zoom_level": zoom, "fov_y_deg": 98.1,
-            "distortion": False, "input_source": "sim_truth",
+            "distortion": False, "sites_in_grading": False,
+            "input_source": "sim_truth",
             "cameras": {"left_camera": eye(302.5), "right_camera": eye(251.0)}}
 
 
@@ -847,6 +931,43 @@ class TestCollector:
         assert own == HF.DEFAULT_OWN_BODIES == ("r_wrist2hand",)
         assert (win, tol) == (D.CONFIRM_WINDOW_M, D.CONFIRM_DEPTH_TOL_M)
         assert res["thread_joined"] is True and res["dropped"] == 0
+
+    def test_the_prediction_is_for_the_zoom_the_capture_actually_rendered_at(self, tmp_path):
+        """The release capture rendered at ZERO (the follower had restored the
+        zoom): compared with the INTER prediction, not the OUT one."""
+        for zoom, which, left in (("out", "out", [300.0, 200.0]),
+                                  ("zero", "inter", [330.0, 210.0]),
+                                  ("inter", "inter", [330.0, 210.0])):
+            col = PHF.ConfirmCollector(_Link(_capture_reply(zoom=zoom)),
+                                       artifact_dir=str(tmp_path))
+            col.start()
+            col.submit(_confirm("release"))
+            rec = col.finish()["phases"][0]
+            assert rec["predicted_for_zoom"] == which, zoom
+            assert rec["predicted_px"]["left"] == left
+            assert rec["zoom_level"] == zoom
+        # the zoom-ZERO capture is not held to the OUT prediction (a ~57 px "error")
+        assert abs(rec["truth_minus_predicted_px"]["left"][0]) < 30
+
+    def test_a_zoom_with_no_prediction_records_none(self, tmp_path):
+        col = PHF.ConfirmCollector(_Link(_capture_reply(zoom="in")),
+                                   artifact_dir=str(tmp_path))
+        col.start()
+        col.submit(_confirm("release"))
+        rec = col.finish()["phases"][0]
+        assert rec["predicted_for_zoom"] is None and rec["predicted_px"] is None
+        assert rec["truth_minus_predicted_px"] == {"left": None, "right": None}
+
+    def test_the_grading_detail_reaches_the_record(self, tmp_path):
+        col = PHF.ConfirmCollector(_Link(_capture_reply(hidden=True)),
+                                   artifact_dir=str(tmp_path))
+        col.start()
+        col.submit(_confirm("transport"))
+        rec = col.finish()["phases"][0]
+        eye = rec["truth_px"]["left"]
+        assert eye["hand_pixels"] == 0 and eye["clear_pixels"] == 0
+        assert eye["nearest_occluder"] == "box" and eye["window_px"] == 6
+        assert rec["sites_in_grading"] is False
 
     def test_images_are_files_with_path_and_sha256(self, tmp_path):
         col = PHF.ConfirmCollector(_Link(), artifact_dir=str(tmp_path))

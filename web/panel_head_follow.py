@@ -96,6 +96,8 @@ class HeadFollowSwitch:
         self._override = (override if override in ("0", "1", "false", "true",
                                                    "off", "on") else "")
         self._value = self._override not in ("0", "false", "off")
+        # Where the current value came from: "default", "env" or "operator".
+        self._source = "env" if self._override else "default"
 
     def bind_motion_busy(self, motion_busy: Callable[[], bool]) -> None:
         """Tell the switch how to ask whether a motion is running (the
@@ -121,13 +123,17 @@ class HeadFollowSwitch:
             busy = False
         with self._lock:
             value = bool(self._value)
+            source = self._source
         if not sim:
-            reason = (f"forced off: the backend is not the simulator "
-                      f"({BACKEND_ENV}={self.backend() or 'unset'})")
-        elif self._override:
-            reason = f"set by {OVERRIDE_ENV}={self._override} at start"
+            reason = (f"off (forced): backend is {self.backend() or 'unset'}, "
+                      "not the simulator")
+        elif source == "operator":
+            reason = ("on: switched on by the operator" if value
+                      else "off: switched off by the operator")
+        elif source == "env":
+            reason = f"{'on' if value else 'off'}: {OVERRIDE_ENV}={self._override}"
         else:
-            reason = "default on in the simulator"
+            reason = "on: default in the simulator"
         return {"enabled": value and sim, "value": value, "forced_off": not sim,
                 "changeable": sim and not busy,
                 "locked_by_motion": sim and busy,
@@ -148,6 +154,7 @@ class HeadFollowSwitch:
                                          "from the next one."),
                                "code": "motion_running"}
             self._value = enabled
+            self._source = "operator"
         return True, self.status()
 
     def job_block(self) -> Dict[str, Any]:
@@ -163,11 +170,16 @@ def _slug(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", str(text)).strip("-").lower()[:24] or "phase"
 
 
-def _pick_predicted(confirm: Dict[str, Any], zoom_level: str) -> Optional[Dict[str, Any]]:
-    pred = confirm.get("predicted_px") or {}
-    if zoom_level in ("out", "inter"):
-        return pred.get(zoom_level) or pred.get("out") or pred.get("inter")
-    return pred.get("out") or pred.get("inter")
+#: The prediction that goes with a capture's actual zoom: ZERO is the SDK's
+#: "unset", rendered as INTER.  IN has no prediction.
+_PREDICTION_FOR_ZOOM = {"out": "out", "inter": "inter", "zero": "inter"}
+
+
+def _pick_predicted(confirm: Dict[str, Any], zoom_level: str):
+    """(prediction, which) for the capture's ACTUAL zoom, or (None, None)."""
+    which = _PREDICTION_FOR_ZOOM.get(str(zoom_level).lower())
+    pred = (confirm.get("predicted_px") or {}).get(which) if which else None
+    return (pred, which) if pred else (None, None)
 
 
 def _eye(cap_cam: Dict[str, Any]) -> Dict[str, Any]:
@@ -179,7 +191,7 @@ def combine(confirm: Dict[str, Any], capture: Dict[str, Any],
             images: Dict[str, Dict[str, Any]], received_mono: float) -> Dict[str, Any]:
     """The worker's confirmation and the graded capture, as one record."""
     zoom = str(capture.get("zoom_level") or "")
-    predicted = _pick_predicted(confirm, zoom)
+    predicted, predicted_for = _pick_predicted(confirm, zoom)
     truth: Dict[str, Any] = {}
     error_px: Dict[str, Any] = {}
     in_frame: List[Optional[bool]] = []
@@ -188,7 +200,9 @@ def combine(confirm: Dict[str, Any], capture: Dict[str, Any],
         g = _eye((capture.get("cameras") or {}).get(cam) or {})
         truth[key] = {k: g.get(k) for k in ("u", "v", "depth_m", "in_frame",
                                             "hidden", "visible_pixels",
-                                            "window_px", "seg_body", "reason")}
+                                            "hand_pixels", "clear_pixels",
+                                            "nearest_occluder", "window_px",
+                                            "seg_body", "reason")}
         in_frame.append(g.get("in_frame"))
         hidden.append(g.get("hidden"))
         p = (predicted or {}).get(key)
@@ -213,12 +227,14 @@ def combine(confirm: Dict[str, Any], capture: Dict[str, Any],
         "zoom_level": zoom,
         "fov_y_deg": capture.get("fov_y_deg"),
         "distortion": capture.get("distortion"),
+        "sites_in_grading": capture.get("sites_in_grading"),
         "neck_deg": confirm.get("neck_deg"),
         "follow": confirm.get("follow"),
         "tip_world_m": confirm.get("tip_world_m"),
         "arm_joints_deg": confirm.get("arm_joints_deg"),
         "worker_wall_utc": confirm.get("wall_utc"),
         "predicted_px": predicted,
+        "predicted_for_zoom": predicted_for,
         "predicted_px_all": confirm.get("predicted_px"),
         "truth_px": truth,
         "truth_minus_predicted_px": error_px,

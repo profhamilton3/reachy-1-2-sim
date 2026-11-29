@@ -7,16 +7,30 @@ buffers.
 
 WHAT "HIDDEN" MEANS
 -------------------
-The tip is a point in the OPEN JAW, not a point on a surface, so a hand surface
-in FRONT of it is the hand seen at the tip.  A point that is in the frame is
-HIDDEN when no pixel in its window both (a) belongs to the hand (its
-segmentation body is in the subtree of one of the requested own bodies) and (b)
-is no farther than ``depth_tol_m`` BEHIND the point
-(``rendered_depth <= point_depth + depth_tol_m``; the tolerance is how far
-behind the tip a hand surface may be, for example the far finger).  So the
-nearest surface across the window being another body (a box, the forearm), or
-nothing, gives "hidden"; a hand pixel in front of the point does not.  A point
-out of the frame, or behind the camera, is not graded: ``hidden`` is None.
+The tip is a point in the OPEN JAW, not a point on a surface, so "hidden" must
+mean that something other than the hand is in FRONT of it.  A pixel in the
+point's window SEES the point when
+
+  (a) its segmentation body is in the hand (the subtree of one of the requested
+      own bodies), OR
+  (b) its rendered depth is at least ``point_depth - depth_tol_m``: the line of
+      sight reaches the point, or passes beside it to something behind.
+
+A point in the frame is HIDDEN when NO window pixel sees it: every pixel shows a
+non-hand surface nearer than the point by more than ``depth_tol_m`` (another
+body, the forearm, a box).  Background behind the point, and a surface in front
+of it by less than the tolerance, both let it be seen.  A point out of the
+frame, or behind the camera, is not graded: ``hidden`` is None.
+
+Per point: ``visible_pixels`` (pixels that see it, (a) or (b)), ``hand_pixels``
+(a), ``clear_pixels`` (b and not a), ``seg_body`` at the centre, and
+``nearest_occluder``: the most common non-hand body among window pixels nearer
+than ``point_depth - depth_tol_m``, or null when there are none.
+
+The segmentation passed in must carry BODY ids of physical geoms only (the
+capture renders depth and segmentation with every site group off: a site, such
+as the visible ``r_tip`` sphere, is not a surface the hand's line of sight must
+get past).
 
 THE WINDOW IS METRIC.  ``window_m`` is a radius in metres at the point's depth;
 the pixel radius is ``max(1, ceil(f * window_m / depth))`` with
@@ -112,10 +126,10 @@ def grade_point(depth: np.ndarray, seg: np.ndarray, point: Sequence[float],
     ``fovy_deg`` describe.
 
     Returns the truth projection (``u``, ``v``), ``in_frame``, ``depth_m``,
-    ``hidden`` (True / False / None), ``visible_pixels`` (hand pixels in the
-    window no farther than ``depth_tol_m`` behind the point), ``seg_body`` (the
-    body at (u, v)), ``window_px`` (the pixel radius the metric window became)
-    and ``reason`` when ``hidden`` is None.
+    ``hidden`` (True / False / None), ``visible_pixels``, ``hand_pixels``,
+    ``clear_pixels``, ``nearest_occluder``, ``seg_body`` (the body at (u, v)),
+    ``window_px`` (the pixel radius the metric window became) and ``reason``
+    when ``hidden`` is None.  See the module docstring for the rule.
     """
     h, w = depth.shape[:2]
     proj = project_point(point, cam_pos, cam_mat, fovy_deg, w, h)
@@ -124,7 +138,8 @@ def grade_point(depth: np.ndarray, seg: np.ndarray, point: Sequence[float],
         "v": None if proj["v"] is None else round(proj["v"], 2),
         "depth_m": round(proj["depth_m"], 4),
         "in_frame": proj["in_frame"],
-        "hidden": None, "visible_pixels": None, "seg_body": None,
+        "hidden": None, "visible_pixels": None, "hand_pixels": None,
+        "clear_pixels": None, "nearest_occluder": None, "seg_body": None,
         "window_px": None, "reason": None,
     }
     if proj["u"] is None:
@@ -145,13 +160,20 @@ def grade_point(depth: np.ndarray, seg: np.ndarray, point: Sequence[float],
     y0, y1 = max(0, iy - r), min(h, iy + r + 1)
     ys, xs = np.mgrid[y0:y1, x0:x1]
     in_circle = (xs - ix) ** 2 + (ys - iy) ** 2 <= r * r
-    own = np.isin(seg[y0:y1, x0:x1], list(own_body_ids))
-    # ONE-SIDED: a hand surface in front of the point counts; one behind it by
-    # more than the tolerance does not.
-    in_front = depth[y0:y1, x0:x1].astype(float) <= proj["depth_m"] + depth_tol_m
-    visible = int(np.count_nonzero(in_circle & own & in_front))
-    result["visible_pixels"] = visible
-    result["hidden"] = visible == 0
+    seg_w = seg[y0:y1, x0:x1]
+    depth_w = depth[y0:y1, x0:x1].astype(float)
+    hand = in_circle & np.isin(seg_w, list(own_body_ids))
+    clear = in_circle & ~hand & (depth_w >= proj["depth_m"] - depth_tol_m)
+    occluding = in_circle & ~hand & ~clear
+    result["hand_pixels"] = int(np.count_nonzero(hand))
+    result["clear_pixels"] = int(np.count_nonzero(clear))
+    result["visible_pixels"] = result["hand_pixels"] + result["clear_pixels"]
+    result["hidden"] = result["visible_pixels"] == 0
+    if np.any(occluding):
+        ids, counts = np.unique(seg_w[occluding], return_counts=True)
+        top = int(ids[int(np.argmax(counts))])
+        result["nearest_occluder"] = (body_names.get(top, str(top))
+                                      if body_names is not None else top)
     return result
 
 
@@ -186,6 +208,7 @@ def ungraded_points(points: Sequence[Mapping[str, Any]],
             "v": None if proj["v"] is None else round(proj["v"], 2),
             "depth_m": round(proj["depth_m"], 4),
             "in_frame": proj["in_frame"],
-            "hidden": None, "visible_pixels": None, "seg_body": None,
+            "hidden": None, "visible_pixels": None, "hand_pixels": None,
+            "clear_pixels": None, "nearest_occluder": None, "seg_body": None,
             "window_px": None, "reason": reason})
     return out

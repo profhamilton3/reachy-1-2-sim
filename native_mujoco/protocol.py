@@ -527,6 +527,9 @@ class StereoCapture:
     zoom_level: str = ""
     fov_y_deg: float = 0.0
     distortion: bool = False
+    #: Depth and segmentation were rendered with every site group off, so the
+    #: grading sees physical geoms only (the visible `r_tip` sphere is not one).
+    sites_in_grading: bool = False
     input_source: str = "sim_truth"
     cameras: Dict[str, Any] = field(default_factory=dict)
     error: str = ""
