@@ -1,0 +1,22 @@
+Offline bin-sweep flights (docs/reviews/2026-11-28-disposition-bins/raw/flights_*.jsonl): the release of each
+object origin dest all_criteria let_go_deg let_go_waited_s grip_force_after_open_n halt
+part221_a r2c2 r1c1 True -40.0 0.2 0.0 
+part221_a r2c2 r1c2 True -40.0 0.36 0.0 
+part221_a r2c2 r2c1 True -40.0 0.64 0.0 
+part220_a r2c2 r2c1 True -38.5 0.92 0.0 
+part220_a r2c2 r1c1 False -44.5 3.0 0.5368382803563386 the grip did not let go: 0.5 N still on part220_a with the hand open to -44 deg (the plan'
+part220_a r2c2 r1c2 True -38.5 0.28 0.0 
+part220_a r2c2 r1c3 False -38.5 0.2 0.0 object did not follow the lift: hand up 2 cm, object up 0.9 mm
+part220_a r2c2 r2c1 True -38.5 0.92 0.0 
+part220_a r2c2 r2c3 True -38.5 0.76 0.0 
+part220_a r2c2 r3c1 None None None None 
+part220_a r2c2 r3c2 False -44.5 3.0 0.5537954157656864 the grip did not let go: 0.6 N still on part220_a with the hand open to -44 deg (the plan'
+part220_a r2c2 r3c3 False -44.5 3.0 0.5185261545623389 the grip did not let go: 0.5 N still on part220_a with the hand open to -44 deg (the plan'
+part221_a r2c2 r1c1 True -40.0 0.56 0.0 
+part221_a r2c2 r1c2 True -40.0 0.36 0.0 
+part221_a r2c2 r1c3 True -40.0 0.2 0.0 
+part221_a r2c2 r2c1 True -40.0 0.64 0.0 
+part221_a r2c2 r2c3 False -46.5 3.0 0.6045327564165996 the grip did not let go: 0.6 N still on part221_a with the hand open to -46 deg (the plan'
+part221_a r2c2 r3c1 None None None None 
+part221_a r2c2 r3c2 False -46.5 3.0 0.6933936440644127 the grip did not let go: 0.7 N still on part221_a with the hand open to -46 deg (the plan'
+part221_a r2c2 r3c3 False -46.5 3.0 0.6459751489713588 the grip did not let go: 0.6 N still on part221_a with the hand open to -46 deg (the plan'

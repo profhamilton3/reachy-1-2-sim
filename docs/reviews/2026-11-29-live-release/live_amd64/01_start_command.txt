@@ -1,0 +1,1 @@
+REACHY_SIM_PLATFORM=linux/amd64 (image amd64-cfa5806 retagged latest) REACHY_SIM_RECORD=<scratch>/rec_amd64 REACHY_PANEL_EXECUTOR=1 REACHY_SIM_SCENE=FWDCenterLabSivaPool ./scripts/start_sim.sh
