@@ -48,7 +48,7 @@ Default target architecture:
 ```text
 Native macOS arm64 MuJoCo server
     ⇅ versioned WebSocket protocol
-Docker compatibility core (linux/amd64, ROS 2 Foxy)
+Docker compatibility core (linux/arm64 on Apple Silicon, amd64 still buildable; ROS 2 Foxy; ADR 0012)
     ├── Reachy v1 gRPC services
     ├── ROS publishers / TF / RViz
     ├── browser camera page

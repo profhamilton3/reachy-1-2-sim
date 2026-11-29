@@ -9,7 +9,7 @@
 It runs two pieces that must both be up:
 
 ```text
-Your Mac (native, Apple Silicon)            Docker container (linux/amd64)
+Your Mac (native, Apple Silicon)            Docker container (linux/arm64)
 ┌──────────────────────────────┐            ┌──────────────────────────────────┐
 │ MuJoCo physics server        │◀─ ws:8765 ─│ Reachy SDK gRPC (:50051)         │
 │ native_mujoco/server.py      │            │ RViz in the browser (:6080)      │
@@ -49,7 +49,7 @@ python3.13 --version
 
 1. Install **Docker Desktop for Mac (Apple Silicon)**: https://www.docker.com/products/docker-desktop/
 2. Start it once and accept the prompts.
-3. In **Settings → General**, turn on **"Use Rosetta for x86_64/amd64 emulation on Apple Silicon"**. The sim image is `linux/amd64` (ROS 2 Foxy), and Rosetta makes it much faster.
+3. The sim image builds natively as `linux/arm64` (ROS 2 Foxy) on Apple Silicon since #235, so no emulation is needed. Rosetta only matters if you build the old `linux/amd64` image (`REACHY_SIM_PLATFORM=linux/amd64 docker compose build`); then turn on **Settings → General → "Use Rosetta for x86_64/amd64 emulation on Apple Silicon"**.
 4. In **Settings → Resources**, give Docker at least **4 CPUs and 8 GB of memory**.
 5. Check it works:
    ```bash
@@ -122,7 +122,7 @@ The launcher would build the image on first use, but building it on its own firs
 
 ```bash
 cd ~/reachy-1-2-sim
-docker compose build          # 15–45 minutes the first time (amd64 image on Apple Silicon)
+docker compose build          # a few minutes the first time (native arm64 image on Apple Silicon)
 ```
 
 Rebuild only when `Dockerfile`, `requirements.txt`, `entrypoint.sh` or `supervisord.conf` changes. A plain `git pull` of Python code doesn't need a rebuild: `src/`, `web/`, `scripts/`, `scenes/` and the server files are mounted into the container live.
@@ -304,7 +304,7 @@ Docker Desktop includes an AI assistant called **Ask Gordon**. It can read your 
 - "Look at the logs of container reachy-1-2-sim and tell me why it can't connect to ws://host.docker.internal:8765."
 - "Why does `docker compose build` fail for this project's Dockerfile?"
 - "Which process is using port 8080 / 6080 / 8888 / 50051 on my Mac?"
-- "My image is linux/amd64 on Apple Silicon. Is Rosetta emulation on, and is it being used?"
+- "Is my reachy-1-2-sim image linux/arm64 (native) or linux/amd64 (emulated)? (`docker image inspect reachy-1-2-sim:latest -f '{{.Architecture}}'`)"
 - "How much disk do my Docker images use, and what's safe to prune?"
 
 **Cautions:**

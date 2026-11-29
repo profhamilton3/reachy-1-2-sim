@@ -1,0 +1,141 @@
+{
+ "schema": "plan_timing.v1",
+ "label": "container arm64 native, main+#234, OPENBLAS=1 (supervisor), host arm",
+ "utc": "2026-11-29T03:57:31Z",
+ "host": {
+  "machine": "aarch64",
+  "system": "Linux",
+  "python": "3.8.10",
+  "in_container": true,
+  "loadavg": [
+   3.78,
+   2.87,
+   3.29
+  ]
+ },
+ "request": {
+  "scene": "FWDCenterLabSivaPool",
+  "object": "part221_a",
+  "cell": "cell_r1c1",
+  "pose_source": "truth.json",
+  "position": [
+   0.4318000001683244,
+   -1.4895661890969482e-10,
+   0.7749193664720125
+  ],
+  "grasps": [
+   "side-on",
+   "crane"
+  ],
+  "arm": "host",
+  "scene_objects": 53,
+  "dropped": [],
+  "repo": "opt",
+  "untimed_missing": []
+ },
+ "connect_s": 0.124,
+ "plan_place_choice_s": 38.661,
+ "plan_place_choice_cpu_s": 78.915,
+ "total_s": 38.845,
+ "ik_fk_total_s": 18.621,
+ "buckets": {
+  "grasp_side_total": {
+   "calls": 1,
+   "wall_s": 38.652,
+   "ik_fk_inside_s": 18.621,
+   "per_call_ms": 38651.867
+  },
+  "ik": {
+   "calls": 1617,
+   "wall_s": 18.621,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 11.516
+  },
+  "side_candidates": {
+   "calls": 1,
+   "wall_s": 15.719,
+   "ik_fk_inside_s": 14.392,
+   "per_call_ms": 15719.343
+  },
+  "plan_checks": {
+   "calls": 16,
+   "wall_s": 14.145,
+   "ik_fk_inside_s": 0.601,
+   "per_call_ms": 884.082
+  },
+  "whole_arm_preflight": {
+   "calls": 56,
+   "wall_s": 5.604,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 100.072
+  },
+  "clearance": {
+   "calls": 60,
+   "wall_s": 5.176,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 86.272
+  },
+  "segment_distance": {
+   "calls": 35004,
+   "wall_s": 2.225,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 0.064
+  },
+  "scene_build": {
+   "calls": 3,
+   "wall_s": 0.184,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 61.292
+  },
+  "grasp_crane_total": {
+   "calls": 1,
+   "wall_s": 0.009,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 8.641
+  }
+ },
+ "phase_events": [
+  [
+   38.652,
+   "side_place_chosen"
+  ],
+  [
+   38.661,
+   "GRASP_CHOSEN"
+  ]
+ ],
+ "result": {
+  "ok": true,
+  "used": "side-on",
+  "choice": {
+   "used": "side-on",
+   "margins": {
+    "side-on": {
+     "margin_mm": 0.96,
+     "limit": "pad_route",
+     "joint": "r_wrist_roll",
+     "terms": {
+      "pad_route": 0.96,
+      "palm_route": 1.61,
+      "pad_below_top": 35.28,
+      "table": 11.4,
+      "carried_lift": 131.32,
+      "neighbours": 93.51,
+      "table_place": 11.4,
+      "held_others": 121.69,
+      "held_arm": 61.3,
+      "exit": 246.38,
+      "pad_route_out": 3.29,
+      "neighbours_place": 105.7,
+      "joints": 9.0
+     }
+    },
+    "crane": null
+   },
+   "refusals": {
+    "side-on": null,
+    "crane": "plan: part221_a is a cylinder; the crane pick closes on two flat faces"
+   }
+  }
+ }
+}

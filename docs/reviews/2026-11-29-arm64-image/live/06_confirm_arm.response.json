@@ -1,0 +1,68 @@
+{
+ "arm_attempt": null,
+ "arm_available": {
+  "ok": true,
+  "why": ""
+ },
+ "arm_blocked": "",
+ "arm_pickable": true,
+ "artifacts": [],
+ "bin_cell": "r1c1",
+ "can_confirm": [],
+ "capability_reason": "flown r2c2 -> r1c1, side grasp: all 6 criteria met, back at PRESENT",
+ "design": "PART221",
+ "destination": "left_tray",
+ "feasibility": {
+  "left_tray": true,
+  "rework_tray": true,
+  "right_tray": true
+ },
+ "feasibility_sources": {
+  "left_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c1",
+  "rework_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r2c1",
+  "right_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c2"
+ },
+ "grade": {
+  "correct": true,
+  "cost": 0.0,
+  "cost_key": "correct_decision_or_justified_abstention",
+  "decision": "accept",
+  "reference_disposition": "accept",
+  "reference_source": "sim_truth",
+  "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+  "spec_version": "spec_v2",
+  "status": "graded",
+  "truth_design": "PART221"
+ },
+ "grasp": "side",
+ "mode": "arm",
+ "object_id": "part221_a",
+ "operator_move_available": false,
+ "origin_cell": "r2c2",
+ "outcomes": [],
+ "phase": "",
+ "plan_id": "cc3f96697d5140b588f33a5c7addf611",
+ "request_id": "live-04_PART221-A_accept",
+ "state": "executing",
+ "summary": "Fly the arm to put part221_a on r1c1 (the left_tray). If it is refused or fails I will say so and offer an operator move.",
+ "twin": {
+  "part_pose": {
+   "position_m": [
+    0.22580000016832444,
+    -1.489569790356083e-10,
+    -0.37508063352796417
+   ],
+   "quat_wxyz": [
+    1.0,
+    -2.6292140467330356e-17,
+    -3.142229967556662e-16,
+    2.6867337757491364e-09
+   ]
+  },
+  "path_feasibility": {
+   "left_tray": true,
+   "rework_tray": true,
+   "right_tray": true
+  }
+ }
+}
