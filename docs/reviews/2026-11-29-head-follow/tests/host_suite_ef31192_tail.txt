@@ -1,0 +1,12 @@
+........................................................................ [ 99%]
+.............                                                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/contract/test_arm_kinematics_tip.py:31: could not import 'grpc': No module named 'grpc'
+SKIPPED [1] tests/contract/test_camera_service.py:23: could not import 'reachy_sdk_api': No module named 'reachy_sdk_api'
+SKIPPED [1] tests/integration/test_goal_reporting_sdk_path.py:44: could not import 'grpc': No module named 'grpc'
+SKIPPED [1] tests/unit/test_mujoco_camera_adapter.py:16: could not import 'reachy_sdk_api': No module named 'reachy_sdk_api'
+SKIPPED [1] tests/unit/test_sdk_compat.py:28: could not import 'reachy_sdk.reachy_sdk': No module named 'reachy_sdk'
+SKIPPED [1] tests/unit/test_disposition_contract_vendored.py:166: TABLETOP_AI_REPO is not set: only the pinned SHA256SUMS are compared (tabletop is not a dependency of this repo's tests)
+SKIPPED [1] tests/unit/test_perceived_scene_vendored.py:123: TABLETOP_AI_REPO is not set: only the pinned SHA256SUMS are compared (tabletop is not a dependency of this repo's tests)
+4115 passed, 7 skipped in 1960.78s (0:32:40)
+exit 0
