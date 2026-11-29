@@ -1,9 +1,15 @@
 # Reachy 1.2 Simulator Docker Image
-# Target: linux/amd64 (macOS host compatible)
+# Target: linux/arm64 (Apple Silicon, native) or linux/amd64 (#235).  The platform is chosen by
+# the build (docker-compose.yml `platform:` from REACHY_SIM_PLATFORM, or `docker build
+# --platform`); the base below is one multi-arch index, so both builds start from the same
+# ROS 2 Foxy image, and requirements.container.lock pins the same pip versions on both.
+# No step is platform-specific today.
 # ROS 2: Foxy on Ubuntu 20.04
 # Ports: 8888 (JupyterLab), 6080 (RViz2 via noVNC), 50051 (gRPC)
 
-FROM --platform=linux/amd64 ros:foxy
+# ros:foxy (foxy-ros-base, Ubuntu 20.04 focal), the multi-arch index as of 2026-11-29: it holds
+# linux/amd64 sha256:078ac8ea... and linux/arm64/v8 manifests.
+FROM ros:foxy@sha256:34fbe32f5b1cd3eb25f6becaaa1d293bad754d64c31d96e638e4b30ed82f9f8e
 
 ENV DEBIAN_FRONTEND=noninteractive \
     DISPLAY=:1 \
@@ -49,7 +55,26 @@ RUN git clone https://github.com/novnc/noVNC /opt/novnc \
 
 # ── Python packages ────────────────────────────────────────────────────────────
 COPY requirements.txt /tmp/requirements.txt
-RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
+COPY requirements.container.lock /tmp/requirements.container.lock
+# Platform-specific (#235), arm64 only, two reasons:
+#  1. Ubuntu 20.04's pip 20.0.2 cannot read the PEP 600 `manylinux_2_2x_aarch64` tags that the
+#     aarch64 wheels of pyzmq 27.1.0 and grpcio 1.70.0 carry, so it falls back to source builds
+#     (pyzmq's fails; grpcio's takes ~10 min).  pip 24.3.1 (the last series for Python 3.8) reads them.
+#  2. The locked set is not dependency-consistent: mobile-base-sdk 1.0.2 (pulled in by
+#     reachy-sdk-api) asks grpcio<=1.62.2, and the amd64 image has grpcio 1.70.0 because pip 20's
+#     legacy resolver did not enforce it.  pip 24's resolver refuses that set, so arm64 installs
+#     the lock itself, exactly and without dependency resolution (`--no-deps`); every requirement
+#     is in it (tests/unit/test_container_build_config.py).  `--ignore-installed` installs into
+#     /usr/local beside the apt copies (PyYAML 5.3.1 is a distutils install pip 24 cannot remove),
+#     which is the layout Debian's pip 20 produced on amd64.
+# `python3 -m pip`, not `pip3`: the shell caches /usr/bin/pip3 (the old pip) after the first call.
+# amd64 keeps the distro pip and the install it was built and tested with.
+RUN if [ "$(dpkg --print-architecture)" = "arm64" ]; then \
+        python3 -m pip install --no-cache-dir "pip==24.3.1" && \
+        python3 -m pip install --no-cache-dir --no-deps --ignore-installed -r /tmp/requirements.container.lock; \
+    else \
+        pip3 install --no-cache-dir -c /tmp/requirements.container.lock -r /tmp/requirements.txt; \
+    fi
 
 # ── ROS 2 workspace: SDK server + Reachy 1.2 (2021) URDF description ──────────
 # reachy_description (underscore) is the public Foxy package with reachy.URDF

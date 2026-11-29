@@ -1,0 +1,5 @@
+> binutils-aarch64-linux-gnu=2.34-6ubuntu1.11
+< binutils-x86-64-linux-gnu=2.34-6ubuntu1.11
+< libdrm-intel1=2.4.107-8ubuntu1~20.04.2
+< libpciaccess0=0.16-0ubuntu1
+< libquadmath0=10.5.0-1ubuntu1~20.04
