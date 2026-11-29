@@ -1,0 +1,21 @@
+ M Dockerfile
+ M web/camera_server.py
+ M web/panel_routes.py
+?? docs/research/
+?? docs/reviews/2026-11-28-disposition-bins/
+?? docs/reviews/2026-11-28-disposition-live/
+?? docs/roadmap/tlh_tmp_notes.txt
+?? native_mujoco/disposition_contract.py
+?? native_mujoco/disposition_grade.py
+?? native_mujoco/disposition_spec/
+?? native_mujoco/disposition_twin.py
+?? outputs/RELOCATED-TO-REACHY-LAB.md
+?? src/reachy_ai/tasks/part_capability.json
+?? src/reachy_ai/tasks/part_capability.py
+?? tests/fixtures/disposition/
+?? tests/unit/test_disposition_contract_vendored.py
+?? tests/unit/test_disposition_grade.py
+?? tests/unit/test_disposition_twin.py
+?? tests/unit/test_panel_disposition.py
+?? tests/unit/test_part_capability.py
+?? web/panel_disposition.py

@@ -1,0 +1,119 @@
+{
+ "arm_attempt": null,
+ "arm_available": null,
+ "arm_blocked": "",
+ "arm_pickable": false,
+ "artifacts": [
+  "/opt/artifacts/disposition_outcome_live-07b_PART210-A_reject_operator_sim.json"
+ ],
+ "bin_cell": "r1c2",
+ "can_confirm": [],
+ "capability_reason": "not flown: planning refused 1 pair(s), e.g. plan: part210_a is 25 mm tall; the pads at 34 mm would not be 4 mm below its top (the refusal does not depend on the cell)",
+ "design": "PART210",
+ "destination": "right_tray",
+ "feasibility": {},
+ "feasibility_sources": {},
+ "grade": {
+  "correct": true,
+  "cost": 0.0,
+  "cost_key": "correct_decision_or_justified_abstention",
+  "decision": "reject",
+  "reference_disposition": "reject",
+  "reference_source": "sim_truth",
+  "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+  "spec_version": "spec_v2",
+  "status": "graded",
+  "truth_design": "PART210"
+ },
+ "grasp": "side",
+ "mode": "operator_sim",
+ "object_id": "part210_a",
+ "operator_move_available": false,
+ "origin_cell": "r3c3",
+ "outcomes": [
+  {
+   "arm_attempt": null,
+   "arm_feasible": false,
+   "bin_cell": "r1c2",
+   "capability": {
+    "arm_pickable": false,
+    "evidence": "docs/reviews/2026-11-27-part-grasps/results/part210.json",
+    "grasp": "side"
+   },
+   "case": {
+    "case_id": "case-live-07b_PART210-A_reject",
+    "expected_design_id": "PART210",
+    "instance_id": "PART210-A"
+   },
+   "contacts": {
+    "max_force_n": null,
+    "pairs": [],
+    "source": "none_operator_move"
+   },
+   "decision": {
+    "code_sha": "abcdef1",
+    "configuration": "E",
+    "destination": "right_tray",
+    "disposition": "reject",
+    "policy": {
+     "prompt_sha256": null,
+     "rules_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+     "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+     "split_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "refusal": null,
+    "remeasure_route": null
+   },
+   "destination": "right_tray",
+   "feasibility_sources": {},
+   "final_pose": {
+    "cell": "r1c2",
+    "frame": "torso: scene minus arm_base_in_world, metres, quaternion [w, x, y, z]",
+    "position_m": [
+     0.07339972306844708,
+     9.596739878628975e-07,
+     -0.3973370968341948
+    ],
+    "quat_wxyz": [
+     0.9999999999384366,
+     6.213967009949429e-06,
+     -9.181680099670163e-06,
+     4.5880827296403016e-07
+    ]
+   },
+   "grade": {
+    "correct": true,
+    "cost": 0.0,
+    "cost_key": "correct_decision_or_justified_abstention",
+    "decision": "reject",
+    "reference_disposition": "reject",
+    "reference_source": "sim_truth",
+    "spec_sha256": "c9194398c3e7d7521b2dcddc2c2a431f44dcfdfed53ad1dbaf18d276951b3a30",
+    "spec_version": "spec_v2",
+    "status": "graded",
+    "truth_design": "PART210"
+   },
+   "input_source": "sim_truth",
+   "object_id": "part210_a",
+   "operator_move_offered": false,
+   "placed": true,
+   "placed_by": "operator_sim",
+   "recorded_utc": "2026-11-29T00:04:26Z",
+   "request_id": "live-07b_PART210-A_reject",
+   "schema_version": "disposition_twin_outcome.v1",
+   "sim": {
+    "scene_revision": "initial",
+    "sim_step": 493410,
+    "sim_time_s": 986.8199999904886
+   },
+   "truth_design": "PART210",
+   "twin_block": null
+  }
+ ],
+ "phase": "",
+ "plan_id": "65f03d585520433897b0ee163bbd9828",
+ "request_id": "live-07b_PART210-A_reject",
+ "state": "done",
+ "summary": "Operator move (the arm has not completed a pick-and-place of PART210): put part210_a on r1c2 (the right_tray).",
+ "twin": null
+}

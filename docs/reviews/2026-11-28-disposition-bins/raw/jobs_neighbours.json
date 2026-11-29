@@ -1,0 +1,6 @@
+[
+ {"oid":"part221_a","origin":"r2c2","dest":"r1c1","grasp":"side","others":{"part221_b":"r1c2","part220_b":"r2c1"}},
+ {"oid":"part221_a","origin":"r2c2","dest":"r1c2","grasp":"side","others":{"part221_b":"r1c1","part220_b":"r2c1"}},
+ {"oid":"part221_a","origin":"r2c2","dest":"r2c1","grasp":"side","others":{"part221_b":"r1c1","part220_b":"r1c2"}},
+ {"oid":"part220_a","origin":"r2c2","dest":"r2c1","grasp":"side","others":{"part221_b":"r1c1","part220_b":"r1c2"}}
+]

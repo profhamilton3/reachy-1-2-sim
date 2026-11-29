@@ -1,0 +1,47 @@
+{
+ "arm_pickable": true,
+ "bin_cells": {
+  "left_tray": "r1c1",
+  "rework_tray": "r2c1",
+  "right_tray": "r1c2"
+ },
+ "capability_evidence": "docs/reviews/2026-11-27-part-grasps/results/part221.json",
+ "capability_reason": "flown r2c2 -> r1c1, side grasp: all 6 criteria met, back at PRESENT",
+ "design": "PART221",
+ "feasibility": {
+  "left_tray": true,
+  "rework_tray": true,
+  "right_tray": true
+ },
+ "feasibility_sources": {
+  "left_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c1",
+  "rework_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r2c1",
+  "right_tray": "part_capability:docs/reviews/2026-11-28-disposition-bins/raw/flights_part221_a_from_r2c2.jsonl:flown r2c2->r1c2"
+ },
+ "grasp": "side",
+ "instance_id": "PART221-A",
+ "object_id": "part221_a",
+ "origin_cell": "r2c2",
+ "scene_revision": "initial",
+ "sim_step": 495680,
+ "twin": {
+  "part_pose": {
+   "position_m": [
+    0.22580000016832444,
+    -1.489420587866226e-10,
+    -0.3750806335280482
+   ],
+   "quat_wxyz": [
+    1.0,
+    1.852545685098732e-17,
+    -2.053502055419046e-17,
+    2.686734126322837e-09
+   ]
+  },
+  "path_feasibility": {
+   "left_tray": true,
+   "rework_tray": true,
+   "right_tray": true
+  }
+ }
+}

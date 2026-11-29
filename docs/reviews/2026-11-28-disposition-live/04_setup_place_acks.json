@@ -1,0 +1,50 @@
+[
+ {
+  "type": "place_ack",
+  "request_id": "live-setup-167765f7",
+  "accepted": true,
+  "placement": {
+   "object_id": "part221_a",
+   "cell": "r2c2",
+   "position": [
+    0.4318,
+    0.0,
+    0.776925
+   ],
+   "quat_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "stowed": false
+  },
+  "sim_step": 16867,
+  "error": ""
+ },
+ {
+  "type": "place_ack",
+  "request_id": "live-setup-16782ae7",
+  "accepted": true,
+  "placement": {
+   "object_id": "part210_a",
+   "cell": "r3c3",
+   "position": [
+    0.5842,
+    -0.1524,
+    0.7547
+   ],
+   "quat_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "stowed": false
+  },
+  "sim_step": 16870,
+  "error": ""
+ }
+]

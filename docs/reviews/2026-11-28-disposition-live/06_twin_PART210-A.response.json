@@ -1,0 +1,20 @@
+{
+ "arm_pickable": false,
+ "bin_cells": {
+  "left_tray": "r1c1",
+  "rework_tray": "r2c1",
+  "right_tray": "r1c2"
+ },
+ "capability_evidence": "docs/reviews/2026-11-27-part-grasps/results/part210.json",
+ "capability_reason": "not flown: planning refused 1 pair(s), e.g. plan: part210_a is 25 mm tall; the pads at 34 mm would not be 4 mm below its top (the refusal does not depend on the cell)",
+ "design": "PART210",
+ "feasibility": {},
+ "feasibility_sources": {},
+ "grasp": "side",
+ "instance_id": "PART210-A",
+ "object_id": "part210_a",
+ "origin_cell": "r3c3",
+ "scene_revision": "initial",
+ "sim_step": 23030,
+ "twin": null
+}

@@ -1,0 +1,63 @@
+{
+ "case": {
+  "case_id": "case-live-07b_PART210-A_reject",
+  "expected_design_id": "PART210",
+  "instance_id": "PART210-A",
+  "lot": "fixture-lot",
+  "split": "development"
+ },
+ "created_utc": "2026-11-27T12:00:00Z",
+ "degradation": [
+  "occluded"
+ ],
+ "health": {
+  "cell_ready": true,
+  "precapture": {
+   "checked_utc": "2026-11-27T11:59:58Z",
+   "failed": [],
+   "format_version": 1,
+   "passed": true
+  }
+ },
+ "input_source": "sim_truth",
+ "observation": {
+  "bundle": null,
+  "colour": {
+   "confidence": 0.75,
+   "lab_median": [
+    56.0,
+    -38.0,
+    36.0
+   ],
+   "name": "green",
+   "reliable": false
+  },
+  "height_mm": {
+   "bound": 1.5,
+   "value": 69.85
+  },
+  "hole": {
+   "diameter_mm": null,
+   "state": "unknown"
+  },
+  "kind": "cylinder",
+  "orientation": "upright",
+  "sufficiency": {
+   "blurred": false,
+   "depth_insufficient": false,
+   "feature_not_visible": false,
+   "lens_unverified": false,
+   "occluded": true,
+   "stale": false
+  },
+  "width_mm": {
+   "bound": 1.5,
+   "value": 49.2
+  }
+ },
+ "reobservation_count": 1,
+ "request_id": "live-07b_PART210-A_reject",
+ "schema_version": "disposition_decision.v1",
+ "source": "sim",
+ "twin": null
+}

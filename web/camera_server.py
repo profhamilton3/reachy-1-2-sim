@@ -853,6 +853,33 @@ def _scene_view():
     return view
 
 
+def _truth_doc():
+    """truth.v1 of the live simulator (the panel link's latest snapshot + the scene file), or None."""
+    from panel_disposition import truth_from_snapshot
+    if _SIM_LINK is None:
+        return None
+    doc, _cells, _placeable, error = _load_scene()
+    if error:
+        return None
+    try:
+        return truth_from_snapshot(_SIM_LINK.snapshot(), doc, scene_file=os.path.basename(_SCENE_FILE))
+    except Exception:                      # a state the scene file does not describe is "no truth", not a crash
+        return None
+
+
+def _build_disposition(executor):
+    """The disposition consumer (#216): the existing planner, validator and executor, plus the operator move."""
+    from panel_disposition import DispositionService, SimPlaceClient
+    from panel_planner import DeterministicPlanner, LiveProposalValidator
+    return DispositionService(
+        link=_SIM_LINK, scene_provider=_scene_view, truth_provider=_truth_doc,
+        # recipes=None, language=None: the registry alone reads "move <object> to <cell>", nothing is retrieved
+        planner=DeterministicPlanner(_scene_view, recipes=None, language=None),
+        validator=LiveProposalValidator(_scene_view), executor=executor,
+        # the same simulator URL as the panel link (REACHY_SIM_MUJOCO_URL), on its own short-lived socket
+        mover=SimPlaceClient())
+
+
 _PANEL = None
 
 
@@ -877,7 +904,8 @@ def _panel():
         # never quietly change what pressing Confirm does to the world.
         executor = build_executor(_SIM_LINK, _scene_view, _SCENE_FILE)
         _PANEL = PanelRoutes(_scene_view, link=_SIM_LINK, executor=executor,
-                             scene_file=_SCENE_FILE)
+                             scene_file=_SCENE_FILE,
+                             disposition=_build_disposition(executor))
     return _PANEL
 
 
@@ -898,14 +926,15 @@ class _Handler(BaseHTTPRequestHandler):
             self._serve_status()
         elif path == "/scene":
             self._serve_scene()
-        elif path == "/capabilities" or path.startswith("/tasks"):
+        elif (path == "/capabilities" or path.startswith("/tasks")
+              or path.startswith("/disposition")):
             self._serve_panel_get(path)
         else:
             self.send_error(404, "Not Found")
 
     def do_POST(self):  # noqa: N802
         path = self.path.split("?", 1)[0]
-        if not path.startswith("/tasks"):
+        if not (path.startswith("/tasks") or path.startswith("/disposition")):
             self.send_error(404, "Not Found")
             return
         self._serve_panel_post(path)
@@ -931,7 +960,7 @@ class _Handler(BaseHTTPRequestHandler):
         self._send_json(*result)
 
     def _serve_panel_post(self, path: str):
-        from panel_routes import origin_allowed, parse_body
+        from panel_routes import DISPOSITION_MAX_BODY_BYTES, origin_allowed, parse_body
         from tasks import TaskError
 
         try:
@@ -959,13 +988,16 @@ class _Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             length = -1
-        if length < 0 or length > _MAX_BODY_BYTES:
+        # A disposition request + decision is bigger than a typed command, and bounded all the same.
+        limit = (DISPOSITION_MAX_BODY_BYTES if path.startswith("/disposition")
+                 else _MAX_BODY_BYTES)
+        if length < 0 or length > limit:
             self._send_json(413, {"error": "That request is too large.",
                                   "code": "body_too_large"})
             return
 
         try:
-            payload = parse_body(self.rfile.read(length))
+            payload = parse_body(self.rfile.read(length), limit)
         except TaskError as exc:
             self._send_json(exc.status, {"error": exc.message, "code": exc.code})
             return
