@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "started_at": "2026-11-29T04:03:58.283799+00:00",
+  "code_sha": "b8bdd64c9cd10189efe2c52b4337bb680b844fe4",
+  "code_sha_dirty": true,
+  "model_path": "<repo>/native_mujoco/model/reachy_1_2.xml",
+  "model_sha256": "da3aeed2040a42982f70f7fa5ea27b612cc31578c6ee16590a63e744ea7d97ab",
+  "scene_path": "<repo>/scenes/FWDCenterLabSivaPool.yaml",
+  "scene_sha256": "8b3d66e90402864ef7da27991b79053e592223281977fa155d7ba98a69deb79f",
+  "scene_revision": "initial",
+  "color_randomization": null,
+  "mujoco_version": "3.11.0",
+  "python_version": "3.14.0 (v3.14.0:ebf955df7a8, Oct  7 2025, 08:20:14) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "protocol_version": 1,
+  "calibration_provenance": "measured_2026_08_27",
+  "depth_enabled": false,
+  "seg_enabled": false,
+  "contacts_tracked": true,
+  "contact_model": {
+    "noslip_iterations": 10,
+    "noslip_tolerance": 1e-06,
+    "source": "model",
+    "model_default_noslip_iterations": 10,
+    "solver": "Newton",
+    "cone": "pyramidal",
+    "impratio": 1.0,
+    "iterations": 50
+  },
+  "physics_profile_id": "default",
+  "effects": {
+    "blur_sigma": 0.0,
+    "noise_std": 0.0,
+    "drop_probability": 0.0,
+    "latency_ms": 0.0
+  },
+  "seeds": [],
+  "total_steps": null,
+  "total_duration_s": null,
+  "state_count": 0,
+  "command_count": 0
+}

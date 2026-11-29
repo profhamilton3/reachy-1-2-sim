@@ -1,0 +1,20 @@
+t=0 grip_force 267.4871
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.045, 'normal_n': 133.7445, 'pos': [0.2587, 0.1393, 0.7868]}
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.045, 'normal_n': 133.7426, 'pos': [0.2587, 0.1393, 0.7868]}
+t=0.5 grip_force 0.0 gripper_deg -46.49
+t=1.0 grip_force 0.0 gripper_deg -46.49
+t=1.5 grip_force 0.0 gripper_deg -46.49
+t=2.0 grip_force 0.0 gripper_deg -46.49
+--- holding commanded [-5.743, -2.28, 79.722, -71.639, -3.42, -15.313, 34.385]
+t=0.5 grip_force 0.5793 arm [-5.53, -2.6, 79.86, -71.1, -3.41, -15.16, 34.44]
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.063, 'normal_n': 0.2896, 'pos': [0.2587, 0.1393, 0.7867]}
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.063, 'normal_n': 0.2897, 'pos': [0.2587, 0.1393, 0.7867]}
+t=1.0 grip_force 0.565 arm [-5.53, -2.6, 79.86, -71.1, -3.41, -15.16, 34.44]
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.06, 'normal_n': 0.2825, 'pos': [0.2587, 0.1393, 0.7867]}
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.06, 'normal_n': 0.2825, 'pos': [0.2587, 0.1393, 0.7867]}
+t=1.5 grip_force 0.5456 arm [-5.53, -2.6, 79.86, -71.1, -3.41, -15.16, 34.43]
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.057, 'normal_n': 0.2728, 'pos': [0.2587, 0.1393, 0.7867]}
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.057, 'normal_n': 0.2728, 'pos': [0.2587, 0.1393, 0.7867]}
+t=2.0 grip_force 0.5348 arm [-5.53, -2.6, 79.86, -71.1, -3.41, -15.16, 34.43]
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.055, 'normal_n': 0.2674, 'pos': [0.2587, 0.1393, 0.7867]}
+  {'pad': 'r_gripper_thumb', 'pad_geom': 'r_thumb_col', 'other_geom': None, 'other_body': 'part221_a', 'dist_mm': -0.055, 'normal_n': 0.2674, 'pos': [0.2587, 0.1393, 0.7867]}
