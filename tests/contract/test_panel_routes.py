@@ -252,7 +252,7 @@ def test_missing_bin_produces_clarification_and_no_motion(client):
     assert task["mode"] == "planning_only"
 
 
-def test_explicit_command_proposes_then_confirms_without_motion(client):
+def test_explicit_command_proposes_then_unlinked_confirm_is_refused(client):
     status, task = client.post("/tasks", {"text": "put soda_can on r2c2"})
     task = client.settle(task["task_id"])
     assert task["state"] == "awaiting_confirmation"
@@ -264,12 +264,22 @@ def test_explicit_command_proposes_then_confirms_without_motion(client):
     assert p["semantic_source"] == "scene_data"
     assert p["scene_name"] == "FWDCenterLabSivaPool"
 
-    status, done = client.post(f"/tasks/{task['task_id']}/confirm",
-                               {"plan_id": p["plan_id"],
-                                "plan_version": p["plan_version"]})
+    # #223, the intended behaviour: the proposal carries state evidence (the
+    # ability, its route, `live: False`), so the confirm-time revalidator
+    # checks it against the scene -- and with the simulator link cut (the
+    # fixture does that) it cannot, so it refuses rather than confirm a plan
+    # it cannot check.  Nothing moves either way.
+    status, err = client.post(f"/tasks/{task['task_id']}/confirm",
+                              {"plan_id": p["plan_id"],
+                               "plan_version": p["plan_version"]})
+    assert status == 409
+    assert err["code"] == "plan_invalidated"
+    assert "lost my link to the simulator" in err["error"]
+
+    status, after = client.get(f"/tasks/{task['task_id']}")
     assert status == 200
-    assert done["state"] == "confirmed_no_motion"
-    assert done["detail"] == "Plan confirmed; no movement performed."
+    assert after["state"] == "failed"
+    assert after["proposal"] is None
 
 
 def test_a_reply_must_quote_the_current_question(client):
@@ -291,7 +301,43 @@ def test_duplicate_confirmation_is_refused(client):
     task = client.settle(task["task_id"])
     p = task["proposal"]
     body = {"plan_id": p["plan_id"], "plan_version": p["plan_version"]}
-    assert client.post(f"/tasks/{task['task_id']}/confirm", body)[0] == 200
+    # #223: the first confirmation is refused at revalidation (no simulator
+    # link to check the evidence against) and spends the plan; the second
+    # finds nothing left to confirm.  A confirmation that succeeded and is
+    # repeated is covered by the no-evidence test below.
+    status, err = client.post(f"/tasks/{task['task_id']}/confirm", body)
+    assert status == 409
+    assert err["code"] == "plan_invalidated"
+    status, err = client.post(f"/tasks/{task['task_id']}/confirm", body)
+    assert status == 409
+    assert err["code"] == "not_awaiting_confirmation"
+
+
+def test_a_planning_only_ability_with_no_state_evidence_still_confirms(server, client):
+    """#223: a plan that claims nothing about the world has nothing for the
+    revalidator to contradict, so it confirms -- into planning-only mode,
+    which moves nothing -- even with no simulator link.  The planner always
+    attaches evidence today, so the evidence is cleared on the stored
+    proposal to reach that branch through the real confirm route."""
+    status, task = client.post("/tasks", {"text": "wave"})
+    assert status == 202
+    task = client.settle(task["task_id"])
+    assert task["state"] == "awaiting_confirmation"
+    p = task["proposal"]
+    assert p["execution_mode"] == "planning_only"
+
+    coordinator = camera_server._PANEL.coordinator
+    with coordinator._lock:
+        stored = coordinator._tasks[task["task_id"]].proposal
+        assert stored.state_evidence, "the planner attached evidence"
+        stored.state_evidence = {}
+
+    body = {"plan_id": p["plan_id"], "plan_version": p["plan_version"]}
+    status, done = client.post(f"/tasks/{task['task_id']}/confirm", body)
+    assert status == 200, done
+    assert done["state"] == "confirmed_no_motion"
+    assert done["detail"] == "Plan confirmed; no movement performed."
+
     status, err = client.post(f"/tasks/{task['task_id']}/confirm", body)
     assert status == 409
     assert err["code"] == "already_confirmed"
