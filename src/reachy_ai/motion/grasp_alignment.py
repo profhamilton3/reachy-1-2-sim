@@ -132,6 +132,41 @@ def obb_separation(a: Box, b: Box) -> float:
     return best
 
 
+#: Subtracted from every early-out bound below, so a floating-point rounding
+#: in the bound can never skip a pair whose exact value would have counted.
+BOUND_SLACK_M = 1e-9
+
+_INV_SQRT3 = 1.0 / math.sqrt(3.0)
+
+
+def separation_lower_bounds(a: Box, centres: np.ndarray, radii: np.ndarray) -> np.ndarray:
+    """A lower bound on ``obb_separation(a, b)`` for each box ``b`` given by its
+    centre (rows of ``centres``) and ``radii`` = ``|b.half|`` (#233).
+
+    Proof: with ``t = b.center - a.center`` and ``a``'s axes orthonormal,
+    ``sum_i (t . a_i)^2 = |t|^2``, so one face axis ``a_i`` has
+    ``|t . a_i| >= |t| / sqrt(3)``.  On that axis ``ra = a.half[i] <= |a.half|``
+    and ``rb = sum_j |b_j . a_i| b.half[j] <= |b.half|`` (Cauchy-Schwarz), and
+    ``obb_separation`` is the MAXIMUM over its 15 axes, this one among them:
+    ``obb_separation(a, b) >= |t| / sqrt(3) - |a.half| - |b.half|``.
+
+    Used only to skip a pair whose bound already cannot lower a running
+    minimum, so every reported minimum is unchanged (nothing is loosened)."""
+    if len(radii) == 0:
+        return np.zeros(0)
+    d = np.linalg.norm(np.asarray(centres, dtype=float) - a.center, axis=1)
+    return d * _INV_SQRT3 - float(np.linalg.norm(a.half)) - np.asarray(radii, dtype=float) \
+        - BOUND_SLACK_M
+
+
+def box_bounds(boxes: Sequence[Box]) -> Tuple[np.ndarray, np.ndarray]:
+    """(centres, radii) of ``boxes`` for `separation_lower_bounds`."""
+    if not boxes:
+        return np.zeros((0, 3)), np.zeros(0)
+    return (np.array([b.center for b in boxes], dtype=float),
+            np.array([float(np.linalg.norm(b.half)) for b in boxes]))
+
+
 def _quat_to_rot(q: Sequence[float]) -> np.ndarray:
     w, x, y, z = (float(v) for v in q)
     n = math.sqrt(w * w + x * x + y * y + z * z) or 1.0
@@ -631,13 +666,18 @@ def carried_clearance(scene: SceneModel, object_id: str,
                   scene.table.id if scene.table is not None else None)
               and "grid-cell" not in o.tags]
     boxes = [object_box(o) for o in others]
+    centres, radii = box_bounds(boxes)
     top = scene.table_surface_z
     tm, ti, om, oid, oi = math.inf, -1, math.inf, "", -1
     for k, q in enumerate(densify(seq, max_step_deg)):
         b = carried_box(hand_frames(q, gripper_deg), obj, rel)
         if b.lowest_z - top < tm:
             tm, ti = b.lowest_z - top, k
-        for o in boxes:
+        # #233: a box whose lower bound cannot beat the worst so far is
+        # skipped -- its exact separation could not have replaced it.
+        for o, lb in zip(boxes, separation_lower_bounds(b, centres, radii)):
+            if lb >= om:
+                continue
             d = obb_separation(b, o)
             if d < om:
                 om, oid, oi = d, o.name, k

@@ -1,0 +1,186 @@
+{
+ "schema": "plan_timing.v1",
+ "label": "host-native main Pool",
+ "utc": "2026-11-29T00:54:13Z",
+ "host": {
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.14.0",
+  "in_container": false,
+  "loadavg": [
+   2.22412109375,
+   2.71826171875,
+   5.39697265625
+  ]
+ },
+ "request": {
+  "scene": "FWDCenterLabSivaPool",
+  "object": "part221_a",
+  "cell": "cell_r1c1",
+  "pose_source": "08a_truth_before.json",
+  "position": [
+   0.4318000001683244,
+   -1.4895661890969482e-10,
+   0.7749193664720125
+  ],
+  "grasps": [
+   "side-on",
+   "crane"
+  ],
+  "arm": "host"
+ },
+ "connect_s": 0.685,
+ "plan_place_choice_s": 92.227,
+ "total_s": 92.325,
+ "ik_fk_total_s": 18.865,
+ "buckets": {
+  "grasp_side_total": {
+   "calls": 1,
+   "wall_s": 92.21,
+   "ik_fk_inside_s": 18.865,
+   "per_call_ms": 92209.854
+  },
+  "plan_checks": {
+   "calls": 16,
+   "wall_s": 70.462,
+   "ik_fk_inside_s": 0.688,
+   "per_call_ms": 4403.846
+  },
+  "clearance": {
+   "calls": 60,
+   "wall_s": 39.192,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 653.206
+  },
+  "whole_arm_preflight": {
+   "calls": 56,
+   "wall_s": 20.719,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 369.986
+  },
+  "ik": {
+   "calls": 1617,
+   "wall_s": 18.865,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 11.667
+  },
+  "segment_distance": {
+   "calls": 143736,
+   "wall_s": 17.456,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 0.121
+  },
+  "side_candidates": {
+   "calls": 1,
+   "wall_s": 17.059,
+   "ik_fk_inside_s": 15.716,
+   "per_call_ms": 17059.169
+  },
+  "scene_build": {
+   "calls": 3,
+   "wall_s": 0.098,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 32.692
+  },
+  "grasp_crane_total": {
+   "calls": 1,
+   "wall_s": 0.017,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 16.69
+  }
+ },
+ "phase_events": [
+  [
+   92.21,
+   "side_place_chosen"
+  ],
+  [
+   92.227,
+   "GRASP_CHOSEN"
+  ]
+ ],
+ "result": {
+  "ok": true,
+  "used": "side-on",
+  "choice": {
+   "used": "side-on",
+   "margins": {
+    "side-on": {
+     "margin_mm": 0.96,
+     "limit": "pad_route",
+     "joint": "r_wrist_roll",
+     "terms": {
+      "pad_route": 0.96,
+      "palm_route": 1.61,
+      "pad_below_top": 35.28,
+      "table": 11.4,
+      "carried_lift": 131.32,
+      "neighbours": 93.51,
+      "table_place": 11.4,
+      "held_others": 121.69,
+      "held_arm": 61.3,
+      "exit": 246.38,
+      "pad_route_out": 3.29,
+      "neighbours_place": 105.7,
+      "joints": 9.0
+     }
+    },
+    "crane": null
+   },
+   "refusals": {
+    "side-on": null,
+    "crane": "plan: part221_a is a cylinder; the crane pick closes on two flat faces"
+   }
+  }
+ },
+ "profile_tottime": [
+  "         267250728 function calls (267095439 primitive calls) in 92.063 seconds",
+  "",
+  "   Ordered by: internal time",
+  "   List reduced from 510 to 40 due to restriction <40>",
+  "",
+  "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+  "   168797   12.433    0.000   50.276    0.000 <repo>/src/reachy_ai/motion/grasp_alignment.py:113(obb_separation)",
+  "  1519292   10.387    0.000   33.692    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/numeric.py:1556(cross)",
+  "  9115752    8.157    0.000   13.264    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/numeric.py:1420(normalize_axis_tuple)",
+  "  4557876    5.359    0.000   21.101    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/numeric.py:1482(moveaxis)",
+  "  4613335    3.654    0.000    3.682    0.000 {built-in method numpy.array}",
+  "   374313    3.005    0.000   10.538    0.000 <repo>/tests/unit/host_ik_arm.py:64(wrist_fk)",
+  "  3506112    2.887    0.000    8.090    0.000 <repo>/src/reachy_ai/scene/awareness.py:224(_box_sdf)",
+  "  5174496    2.749    0.000   14.427    0.000 <repo>/src/reachy_ai/scene/awareness.py:241(object_sdf)",
+  "  1649598    1.978    0.000    3.647    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2623(norm)",
+  "29444219/29444033    1.903    0.000    1.903    0.000 {built-in method builtins.len}",
+  "   143736    1.899    0.000   17.373    0.000 <repo>/src/reachy_ai/scene/awareness.py:265(segment_object_distance)",
+  " 14024448    1.804    0.000    2.382    0.000 <repo>/src/reachy_ai/scene/awareness.py:227(<genexpr>)",
+  " 18231504    1.779    0.000    2.502    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/numeric.py:1469(<genexpr>)",
+  "23405590/23399628    1.488    0.000    1.545    0.000 {built-in method builtins.max}",
+  "  3508159    1.467    0.000    3.849    0.000 {built-in method builtins.sum}",
+  "  1122939    1.368    0.000    2.508    0.000 <repo>/tests/unit/host_ik_arm.py:48(_ry)",
+  "  5174496    1.201    0.000    1.201    0.000 <repo>/src/reachy_ai/scene/awareness.py:140(_rotate)",
+  "  1668384    1.118    0.000    1.929    0.000 <repo>/src/reachy_ai/scene/awareness.py:232(_cylinder_sdf)",
+  " 13673628    1.116    0.000    1.116    0.000 {built-in method numpy.lib.array_utils.normalize_axis_index}",
+  "  1145491    0.989    0.000    1.365    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/lib/_twodim_base_impl.py:176(eye)",
+  " 11053031    0.985    0.000    0.988    0.000 {built-in method builtins.isinstance}",
+  "   295720    0.901    0.000   10.568    0.000 <repo>/tests/unit/host_ik_arm.py:91(cost)",
+  "   751860    0.876    0.000    1.627    0.000 <repo>/tests/unit/host_ik_arm.py:43(_rx)",
+  "   748626    0.876    0.000    1.619    0.000 <repo>/tests/unit/host_ik_arm.py:53(_rz)",
+  "    95800    0.870    0.000    2.237    0.000 <repo>/src/reachy_ai/motion/kinematics.py:270(link_frames)",
+  " 15402199    0.858    0.000    0.858    0.000 {built-in method builtins.abs}",
+  "  3499596    0.851    0.000    0.851    0.000 {method 'astype' of 'numpy.ndarray' objects}",
+  "  5318232    0.780    0.000    0.780    0.000 <repo>/src/reachy_ai/scene/awareness.py:275(at)",
+  "  4557882    0.770    0.000    0.770    0.000 {built-in method builtins.sorted}",
+  "  1649598    0.763    0.000    0.763    0.000 {method 'dot' of 'numpy.ndarray' objects}",
+  "  4557876    0.753    0.000    0.753    0.000 {method 'transpose' of 'numpy.ndarray' objects}",
+  " 11409972    0.698    0.000    0.698    0.000 {built-in method _operator.index}",
+  "   752616    0.608    0.000    0.608    0.000 {method 'reduce' of 'numpy.ufunc' objects}",
+  "    32822    0.555    0.000    1.985    0.000 <repo>/src/reachy_ai/motion/grasp_alignment.py:217(hand_frames)",
+  "5533926/5531251    0.549    0.000    0.738    0.000 {built-in method builtins.min}",
+  "    36965    0.521    0.000   13.131    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/scipy/optimize/_numdiff.py:278(approx_derivative)",
+  "  5274404    0.497    0.000    0.497    0.000 {built-in method numpy.asarray}",
+  "    36965    0.462    0.000   11.599    0.000 /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/scipy/optimize/_numdiff.py:663(_dense_difference)",
+  "  1122939    0.453    0.000    1.788    0.000 <repo>/tests/unit/host_ik_arm.py:58(_tx)",
+  "   385866    0.426    0.000    0.715    0.000 <repo>/src/reachy_ai/motion/kinematics.py:265(_roty)",
+  "",
+  ""
+ ]
+}

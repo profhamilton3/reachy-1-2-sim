@@ -1,0 +1,58 @@
+01:03:21 pid=776 utime=285 stime=210 threads=30 cpu%=6.2
+01:03:21 pid=830 utime=3 stime=0 threads=1 cpu%=0.0
+01:03:21 sdk_server cpu%=106.7 rviz cpu%=112.5
+01:03:37 pid=776 utime=474 stime=217 threads=30 cpu%=20.0
+01:03:37 pid=889 utime=3 stime=0 threads=1 cpu%=0.0
+01:03:37 sdk_server cpu%=106.7 rviz cpu%=146.7
+01:03:53 pid=776 utime=917 stime=786 threads=30 cpu%=93.8
+01:03:53 pid=1177 utime=3 stime=0 threads=1 cpu%=0.0
+01:03:53 sdk_server cpu%=50.0 rviz cpu%=140.0
+01:04:09 pid=776 utime=2671 stime=2002 threads=30 cpu%=100.0
+01:04:09 pid=1222 utime=4 stime=1 threads=1 cpu%=0.0
+01:04:10 sdk_server cpu%=25.0 rviz cpu%=118.8
+01:04:25 pid=776 utime=4427 stime=3024 threads=30 cpu%=100.0
+01:04:26 pid=1295 utime=3 stime=0 threads=1 cpu%=0.0
+01:04:26 sdk_server cpu%=20.0 rviz cpu%=153.3
+01:04:41 pid=776 utime=6119 stime=3841 threads=30 cpu%=106.2
+01:04:42 pid=1340 utime=3 stime=1 threads=1 cpu%=0.0
+01:04:42 sdk_server cpu%=12.5 rviz cpu%=166.7
+01:04:58 pid=776 utime=7965 stime=5401 threads=30 cpu%=93.8
+01:04:58 pid=1375 utime=4 stime=1 threads=1 cpu%=0.0
+01:04:58 pid=1402 utime=4 stime=0 threads=1 cpu%=0.0
+01:04:59 sdk_server cpu%=87.5 rviz cpu%=186.7
+01:05:14 pid=776 utime=9730 stime=6458 threads=30 cpu%=93.8
+01:05:14 pid=1626 utime=3 stime=0 threads=1 cpu%=0.0
+01:05:15 sdk_server cpu%=18.8 rviz cpu%=126.7
+01:05:30 pid=776 utime=11421 stime=7314 threads=30 cpu%=113.3
+01:05:31 pid=1807 utime=3 stime=0 threads=1 cpu%=0.0
+01:05:31 sdk_server cpu%=12.5 rviz cpu%=162.5
+01:05:46 pid=776 utime=11833 stime=7678 threads=30 cpu%=6.2
+01:05:47 pid=1847 utime=3 stime=0 threads=1 cpu%=0.0
+01:05:47 sdk_server cpu%=26.7 rviz cpu%=160.0
+01:06:02 pid=776 utime=11982 stime=7693 threads=30 cpu%=18.8
+01:06:03 pid=1892 utime=3 stime=0 threads=1 cpu%=0.0
+01:06:03 sdk_server cpu%=20.0 rviz cpu%=150.0
+01:06:19 pid=776 utime=12896 stime=7706 threads=30 cpu%=93.8
+01:06:19 pid=1930 utime=3 stime=0 threads=1 cpu%=0.0
+01:06:19 sdk_server cpu%=18.8 rviz cpu%=173.3
+01:06:35 pid=776 utime=14028 stime=7729 threads=30 cpu%=93.8
+01:06:35 pid=1975 utime=3 stime=0 threads=1 cpu%=0.0
+01:06:35 sdk_server cpu%=26.7 rviz cpu%=112.5
+01:06:51 pid=776 utime=15145 stime=7745 threads=30 cpu%=100.0
+01:06:51 pid=2011 utime=3 stime=0 threads=1 cpu%=0.0
+01:06:51 sdk_server cpu%=20.0 rviz cpu%=153.3
+01:07:07 pid=776 utime=15760 stime=7760 threads=30 cpu%=6.7
+01:07:07 pid=2039 utime=3 stime=0 threads=1 cpu%=0.0
+01:07:07 sdk_server cpu%=12.5 rviz cpu%=186.7
+01:07:23 pid=776 utime=16382 stime=8422 threads=30 cpu%=106.7
+01:07:23 pid=2069 utime=3 stime=0 threads=1 cpu%=0.0
+01:07:23 sdk_server cpu%=20.0 rviz cpu%=181.2
+01:07:39 pid=776 utime=17010 stime=8446 threads=30 cpu%=18.8
+01:07:39 pid=2098 utime=4 stime=0 threads=1 cpu%=0.0
+01:07:39 sdk_server cpu%=18.8 rviz cpu%=118.8
+01:07:55 pid=776 utime=17184 stime=8465 threads=30 cpu%=13.3
+01:07:55 pid=2126 utime=3 stime=0 threads=1 cpu%=0.0
+01:07:56 sdk_server cpu%=18.8 rviz cpu%=140.0
+01:08:11 pid=776 utime=17563 stime=8479 threads=30 cpu%=0.0
+01:08:11 pid=2157 utime=3 stime=0 threads=1 cpu%=0.0
+01:08:12 sdk_server cpu%=13.3 rviz cpu%=168.8
