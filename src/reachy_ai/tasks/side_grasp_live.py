@@ -564,7 +564,8 @@ class BoxHandPlanner:
             else [(0, seq[0])]
         for idx, q in pairs:
             caps = [c for c in K.link_capsules(q, "right", g, hand="tube") if c[0] != "hand"]
-            for oid, c in scene.clearances(caps, ids=ids).items():
+            near = arm_link_candidates(scene, ids, caps, worst[0])
+            for oid, c in scene.clearances(caps, ids=near).items():
                 consider(c.distance, oid, c.link, idx)
             h = G.hand_frames(q, g)
             hand = (h.thumb, h.finger, h.palm, hand_back(h))
@@ -601,6 +602,48 @@ class BoxHandPlanner:
                                     gripper_deg=gripper_deg, pose_index=idx)
 
 
+def _point_segment_distance(c, p0, p1) -> float:
+    a, b, c = np.asarray(p0, dtype=float), np.asarray(p1, dtype=float), np.asarray(c, dtype=float)
+    ab = b - a
+    den = float(ab @ ab)
+    t = 0.0 if den <= 0.0 else min(1.0, max(0.0, float((c - a) @ ab) / den))
+    return float(np.linalg.norm(a + t * ab - c))
+
+
+def bounding_radius(obj) -> float:
+    """The radius of a ball about ``obj.center`` that holds the solid
+    `awareness.object_sdf` measures: its box (box, plane, compound), else its
+    upright cylinder of ``footprint_radius``."""
+    if obj.kind in ("box", "plane", "compound"):
+        return 0.5 * math.sqrt(sum(float(v) ** 2 for v in obj.size))
+    return math.hypot(obj.footprint_radius, obj.half_height)
+
+
+def arm_link_candidates(scene: SceneModel, ids: Sequence[str], caps, worst_m: float) -> List[str]:
+    """The ``ids`` whose capsule clearance COULD be below ``worst_m`` (#233).
+
+    ``object_sdf(p) >= |p - centre| - R`` for the solid inside a ball of
+    radius R (outside, the SDF is the distance to the solid; inside, the box
+    or cylinder face distance is at most ``R - |p - centre|``), and
+    `segment_object_distance` evaluates the SDF on the segment, so its value
+    is at least ``dist(centre, segment) - R - radius``.  An object whose bound
+    for every capsule is already ``>= worst_m`` cannot lower the worst; the
+    rest are measured exactly as before."""
+    if not math.isfinite(worst_m):
+        return list(ids)
+    objects = scene.objects                       # a copy per access: take it once
+    out = []
+    for oid in ids:
+        obj = objects.get(oid)
+        if obj is None:
+            continue
+        r = bounding_radius(obj)
+        if any(_point_segment_distance(obj.center, p0, p1) - r - radius
+               - G.BOUND_SLACK_M < worst_m for _n, p0, p1, radius in caps):
+            out.append(oid)
+    return out
+
+
 def box_hand(planner):
     """``planner`` with the box-hand whole-arm preflight (idempotent)."""
     return planner if isinstance(planner, BoxHandPlanner) else BoxHandPlanner(planner)
@@ -628,10 +671,15 @@ def hand_clearance(scene: SceneModel, object_id: str, seq: Sequence[Sequence[flo
     worst = (math.inf, "", -1)
     if not boxes:
         return worst
+    centres, radii = G.box_bounds(boxes)
     for k, q in enumerate(G.densify(seq, max_step_deg)):
         h = G.hand_frames(q, gripper_deg)
         for hb in (h.thumb, h.finger, h.palm, hand_back(h)):
-            for o in boxes:
+            # #233: skip a box whose lower bound cannot beat the worst so far
+            # (`G.separation_lower_bounds`); the reported worst is unchanged.
+            for o, lb in zip(boxes, G.separation_lower_bounds(hb, centres, radii)):
+                if lb >= worst[0]:
+                    continue
                 d = G.obb_separation(hb, o)
                 if d < worst[0]:
                     worst = (d, o.name, k)

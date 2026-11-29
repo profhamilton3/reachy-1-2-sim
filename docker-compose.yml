@@ -84,6 +84,10 @@ services:
       # with a page upgrade.  Even with it on, the executor still refuses
       # unless the simulator advertises the execution lease.
       - REACHY_PANEL_EXECUTOR=${REACHY_PANEL_EXECUTOR:-0}
+      # The panel's Python log level (#233): its INFO lines (each ability
+      # phase, the disposition outcome) go to camera_web_server.log with UTC
+      # millisecond stamps.  Empty means INFO.
+      - REACHY_PANEL_LOG_LEVEL=${REACHY_PANEL_LOG_LEVEL:-}
       # Episode recording (#88).  On by default: recording observes, it does
       # not act, and the episodes it would have missed are the ones nobody can
       # get back.  Set to 0 to switch it off.

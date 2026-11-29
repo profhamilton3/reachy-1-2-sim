@@ -1,0 +1,140 @@
+{
+ "schema": "plan_timing.v1",
+ "label": "host main Pool pool_cyl_1",
+ "utc": "2026-11-29T00:55:36Z",
+ "host": {
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.14.0",
+  "in_container": false,
+  "loadavg": [
+   2.69482421875,
+   2.76416015625,
+   5.1591796875
+  ]
+ },
+ "request": {
+  "scene": "FWDCenterLabSivaPool",
+  "object": "pool_cyl_1",
+  "cell": "cell_r1c1",
+  "pose_source": "cell centre r2c2",
+  "position": [
+   0.4318,
+   0.0,
+   0.77555
+  ],
+  "grasps": [
+   "side-on",
+   "crane"
+  ],
+  "arm": "host",
+  "scene_objects": 53,
+  "dropped": [],
+  "repo": "<repo>",
+  "untimed_missing": []
+ },
+ "connect_s": 0.216,
+ "plan_place_choice_s": 48.733,
+ "total_s": 48.831,
+ "ik_fk_total_s": 13.168,
+ "buckets": {
+  "grasp_side_total": {
+   "calls": 1,
+   "wall_s": 48.727,
+   "ik_fk_inside_s": 13.168,
+   "per_call_ms": 48727.472
+  },
+  "plan_checks": {
+   "calls": 16,
+   "wall_s": 33.483,
+   "ik_fk_inside_s": 0.477,
+   "per_call_ms": 2092.695
+  },
+  "clearance": {
+   "calls": 60,
+   "wall_s": 20.281,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 338.024
+  },
+  "ik": {
+   "calls": 1608,
+   "wall_s": 13.168,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 8.189
+  },
+  "side_candidates": {
+   "calls": 1,
+   "wall_s": 11.927,
+   "ik_fk_inside_s": 10.968,
+   "per_call_ms": 11927.008
+  },
+  "whole_arm_preflight": {
+   "calls": 56,
+   "wall_s": 7.64,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 136.431
+  },
+  "segment_distance": {
+   "calls": 143536,
+   "wall_s": 5.853,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 0.041
+  },
+  "scene_build": {
+   "calls": 2,
+   "wall_s": 0.098,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 48.935
+  },
+  "grasp_crane_total": {
+   "calls": 1,
+   "wall_s": 0.005,
+   "ik_fk_inside_s": 0.0,
+   "per_call_ms": 5.269
+  }
+ },
+ "phase_events": [
+  [
+   48.727,
+   "side_place_chosen"
+  ],
+  [
+   48.733,
+   "GRASP_CHOSEN"
+  ]
+ ],
+ "result": {
+  "ok": true,
+  "used": "side-on",
+  "choice": {
+   "used": "side-on",
+   "margins": {
+    "side-on": {
+     "margin_mm": 0.9,
+     "limit": "pad_route",
+     "joint": "r_wrist_roll",
+     "terms": {
+      "pad_route": 0.9,
+      "palm_route": 2.75,
+      "pad_below_top": 36.78,
+      "table": 11.5,
+      "carried_lift": 251.22,
+      "neighbours": 195.64,
+      "table_place": 11.5,
+      "held_others": 123.92,
+      "held_arm": 62.37,
+      "exit": 248.22,
+      "pad_route_out": 3.18,
+      "neighbours_place": 108.0,
+      "joints": 8.94
+     }
+    },
+    "crane": null
+   },
+   "refusals": {
+    "side-on": null,
+    "crane": "plan: pool_cyl_1 is a cylinder; the crane pick closes on two flat faces"
+   }
+  }
+ }
+}

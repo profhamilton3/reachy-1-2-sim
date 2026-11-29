@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import sys
 import time
@@ -1101,7 +1102,39 @@ class _Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+#: Format of the panel's log lines (#233): UTC wall time with milliseconds, so
+#: a phase can be timed from the container log alone.
+LOG_FORMAT = "%(asctime)s.%(msecs)03dZ %(levelname)s %(name)s: %(message)s"
+
+
+def configure_logging(level: Optional[str] = None, stream=None) -> logging.Logger:
+    """Send the panel's Python log records (``reachy12.panel.*``, ``panel.*``,
+    the motion worker's stderr) to stderr, which supervisor writes to
+    ``/var/log/supervisor/camera_web_server.log``.
+
+    Without this the root logger has no handler, so every INFO and WARNING the
+    panel emits -- the ability phases, the disposition outcome line, the
+    operator-move warning -- was dropped (#233).  ``REACHY_PANEL_LOG_LEVEL``
+    overrides the level (default INFO).  Idempotent: a second call does not
+    add a second handler."""
+    name = (level or os.environ.get("REACHY_PANEL_LOG_LEVEL") or "INFO").upper()
+    lvl = logging.getLevelName(name)
+    if not isinstance(lvl, int):
+        lvl = logging.INFO
+    root = logging.getLogger()
+    root.setLevel(lvl)
+    if not any(getattr(h, "_reachy_panel", False) for h in root.handlers):
+        handler = logging.StreamHandler(stream or sys.stderr)
+        fmt = logging.Formatter(LOG_FORMAT, datefmt="%Y-%m-%dT%H:%M:%S")
+        fmt.converter = time.gmtime
+        handler.setFormatter(fmt)
+        handler._reachy_panel = True
+        root.addHandler(handler)
+    return root
+
+
 def main() -> None:
+    configure_logging()
     parser = argparse.ArgumentParser(description="Reachy stereo camera web server")
     parser.add_argument(
         "--host",
