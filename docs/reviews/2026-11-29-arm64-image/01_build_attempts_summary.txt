@@ -1,0 +1,7 @@
+Build logs (*.log) are gitignored, as in the earlier review folders; kept locally.
+01_build_arm64.log: exit=0 exit=0
+01a_build_arm64_failed_pyzmq.log: #12 619.5   ERROR: Command errored out with exit status 1: exit=1
+01b_build_arm64_failed_resolver.log: #12 10.70 ERROR: Cannot install -r /tmp/requirements.txt (line 3) and reachy-sdk because these package versions have conflicting dependencies. exit=1
+01c_build_arm64_failed_pip3_cache.log: #11 812.7   ERROR: Command errored out with exit status 1: exit=1
+01d_build_arm64_failed_distutils_pyyaml.log: #12 ERROR: process "/bin/sh -c if [ \"$(dpkg --print-architecture)\" = \"arm64\" ]; then         python3 -m pip install --no-cache-dir \"pip==24.3.1\" &&        exit=1
+01_build_arm64.log: exit=0 exit=0
