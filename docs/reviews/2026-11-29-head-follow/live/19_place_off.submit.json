@@ -1,0 +1,27 @@
+{
+ "body": {
+  "cancel_requested": false,
+  "capabilities": {
+   "execution_mode": "live_simulation",
+   "live_execution": true,
+   "max_text_chars": 2000,
+   "semantic_source": "scene_data"
+  },
+  "detail": "",
+  "events": [
+   {
+    "at": 1795967108.909,
+    "role": "user",
+    "text": "move part221_a to r1c1"
+   }
+  ],
+  "execution_evidence": {},
+  "mode": "live_simulation",
+  "proposal": null,
+  "question_id": "",
+  "state": "planning",
+  "task_id": "6040f44853f344ba88ae85bb46f67b69",
+  "version": 1
+ },
+ "http": 202
+}

@@ -1,0 +1,951 @@
+{
+ "cancel_requested": false,
+ "capabilities": {
+  "execution_mode": "live_simulation",
+  "live_execution": true,
+  "max_text_chars": 2000,
+  "semantic_source": "scene_data"
+ },
+ "detail": "My arm is at present, and the board is as it was.",
+ "events": [
+  {
+   "at": 1795966517.904,
+   "role": "user",
+   "text": "wave"
+  },
+  {
+   "at": 1795966519.557,
+   "role": "reachy",
+   "text": "Executing in simulation."
+  },
+  {
+   "at": 1795966543.896,
+   "role": "reachy",
+   "text": "My arm is at present, and the board is as it was."
+  }
+ ],
+ "execution_evidence": {
+  "command_poll_fixed": true,
+  "final_posture": "present",
+  "head_follow": {
+   "switch": {
+    "enabled": true,
+    "reason": "default on in the simulator",
+    "values": {
+     "CONFIRM_DEPTH_TOL_M": 0.04,
+     "CONFIRM_WINDOW_M": 0.015,
+     "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+     "HEAD_FOLLOW_RATE_HZ": 5.0,
+     "HEAD_FOLLOW_SPEED_DEG_S": 40.0
+    }
+   },
+   "worker": {
+    "clamped_note": null,
+    "clamped_updates": 0,
+    "confirms": 6,
+    "confirms_dropped": 0,
+    "enabled": true,
+    "errors": [],
+    "joints_written": [
+     "neck_roll",
+     "neck_pitch",
+     "neck_yaw"
+    ],
+    "mode": "hold",
+    "state_at_end": "holding",
+    "stream_hz": 20.0,
+    "thread_joined": true,
+    "updates": 5,
+    "values": {
+     "CONFIRM_DEPTH_TOL_M": 0.04,
+     "CONFIRM_WINDOW_M": 0.015,
+     "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+     "HEAD_FOLLOW_RATE_HZ": 5.0,
+     "HEAD_FOLLOW_SPEED_DEG_S": 40.0
+    },
+    "wave": {
+     "margin_px": 208.1,
+     "mode": "hold",
+     "neck_pitch": -11.9,
+     "neck_yaw": -39.5,
+     "points": [
+      [
+       0.6658517166507507,
+       -0.3519677485560063,
+       1.3273449980330332
+      ],
+      [
+       0.5656401290440851,
+       -0.32667983603740547,
+       1.281104328209682
+      ],
+      [
+       0.6407691792635298,
+       -0.28411139673392394,
+       1.3594854110313614
+      ],
+      [
+       0.5656401290440851,
+       -0.32667983603740547,
+       1.281104328209682
+      ]
+     ],
+     "zoom": "out"
+    },
+    "zoom": {
+     "previous": [
+      null,
+      null
+     ],
+     "requested": "out",
+     "results": [
+      {
+       "ok": false,
+       "why": "read: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNAVAILABLE\n\tdetails = \"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer  {grpc_message:\"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\", grpc_status:14, created_time:\"2026-11-29T15:35:30.832667087+00:00\"}\"\n>"
+      },
+      {
+       "ok": false,
+       "why": "read: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNAVAILABLE\n\tdetails = \"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer  {grpc_message:\"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\", grpc_status:14, created_time:\"2026-11-29T15:35:30.832807837+00:00\"}\"\n>"
+      },
+      {
+       "error": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNAVAILABLE\n\tdetails = \"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer  {created_time:\"2026-11-29T15:35:30.832879712+00:00\", grpc_status:14, grpc_message:\"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\"}\"\n>",
+       "how": "setter",
+       "ok": false,
+       "read_back": null
+      },
+      {
+       "error": "_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNAVAILABLE\n\tdetails = \"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\"\n\tdebug_error_string = \"UNKNOWN:Error received from peer  {created_time:\"2026-11-29T15:35:30.832925837+00:00\", grpc_status:14, grpc_message:\"failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:50057: Failed to connect to remote host: Connection refused\"}\"\n>",
+       "how": "setter",
+       "ok": false,
+       "read_back": null
+      }
+     ],
+     "state": "not set"
+    }
+   }
+  },
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "object_drift": {},
+  "phase_confirmations": {
+   "depth_tol_m": 0.04,
+   "dropped": 0,
+   "input_source": "sim_truth",
+   "own_bodies": [
+    "r_wrist2hand"
+   ],
+   "phases": [
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.11,
+      "r_elbow_pitch": -79.7,
+      "r_forearm_yaw": -59.79,
+      "r_gripper": -45.04,
+      "r_shoulder_pitch": -68.94,
+      "r_shoulder_roll": -24.83,
+      "r_wrist_pitch": 25.01,
+      "r_wrist_roll": -29.98
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.054,
+     "distortion": false,
+     "event": {
+      "apex": "A"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 15908,
+       "path": "/opt/artifacts/head_follow_ff09996793_00_wave-apex_left.jpg",
+       "sha256": "7b54c432998311ded5f93ef7c47d2f6c6a2bf654dd68c6d048bcdb39f22d423e"
+      },
+      "right": {
+       "bytes": 15768,
+       "path": "/opt/artifacts/head_follow_ff09996793_00_wave-apex_right.jpg",
+       "sha256": "ffd9fe1e0abca841011dec53c80e845cf7cf4ddb84a407bd9d7e5954e352be7c"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.7,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.5
+     },
+     "phase": "wave apex",
+     "predicted_px": {
+      "left": [
+       334.26,
+       241.43
+      ],
+      "right": [
+       282.9,
+       241.4
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        334.26,
+        241.43
+       ],
+       "right": [
+        282.9,
+        241.4
+       ]
+      },
+      "out": {
+       "left": [
+        327.27,
+        240.73
+       ],
+       "right": [
+        300.73,
+        240.73
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 20823,
+     "sim_time_s": 41.64600000000493,
+     "tip_world_m": [
+      0.67088,
+      -0.35122,
+      1.31738
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.45,
+       -0.63
+      ],
+      "right": [
+       -0.22,
+       -0.62
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5686,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 333.81,
+       "v": 240.8,
+       "visible_pixels": 268,
+       "window_px": 11
+      },
+      "right": {
+       "depth_m": 0.5686,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 282.68,
+       "v": 240.78,
+       "visible_pixels": 314,
+       "window_px": 11
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:35:32.631470Z",
+     "zoom_level": "inter"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.14,
+      "r_elbow_pitch": -79.73,
+      "r_forearm_yaw": 59.38,
+      "r_gripper": -44.99,
+      "r_shoulder_pitch": -68.95,
+      "r_shoulder_roll": -24.84,
+      "r_wrist_pitch": -24.85,
+      "r_wrist_roll": 29.8
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.09,
+     "distortion": false,
+     "event": {
+      "apex": "B"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 16920,
+       "path": "/opt/artifacts/head_follow_ff09996793_01_wave-apex_left.jpg",
+       "sha256": "c35201253899b79bd42cc9554b1ec22abee7a489bff018452be08e9e954a60c7"
+      },
+      "right": {
+       "bytes": 16848,
+       "path": "/opt/artifacts/head_follow_ff09996793_01_wave-apex_right.jpg",
+       "sha256": "d0d0a83ff058175abb3b75ba88920b93c944cc7ff653f49069a2cb33c2219d07"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_px": {
+      "left": [
+       305.91,
+       214.15
+      ],
+      "right": [
+       248.81,
+       214.67
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        305.91,
+        214.15
+       ],
+       "right": [
+        248.81,
+        214.67
+       ]
+      },
+      "out": {
+       "left": [
+        312.81,
+        226.77
+       ],
+       "right": [
+        283.02,
+        226.77
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 21747,
+     "sim_time_s": 43.49400000000719,
+     "tip_world_m": [
+      0.64575,
+      -0.28306,
+      1.35091
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.43,
+       -0.58
+      ],
+      "right": [
+       -0.11,
+       -0.56
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5066,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 305.48,
+       "v": 213.57,
+       "visible_pixels": 78,
+       "window_px": 13
+      },
+      "right": {
+       "depth_m": 0.5066,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 248.7,
+       "v": 214.11,
+       "visible_pixels": 144,
+       "window_px": 12
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:35:34.440231Z",
+     "zoom_level": "inter"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.11,
+      "r_elbow_pitch": -79.7,
+      "r_forearm_yaw": -59.46,
+      "r_gripper": -45.04,
+      "r_shoulder_pitch": -68.94,
+      "r_shoulder_roll": -24.83,
+      "r_wrist_pitch": 24.92,
+      "r_wrist_roll": -29.86
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.055,
+     "distortion": false,
+     "event": {
+      "apex": "A"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 15906,
+       "path": "/opt/artifacts/head_follow_ff09996793_02_wave-apex_left.jpg",
+       "sha256": "838b54d7a20d390b358d202a5667824ff32d38e2e2b87ba5a0fc908805257ef3"
+      },
+      "right": {
+       "bytes": 15769,
+       "path": "/opt/artifacts/head_follow_ff09996793_02_wave-apex_right.jpg",
+       "sha256": "2c748581895c3f2119f3dc9ec60272e1f94fa68e5aaa0d8a7e640f7430cb93aa"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_px": {
+      "left": [
+       334.43,
+       241.3
+      ],
+      "right": [
+       283.07,
+       241.27
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        334.43,
+        241.3
+       ],
+       "right": [
+        283.07,
+        241.27
+       ]
+      },
+      "out": {
+       "left": [
+        327.36,
+        240.66
+       ],
+       "right": [
+        300.82,
+        240.66
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 22638,
+     "sim_time_s": 45.27600000000937,
+     "tip_world_m": [
+      0.67072,
+      -0.35154,
+      1.31764
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.42,
+       -0.66
+      ],
+      "right": [
+       -0.18,
+       -0.64
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5687,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 334.01,
+       "v": 240.64,
+       "visible_pixels": 282,
+       "window_px": 11
+      },
+      "right": {
+       "depth_m": 0.5687,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 282.89,
+       "v": 240.63,
+       "visible_pixels": 314,
+       "window_px": 11
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:35:36.247633Z",
+     "zoom_level": "inter"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.14,
+      "r_elbow_pitch": -79.73,
+      "r_forearm_yaw": 59.45,
+      "r_gripper": -44.99,
+      "r_shoulder_pitch": -68.95,
+      "r_shoulder_roll": -24.84,
+      "r_wrist_pitch": -24.88,
+      "r_wrist_roll": 29.82
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.036,
+     "distortion": false,
+     "event": {
+      "apex": "B"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 16905,
+       "path": "/opt/artifacts/head_follow_ff09996793_03_wave-apex_left.jpg",
+       "sha256": "d6c835ec2d7254491dfed8eda32abb205e72b317263dbdcdd89fa86a42d714bc"
+      },
+      "right": {
+       "bytes": 16823,
+       "path": "/opt/artifacts/head_follow_ff09996793_03_wave-apex_right.jpg",
+       "sha256": "182d1d142ad4e476d22dfdefc343c6e79d32a353e0b3c7a54cf0cebcb7838a0d"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_px": {
+      "left": [
+       305.87,
+       214.21
+      ],
+      "right": [
+       248.78,
+       214.73
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        305.87,
+        214.21
+       ],
+       "right": [
+        248.78,
+        214.73
+       ]
+      },
+      "out": {
+       "left": [
+        312.79,
+        226.8
+       ],
+       "right": [
+        283.01,
+        226.8
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 23529,
+     "sim_time_s": 47.058000000011546,
+     "tip_world_m": [
+      0.64581,
+      -0.28304,
+      1.35084
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.43,
+       -0.58
+      ],
+      "right": [
+       -0.11,
+       -0.57
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5066,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 305.44,
+       "v": 213.63,
+       "visible_pixels": 75,
+       "window_px": 13
+      },
+      "right": {
+       "depth_m": 0.5066,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 248.67,
+       "v": 214.16,
+       "visible_pixels": 140,
+       "window_px": 12
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:35:38.049848Z",
+     "zoom_level": "inter"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.11,
+      "r_elbow_pitch": -79.7,
+      "r_forearm_yaw": -59.54,
+      "r_gripper": -45.04,
+      "r_shoulder_pitch": -68.94,
+      "r_shoulder_roll": -24.83,
+      "r_wrist_pitch": 24.94,
+      "r_wrist_roll": -29.9
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.076,
+     "distortion": false,
+     "event": {
+      "apex": "A"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 15910,
+       "path": "/opt/artifacts/head_follow_ff09996793_04_wave-apex_left.jpg",
+       "sha256": "0dbb4309482c97bf6b23fae8a5b54f4cf10f0e291dedff944ab0eb78a156eea1"
+      },
+      "right": {
+       "bytes": 15767,
+       "path": "/opt/artifacts/head_follow_ff09996793_04_wave-apex_right.jpg",
+       "sha256": "e6c7697410ee47c4f3811afe80fac3b26ff8fb947559af41d77929b0dcf9e395"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_px": {
+      "left": [
+       334.38,
+       241.35
+      ],
+      "right": [
+       283.02,
+       241.32
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        334.38,
+        241.35
+       ],
+       "right": [
+        283.02,
+        241.32
+       ]
+      },
+      "out": {
+       "left": [
+        327.33,
+        240.69
+       ],
+       "right": [
+        300.79,
+        240.69
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 24453,
+     "sim_time_s": 48.906000000013805,
+     "tip_world_m": [
+      0.67075,
+      -0.35148,
+      1.31757
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.42,
+       -0.66
+      ],
+      "right": [
+       -0.18,
+       -0.64
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5687,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 333.96,
+       "v": 240.69,
+       "visible_pixels": 268,
+       "window_px": 11
+      },
+      "right": {
+       "depth_m": 0.5687,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 282.84,
+       "v": 240.68,
+       "visible_pixels": 314,
+       "window_px": 11
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:35:39.859515Z",
+     "zoom_level": "inter"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.14,
+      "r_elbow_pitch": -79.73,
+      "r_forearm_yaw": 59.48,
+      "r_gripper": -44.99,
+      "r_shoulder_pitch": -68.95,
+      "r_shoulder_roll": -24.84,
+      "r_wrist_pitch": -24.89,
+      "r_wrist_roll": 29.84
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.048,
+     "distortion": false,
+     "event": {
+      "apex": "B"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 16909,
+       "path": "/opt/artifacts/head_follow_ff09996793_05_wave-apex_left.jpg",
+       "sha256": "1bdda243085f1bbe84e9dd8ee0b61b0b6b2cbc4c2e1e38a72828a017c6fe1b50"
+      },
+      "right": {
+       "bytes": 16816,
+       "path": "/opt/artifacts/head_follow_ff09996793_05_wave-apex_right.jpg",
+       "sha256": "86f0dc9a5f77b1bd805fad765bf3d0c6421a29f125209aae7e15ef9da5eda298"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_px": {
+      "left": [
+       305.85,
+       214.24
+      ],
+      "right": [
+       248.76,
+       214.76
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        305.85,
+        214.24
+       ],
+       "right": [
+        248.76,
+        214.76
+       ]
+      },
+      "out": {
+       "left": [
+        312.78,
+        226.82
+       ],
+       "right": [
+        283.0,
+        226.82
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 25344,
+     "sim_time_s": 50.68800000001598,
+     "tip_world_m": [
+      0.64584,
+      -0.28303,
+      1.3508
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.43,
+       -0.57
+      ],
+      "right": [
+       -0.11,
+       -0.56
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5066,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 305.42,
+       "v": 213.67,
+       "visible_pixels": 76,
+       "window_px": 13
+      },
+      "right": {
+       "depth_m": 0.5066,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 248.65,
+       "v": 214.2,
+       "visible_pixels": 143,
+       "window_px": 12
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:35:41.665877Z",
+     "zoom_level": "inter"
+    }
+   ],
+   "thread_joined": true,
+   "window_m": 0.015
+  },
+  "route": "WAVE",
+  "sim_step_end": 26360,
+  "sim_step_start": 14610,
+  "start_posture": "rest",
+  "waypoints_flown": [
+   "REST_OUT",
+   "PRESENT_SHUT",
+   "PRESENT",
+   "wave x3"
+  ]
+ },
+ "mode": "live_simulation",
+ "proposal": {
+  "arm": "right",
+  "brief_reason": "WAVE with my right arm, ending present",
+  "cell": null,
+  "destination": null,
+  "destination_kind": "",
+  "destination_label": "",
+  "end_posture": "present",
+  "execution_mode": "live_simulation",
+  "expected_start_posture": "present",
+  "interpreted_by": "registry",
+  "legacy_destination": null,
+  "object_id": null,
+  "plan_id": "891583fb442641fc9a485527788a6226",
+  "plan_version": 1,
+  "recipe_id": "",
+  "recipe_parameters": {},
+  "recipe_policy_version": 0,
+  "recipe_trial_id": "",
+  "recipe_version": 0,
+  "requires_confirmation": true,
+  "route": "WAVE",
+  "route_version": 2,
+  "scene_name": "FWDCenterLabSivaPool",
+  "semantic_source": "scene_data",
+  "state_evidence": {
+   "action": "wave",
+   "arm": "right",
+   "live": true,
+   "route": "WAVE",
+   "route_version": 2,
+   "scene_revision": "initial"
+  },
+  "summary": "wave, and finish with the arm raised",
+  "target_id": null,
+  "task_type": "wave"
+ },
+ "question_id": "",
+ "state": "completed",
+ "task_id": "c2700168ab1d45728a0904be4db0dcd4",
+ "version": 17
+}

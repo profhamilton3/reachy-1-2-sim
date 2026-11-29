@@ -84,3 +84,11 @@ def test_sdk_server_and_panel_run_one_blas_thread():
     cp.read_string(_read("supervisord.conf"))
     for prog in ("program:reachy-sdk-server", "program:camera-web-server"):
         assert cp.get(prog, "environment") == 'OPENBLAS_NUM_THREADS="1"', prog
+
+
+def test_compose_passes_the_head_follow_switch_through():
+    """#215: the head-follow switch's start value (0 or 1) reaches the panel, so
+    the normal-mode regression (#213 N3) can run with it off.  Empty means the
+    default (on in the simulator)."""
+    assert ("- REACHY_PANEL_HEAD_FOLLOW=${REACHY_PANEL_HEAD_FOLLOW:-}"
+            in _read("docker-compose.yml"))

@@ -149,7 +149,21 @@ class PanelRoutes:
         # nothing: the operator types it, waits, and is told it was not
         # understood by the one component that was supposed to know.
         payload["abilities"] = panel_abilities.describe_all()
+        payload["head_follow"] = self._head_follow_status()
         return payload
+
+    # -- head follow's switch (#215) ---------------------------------------
+
+    def _head_follow_switch(self):
+        return getattr(self.executor, "head_follow", None)
+
+    def _head_follow_status(self) -> dict:
+        switch = self._head_follow_switch()
+        if switch is None:
+            return {"enabled": False, "value": False, "forced_off": True,
+                    "changeable": False, "locked_by_motion": False,
+                    "backend": "", "reason": "forced off: no execution adapter"}
+        return switch.status()
 
     # -- helpers -----------------------------------------------------------
 
@@ -172,6 +186,9 @@ class PanelRoutes:
         if path == "/capabilities":
             return 200, self._capabilities_payload()
 
+        if path == "/head-follow":
+            return 200, self._head_follow_status()
+
         if path.startswith("/disposition"):
             return self._disposition_get(path, session_id)
 
@@ -193,6 +210,17 @@ class PanelRoutes:
 
         if path.startswith("/disposition"):
             return self._disposition_post(path, session_id, payload)
+
+        if path == "/head-follow":
+            switch = self._head_follow_switch()
+            if switch is None:
+                return 409, {"error": "Head follow is forced off: no execution "
+                             "adapter.", "code": "forced_off"}
+            ok, body = switch.set(payload.get("enabled"))
+            if ok:
+                return 200, body
+            code = body.get("code")
+            return (400 if code == "bad_body" else 409), body
 
         try:
             if path == "/tasks":

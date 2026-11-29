@@ -129,7 +129,9 @@ def test_the_worker_fixes_the_poll_before_it_connects(monkeypatch):
     order = []
 
     class _Robot:
-        def __init__(self, host, sdk_port):
+        # The real ReachySDK's signature includes camera_port (default 50057);
+        # the worker passes the fake server's port for it (#215).
+        def __init__(self, host, sdk_port, camera_port=50057):
             order.append("connect")
 
     monkeypatch.setattr(reachy_sdk, "ReachySDK", _Robot)

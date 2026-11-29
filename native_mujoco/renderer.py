@@ -14,10 +14,12 @@ Segmentation output (R12-601):
   Body ID 0 = world/background, and also what MuJoCo's -1 "nothing here"
   is mapped to.
 
-  MuJoCo's own segmentation pixel is [object_id, object_TYPE], and for a
-  scene render the type is uniformly mjOBJ_GEOM — so the raw buffer holds
-  GEOM ids.  _encode_seg maps them through model.geom_bodyid, so one object
-  gets one label even when it is built from several geoms.  See _encode_seg.
+  MuJoCo's own segmentation pixel is [object_id, object_TYPE]: the type is
+  mjOBJ_GEOM for a geom and mjOBJ_SITE for a visible site (a site renders in the
+  default group), so the raw buffer holds geom ids and site ids.  _encode_seg
+  maps each pixel by its type (geom -> geom_bodyid, site -> site_bodyid, else
+  the world), so one object gets one label even when it is built from several
+  geoms.  See _encode_seg.
 
 Design constraints (from ADR-0001 and CLAUDE.md):
   * Do not hold the state mutation lock while encoding images.
@@ -53,6 +55,30 @@ class RenderedFrame:
     render_us: int          # render + encode wall time in microseconds
     depth_b64: str = ""     # base64 float16 H×W depth map (R12-601); "" = disabled
     seg_b64: str = ""       # base64 uint16 H×W body-ID segmentation (R12-601); "" = disabled
+
+
+@dataclass(frozen=True)
+class CaptureRender:
+    """One eye of an on-demand capture (#215): the same JPEG a broadcast frame
+    would carry, plus the UNDISTORTED depth and body-id buffers that grade it.
+
+    ``depth`` / ``seg`` are None when the camera has an active lens distorter:
+    the buffers would be in the pre-warp source image and so would not line up
+    with the JPEG's pixels, and the capture is not graded then.  ``cam_pos``,
+    ``cam_mat`` and ``fovy_deg`` are the camera's own pose and field of view AT
+    THE RENDER (the model's ``cam_fovy`` is the source fov when distorted).
+    """
+    camera: str
+    jpeg_bytes: bytes
+    width: int
+    height: int
+    render_us: int
+    cam_pos: tuple
+    cam_mat: object                     # 3x3 numpy array, columns = axes
+    fovy_deg: float
+    distorted: bool
+    depth: Optional[np.ndarray] = None  # H x W float32 metres, optical axis
+    seg: Optional[np.ndarray] = None    # H x W uint16 MuJoCo body ids
 
 
 class StereoRenderer:
@@ -155,6 +181,71 @@ class StereoRenderer:
             frame = self._render_one(data, cam_name)
             result[cam_name] = frame
         return result
+
+    def render_capture(
+        self,
+        data: mujoco.MjData,
+        cameras: Optional[tuple] = None,
+    ) -> Dict[str, CaptureRender]:
+        """Render both eyes WITH depth and segmentation, for one capture only.
+
+        The flags the periodic frames use (``enable_depth`` / ``enable_seg``)
+        are left alone: a broadcast frame still carries no depth or
+        segmentation unless the server was started with them.  Both eyes come
+        from the one ``data`` copy, so the pair is from one sim step.  The
+        buffers are returned to the caller to grade with and are never sent.
+        """
+        targets = cameras if cameras is not None else ("left_camera", "right_camera")
+        return {name: self._render_capture_one(data, name) for name in targets}
+
+    def _render_capture_one(self, data: mujoco.MjData, cam_name: str) -> CaptureRender:
+        t0 = time.monotonic_ns()
+        cid = self._cam_ids[cam_name]
+        self._renderer.update_scene(data, camera=cam_name)
+        distorter = self._distorters.get(cam_name)
+        if distorter is not None and distorter.is_identity:
+            distorter = None
+
+        rgb = self._renderer.render()
+        if distorter is not None:
+            rgb = distorter.apply_rgb(rgb)
+        jpeg_bytes = _encode_jpeg(rgb, self._quality)
+
+        depth = seg = None
+        if distorter is None:
+            # Depth and segmentation see PHYSICAL GEOMS only: every site group
+            # is off, so a site (the visible `r_tip` sphere) is neither an
+            # occluder nor a mislabelled pixel.  The RGB above is rendered as
+            # the periodic frames are, with the sites.
+            grading_opt = mujoco.MjvOption()
+            grading_opt.sitegroup[:] = 0
+            self._renderer.update_scene(data, camera=cam_name,
+                                        scene_option=grading_opt)
+            self._renderer.enable_depth_rendering()
+            try:
+                depth = np.array(self._renderer.render(), dtype=np.float32)
+            finally:
+                self._renderer.disable_depth_rendering()
+            self._renderer.enable_segmentation_rendering()
+            try:
+                seg_raw = self._renderer.render()
+            finally:
+                self._renderer.disable_segmentation_rendering()
+            seg = _seg_body_ids(seg_raw, self._model)
+
+        return CaptureRender(
+            camera=cam_name,
+            jpeg_bytes=jpeg_bytes,
+            width=self._width,
+            height=self._height,
+            render_us=(time.monotonic_ns() - t0) // 1_000,
+            cam_pos=tuple(float(v) for v in data.cam_xpos[cid]),
+            cam_mat=np.array(data.cam_xmat[cid], dtype=float).reshape(3, 3),
+            fovy_deg=float(self._model.cam_fovy[cid]),
+            distorted=distorter is not None,
+            depth=depth,
+            seg=seg,
+        )
 
     def _render_one(self, data: mujoco.MjData, cam_name: str) -> RenderedFrame:
         t0 = time.monotonic_ns()
@@ -281,9 +372,10 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
     """Encode MuJoCo's segmentation render as a base64 uint16 BODY-ID map.
 
     MuJoCo's segmentation pixel is [object_id, object_TYPE] — not
-    [body_id, geom_id], as this function previously assumed.  For a normal
-    scene render object_type is uniformly mjOBJ_GEOM (5), so channel 0 holds
-    GEOM ids.  Emitting those raw was wrong in two ways:
+    [body_id, geom_id], as this function previously assumed.  The type is
+    mjOBJ_GEOM (5) for a geom and mjOBJ_SITE (6) for a visible site, so channel
+    0 holds GEOM ids for most pixels and SITE ids for the pixels of a site.
+    Emitting those raw was wrong in two ways:
 
       * a body built from several geoms produced several different labels for
         one object.  Every robot link is such a body, and so is any scene
@@ -292,22 +384,42 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
       * the ids happened to coincide with body ids for the late-declared scene
         objects, which is why it looked correct when spot-checked on a cube.
 
-    Mapping geom -> body via model.geom_bodyid fixes both.  Background is -1
-    from MuJoCo and is emitted as 0 (the world body), so an unobserved pixel
-    and the world read the same, as callers already assume.
+    Mapping by TYPE (see `_seg_body_ids`: geom -> geom_bodyid, site ->
+    site_bodyid, anything else -> world) fixes both, and the site case that a
+    geom-only mapping got wrong.  Background is -1 from MuJoCo and is emitted
+    as 0 (the world body), so an unobserved pixel and the world read the same,
+    as callers already assume.
 
     model may be None only for pre-mapped input (tests); then channel 0 is
     passed through unchanged.
     """
+    body_ids = _seg_body_ids(seg_raw, model)
+    return base64.b64encode(body_ids.tobytes()).decode("ascii")
+
+
+def _seg_body_ids(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> np.ndarray:
+    """The H×W uint16 body-id map `_encode_seg` encodes.
+
+    Each pixel is mapped by its object TYPE (channel 1): a geom through
+    ``geom_bodyid``, a site through ``site_bodyid``, anything else (background,
+    -1, or another object type) to the world body 0.  Indexing ``geom_bodyid``
+    with a SITE id, as this once did for every pixel, labelled a visible site
+    with whichever body owns the geom of that number.
+
+    ``model`` may be None only for pre-mapped input (tests); then channel 0 is
+    passed through unchanged.
+    """
     obj_ids = seg_raw[:, :, 0]
-    if model is not None:
-        # -1 (background) must not index geom_bodyid; send it to world (0).
-        safe = np.where(obj_ids >= 0, obj_ids, 0)
-        body_ids = np.asarray(model.geom_bodyid)[safe]
-        body_ids = np.where(obj_ids >= 0, body_ids, 0)
-    else:
-        body_ids = np.where(obj_ids >= 0, obj_ids, 0)
-    return base64.b64encode(body_ids.astype(np.uint16).tobytes()).decode("ascii")
+    if model is None:
+        return np.where(obj_ids >= 0, obj_ids, 0).astype(np.uint16)
+    types = seg_raw[:, :, 1]
+    body_ids = np.zeros(obj_ids.shape, dtype=np.int64)
+    for obj_type, table in ((int(mujoco.mjtObj.mjOBJ_GEOM), model.geom_bodyid),
+                            (int(mujoco.mjtObj.mjOBJ_SITE), model.site_bodyid)):
+        mask = (types == obj_type) & (obj_ids >= 0) & (obj_ids < len(table))
+        if np.any(mask):
+            body_ids[mask] = np.asarray(table)[obj_ids[mask]]
+    return body_ids.astype(np.uint16)
 
 
 def decode_depth(depth_b64: str, height: int, width: int) -> np.ndarray:

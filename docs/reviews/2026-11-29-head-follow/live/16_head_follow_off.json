@@ -1,0 +1,12 @@
+{
+ "body": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": false,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "default on in the simulator",
+  "value": false
+ },
+ "http": 200
+}

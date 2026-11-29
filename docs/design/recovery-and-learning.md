@@ -47,6 +47,8 @@ Each value is checked against the acceptance set A1–A10 (§8), and is changed 
 | `HEAD_FOLLOW_SPEED_DEG_S` | 40 | deg/s, neck | §7 | A1–A10: "in both frames" rate at the per-phase confirmations |
 | `HEAD_FOLLOW_RATE_HZ` | 5 | Hz | §7 | A1–A10, as above |
 | `HEAD_FOLLOW_DEADBAND_DEG` | 2 | deg | §7 | A1–A10, as above |
+| `CONFIRM_WINDOW_M` | 0.015 | m, radius at the tip's depth (the sim converts it to pixels per eye) | §7 | A1–A10: the "hidden" rate at the per-phase confirmations (added by #215) |
+| `CONFIRM_DEPTH_TOL_M` | 0.04 | m, how much nearer than the tip a non-hand surface may be and still let the tip be seen | §7 | A1–A10, as above (added by #215) |
 
 `PROMOTION_K` = 3 (§5.4, §5.5) is read from the same module so that there is one place to look, but it is an **owner-set value, not a tunable** (the module path and this value were accepted by the owner on 2026-11-28). It is not in the table, and an evidence PR does not change it. Existing constants such as the 8° posture recognition tolerance, `TRACK_TOL`, `FEEDBACK_STALE_S`, `OBJECT_DRIFT_TOL` and the `CraneLimits` values are not touched by this module.
 

@@ -92,6 +92,10 @@ services:
       # phase, the disposition outcome) go to camera_web_server.log with UTC
       # millisecond stamps.  Empty means INFO.
       - REACHY_PANEL_LOG_LEVEL=${REACHY_PANEL_LOG_LEVEL:-}
+      # Head follow's own switch (#215): 0 or 1 sets its start value in the
+      # simulator (it is forced off on any other backend).  The #213 N3 regression
+      # runs with it 0.
+      - REACHY_PANEL_HEAD_FOLLOW=${REACHY_PANEL_HEAD_FOLLOW:-}
       # Episode recording (#88).  On by default: recording observes, it does
       # not act, and the episodes it would have missed are the ones nobody can
       # get back.  Set to 0 to switch it off.

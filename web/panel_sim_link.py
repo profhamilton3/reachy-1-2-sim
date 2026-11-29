@@ -17,7 +17,8 @@ takes nothing away from the browser panel's own socket.
 
 WHAT IT IS ALLOWED TO SEND
 --------------------------
-`hello`, `heartbeat_ack`, and the two execution-lease messages — nothing else.
+`hello`, `heartbeat_ack`, the two execution-lease messages, and `capture_stereo`
+(#215) — nothing else.
 
 Never `place_object`: that teleports scene state, it is scene setup rather than
 a grasp, and using it to report task success is the specific false claim the
@@ -28,6 +29,13 @@ design brief forbids.  No `joint_command`, no `reset`, no `pause`, no
 are not motion: they ask the SERVER to refuse everyone else's scene edits while
 a task runs.  The lease names a separate `motion_client_id` — the SDK bridge —
 precisely because this link does not do the moving.
+
+`capture_stereo` (#215) is read-only too: it asks the server for one stereo pair
+from a single sim step, with a few world points graded against the simulator's
+own depth and segmentation.  It moves nothing, edits nothing and never advances
+the simulation; the server serves it on its render thread, at the next camera
+tick, and answers this connection only.  The result is truth used to GRADE a
+motion (`input_source: sim_truth`), never to plan or aim one.
 
 HEARTBEATS ARE NOT OPTIONAL
 ---------------------------
@@ -276,7 +284,7 @@ class SimLink:
             raw = await asyncio.wait_for(ws.recv(), timeout=30.0)
             msg = json.loads(raw)
             mtype = msg.get("type")
-            if mtype == "control_ack":
+            if mtype in ("control_ack", "stereo_capture"):
                 waiter = self._pending.pop(str(msg.get("request_id") or ""), None)
                 if waiter is not None:
                     waiter.put(msg)
@@ -331,6 +339,78 @@ class SimLink:
         this socket closes and when its TTL expires, so a failure here delays
         the unfreeze rather than losing it."""
         self._request({"type": "release_control"}, timeout)
+
+    # -- stereo capture (#215) ----------------------------------------------
+
+    @property
+    def supports_stereo_capture(self) -> bool:
+        """Whether the connected server advertises `capture_stereo`.  Asked, not
+        assumed: an older server ignores an unknown message, and a caller would
+        wait out its whole timeout for an answer that cannot come."""
+        return bool(self._server_capabilities.get("stereo_capture"))
+
+    def capture_stereo(self, points, *, own_bodies, window_m: float,
+                       depth_tol_m: float, timeout_s: float = 3.0) -> Dict[str, Any]:
+        """One stereo pair from one sim step, with ``points`` graded.
+
+        ``points``: [{"name": str, "xyz": [x, y, z]}] in world metres.  Returns
+        the server's `stereo_capture` reply plus ``"ok": True``, or
+        ``{"ok": False, "error": why}``.  NEVER raises and never waits longer
+        than ``timeout_s`` in total (sending and waiting share one deadline).
+        It runs on the caller's thread: it does not block the link's event loop
+        and holds no lock while it waits.
+
+        READ-ONLY.  The reply is simulator truth for grading
+        (``input_source: sim_truth``) and must not feed planning or aiming.
+        """
+        try:
+            pts = [{"name": str(p["name"]),
+                    "xyz": [float(v) for v in p["xyz"]]} for p in points]
+        except Exception as exc:                          # noqa: BLE001
+            return {"ok": False, "error": f"bad points: {exc}"}
+        if not pts or len(pts) > 16:
+            return {"ok": False, "error": "capture needs 1..16 points"}
+        if not self.supports_stereo_capture:
+            return {"ok": False, "error": (
+                "this simulator does not advertise stereo capture")}
+        ok, reply = self._request_until({
+            "type": "capture_stereo",
+            "client_id": _CLIENT_ID,
+            "points": pts,
+            "own_bodies": list(own_bodies),
+            "window_m": float(window_m),
+            "depth_tol_m": float(depth_tol_m),
+        }, timeout_s)
+        if not ok:
+            return {"ok": False, "error": str(reply)}
+        if not isinstance(reply, dict) or reply.get("type") != "stereo_capture":
+            err = reply.get("error") if isinstance(reply, dict) else None
+            return {"ok": False, "error": str(err or "unexpected reply")}
+        if reply.get("error"):
+            return {"ok": False, "error": str(reply["error"])}
+        return dict(reply, ok=True)
+
+    def _request_until(self, message: dict, timeout_s: float) -> Tuple[bool, Any]:
+        """`_request` with ONE deadline for sending and waiting together."""
+        deadline = time.monotonic() + max(0.0, float(timeout_s))
+        loop, ws = self._loop, self._ws
+        if loop is None or ws is None:
+            return False, "not connected to the simulator"
+        request_id = uuid.uuid4().hex
+        message = dict(message, request_id=request_id)
+        waiter: "queue.Queue" = queue.Queue(maxsize=1)
+        self._pending[request_id] = waiter
+        try:
+            future = asyncio.run_coroutine_threadsafe(
+                ws.send(json.dumps(message)), loop)
+            future.result(timeout=max(0.001, deadline - time.monotonic()))
+            return True, waiter.get(timeout=max(0.001, deadline - time.monotonic()))
+        except queue.Empty:
+            return False, "the simulator did not answer in time"
+        except Exception as exc:                          # noqa: BLE001
+            return False, f"{exc.__class__.__name__}: {exc}"
+        finally:
+            self._pending.pop(request_id, None)
 
     def _request(self, message: dict, timeout: float) -> Tuple[bool, Any]:
         loop, ws = self._loop, self._ws

@@ -581,3 +581,23 @@ def test_the_crane_phases_are_kept_for_the_contact_rules():
              pads={"thumb_side_mm": 1.0, "finger_side_mm": 1.0})
     assert [e["kind"] for e in kept] == ["phase"]
     assert kept[0]["name"] == "hold (2 s)" and "t" in kept[0]
+
+
+def test_the_real_sdk_is_given_the_camera_port_of_the_fake_server(monkeypatch):
+    """#215, found live: the SDK's default camera_port (50057) is the robot's
+    separate camera server, which the sim does not run, so zoom was refused.
+    The fake server serves cameras on the joints' port; the connection says
+    so.  (The SDK opens no image stream until a frame is read.)"""
+    import types
+    seen = {}
+
+    class _SDK(_FakeRobot):
+        def __init__(self, **kwargs):
+            seen.update(kwargs)
+            super().__init__(host=kwargs.get("host"), sdk_port=kwargs.get("sdk_port"))
+
+    monkeypatch.setitem(sys.modules, "reachy_sdk", types.SimpleNamespace(ReachySDK=_SDK))
+    import reachy_ai.sdk_compat as compat
+    monkeypatch.setattr(compat, "fix_command_poll", lambda: True)
+    W.Connection("localhost", 50051).robot()
+    assert seen == {"host": "localhost", "sdk_port": 50051, "camera_port": 50051}

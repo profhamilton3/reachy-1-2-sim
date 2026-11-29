@@ -27,6 +27,9 @@ Client → Server:
   pause           pause or resume stepping
   acquire_control take the execution lease
   release_control give the execution lease back
+  zoom_command    set the motorised zoom level
+  capture_stereo  one stereo pair from ONE sim step, graded against sim truth
+                  (read-only; reply goes to the requester only) (#215)
   heartbeat       liveness check
   heartbeat_ack   reply to server's heartbeat
   disconnect      clean shutdown request
@@ -39,6 +42,7 @@ Server → Client:
   camera_frame    one JPEG-encoded camera image
   scene_ack       result of scene_load
   reset_ack       result of reset
+  stereo_capture  result of capture_stereo (requester only) (#215)
   heartbeat       liveness check
   heartbeat_ack   reply to client's heartbeat
   error           non-fatal error report
@@ -262,6 +266,104 @@ class ZoomCommand:
         return encode(asdict(self))
 
 
+# Limits for capture_stereo (#215).  Validated on the server and by the client
+# before it sends, so a bad request is an error reply, never a stalled render.
+MAX_CAPTURE_POINTS = 16
+MAX_CAPTURE_OWN_BODIES = 16
+MAX_CAPTURE_NAME_LEN = 64
+MAX_CAPTURE_WINDOW_M = 0.5
+MAX_CAPTURE_DEPTH_TOL_M = 1.0
+#: Captures one connection may have waiting for the next camera tick.  A third
+#: is refused with an error reply rather than queued.
+MAX_PENDING_CAPTURES_PER_CONNECTION = 2
+
+
+@dataclass
+class CaptureStereo:
+    """Client -> server: one stereo pair from ONE sim step, with the given
+    world points graded against the simulator's own depth and segmentation.
+
+    READ-ONLY.  It moves nothing, edits nothing and never advances the
+    simulation; it is served on the render thread at its next camera tick, from
+    the same data copy as that tick's frames.  The depth and segmentation
+    buffers it renders are NOT sent; the server grades with them instead, and
+    the reply says so (``input_source: "sim_truth"``).  Truth like this may
+    grade a result and must never feed planning or aiming.
+
+    ``points``: [{"name": str, "xyz": [x, y, z]}], world metres, at most
+    MAX_CAPTURE_POINTS.  ``own_bodies``: MJCF body names; a pixel counts as
+    "the hand" when its segmentation body is in the subtree of one of them.
+    ``window_m``: the grading window radius in METRES at the point's depth (the
+    server converts it to pixels per point and eye).  ``depth_tol_m``: how far
+    BEHIND the point a hand surface may be and still count (one-sided).
+    """
+    type: str = field(default="capture_stereo", init=False)
+    request_id: str = ""
+    points: List[Dict[str, Any]] = field(default_factory=list)
+    own_bodies: List[str] = field(default_factory=list)
+    window_m: float = 0.015
+    depth_tol_m: float = 0.04
+
+    def encode(self) -> str:
+        return encode(asdict(self))
+
+
+def validate_capture_stereo(msg: Mapping[str, Any]) -> None:
+    """Raise ValueError if a decoded capture_stereo is structurally invalid.
+
+    Sizes, finite numbers and types only; whether the body names exist is the
+    server's to check against its model.
+    """
+    import math
+
+    pts = msg.get("points")
+    if not isinstance(pts, list) or not pts:
+        raise ValueError("capture_stereo.points must be a non-empty list")
+    if len(pts) > MAX_CAPTURE_POINTS:
+        raise ValueError(
+            f"capture_stereo.points has {len(pts)} entries; the most allowed "
+            f"is {MAX_CAPTURE_POINTS}")
+    seen = set()
+    for i, p in enumerate(pts):
+        if not isinstance(p, dict):
+            raise ValueError(f"capture_stereo.points[{i}] must be an object")
+        name = p.get("name")
+        if (not isinstance(name, str) or not name
+                or len(name) > MAX_CAPTURE_NAME_LEN):
+            raise ValueError(f"capture_stereo.points[{i}].name must be a "
+                             f"non-empty string of at most "
+                             f"{MAX_CAPTURE_NAME_LEN} characters")
+        if name in seen:
+            raise ValueError(f"capture_stereo.points[{i}].name {name!r} is "
+                             "used twice")
+        seen.add(name)
+        xyz = p.get("xyz")
+        if (not isinstance(xyz, (list, tuple)) or len(xyz) != 3
+                or not all(isinstance(v, (int, float))
+                           and not isinstance(v, bool) and math.isfinite(v)
+                           for v in xyz)):
+            raise ValueError(f"capture_stereo.points[{i}].xyz must be three "
+                             "finite numbers (world metres)")
+    own = msg.get("own_bodies")
+    if (not isinstance(own, list) or not own
+            or len(own) > MAX_CAPTURE_OWN_BODIES
+            or not all(isinstance(n, str) and n
+                       and len(n) <= MAX_CAPTURE_NAME_LEN for n in own)):
+        raise ValueError(
+            f"capture_stereo.own_bodies must be 1..{MAX_CAPTURE_OWN_BODIES} "
+            "body names")
+    w = msg.get("window_m")
+    if (not isinstance(w, (int, float)) or isinstance(w, bool)
+            or not math.isfinite(w) or not 0.0 < w <= MAX_CAPTURE_WINDOW_M):
+        raise ValueError(f"capture_stereo.window_m must be a finite number "
+                         f"above 0 and at most {MAX_CAPTURE_WINDOW_M} (metres)")
+    tol = msg.get("depth_tol_m")
+    if (not isinstance(tol, (int, float)) or isinstance(tol, bool)
+            or not math.isfinite(tol) or not 0.0 <= tol <= MAX_CAPTURE_DEPTH_TOL_M):
+        raise ValueError(f"capture_stereo.depth_tol_m must be a finite number "
+                         f"0..{MAX_CAPTURE_DEPTH_TOL_M}")
+
+
 @dataclass
 class Heartbeat:
     type: str = field(default="heartbeat", init=False)
@@ -406,6 +508,37 @@ class ResetAck:
 
 
 @dataclass
+class StereoCapture:
+    """Server -> client (the requester only): the reply to capture_stereo.
+
+    ``cameras`` maps "left_camera" / "right_camera" to {"jpeg_b64", "width",
+    "height", "points": [...]}; both come from the same ``sim_step`` and
+    ``scene_revision``.  Each graded point carries the truth projection
+    (``u``, ``v``), ``in_frame``, ``depth_m``, ``hidden`` (true / false / null
+    when it cannot be graded), ``visible_pixels`` and ``seg_body``.  Depth and
+    segmentation buffers are not sent.  ``input_source`` is always "sim_truth".
+    ``error`` is set, and ``cameras`` empty, when the request was refused.
+    """
+    type: str = field(default="stereo_capture", init=False)
+    request_id: str = ""
+    sim_step: int = 0
+    sim_time_s: float = 0.0
+    scene_revision: str = ""
+    zoom_level: str = ""
+    fov_y_deg: float = 0.0
+    distortion: bool = False
+    #: Depth and segmentation were rendered with every site group off, so the
+    #: grading sees physical geoms only (the visible `r_tip` sphere is not one).
+    sites_in_grading: bool = False
+    input_source: str = "sim_truth"
+    cameras: Dict[str, Any] = field(default_factory=dict)
+    error: str = ""
+
+    def encode(self) -> str:
+        return encode(asdict(self))
+
+
+@dataclass
 class Error:
     type: str = field(default="error", init=False)
     code: str = ""
@@ -431,12 +564,12 @@ class Shutdown:
 _CLIENT_TYPES = {
     "hello", "joint_command", "scene_load", "place_object",
     "reset", "pause", "heartbeat", "heartbeat_ack", "disconnect",
-    "zoom_command", "acquire_control", "release_control",
+    "zoom_command", "acquire_control", "release_control", "capture_stereo",
 }
 _SERVER_TYPES = {
     "hello_ack", "state", "camera_frame", "scene_ack", "place_ack",
     "reset_ack", "heartbeat", "heartbeat_ack", "error", "shutdown",
-    "control_ack",
+    "control_ack", "stereo_capture",
 }
 
 

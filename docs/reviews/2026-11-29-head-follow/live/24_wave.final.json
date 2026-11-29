@@ -1,0 +1,1002 @@
+{
+ "cancel_requested": false,
+ "capabilities": {
+  "execution_mode": "live_simulation",
+  "live_execution": true,
+  "max_text_chars": 2000,
+  "semantic_source": "scene_data"
+ },
+ "detail": "My arm is at present, and the board is as it was.",
+ "events": [
+  {
+   "at": 1795967584.556,
+   "role": "user",
+   "text": "wave"
+  },
+  {
+   "at": 1795967586.169,
+   "role": "reachy",
+   "text": "Executing in simulation."
+  },
+  {
+   "at": 1795967610.417,
+   "role": "reachy",
+   "text": "My arm is at present, and the board is as it was."
+  }
+ ],
+ "execution_evidence": {
+  "command_poll_fixed": true,
+  "final_posture": "present",
+  "head_follow": {
+   "switch": {
+    "enabled": true,
+    "reason": "on: default in the simulator",
+    "values": {
+     "CONFIRM_DEPTH_TOL_M": 0.04,
+     "CONFIRM_WINDOW_M": 0.015,
+     "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+     "HEAD_FOLLOW_RATE_HZ": 5.0,
+     "HEAD_FOLLOW_SPEED_DEG_S": 40.0
+    }
+   },
+   "worker": {
+    "clamped_note": null,
+    "clamped_updates": 0,
+    "confirms": 6,
+    "confirms_dropped": 0,
+    "enabled": true,
+    "errors": [],
+    "joints_written": [
+     "neck_roll",
+     "neck_pitch",
+     "neck_yaw"
+    ],
+    "mode": "hold",
+    "state_at_end": "holding",
+    "stream_hz": 20.0,
+    "thread_joined": true,
+    "updates": 5,
+    "values": {
+     "CONFIRM_DEPTH_TOL_M": 0.04,
+     "CONFIRM_WINDOW_M": 0.015,
+     "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+     "HEAD_FOLLOW_RATE_HZ": 5.0,
+     "HEAD_FOLLOW_SPEED_DEG_S": 40.0
+    },
+    "wave": {
+     "margin_px": 223.7,
+     "mode": "hold",
+     "neck_pitch": -11.9,
+     "neck_yaw": -39.5,
+     "points": [
+      [
+       0.6658517166507507,
+       -0.3519677485560063,
+       1.3273449980330332
+      ],
+      [
+       0.5656401290440851,
+       -0.32667983603740547,
+       1.281104328209682
+      ],
+      [
+       0.6407691792635298,
+       -0.28411139673392394,
+       1.3594854110313614
+      ],
+      [
+       0.5656401290440851,
+       -0.32667983603740547,
+       1.281104328209682
+      ]
+     ],
+     "zoom": "out"
+    },
+    "zoom": {
+     "previous": [
+      "zero",
+      "zero"
+     ],
+     "requested": "out",
+     "restored": [
+      {
+       "how": "homing",
+       "ok": true,
+       "read_back": "zero"
+      },
+      {
+       "how": "homing",
+       "ok": true,
+       "read_back": "zero"
+      }
+     ],
+     "results": [
+      {
+       "how": "setter",
+       "ok": true,
+       "read_back": "out"
+      },
+      {
+       "how": "setter",
+       "ok": true,
+       "read_back": "out"
+      }
+     ],
+     "state": "out"
+    },
+    "zoom_restore_delayed_s": 0.0
+   }
+  },
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "object_drift": {},
+  "phase_confirmations": {
+   "depth_tol_m": 0.04,
+   "dropped": 0,
+   "input_source": "sim_truth",
+   "own_bodies": [
+    "r_wrist2hand"
+   ],
+   "phases": [
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.11,
+      "r_elbow_pitch": -79.7,
+      "r_forearm_yaw": -59.74,
+      "r_gripper": -45.04,
+      "r_shoulder_pitch": -68.94,
+      "r_shoulder_roll": -24.83,
+      "r_wrist_pitch": 25.0,
+      "r_wrist_roll": -29.97
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.072,
+     "distortion": false,
+     "event": {
+      "apex": "A"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 19792,
+       "path": "/opt/artifacts/head_follow_1a505d7555_00_wave-apex_left.jpg",
+       "sha256": "f4be13f3e7bc7d15de8070d5ab96c98c4f06504f564bf1d529bd2983cca92be8"
+      },
+      "right": {
+       "bytes": 19312,
+       "path": "/opt/artifacts/head_follow_1a505d7555_00_wave-apex_right.jpg",
+       "sha256": "41772b6c364f57f6d7bf3d92545179bef71bfa8042a4c5c9123f922f5a3e3d69"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.7,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.5
+     },
+     "phase": "wave apex",
+     "predicted_for_zoom": "out",
+     "predicted_px": {
+      "left": [
+       327.29,
+       240.72
+      ],
+      "right": [
+       300.75,
+       240.72
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        334.3,
+        241.41
+       ],
+       "right": [
+        282.94,
+        241.38
+       ]
+      },
+      "out": {
+       "left": [
+        327.29,
+        240.72
+       ],
+       "right": [
+        300.75,
+        240.72
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 16302,
+     "sim_time_s": 32.60399999999388,
+     "sites_in_grading": false,
+     "tip_world_m": [
+      0.67086,
+      -0.35127,
+      1.31741
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.21,
+       -0.32
+      ],
+      "right": [
+       -0.22,
+       -0.32
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "clear_pixels": 27,
+       "depth_m": 0.5687,
+       "hand_pixels": 86,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 327.08,
+       "v": 240.4,
+       "visible_pixels": 113,
+       "window_px": 6
+      },
+      "right": {
+       "clear_pixels": 20,
+       "depth_m": 0.5687,
+       "hand_pixels": 93,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 300.53,
+       "v": 240.4,
+       "visible_pixels": 113,
+       "window_px": 6
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:53:19.182476Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.14,
+      "r_elbow_pitch": -79.73,
+      "r_forearm_yaw": 59.59,
+      "r_gripper": -44.99,
+      "r_shoulder_pitch": -68.95,
+      "r_shoulder_roll": -24.84,
+      "r_wrist_pitch": -24.92,
+      "r_wrist_roll": 29.88
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.05,
+     "distortion": false,
+     "event": {
+      "apex": "B"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 20269,
+       "path": "/opt/artifacts/head_follow_1a505d7555_01_wave-apex_left.jpg",
+       "sha256": "b2ec1ec8fb39eb7e3ffbfdfa1d5e02dffe501b3fe7e681a5d78aeed988644ef8"
+      },
+      "right": {
+       "bytes": 19817,
+       "path": "/opt/artifacts/head_follow_1a505d7555_01_wave-apex_right.jpg",
+       "sha256": "71f19b6b3faf19a96ac3751755f471cbaf0f8a5fd3e72125810da2038ea0a246"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_for_zoom": "out",
+     "predicted_px": {
+      "left": [
+       312.76,
+       226.87
+      ],
+      "right": [
+       282.98,
+       226.87
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        305.8,
+        214.34
+       ],
+       "right": [
+        248.72,
+        214.86
+       ]
+      },
+      "out": {
+       "left": [
+        312.76,
+        226.87
+       ],
+       "right": [
+        282.98,
+        226.87
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 17193,
+     "sim_time_s": 34.38599999999606,
+     "sites_in_grading": false,
+     "tip_world_m": [
+      0.64595,
+      -0.28303,
+      1.35068
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.24,
+       -0.29
+      ],
+      "right": [
+       -0.26,
+       -0.29
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "clear_pixels": 127,
+       "depth_m": 0.5067,
+       "hand_pixels": 22,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "world",
+       "u": 312.52,
+       "v": 226.58,
+       "visible_pixels": 149,
+       "window_px": 7
+      },
+      "right": {
+       "clear_pixels": 100,
+       "depth_m": 0.5067,
+       "hand_pixels": 49,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "world",
+       "u": 282.72,
+       "v": 226.58,
+       "visible_pixels": 149,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:53:20.990463Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.11,
+      "r_elbow_pitch": -79.7,
+      "r_forearm_yaw": -59.34,
+      "r_gripper": -45.04,
+      "r_shoulder_pitch": -68.94,
+      "r_shoulder_roll": -24.83,
+      "r_wrist_pitch": 24.87,
+      "r_wrist_roll": -29.81
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.09,
+     "distortion": false,
+     "event": {
+      "apex": "A"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 19774,
+       "path": "/opt/artifacts/head_follow_1a505d7555_02_wave-apex_left.jpg",
+       "sha256": "f865a951adb92870505a5ca74a46f4988d1a58c466a4b33679a3237501d5b597"
+      },
+      "right": {
+       "bytes": 19315,
+       "path": "/opt/artifacts/head_follow_1a505d7555_02_wave-apex_right.jpg",
+       "sha256": "7adb1d19c737d8e715394212ce95e2e22720d1dffe76cb8b379660628bdc7950"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_for_zoom": "out",
+     "predicted_px": {
+      "left": [
+       327.41,
+       240.62
+      ],
+      "right": [
+       300.87,
+       240.62
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        334.53,
+        241.21
+       ],
+       "right": [
+        283.17,
+        241.18
+       ]
+      },
+      "out": {
+       "left": [
+        327.41,
+        240.62
+       ],
+       "right": [
+        300.87,
+        240.62
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 18117,
+     "sim_time_s": 36.23399999999832,
+     "sites_in_grading": false,
+     "tip_world_m": [
+      0.67065,
+      -0.35167,
+      1.31776
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.19,
+       -0.34
+      ],
+      "right": [
+       -0.19,
+       -0.34
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "clear_pixels": 27,
+       "depth_m": 0.5688,
+       "hand_pixels": 86,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 327.22,
+       "v": 240.28,
+       "visible_pixels": 113,
+       "window_px": 6
+      },
+      "right": {
+       "clear_pixels": 20,
+       "depth_m": 0.5688,
+       "hand_pixels": 93,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 300.68,
+       "v": 240.28,
+       "visible_pixels": 113,
+       "window_px": 6
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:53:22.793030Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.14,
+      "r_elbow_pitch": -79.73,
+      "r_forearm_yaw": 59.51,
+      "r_gripper": -44.99,
+      "r_shoulder_pitch": -68.95,
+      "r_shoulder_roll": -24.84,
+      "r_wrist_pitch": -24.89,
+      "r_wrist_roll": 29.85
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.068,
+     "distortion": false,
+     "event": {
+      "apex": "B"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 20280,
+       "path": "/opt/artifacts/head_follow_1a505d7555_03_wave-apex_left.jpg",
+       "sha256": "074423295cc30a236fdf89aa830aa811feb22a2aa26c20de12c1b2b20d23836a"
+      },
+      "right": {
+       "bytes": 19816,
+       "path": "/opt/artifacts/head_follow_1a505d7555_03_wave-apex_right.jpg",
+       "sha256": "51f7a62bab8a363e8040d33c0f1449c0087da6a7e73a4e150e7949e322bf3850"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_for_zoom": "out",
+     "predicted_px": {
+      "left": [
+       312.78,
+       226.84
+      ],
+      "right": [
+       283.0,
+       226.84
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        305.84,
+        214.27
+       ],
+       "right": [
+        248.76,
+        214.79
+       ]
+      },
+      "out": {
+       "left": [
+        312.78,
+        226.84
+       ],
+       "right": [
+        283.0,
+        226.84
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 19008,
+     "sim_time_s": 38.016000000000496,
+     "sites_in_grading": false,
+     "tip_world_m": [
+      0.64588,
+      -0.28305,
+      1.35077
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.24,
+       -0.3
+      ],
+      "right": [
+       -0.26,
+       -0.3
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "clear_pixels": 126,
+       "depth_m": 0.5067,
+       "hand_pixels": 23,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "world",
+       "u": 312.54,
+       "v": 226.54,
+       "visible_pixels": 149,
+       "window_px": 7
+      },
+      "right": {
+       "clear_pixels": 100,
+       "depth_m": 0.5067,
+       "hand_pixels": 49,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "world",
+       "u": 282.74,
+       "v": 226.54,
+       "visible_pixels": 149,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:53:24.595866Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.11,
+      "r_elbow_pitch": -79.7,
+      "r_forearm_yaw": -59.48,
+      "r_gripper": -45.04,
+      "r_shoulder_pitch": -68.94,
+      "r_shoulder_roll": -24.83,
+      "r_wrist_pitch": 24.92,
+      "r_wrist_roll": -29.87
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.046,
+     "distortion": false,
+     "event": {
+      "apex": "A"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 19769,
+       "path": "/opt/artifacts/head_follow_1a505d7555_04_wave-apex_left.jpg",
+       "sha256": "b902c0a03b7b079695dbf10ff482b8e7faa698805be8e7418ba098e3aba6d147"
+      },
+      "right": {
+       "bytes": 19304,
+       "path": "/opt/artifacts/head_follow_1a505d7555_04_wave-apex_right.jpg",
+       "sha256": "450fbb36000b017b9ac03a06790de209a30fc17e6011c715abc00585819992a5"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_for_zoom": "out",
+     "predicted_px": {
+      "left": [
+       327.35,
+       240.67
+      ],
+      "right": [
+       300.82,
+       240.67
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        334.42,
+        241.3
+       ],
+       "right": [
+        283.06,
+        241.28
+       ]
+      },
+      "out": {
+       "left": [
+        327.35,
+        240.67
+       ],
+       "right": [
+        300.82,
+        240.67
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 19899,
+     "sim_time_s": 39.79800000000267,
+     "sites_in_grading": false,
+     "tip_world_m": [
+      0.67072,
+      -0.35153,
+      1.31763
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.19,
+       -0.34
+      ],
+      "right": [
+       -0.2,
+       -0.34
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "clear_pixels": 27,
+       "depth_m": 0.5687,
+       "hand_pixels": 86,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 327.16,
+       "v": 240.33,
+       "visible_pixels": 113,
+       "window_px": 6
+      },
+      "right": {
+       "clear_pixels": 20,
+       "depth_m": 0.5687,
+       "hand_pixels": 93,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "r_gripper_thumb",
+       "u": 300.62,
+       "v": 240.33,
+       "visible_pixels": 113,
+       "window_px": 6
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:53:26.401954Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 0.14,
+      "r_elbow_pitch": -79.73,
+      "r_forearm_yaw": 59.59,
+      "r_gripper": -44.99,
+      "r_shoulder_pitch": -68.95,
+      "r_shoulder_roll": -24.84,
+      "r_wrist_pitch": -24.92,
+      "r_wrist_roll": 29.88
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.084,
+     "distortion": false,
+     "event": {
+      "apex": "B"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "hold",
+      "state": "holding"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": false,
+     "images": {
+      "left": {
+       "bytes": 20306,
+       "path": "/opt/artifacts/head_follow_1a505d7555_05_wave-apex_left.jpg",
+       "sha256": "4314ac7cbea5a549baef00792942097fab33521758dc9e8ed76b5f2ec501a033"
+      },
+      "right": {
+       "bytes": 19848,
+       "path": "/opt/artifacts/head_follow_1a505d7555_05_wave-apex_right.jpg",
+       "sha256": "722fc0b54430fe7e9ecb491969adbda13eff21f22aeb824562b38a3746e1ea9b"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": -11.71,
+      "neck_roll": 0.19,
+      "neck_yaw": -39.51
+     },
+     "phase": "wave apex",
+     "predicted_for_zoom": "out",
+     "predicted_px": {
+      "left": [
+       312.76,
+       226.87
+      ],
+      "right": [
+       282.98,
+       226.87
+      ]
+     },
+     "predicted_px_all": {
+      "inter": {
+       "left": [
+        305.8,
+        214.34
+       ],
+       "right": [
+        248.72,
+        214.86
+       ]
+      },
+      "out": {
+       "left": [
+        312.76,
+        226.87
+       ],
+       "right": [
+        282.98,
+        226.87
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 20823,
+     "sim_time_s": 41.64600000000493,
+     "sites_in_grading": false,
+     "tip_world_m": [
+      0.64595,
+      -0.28303,
+      1.35068
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.24,
+       -0.29
+      ],
+      "right": [
+       -0.26,
+       -0.29
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "clear_pixels": 126,
+       "depth_m": 0.5067,
+       "hand_pixels": 23,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "world",
+       "u": 312.52,
+       "v": 226.58,
+       "visible_pixels": 149,
+       "window_px": 7
+      },
+      "right": {
+       "clear_pixels": 100,
+       "depth_m": 0.5067,
+       "hand_pixels": 49,
+       "hidden": false,
+       "in_frame": true,
+       "nearest_occluder": null,
+       "reason": null,
+       "seg_body": "world",
+       "u": 282.72,
+       "v": 226.58,
+       "visible_pixels": 149,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:53:28.211321Z",
+     "zoom_level": "out"
+    }
+   ],
+   "thread_joined": true,
+   "window_m": 0.015
+  },
+  "route": "WAVE",
+  "sim_step_end": 21810,
+  "sim_step_start": 10090,
+  "start_posture": "rest",
+  "waypoints_flown": [
+   "REST_OUT",
+   "PRESENT_SHUT",
+   "PRESENT",
+   "wave x3"
+  ]
+ },
+ "mode": "live_simulation",
+ "proposal": {
+  "arm": "right",
+  "brief_reason": "WAVE with my right arm, ending present",
+  "cell": null,
+  "destination": null,
+  "destination_kind": "",
+  "destination_label": "",
+  "end_posture": "present",
+  "execution_mode": "live_simulation",
+  "expected_start_posture": "present",
+  "interpreted_by": "registry",
+  "legacy_destination": null,
+  "object_id": null,
+  "plan_id": "0da0e18b7ded4c7d812e775001799166",
+  "plan_version": 1,
+  "recipe_id": "",
+  "recipe_parameters": {},
+  "recipe_policy_version": 0,
+  "recipe_trial_id": "",
+  "recipe_version": 0,
+  "requires_confirmation": true,
+  "route": "WAVE",
+  "route_version": 2,
+  "scene_name": "FWDCenterLabSivaPool",
+  "semantic_source": "scene_data",
+  "state_evidence": {
+   "action": "wave",
+   "arm": "right",
+   "live": true,
+   "route": "WAVE",
+   "route_version": 2,
+   "scene_revision": "initial"
+  },
+  "summary": "wave, and finish with the arm raised",
+  "target_id": null,
+  "task_type": "wave"
+ },
+ "question_id": "",
+ "state": "completed",
+ "task_id": "65808fecdac94967921f7350b6fe01d7",
+ "version": 17
+}

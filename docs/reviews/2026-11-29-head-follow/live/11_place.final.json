@@ -1,0 +1,1564 @@
+{
+ "cancel_requested": false,
+ "capabilities": {
+  "execution_mode": "live_simulation",
+  "live_execution": true,
+  "max_text_chars": 2000,
+  "semantic_source": "scene_data"
+ },
+ "detail": "I picked up part221_a: it rose 4.7 cm and was 4.7 cm up after the hold (slip in the hand 0.00 mm). I set it down on r1c1, 0.7 mm from its centre; letting go moved it 0.8 mm. Then I refused to withdraw my hand, before moving it: the grip did not let go: 0.5 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further. My arm is not at present: it is stopped beside the object, at no posture I have a route from; the gripper is at -46 degrees and the arm's motors are on, holding it where it is. I will not guess a way out from here: the simulator needs a reset before the next request.",
+ "events": [
+  {
+   "at": 1795966809.599,
+   "role": "user",
+   "text": "move part221_a to r1c1"
+  },
+  {
+   "at": 1795966811.208,
+   "role": "reachy",
+   "text": "Executing in simulation."
+  },
+  {
+   "at": 1795966963.665,
+   "role": "reachy",
+   "text": "I picked up part221_a: it rose 4.7 cm and was 4.7 cm up after the hold (slip in the hand 0.00 mm). I set it down on r1c1, 0.7 mm from its centre; letting go moved it 0.8 mm. Then I refused to withdraw my hand, before moving it: the grip did not let go: 0.5 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further. My arm is not at present: it is stopped beside the object, at no posture I have a route from; the gripper is at -46 degrees and the arm's motors are on, holding it where it is. I will not guess a way out from here: the simulator needs a reset before the next request."
+  }
+ ],
+ "execution_evidence": {
+  "command_poll_fixed": true,
+  "contact_model": {
+   "cone": "pyramidal",
+   "impratio": 1.0,
+   "iterations": 50,
+   "model_default_noslip_iterations": 10,
+   "noslip_iterations": 10,
+   "noslip_tolerance": 1e-06,
+   "solver": "Newton",
+   "source": "model"
+  },
+  "crane": {
+   "aligned_at_hover": true,
+   "arm_state": {
+    "gripper_deg": -46.5,
+    "joints_deg": [
+     -5.54,
+     -2.69,
+     79.84,
+     -71.2,
+     -3.44,
+     -15.14,
+     34.46
+    ],
+    "motors_on": true
+   },
+   "closed": true,
+   "criteria": {
+    "clean_placement": false,
+    "clean_withdrawal": false,
+    "placed_on_target": true,
+    "retained_height": true,
+    "returned_to_present": false,
+    "slip_within_resolution": true
+   },
+   "events": [
+    {
+     "kind": "phase",
+     "name": "ATTEMPT_START",
+     "t": 1795966852.207
+    },
+    {
+     "kind": "phase",
+     "name": "transit PRESENT -> via",
+     "t": 1795966853.844
+    },
+    {
+     "kind": "phase",
+     "name": "via -> hover",
+     "t": 1795966859.292
+    },
+    {
+     "kind": "phase",
+     "name": "HOVER pause (10 s)",
+     "t": 1795966865.064
+    },
+    {
+     "elbow_z": 0.9203,
+     "finger_above_table_mm": 34.96,
+     "gap_commanded": [
+      0.41764,
+      -0.08229,
+      0.794
+     ],
+     "gap_error_mm": [
+      -2.25,
+      1.22,
+      -3.68
+     ],
+     "gap_measured": [
+      0.41539,
+      -0.08107,
+      0.79032
+     ],
+     "grip_force_n": 0.0,
+     "gripper_measured_deg": -46.5,
+     "joint_offset_deg": [
+      0.193,
+      0.317,
+      0.243,
+      0.48,
+      -0.022,
+      0.164,
+      0.002
+     ],
+     "kind": "MEASURE",
+     "label": "hover after pause",
+     "object": [
+      0.4318,
+      -0.0,
+      0.77492
+     ],
+     "object_moved_mm": 0.0,
+     "pads": {
+      "finger_center_below_top_mm": 19.38,
+      "finger_mm": 51.16,
+      "finger_side_mm": 3.91,
+      "gap_above_center_mm": 15.4,
+      "gap_offset_along_mm": 82.55,
+      "gap_offset_normal_mm": 5.13,
+      "jaw_face_angle_deg": 0.01,
+      "thumb_center_below_top_mm": 19.06,
+      "thumb_mm": 33.52,
+      "thumb_side_mm": 3.78,
+      "tilt_from_vertical_deg": 84.38
+     },
+     "q_commanded": [
+      1.247,
+      -35.167,
+      55.527,
+      -91.44,
+      -18.178,
+      -22.924,
+      22.948
+     ],
+     "q_measured": [
+      1.44,
+      -34.85,
+      55.77,
+      -90.96,
+      -18.2,
+      -22.76,
+      22.95
+     ],
+     "rung": 10,
+     "t": 1795966875.505,
+     "thumb_above_table_mm": 34.59
+    },
+    {
+     "corrections": 0,
+     "kind": "ALIGNED",
+     "label": "hover",
+     "pad_route": {
+      "end": {
+       "finger_center_below_top_mm": 38.94,
+       "finger_mm": 3.6,
+       "finger_side_mm": 3.6,
+       "gap_above_center_mm": -4.25,
+       "gap_offset_along_mm": 2.2,
+       "gap_offset_normal_mm": 4.75,
+       "jaw_face_angle_deg": 1.02,
+       "thumb_center_below_top_mm": 38.84,
+       "thumb_mm": 4.16,
+       "thumb_side_mm": 4.16,
+       "tilt_from_vertical_deg": 84.58
+      },
+      "from_rung": 10,
+      "route_finger_at": 74,
+      "route_finger_mm": 3.6,
+      "route_palm_at": 74,
+      "route_palm_mm": 0.93,
+      "route_thumb_at": 71,
+      "route_thumb_mm": 4.14,
+      "samples": 75,
+      "tolerance_mm": 0.494
+     },
+     "shift_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "straddle_predicted": {
+      "failed": [],
+      "finger_center_below_top_mm": 38.94,
+      "finger_mm": 3.6,
+      "finger_side_mm": 3.6,
+      "gap_above_center_mm": -4.25,
+      "gap_offset_along_mm": 2.2,
+      "gap_offset_normal_mm": 4.75,
+      "jaw_face_angle_deg": 0.12,
+      "jaw_face_limit_deg": 3.79,
+      "ok": true,
+      "thumb_center_below_top_mm": 38.84,
+      "thumb_mm": 4.16,
+      "thumb_side_mm": 4.16,
+      "tilt_from_vertical_deg": 84.58
+     },
+     "t": 1795966876.321
+    },
+    {
+     "kind": "phase",
+     "name": "descent",
+     "t": 1795966876.321
+    },
+    {
+     "elbow_z": 0.8884,
+     "finger_above_table_mm": 14.18,
+     "gap_commanded": [
+      0.43834,
+      -0.00503,
+      0.774
+     ],
+     "gap_error_mm": [
+      -2.84,
+      -0.27,
+      -4.57
+     ],
+     "gap_measured": [
+      0.43551,
+      -0.0053,
+      0.76943
+     ],
+     "grip_force_n": 0.0,
+     "gripper_measured_deg": -46.5,
+     "joint_offset_deg": [
+      0.29,
+      0.068,
+      0.195,
+      0.504,
+      -0.016,
+      0.153,
+      0.004
+     ],
+     "kind": "MEASURE",
+     "label": "grasp depth",
+     "object": [
+      0.4318,
+      -0.0,
+      0.77492
+     ],
+     "object_moved_mm": 0.0,
+     "pads": {
+      "finger_center_below_top_mm": 40.15,
+      "finger_mm": 3.79,
+      "finger_side_mm": 3.79,
+      "gap_above_center_mm": -5.49,
+      "gap_offset_along_mm": 4.16,
+      "gap_offset_normal_mm": 4.95,
+      "jaw_face_angle_deg": 0.05,
+      "thumb_center_below_top_mm": 40.07,
+      "thumb_mm": 3.98,
+      "thumb_side_mm": 3.98,
+      "tilt_from_vertical_deg": 84.3
+     },
+     "q_commanded": [
+      -5.22,
+      -20.418,
+      60.225,
+      -79.754,
+      -14.204,
+      -19.993,
+      19.896
+     ],
+     "q_measured": [
+      -4.93,
+      -20.35,
+      60.42,
+      -79.25,
+      -14.22,
+      -19.84,
+      19.9
+     ],
+     "rung": 0,
+     "t": 1795966905.273,
+     "thumb_above_table_mm": 13.58
+    },
+    {
+     "failed": [],
+     "finger_center_below_top_mm": 40.15,
+     "finger_mm": 3.79,
+     "finger_side_mm": 3.79,
+     "gap_above_center_mm": -5.49,
+     "gap_offset_along_mm": 4.16,
+     "gap_offset_normal_mm": 4.95,
+     "jaw_face_angle_deg": 0.05,
+     "jaw_face_limit_deg": 3.79,
+     "kind": "STRADDLE",
+     "ok": true,
+     "t": 1795966905.274,
+     "thumb_center_below_top_mm": 40.07,
+     "thumb_mm": 3.98,
+     "thumb_side_mm": 3.98,
+     "tilt_from_vertical_deg": 84.3
+    },
+    {
+     "kind": "phase",
+     "name": "close",
+     "t": 1795966905.274
+    },
+    {
+     "grasping": true,
+     "grip_force_n": 78.67453669270243,
+     "gripper_measured_deg": -25.75,
+     "kind": "CLOSED",
+     "object": [
+      0.42755691477011015,
+      0.005092816761455499,
+      0.7748857518591308
+     ],
+     "quat": [
+      0.9988706119487191,
+      -0.00010385809185944828,
+      -5.092043982998879e-05,
+      0.047513021434109154
+     ],
+     "t": 1795966907.162
+    },
+    {
+     "kind": "phase",
+     "name": "lift",
+     "t": 1795966907.163
+    },
+    {
+     "kind": "phase",
+     "name": "hold (2 s)",
+     "t": 1795966921.02
+    },
+    {
+     "grasping": true,
+     "grip_force_n": 75.7784906380398,
+     "hand_moved_mm": 0.0,
+     "in_hand_slip_mm": 0.001,
+     "in_hand_slip_vector_mm": [
+      0.0,
+      -0.001,
+      0.001
+     ],
+     "kind": "HELD",
+     "object": [
+      0.42740158070051604,
+      0.004965636289129226,
+      0.8216656183456583
+     ],
+     "ok": true,
+     "quat": [
+      0.998979396172314,
+      -0.0007756035125103745,
+      0.0011391175075897077,
+      0.04514716905516273
+     ],
+     "required_mm": 40.0,
+     "rise_end_mm": 46.75,
+     "rise_start_mm": 46.75,
+     "slip_bound_mm": 0.1,
+     "t": 1795966923.104
+    },
+    {
+     "carry_rung": 9,
+     "exits": {
+      "rest": 245.6
+     },
+     "hold_in_thumb_mm": [
+      5.7,
+      -32.19,
+      -6.78
+     ],
+     "kind": "CARRY_PLANNED",
+     "predicted_hold_mm": [
+      1.19,
+      -33.07,
+      -2.4
+     ],
+     "psi_deg": 37.82,
+     "t": 1795966924.865
+    },
+    {
+     "kind": "phase",
+     "name": "carry to r1c1",
+     "t": 1795966924.865
+    },
+    {
+     "drift_mm": 0.656,
+     "grip_force_n": 71.66206141807174,
+     "kind": "IN_HAND",
+     "label": "r1c1 +9",
+     "object": [
+      0.2781183570099522,
+      0.150782142231106,
+      0.856873814830913
+     ],
+     "t": 1795966933.877
+    },
+    {
+     "error_mm": 2.06,
+     "iteration": 0,
+     "kind": "SETDOWN_MEASURE",
+     "label": "carry height",
+     "object": [
+      0.27812,
+      0.15078,
+      0.85687
+     ],
+     "rung": 9,
+     "t": 1795966933.877
+    },
+    {
+     "cumulative_mm": [
+      1.28,
+      1.62,
+      0.0
+     ],
+     "iteration": 1,
+     "kind": "SETDOWN_CORRECTION",
+     "label": "carry height",
+     "shift_mm": [
+      1.28,
+      1.62,
+      0.0
+     ],
+     "t": 1795966935.396
+    },
+    {
+     "drift_mm": 0.654,
+     "grip_force_n": 71.54791081006817,
+     "kind": "IN_HAND",
+     "label": "carry height, after correction 1",
+     "object": [
+      0.2794610862719531,
+      0.1523508291246053,
+      0.8568193260273214
+     ],
+     "t": 1795966936.775
+    },
+    {
+     "error_mm": 0.08,
+     "iteration": 1,
+     "kind": "SETDOWN_MEASURE",
+     "label": "carry height",
+     "object": [
+      0.27946,
+      0.15235,
+      0.85682
+     ],
+     "rung": 9,
+     "t": 1795966936.775
+    },
+    {
+     "drift_mm": 0.666,
+     "grip_force_n": 71.42493259721641,
+     "kind": "IN_HAND",
+     "label": "r1c1 +2",
+     "object": [
+      0.27902668243156475,
+      0.15085946656403146,
+      0.787058435056789
+     ],
+     "t": 1795966952.684
+    },
+    {
+     "error_mm": 1.59,
+     "iteration": 0,
+     "kind": "SETDOWN_MEASURE",
+     "label": "2 rungs up",
+     "object": [
+      0.27903,
+      0.15086,
+      0.78706
+     ],
+     "rung": 2,
+     "t": 1795966952.684
+    },
+    {
+     "cumulative_mm": [
+      1.65,
+      3.16,
+      0.0
+     ],
+     "iteration": 1,
+     "kind": "SETDOWN_CORRECTION",
+     "label": "2 rungs up",
+     "shift_mm": [
+      0.37,
+      1.54,
+      0.0
+     ],
+     "t": 1795966954.044
+    },
+    {
+     "drift_mm": 0.67,
+     "grip_force_n": 71.42438516941672,
+     "kind": "IN_HAND",
+     "label": "2 rungs up, after correction 1",
+     "object": [
+      0.27938301778114544,
+      0.15236584019655647,
+      0.7870078597223547
+     ],
+     "t": 1795966955.374
+    },
+    {
+     "error_mm": 0.04,
+     "iteration": 1,
+     "kind": "SETDOWN_MEASURE",
+     "label": "2 rungs up",
+     "object": [
+      0.27938,
+      0.15237,
+      0.78701
+     ],
+     "rung": 2,
+     "t": 1795966955.374
+    },
+    {
+     "kind": "phase",
+     "name": "set-down at r1c1",
+     "t": 1795966955.374
+    },
+    {
+     "finger_above_table_mm": 13.61,
+     "grip_force_n": 71.46416328396558,
+     "joint_margin_deg": {
+      "joint": "r_arm_yaw",
+      "min_deg": 10.25,
+      "shoulder_roll_deg": 22.652
+     },
+     "kind": "SUPPORTED",
+     "object": [
+      0.27936085846074027,
+      0.15212077218036701,
+      0.7750493934972696
+     ],
+     "q_commanded": [
+      -5.755,
+      -2.369,
+      79.705,
+      -71.739,
+      -3.447,
+      -15.297,
+      34.411
+     ],
+     "quat": [
+      0.9288906526948205,
+      -0.001998312004339531,
+      0.001347913990806608,
+      0.370346250437611
+     ],
+     "reached": true,
+     "t": 1795966958.911,
+     "thumb_above_table_mm": 14.43
+    },
+    {
+     "freed": false,
+     "grip_force_n": 0.5418946292565532,
+     "kind": "RELEASE",
+     "let_go_deg": -46.5,
+     "t": 1795966963.186,
+     "target_deg": -40.0,
+     "waited_s": 3.0
+    },
+    {
+     "finger_above_table_mm": 17.23,
+     "grip_force_after_open_n": 0.5418946292565532,
+     "kind": "RELEASED",
+     "let_go_deg": -46.5,
+     "let_go_waited_s": 3.0,
+     "lowest_above_table_mm": -0.023,
+     "object": [
+      0.27997625854353086,
+      0.15269930470837642,
+      0.7749183858974888
+     ],
+     "offset_from_start_mm": 215.33,
+     "opening_deg": null,
+     "quat": [
+      0.9351591120328664,
+      -2.142721380921395e-05,
+      0.0002611074762086708,
+      0.3542278455255333
+     ],
+     "release_drag_mm": 0.84,
+     "release_retreat_mm": 0.0,
+     "release_target_deg": -40.0,
+     "supported_before_open": true,
+     "t": 1795966963.188,
+     "thumb_above_table_mm": 16.83,
+     "tilt_deg": 0.03
+    },
+    {
+     "kind": "phase",
+     "name": "withdrawal",
+     "t": 1795966963.188
+    },
+    {
+     "grip_force_n": 0.5418946292565532,
+     "kind": "HALT",
+     "object": [
+      0.27997625854353086,
+      0.15269930470837642,
+      0.7749183858974888
+     ],
+     "q_measured": [
+      -5.54,
+      -2.69,
+      79.84,
+      -71.2,
+      -3.44,
+      -15.14,
+      34.46
+     ],
+     "reason": "the grip did not let go: 0.5 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further",
+     "stage": "withdrawal",
+     "t": 1795966963.188
+    }
+   ],
+   "final": "left beside the object (withdrawal refused or stopped)",
+   "final_object": [
+    0.27997625854353086,
+    0.15269930470837642,
+    0.7749183858974888
+   ],
+   "grasp": {
+    "margins": {
+     "crane": null,
+     "side-on": {
+      "joint": "r_wrist_roll",
+      "limit": "pad_route",
+      "margin_mm": 0.96,
+      "terms": {
+       "carried_lift": 248.48,
+       "exit": 246.38,
+       "held_arm": 61.3,
+       "held_others": 121.69,
+       "joints": 9.0,
+       "neighbours": 193.1,
+       "neighbours_place": 105.7,
+       "pad_below_top": 35.28,
+       "pad_route": 0.96,
+       "pad_route_out": 3.29,
+       "palm_route": 1.61,
+       "table": 11.4,
+       "table_place": 11.4
+      }
+     }
+    },
+    "refusals": {
+     "crane": "plan: part221_a is a cylinder; the crane pick closes on two flat faces",
+     "side-on": null
+    },
+    "used": "side-on"
+   },
+   "halt": "the grip did not let go: 0.5 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further",
+   "lifted_and_held": {
+    "grasping": true,
+    "grip_force_n": 75.7784906380398,
+    "hand_moved_mm": 0.0,
+    "in_hand_slip_mm": 0.001,
+    "in_hand_slip_vector_mm": [
+     0.0,
+     -0.001,
+     0.001
+    ],
+    "object": [
+     0.42740158070051604,
+     0.004965636289129226,
+     0.8216656183456583
+    ],
+    "ok": true,
+    "quat": [
+     0.998979396172314,
+     -0.0007756035125103745,
+     0.0011391175075897077,
+     0.04514716905516273
+    ],
+    "required_mm": 40.0,
+    "rise_end_mm": 46.75,
+    "rise_start_mm": 46.75,
+    "slip_bound_mm": 0.1
+   },
+   "place": {
+    "aborted": null,
+    "aim": [
+     0.2794,
+     0.1524
+    ],
+    "at_destination": true,
+    "carry_rung": 9,
+    "corrections": [
+     {
+      "error_mm": 2.06,
+      "iteration": 0,
+      "label": "carry height",
+      "object": [
+       0.27812,
+       0.15078,
+       0.85687
+      ],
+      "rung": 9
+     },
+     {
+      "error_mm": 0.08,
+      "iteration": 1,
+      "label": "carry height",
+      "object": [
+       0.27946,
+       0.15235,
+       0.85682
+      ],
+      "rung": 9
+     },
+     {
+      "error_mm": 1.59,
+      "iteration": 0,
+      "label": "2 rungs up",
+      "object": [
+       0.27903,
+       0.15086,
+       0.78706
+      ],
+      "rung": 2
+     },
+     {
+      "error_mm": 0.04,
+      "iteration": 1,
+      "label": "2 rungs up",
+      "object": [
+       0.27938,
+       0.15237,
+       0.78701
+      ],
+      "rung": 2
+     }
+    ],
+    "error_from_target_mm": 0.65,
+    "psi_deg": 37.82,
+    "setdown_margin_deg": {
+     "joint": "r_arm_yaw",
+     "min_deg": 10.25,
+     "shoulder_roll_deg": 22.652
+    },
+    "target": [
+     0.2794,
+     0.1524
+    ],
+    "target_cell": "cell_r1c1",
+    "tilt_deg": 0.03
+   },
+   "plan": {
+    "grasp": "side-on",
+    "object_id": "part221_a",
+    "plan_sha256": "bbfe6ed2e7877c3d01b00275adb8fafbe5cf70334f92af7946d224e005137de9",
+    "preflight_passed": true,
+    "rungs": 48,
+    "target_cell": "cell_r1c1"
+   },
+   "posture_held": {
+    "elbow_z": 0.9203,
+    "forearm_min_z": 0.8021,
+    "jaw_face_angle_deg": 0.01,
+    "tilt_from_vertical_deg": 84.38
+   },
+   "refusal": null,
+   "replaced": {
+    "finger_above_table_mm": 17.23,
+    "grip_force_after_open_n": 0.5418946292565532,
+    "let_go_deg": -46.5,
+    "let_go_waited_s": 3.0,
+    "lowest_above_table_mm": -0.023,
+    "object": [
+     0.27997625854353086,
+     0.15269930470837642,
+     0.7749183858974888
+    ],
+    "offset_from_start_mm": 215.33,
+    "opening_deg": null,
+    "quat": [
+     0.9351591120328664,
+     -2.142721380921395e-05,
+     0.0002611074762086708,
+     0.3542278455255333
+    ],
+    "release_drag_mm": 0.84,
+    "release_retreat_mm": 0.0,
+    "release_target_deg": -40.0,
+    "supported_before_open": true,
+    "thumb_above_table_mm": 16.83,
+    "tilt_deg": 0.03
+   },
+   "straddled_before_close": true,
+   "withdrawal": {
+    "clean": false,
+    "reason": "the grip did not let go: 0.5 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further"
+   }
+  },
+  "final_posture": null,
+  "head_follow": {
+   "switch": {
+    "enabled": true,
+    "reason": "default on in the simulator",
+    "values": {
+     "CONFIRM_DEPTH_TOL_M": 0.04,
+     "CONFIRM_WINDOW_M": 0.015,
+     "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+     "HEAD_FOLLOW_RATE_HZ": 5.0,
+     "HEAD_FOLLOW_SPEED_DEG_S": 40.0
+    }
+   },
+   "worker": {
+    "clamped_note": "tip outside the gaze's reach",
+    "clamped_updates": 9,
+    "confirms": 5,
+    "confirms_dropped": 0,
+    "enabled": true,
+    "errors": [],
+    "joints_written": [
+     "neck_roll",
+     "neck_pitch",
+     "neck_yaw"
+    ],
+    "mode": "track",
+    "state_at_end": "clamped",
+    "stream_hz": 20.0,
+    "thread_joined": true,
+    "updates": 41,
+    "values": {
+     "CONFIRM_DEPTH_TOL_M": 0.04,
+     "CONFIRM_WINDOW_M": 0.015,
+     "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+     "HEAD_FOLLOW_RATE_HZ": 5.0,
+     "HEAD_FOLLOW_SPEED_DEG_S": 40.0
+    },
+    "wave": null,
+    "zoom": {
+     "previous": [
+      "zero",
+      "zero"
+     ],
+     "requested": "out",
+     "restored": [
+      {
+       "how": "homing",
+       "ok": true,
+       "read_back": "zero"
+      },
+      {
+       "how": "homing",
+       "ok": true,
+       "read_back": "zero"
+      }
+     ],
+     "results": [
+      {
+       "how": "setter",
+       "ok": true,
+       "read_back": "out"
+      },
+      {
+       "how": "setter",
+       "ok": true,
+       "read_back": "out"
+      }
+     ],
+     "state": "out"
+    }
+   }
+  },
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.21533,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "object_drift": {},
+  "others_moved_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "phase_confirmations": {
+   "depth_tol_m": 0.04,
+   "dropped": 0,
+   "input_source": "sim_truth",
+   "own_bodies": [
+    "r_wrist2hand"
+   ],
+   "phases": [
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 55.77,
+      "r_elbow_pitch": -90.96,
+      "r_forearm_yaw": -18.2,
+      "r_gripper": -46.5,
+      "r_shoulder_pitch": 1.44,
+      "r_shoulder_roll": -34.85,
+      "r_wrist_pitch": -22.76,
+      "r_wrist_roll": 22.95
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.067,
+     "distortion": false,
+     "event": {
+      "event": "phase"
+     },
+     "follow": {
+      "clamped": true,
+      "mode": "track",
+      "state": "clamped"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": true,
+     "images": {
+      "left": {
+       "bytes": 32626,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_00_approach_left.jpg",
+       "sha256": "1d691f52b9ede73d8b5c7b98be16647519a19adb131a084bec359f4bbac88b5c"
+      },
+      "right": {
+       "bytes": 33117,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_00_approach_right.jpg",
+       "sha256": "4bc9875ef891f4fde7dd8b718960858a9363bd16f6dcc2f8c42086f9de2307fe"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": 64.13,
+      "neck_roll": 0.05,
+      "neck_yaw": -9.83
+     },
+     "phase": "approach",
+     "predicted_px": {
+      "left": [
+       331.35,
+       249.23
+      ],
+      "right": [
+       300.28,
+       249.23
+      ]
+     },
+     "predicted_px_all": {
+      "out": {
+       "left": [
+        331.35,
+        249.23
+       ],
+       "right": [
+        300.28,
+        249.23
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 54813,
+     "sim_time_s": 109.62599999992591,
+     "tip_world_m": [
+      0.39123,
+      -0.07389,
+      0.79057
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       0.15,
+       0.1
+      ],
+      "right": [
+       0.15,
+       0.1
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.4859,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 331.5,
+       "v": 249.33,
+       "visible_pixels": 0,
+       "window_px": 7
+      },
+      "right": {
+       "depth_m": 0.4859,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "world",
+       "u": 300.43,
+       "v": 249.33,
+       "visible_pixels": 0,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:41:05.064234Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 60.44,
+      "r_elbow_pitch": -79.32,
+      "r_forearm_yaw": -14.25,
+      "r_gripper": -25.75,
+      "r_shoulder_pitch": -4.9,
+      "r_shoulder_roll": -20.36,
+      "r_wrist_pitch": -19.92,
+      "r_wrist_roll": 19.93
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.077,
+     "distortion": false,
+     "event": {
+      "event": "phase"
+     },
+     "follow": {
+      "clamped": true,
+      "mode": "track",
+      "state": "clamped"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": true,
+     "images": {
+      "left": {
+       "bytes": 31991,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_01_close_left.jpg",
+       "sha256": "3d1a7531e9769aaa45aef7eaced9e561d2d551bb3358b4a1c3a74398eb310503"
+      },
+      "right": {
+       "bytes": 32614,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_01_close_right.jpg",
+       "sha256": "2239a6dfb63b081f4bb872816016ac6d249a3932829aca470b5eca1dd989d236"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": 64.78,
+      "neck_roll": 0.01,
+      "neck_yaw": -1.45
+     },
+     "phase": "close",
+     "predicted_px": {
+      "left": [
+       328.81,
+       240.97
+      ],
+      "right": [
+       298.89,
+       240.97
+      ]
+     },
+     "predicted_px_all": {
+      "out": {
+       "left": [
+        328.81,
+        240.97
+       ],
+       "right": [
+        298.89,
+        240.97
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 75867,
+     "sim_time_s": 151.7339999999964,
+     "tip_world_m": [
+      0.411,
+      0.00204,
+      0.77001
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       0.03,
+       0.1
+      ],
+      "right": [
+       0.04,
+       0.1
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.5047,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 328.84,
+       "v": 241.07,
+       "visible_pixels": 0,
+       "window_px": 7
+      },
+      "right": {
+       "depth_m": 0.5047,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 298.93,
+       "v": 241.07,
+       "visible_pixels": 0,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:41:47.162692Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 61.85,
+      "r_elbow_pitch": -92.95,
+      "r_forearm_yaw": -17.02,
+      "r_gripper": -25.72,
+      "r_shoulder_pitch": -6.43,
+      "r_shoulder_roll": -25.16,
+      "r_wrist_pitch": -9.61,
+      "r_wrist_roll": 16.51
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.044,
+     "distortion": false,
+     "event": {
+      "event": "HELD"
+     },
+     "follow": {
+      "clamped": false,
+      "mode": "track",
+      "state": "tracking"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": true,
+     "images": {
+      "left": {
+       "bytes": 32204,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_02_lift_left.jpg",
+       "sha256": "846fb0d96ae00a64698e5ecaa45a2639c77f5fd2a87eede4faf6d18646ef0f0b"
+      },
+      "right": {
+       "bytes": 32749,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_02_lift_right.jpg",
+       "sha256": "d42d8325f98a12c96a323f01e7c60b874cb54be16167d70762e606bf44dfccb5"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": 64.78,
+      "neck_roll": 0.01,
+      "neck_yaw": -1.45
+     },
+     "phase": "lift",
+     "predicted_px": {
+      "left": [
+       330.31,
+       235.59
+      ],
+      "right": [
+       297.44,
+       235.59
+      ]
+     },
+     "predicted_px_all": {
+      "out": {
+       "left": [
+        330.31,
+        235.59
+       ],
+       "right": [
+        297.44,
+        235.59
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 83820,
+     "sim_time_s": 167.64000000007235,
+     "tip_world_m": [
+      0.41076,
+      0.0018,
+      0.81696
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       0.03,
+       0.1
+      ],
+      "right": [
+       0.04,
+       0.1
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.4594,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 330.34,
+       "v": 235.69,
+       "visible_pixels": 0,
+       "window_px": 7
+      },
+      "right": {
+       "depth_m": 0.4594,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 297.48,
+       "v": 235.69,
+       "visible_pixels": 0,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:42:03.103966Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 79.72,
+      "r_elbow_pitch": -74.65,
+      "r_forearm_yaw": -3.51,
+      "r_gripper": -25.39,
+      "r_shoulder_pitch": -5.55,
+      "r_shoulder_roll": -3.61,
+      "r_wrist_pitch": -12.03,
+      "r_wrist_roll": 34.37
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.051,
+     "distortion": false,
+     "event": {
+      "event": "phase"
+     },
+     "follow": {
+      "clamped": true,
+      "mode": "track",
+      "state": "clamped"
+     },
+     "fov_y_deg": 98.1094,
+     "hidden": true,
+     "images": {
+      "left": {
+       "bytes": 31376,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_03_transport_left.jpg",
+       "sha256": "6dc3a284b30542536b05872e815d9d59af9ffdc245cb904aeb86a091a9d2c7ac"
+      },
+      "right": {
+       "bytes": 30629,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_03_transport_right.jpg",
+       "sha256": "6bb34811994830a2f91b67f0b4333f265a81b8d49020562fdd38675a3e274bbf"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": 64.78,
+      "neck_roll": -0.09,
+      "neck_yaw": 17.78
+     },
+     "phase": "transport",
+     "predicted_px": {
+      "left": [
+       339.2,
+       299.78
+      ],
+      "right": [
+       307.48,
+       299.78
+      ]
+     },
+     "predicted_px_all": {
+      "out": {
+       "left": [
+        339.2,
+        299.78
+       ],
+       "right": [
+        307.48,
+        299.78
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 99957,
+     "sim_time_s": 199.91400000022645,
+     "tip_world_m": [
+      0.26843,
+      0.13908,
+      0.78255
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       -0.32,
+       0.05
+      ],
+      "right": [
+       -0.32,
+       0.05
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.4759,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 338.88,
+       "v": 299.83,
+       "visible_pixels": 0,
+       "window_px": 7
+      },
+      "right": {
+       "depth_m": 0.4759,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 307.16,
+       "v": 299.83,
+       "visible_pixels": 12,
+       "window_px": 7
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:42:35.374049Z",
+     "zoom_level": "out"
+    },
+    {
+     "arm_joints_deg": {
+      "r_arm_yaw": 79.84,
+      "r_elbow_pitch": -71.2,
+      "r_forearm_yaw": -3.44,
+      "r_gripper": -46.5,
+      "r_shoulder_pitch": -5.54,
+      "r_shoulder_roll": -2.69,
+      "r_wrist_pitch": -15.14,
+      "r_wrist_roll": 34.46
+     },
+     "capture": "ok",
+     "capture_lag_s": 0.09,
+     "distortion": false,
+     "event": {
+      "event": "RELEASE"
+     },
+     "follow": {
+      "clamped": true,
+      "mode": "track",
+      "state": "clamped"
+     },
+     "fov_y_deg": 61.0541,
+     "hidden": true,
+     "images": {
+      "left": {
+       "bytes": 34883,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_04_release_left.jpg",
+       "sha256": "23ad28ec4cd8282f6840da8c4883c31220196acd8f34a16ed2f88684917f5c6f"
+      },
+      "right": {
+       "bytes": 36000,
+       "path": "/opt/artifacts/head_follow_f3dc69eb67_04_release_right.jpg",
+       "sha256": "618baf9d515dc37fe32b60a9e4418e1844c18623a83284bc6a1277a6d2a4dd9f"
+      }
+     },
+     "in_both_frames": true,
+     "input_source": "sim_truth",
+     "neck_deg": {
+      "neck_pitch": 64.78,
+      "neck_roll": -0.09,
+      "neck_yaw": 17.78
+     },
+     "phase": "release",
+     "predicted_px": {
+      "left": [
+       339.67,
+       299.94
+      ],
+      "right": [
+       308.54,
+       299.94
+      ]
+     },
+     "predicted_px_all": {
+      "out": {
+       "left": [
+        339.67,
+        299.94
+       ],
+       "right": [
+        308.54,
+        299.94
+       ]
+      }
+     },
+     "scene_revision": "initial",
+     "sim_step": 103884,
+     "sim_time_s": 207.76800000026395,
+     "tip_world_m": [
+      0.26798,
+      0.13999,
+      0.77289
+     ],
+     "truth_minus_predicted_px": {
+      "left": [
+       18.17,
+       57.33
+      ],
+      "right": [
+       -11.54,
+       57.33
+      ]
+     },
+     "truth_px": {
+      "left": {
+       "depth_m": 0.485,
+       "hidden": true,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 357.84,
+       "v": 357.27,
+       "visible_pixels": 0,
+       "window_px": 13
+      },
+      "right": {
+       "depth_m": 0.485,
+       "hidden": false,
+       "in_frame": true,
+       "reason": null,
+       "seg_body": "part221_a",
+       "u": 297.0,
+       "v": 357.27,
+       "visible_pixels": 13,
+       "window_px": 13
+      }
+     },
+     "worker_wall_utc": "2026-11-29T15:42:43.186474Z",
+     "zoom_level": "zero"
+    }
+   ],
+   "thread_joined": true,
+   "window_m": 0.015
+  },
+  "route": "CRANE_PLACE",
+  "sim_step_end": 104010,
+  "sim_step_start": 28180,
+  "start_posture": "present",
+  "waypoints_flown": [
+   "lift: the grip did not let go: 0.5 N still on part221_a with the hand open to -46 deg (the plan's opening), so the hand was not opened further",
+   "lift: held 4.7 cm up"
+  ]
+ },
+ "mode": "live_simulation",
+ "proposal": {
+  "arm": "right",
+  "brief_reason": "part221_a is a cylinder in this scene. It is on r2c2 now. CRANE_PLACE with my right arm to r1c1, ending present.",
+  "cell": "r1c1",
+  "destination": "cell:r1c1",
+  "destination_kind": "cell",
+  "destination_label": "grid cell r1c1",
+  "end_posture": "present",
+  "execution_mode": "live_simulation",
+  "expected_start_posture": "present",
+  "interpreted_by": "registry",
+  "legacy_destination": null,
+  "object_id": "part221_a",
+  "plan_id": "3332aad6fb2f4968a0c75e700a849ed0",
+  "plan_version": 1,
+  "recipe_id": "",
+  "recipe_parameters": {},
+  "recipe_policy_version": 0,
+  "recipe_trial_id": "",
+  "recipe_version": 0,
+  "requires_confirmation": true,
+  "route": "CRANE_PLACE",
+  "route_version": 1,
+  "scene_name": "FWDCenterLabSivaPool",
+  "semantic_source": "scene_data",
+  "state_evidence": {
+   "action": "place_on_cell",
+   "arm": "right",
+   "cell": "r1c1",
+   "destination_occupant": null,
+   "live": true,
+   "object_id": "part221_a",
+   "object_position": [
+    0.4318000001683244,
+    -1.4895695080657395e-10,
+    0.7749193664720638
+   ],
+   "route": "CRANE_PLACE",
+   "route_version": 1,
+   "scene_revision": "initial",
+   "target_cell": "r2c2"
+  },
+  "summary": "move part221_a to r1c1",
+  "target_id": "part221_a",
+  "task_type": "place_on_cell"
+ },
+ "question_id": "",
+ "state": "failed",
+ "task_id": "ca43efcb94d44cae9cb5074050116688",
+ "version": 34
+}
