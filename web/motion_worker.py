@@ -49,6 +49,19 @@ One JSON object per line, both ways, so a job cannot be half-read.
                                  the parent owns the link, this only reads it
          (EOF)                   the parent is gone; exit
     out  {"phase": "..."}        progress, forwarded to the page
+         {"confirm": {...}}      one per-phase visual-confirmation request
+                                 (#215), only while head follow is running:
+                                 phase, wall UTC and monotonic time, the
+                                 measured arm and neck joints, the tip in
+                                 world metres (local FK), the model's
+                                 predicted pixel per eye (OUT intrinsics; INTER
+                                 too until zoom OUT is confirmed) and the
+                                 follow state.  A REPORT: the parent grades it
+                                 against sim truth off its result loop; the
+                                 arm never waits for it.  Emitted only when
+                                 head follow is enabled and the backend is the
+                                 simulator (off means no confirm lines: the arm
+                                 stream is then exactly what it was before).
          {"result": {...}}       exactly one per job, always
 
 `status` in a result is `moved` when the arm work finished and the parent
@@ -82,6 +95,15 @@ CONNECT_SETTLE_S = 0.8
 
 Phase = Callable[[str], None]
 Abort = Callable[[], bool]
+
+# #215: `head_follower` sits beside this file.  Put this file's own directory
+# on the path FIRST, whether it is run as a script from /opt/web, imported from
+# a test, or loaded from another cwd, in the style of `_ensure_paths`.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+import head_follower as HF  # noqa: E402
 
 
 def _ensure_paths() -> None:
@@ -176,7 +198,9 @@ def wait_for_motors(arm, timeout: float = MOTOR_ON_TIMEOUT_S) -> bool:
 # -- the jobs -------------------------------------------------------------
 
 def run_ability(job: Dict[str, Any], conn: Connection, *,
-                emit: Phase = None, should_abort: Abort = None) -> Dict[str, Any]:
+                emit: Phase = None, should_abort: Abort = None,
+                emit_confirm: Optional[Callable[[Dict[str, Any]], None]] = None
+                ) -> Dict[str, Any]:
     """Fly one ability's route and report where the arm ended up.
 
     CANCELLATION IS PER STAGE, and the stages are not interchangeable.  Entry
@@ -270,31 +294,57 @@ def run_ability(job: Dict[str, Any], conn: Connection, *,
     def point(a, **kw):
         return _point_at_target(job, robot, a, phase, **kw)
 
+    # HEAD FOLLOW (#215): started here, after the preflight and the approach,
+    # so the neck does not move while a plan is being checked.  `follow` is
+    # None when it does not run (then nothing below differs from before).
+    follow, follow_off = HF.start_session(job, robot, arm, emit_confirm=emit_confirm)
+    session_box = {"s": follow}
+
+    def wave_run(a, **kw):
+        if session_box["s"] is not None:
+            kw["on_apex"] = lambda label: session_box["s"].confirm(
+                "wave apex", apex=label.upper())
+        return ["wave x%d" % M.wave(a, **kw)]
+
     runner = {"rest_forearm": go_to(R.POSTURE_REST),
               # HOME IS REST in the October layout (#192): the same posture.
               "stow_arm": go_to(R.POSTURE_HOME),
-              "wave": lambda a, **kw: ["wave x%d" % M.wave(a, **kw)],
+              "wave": wave_run,
               # THE SAME FLIGHT, AIMED DIFFERENTLY.  A cell and an object are
               # not two manoeuvres; they are one manoeuvre given a different
               # height and a different thing to be careful of.
               "point_cell": point,
               "point_object": point,
-              "lift_object": lambda a, **kw: _crane_lift(robot, a, phase, crane, **kw),
-              "place_on_cell": lambda a, **kw: _crane_lift(robot, a, phase, crane, **kw),
+              "lift_object": lambda a, **kw: _crane_lift(
+                  robot, a, phase, crane, session=session_box["s"], **kw),
+              "place_on_cell": lambda a, **kw: _crane_lift(
+                  robot, a, phase, crane, session=session_box["s"], **kw),
               }.get(job.get("task_type"))
     if runner is None:
+        if follow is not None:
+            follow.stop()
         return _fail(f"I have no runner wired up for {job.get('task_type')}")
 
+    failure = None
+    flown: List[str] = []
     try:
         flown = runner(arm, should_abort=abort, on_phase=phase)
     except M.RecoveryNeeded as exc:
-        return _fail(str(exc), recovery_needed=True)
+        failure = _fail(str(exc), recovery_needed=True)
     except M.RouteError as exc:
-        return _fail(str(exc), stopped_mid_route=True)
+        failure = _fail(str(exc), stopped_mid_route=True)
+    finally:
+        # Stopped and joined whatever happened: an exception, a cancel, a
+        # RecoveryNeeded.  `stop` never raises.
+        follow_record = follow.stop() if follow is not None else follow_off
+    if failure is not None:
+        failure["evidence"]["head_follow"] = follow_record
+        return failure
 
     result_crane = {"crane": crane["outcome"]} if "outcome" in crane else {}
     return {"status": "moved",
             **result_crane,
+            "head_follow": follow_record,
             "flown": list(approach) + list(flown),
             # Measured, before the approach was flown.  The proposal carries
             # the posture the route EXPECTS; the two differ whenever an
@@ -526,14 +576,19 @@ def _arm_state(arm) -> Dict[str, Any]:
         return {"unreadable": str(exc)}
 
 
-def _crane_lift(robot, arm, phase, crane, *, should_abort=None, on_phase=None):
+def _crane_lift(robot, arm, phase, crane, *, should_abort=None, on_phase=None,
+                session=None):
     """Fly the checked lift from PRESENT and back to PRESENT (no stow: the
-    ability ends raised).  The outcome rides back in the result."""
+    ability ends raised).  The outcome rides back in the result.  With head
+    follow running (``session``) a confirmation is requested at each boundary
+    (`head_follower.crane_boundary`); the events are otherwise unchanged."""
     from reachy_ai.tasks import crane_pick_live as CP
 
     kept: List[Dict[str, Any]] = []
     out = CP.execute_crane_pick(robot, crane["planner"], crane["model"], crane["plan"],
-                                crane["observe"], on_event=_crane_phases(phase, kept),
+                                crane["observe"],
+                                on_event=HF.with_confirms(_crane_phases(phase, kept),
+                                                          session),
                                 should_abort=should_abort, stow=False,
                                 place=crane.get("place"))
     crane["outcome"] = json.loads(json.dumps(dict(out, events=kept, arm_state=_arm_state(arm),
@@ -650,7 +705,8 @@ def _point_at_target(job, robot, arm, phase, *, should_abort=None, on_phase=None
 
 
 def run_pick_place(job: Dict[str, Any], conn: Connection, *,
-                   emit: Phase = None, should_abort: Abort = None) -> Dict[str, Any]:
+                   emit: Phase = None, should_abort: Abort = None,
+                   emit_confirm=None) -> Dict[str, Any]:
     """Fly the pick-and-place arc the demo flies, against the live poses.
 
     The scene document supplies geometry; the parent supplies where things
@@ -738,8 +794,10 @@ JOBS = {"ability": run_ability, "pick_place": run_pick_place}
 
 
 def run_job(job: Dict[str, Any], conn: Connection, *,
-            emit: Phase = None, should_abort: Abort = None) -> Dict[str, Any]:
-    out = _run_job(job, conn, emit=emit, should_abort=should_abort)
+            emit: Phase = None, should_abort: Abort = None,
+            emit_confirm=None) -> Dict[str, Any]:
+    out = _run_job(job, conn, emit=emit, should_abort=should_abort,
+                   emit_confirm=emit_confirm)
     # WHICH COMPATIBILITY FIXES THIS CONNECTION RAN WITH (#172), on every
     # answer.  None means the connection never patched (a stub SDK, or no
     # connection made); the run record says so rather than guessing.
@@ -748,7 +806,8 @@ def run_job(job: Dict[str, Any], conn: Connection, *,
 
 
 def _run_job(job: Dict[str, Any], conn: Connection, *,
-             emit: Phase = None, should_abort: Abort = None) -> Dict[str, Any]:
+             emit: Phase = None, should_abort: Abort = None,
+             emit_confirm=None) -> Dict[str, Any]:
     _ensure_paths()
     try:
         from reachy_ai.motion.safety import gate_check
@@ -763,7 +822,10 @@ def _run_job(job: Dict[str, Any], conn: Connection, *,
     if runner is None:
         return _fail(f"I have no job called {job.get('kind')!r}")
     try:
-        return runner(job, conn, emit=emit, should_abort=should_abort)
+        if emit_confirm is None:
+            return runner(job, conn, emit=emit, should_abort=should_abort)
+        return runner(job, conn, emit=emit, should_abort=should_abort,
+                      emit_confirm=emit_confirm)
     except Exception as exc:                      # noqa: BLE001 - reported, not raised
         return _fail(f"the motion failed: {exc.__class__.__name__}: {exc}")
 
@@ -857,7 +919,8 @@ def main() -> int:
                               int(sdk.get("port", 50051)))
         result = run_job(job, conn,
                          emit=lambda name: send(phase=name),
-                         should_abort=cancel.is_set)
+                         should_abort=cancel.is_set,
+                         emit_confirm=lambda line: send(confirm=line))
         send(result=result)
     if conn is not None:
         conn.close()

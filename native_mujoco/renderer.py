@@ -55,6 +55,30 @@ class RenderedFrame:
     seg_b64: str = ""       # base64 uint16 H×W body-ID segmentation (R12-601); "" = disabled
 
 
+@dataclass(frozen=True)
+class CaptureRender:
+    """One eye of an on-demand capture (#215): the same JPEG a broadcast frame
+    would carry, plus the UNDISTORTED depth and body-id buffers that grade it.
+
+    ``depth`` / ``seg`` are None when the camera has an active lens distorter:
+    the buffers would be in the pre-warp source image and so would not line up
+    with the JPEG's pixels, and the capture is not graded then.  ``cam_pos``,
+    ``cam_mat`` and ``fovy_deg`` are the camera's own pose and field of view AT
+    THE RENDER (the model's ``cam_fovy`` is the source fov when distorted).
+    """
+    camera: str
+    jpeg_bytes: bytes
+    width: int
+    height: int
+    render_us: int
+    cam_pos: tuple
+    cam_mat: object                     # 3x3 numpy array, columns = axes
+    fovy_deg: float
+    distorted: bool
+    depth: Optional[np.ndarray] = None  # H x W float32 metres, optical axis
+    seg: Optional[np.ndarray] = None    # H x W uint16 MuJoCo body ids
+
+
 class StereoRenderer:
     """Offscreen stereo renderer.  Create one per thread; do not share.
 
@@ -155,6 +179,63 @@ class StereoRenderer:
             frame = self._render_one(data, cam_name)
             result[cam_name] = frame
         return result
+
+    def render_capture(
+        self,
+        data: mujoco.MjData,
+        cameras: Optional[tuple] = None,
+    ) -> Dict[str, CaptureRender]:
+        """Render both eyes WITH depth and segmentation, for one capture only.
+
+        The flags the periodic frames use (``enable_depth`` / ``enable_seg``)
+        are left alone: a broadcast frame still carries no depth or
+        segmentation unless the server was started with them.  Both eyes come
+        from the one ``data`` copy, so the pair is from one sim step.  The
+        buffers are returned to the caller to grade with and are never sent.
+        """
+        targets = cameras if cameras is not None else ("left_camera", "right_camera")
+        return {name: self._render_capture_one(data, name) for name in targets}
+
+    def _render_capture_one(self, data: mujoco.MjData, cam_name: str) -> CaptureRender:
+        t0 = time.monotonic_ns()
+        cid = self._cam_ids[cam_name]
+        self._renderer.update_scene(data, camera=cam_name)
+        distorter = self._distorters.get(cam_name)
+        if distorter is not None and distorter.is_identity:
+            distorter = None
+
+        rgb = self._renderer.render()
+        if distorter is not None:
+            rgb = distorter.apply_rgb(rgb)
+        jpeg_bytes = _encode_jpeg(rgb, self._quality)
+
+        depth = seg = None
+        if distorter is None:
+            self._renderer.enable_depth_rendering()
+            try:
+                depth = np.array(self._renderer.render(), dtype=np.float32)
+            finally:
+                self._renderer.disable_depth_rendering()
+            self._renderer.enable_segmentation_rendering()
+            try:
+                seg_raw = self._renderer.render()
+            finally:
+                self._renderer.disable_segmentation_rendering()
+            seg = _seg_body_ids(seg_raw, self._model)
+
+        return CaptureRender(
+            camera=cam_name,
+            jpeg_bytes=jpeg_bytes,
+            width=self._width,
+            height=self._height,
+            render_us=(time.monotonic_ns() - t0) // 1_000,
+            cam_pos=tuple(float(v) for v in data.cam_xpos[cid]),
+            cam_mat=np.array(data.cam_xmat[cid], dtype=float).reshape(3, 3),
+            fovy_deg=float(self._model.cam_fovy[cid]),
+            distorted=distorter is not None,
+            depth=depth,
+            seg=seg,
+        )
 
     def _render_one(self, data: mujoco.MjData, cam_name: str) -> RenderedFrame:
         t0 = time.monotonic_ns()
@@ -299,6 +380,12 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
     model may be None only for pre-mapped input (tests); then channel 0 is
     passed through unchanged.
     """
+    body_ids = _seg_body_ids(seg_raw, model)
+    return base64.b64encode(body_ids.tobytes()).decode("ascii")
+
+
+def _seg_body_ids(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> np.ndarray:
+    """The H×W uint16 body-id map `_encode_seg` encodes (see its docstring)."""
     obj_ids = seg_raw[:, :, 0]
     if model is not None:
         # -1 (background) must not index geom_bodyid; send it to world (0).
@@ -307,7 +394,7 @@ def _encode_seg(seg_raw: np.ndarray, model: "mujoco.MjModel" = None) -> str:
         body_ids = np.where(obj_ids >= 0, body_ids, 0)
     else:
         body_ids = np.where(obj_ids >= 0, obj_ids, 0)
-    return base64.b64encode(body_ids.astype(np.uint16).tobytes()).decode("ascii")
+    return body_ids.astype(np.uint16)
 
 
 def decode_depth(depth_b64: str, height: int, width: int) -> np.ndarray:

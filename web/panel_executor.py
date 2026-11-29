@@ -71,6 +71,7 @@ grasp slipped.
 
 from __future__ import annotations
 
+import inspect
 import json
 import logging
 import os
@@ -83,7 +84,9 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import panel_provenance as _P
+from head_follower import FOLLOWED_TASKS as HEAD_FOLLOW_TASKS
 from panel_episodes import build_recorder
+from panel_head_follow import ConfirmCollector, HeadFollowSwitch
 
 log = logging.getLogger("reachy12.panel.executor")
 
@@ -282,7 +285,9 @@ class MotionWorker:
             on_phase: Optional[Callable[[str], None]] = None,
             should_cancel: Optional[Callable[[], bool]] = None,
             feed: Optional[Callable[[], Optional[Dict[str, Any]]]] = None,
-            deadline_s: Optional[float] = None) -> Dict[str, Any]:
+            deadline_s: Optional[float] = None,
+            on_confirm: Optional[Callable[[Dict[str, Any]], Any]] = None
+            ) -> Dict[str, Any]:
         """Send one job, forward its phases, and always return a result.
 
         ``feed``, when given, is called by a forwarding thread while the job
@@ -294,6 +299,12 @@ class MotionWorker:
         force and the object -- gets it without a WebSocket in the motion
         process (#79).  ``deadline_s`` replaces the worker's deadline for this
         job (a placement's is longer).
+
+        ``on_confirm`` (#215) receives each per-phase confirmation line the
+        worker emits.  It is called on the result loop, which handles phases
+        under the task lock, so it must hand the line over and return (the
+        executor's hands it to a bounded queue); an exception from it is
+        logged and swallowed, never allowed to lose the result.
         """
         if self._proc is None or self._proc.poll() is not None:
             self.close()
@@ -315,7 +326,8 @@ class MotionWorker:
         dropped_before = self.observations_dropped
         try:
             return self._wait_for_result(on_phase, should_cancel, forwarding,
-                                         self._deadline if deadline_s is None else deadline_s)
+                                         self._deadline if deadline_s is None else deadline_s,
+                                         on_confirm)
         finally:
             if forwarding is not None:
                 forwarding.stop()
@@ -325,7 +337,7 @@ class MotionWorker:
                                 dropped)
 
     def _wait_for_result(self, on_phase, should_cancel, forwarding,
-                         limit_s: float) -> Dict[str, Any]:
+                         limit_s: float, on_confirm=None) -> Dict[str, Any]:
         deadline = time.monotonic() + limit_s
         cancelled = False
         while True:
@@ -363,6 +375,11 @@ class MotionWorker:
                 continue
             if "phase" in message and on_phase is not None:
                 on_phase(message["phase"])
+            if "confirm" in message and on_confirm is not None:
+                try:
+                    on_confirm(message["confirm"])
+                except Exception:                     # noqa: BLE001 - a report only
+                    log.exception("could not hand over a confirmation")
             if "result" in message:
                 return message["result"]
 
@@ -443,6 +460,17 @@ class _Forwarder:
         self._thread.join(timeout=1.0)
 
 
+def _accepts(fn, name: str) -> bool:
+    """Whether ``fn`` takes the keyword ``name`` (or any ``**kwargs``).  A
+    worker that cannot deliver per-phase confirmations (a test double, an older
+    one) is called exactly as before and no collector is built for it."""
+    try:
+        params = inspect.signature(fn).parameters.values()
+    except (TypeError, ValueError):
+        return False
+    return any(p.name == name or p.kind is p.VAR_KEYWORD for p in params)
+
+
 def _worker_failure(detail: str, **evidence) -> Dict[str, Any]:
     return {"status": "failed", "detail": detail, "evidence": evidence}
 
@@ -471,7 +499,9 @@ class SimulatorExecutor:
     def __init__(self, link, scene_provider, scene_file: str,
                  *, sdk_host: str = SDK_HOST, sdk_port: int = SDK_PORT,
                  worker: Optional[MotionWorker] = None,
-                 recorder: Any = None) -> None:
+                 recorder: Any = None,
+                 head_follow: Optional[HeadFollowSwitch] = None,
+                 artifact_dir: str = "") -> None:
         self._link = link
         self._scene_provider = scene_provider
         self._scene_file = scene_file
@@ -489,6 +519,12 @@ class SimulatorExecutor:
         # lives, and a directly-constructed executor — every test does this —
         # must not start writing to a database nobody asked it to open.
         self._recorder = recorder
+        # Head follow's own switch (#215).  Read at the start of each job, and
+        # refusing a change while the motion lock is held, so a change applies
+        # from the next job.
+        self.head_follow = head_follow or HeadFollowSwitch()
+        self.head_follow.bind_motion_busy(self._motion_lock.locked)
+        self._artifact_dir = artifact_dir
 
     # -- availability ------------------------------------------------------
 
@@ -848,25 +884,27 @@ class SimulatorExecutor:
                      if proposal.task_type in CRANE_ABILITIES else {})
             if placing:
                 extra["deadline_s"] = PLACE_MOTION_DEADLINE_S
-            out = self._worker.run(
-                {"kind": "ability",
-                 "task_type": proposal.task_type,
-                 "route": proposal.route,
-                 "expected_start_posture": proposal.expected_start_posture,
-                 "scene": scene.name,
-                 # Pointing plans against the board, so the board travels with
-                 # the job: the motion process has no link to the simulator.
-                 # `object_id` is the scene's own id by the time it gets here
-                 # — the planner resolves "soda can" to `soda_can` and writes
-                 # it back — so the worker looks it up rather than guessing.
-                 "cell": _cell_id(proposal.cell),
-                 "object_id": proposal.object_id or "",
-                 "scene_file": self._scene_file,
-                 "live": {oid: list(o.position)
-                          for oid, o in scene.objects.items()
-                          if o.position is not None},
-                 "sdk": {"host": self._sdk_host, "port": self._sdk_port}},
-                on_phase=phase, should_cancel=should_cancel, **extra)
+            # HEAD FOLLOW (#215).  The switch is read once, here, so the whole
+            # job runs under one value.  Only an enabled job gets a capture
+            # collector and the `on_confirm` hook, so with it off the worker is
+            # called exactly as before.
+            hf_block = self.head_follow.job_block()
+            collector = None
+            if (hf_block["enabled"] and proposal.task_type in HEAD_FOLLOW_TASKS
+                    and _accepts(self._worker.run, "on_confirm")):
+                collector = ConfirmCollector(self._link,
+                                             artifact_dir=self._artifact_dir)
+                collector.start()
+                extra["on_confirm"] = collector.submit
+            hf_info = {"block": hf_block, "confirmations": None}
+            try:
+                out = self._run_worker(proposal, scene, placing, hf_block,
+                                       on_phase=phase, should_cancel=should_cancel,
+                                       extra=extra)
+            finally:
+                # Always joined, and a bounded wait for what is outstanding.
+                if collector is not None:
+                    hf_info["confirmations"] = collector.finish()
             if proposal.task_type in CRANE_ABILITIES and RESTART_WORKER_AFTER_LIFT:
                 # Backstop: a lift streams thousands of commands, and a
                 # process kept between lifts carries whatever any of them
@@ -884,14 +922,16 @@ class SimulatorExecutor:
                     detail=out.get("detail", "the motion failed"),
                     evidence=self._run_record(
                         out, start_step, before, self._with_contact_model(
-                            proposal, out.get("evidence") or {})))
+                            proposal, out.get("evidence") or {}),
+                        head_follow=hf_info))
 
             result = self._verify_posture(proposal, out.get("flown") or [],
                                           out.get("final_posture"), before,
                                           out.get("start_posture") or "",
                                           crane=out.get("crane"))
             result.evidence = self._run_record(out, start_step, before,
-                                               result.evidence)
+                                               result.evidence,
+                                               head_follow=hf_info)
             return result
 
         except Exception as exc:
@@ -902,8 +942,32 @@ class SimulatorExecutor:
         finally:
             self._link.release_control()
 
+    def _run_worker(self, proposal, scene, placing, hf_block, *, on_phase,
+                    should_cancel, extra):
+        return self._worker.run(
+                {"kind": "ability",
+                 "task_type": proposal.task_type,
+                 "route": proposal.route,
+                 "expected_start_posture": proposal.expected_start_posture,
+                 "scene": scene.name,
+                 # Pointing plans against the board, so the board travels with
+                 # the job: the motion process has no link to the simulator.
+                 # `object_id` is the scene's own id by the time it gets here
+                 # — the planner resolves "soda can" to `soda_can` and writes
+                 # it back — so the worker looks it up rather than guessing.
+                 "cell": _cell_id(proposal.cell),
+                 "object_id": proposal.object_id or "",
+                 "scene_file": self._scene_file,
+                 "live": {oid: list(o.position)
+                          for oid, o in scene.objects.items()
+                          if o.position is not None},
+                 "head_follow": hf_block,
+                 "sdk": {"host": self._sdk_host, "port": self._sdk_port}},
+                on_phase=on_phase, should_cancel=should_cancel, **extra)
+
     def _run_record(self, out: Dict[str, Any], start_step, before,
-                    evidence: Dict[str, Any]) -> Dict[str, Any]:
+                    evidence: Dict[str, Any],
+                    head_follow: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """The fields an episode record needs and the evidence lacked (#172).
 
         * ``sim_step_start``/``sim_step_end``: the simulator step either side
@@ -916,6 +980,11 @@ class SimulatorExecutor:
           4 mm away.
         * ``command_poll_fixed``: whether the motion process's SDK connection
           runs with `sdk_compat.fix_command_poll` (None: never patched).
+        * ``head_follow`` and ``phase_confirmations`` (#215): the switch's state
+          and the values in force (every record carries them), what the motion
+          process reports it did, and the per-phase confirmations with their
+          graded captures.  The images are files; the records name them by path
+          and sha256, and the episode recorder attaches them to the trial.
 
         Never raises: a field it cannot read is None, because a record must
         not be able to fail a movement that already happened.
@@ -935,6 +1004,11 @@ class SimulatorExecutor:
             record["object_displacement_m"] = moved
         except Exception:                         # noqa: BLE001 - see above
             log.exception("could not read the board for the run record")
+        if head_follow is not None:
+            record["head_follow"] = {"switch": head_follow.get("block"),
+                                     "worker": out.get("head_follow")}
+            if head_follow.get("confirmations") is not None:
+                record["phase_confirmations"] = head_follow["confirmations"]
         return dict(evidence, **record)
 
     def _with_contact_model(self, proposal, evidence: Dict[str, Any]) -> Dict[str, Any]:

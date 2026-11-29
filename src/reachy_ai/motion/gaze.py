@@ -170,6 +170,63 @@ CAMERA_IN_HEAD: XYZ = (0.0033, 0.0, 0.061)   # y replaced per eye
 IMAGE_SIZE = (640, 480)
 
 
+# ── Zoom: the intrinsics at OUT (#215) ───────────────────────────────────────
+#
+# CAMERAS holds the MEASURED focal lengths, valid at the zoom the lab photos were
+# shot at (INTER).  Zoom changes the focal length, so at OUT the projection must
+# use the OUT intrinsics, never CAMERAS (design note §2.4, §7).  The OUT field of
+# view is the published 125 deg DIAGONAL (native_mujoco/zoom.py reads the
+# published 65-125 deg range as diagonal, and anchors INTER on the measurement).
+# src/ cannot import native_mujoco, so the formula is restated here;
+# tests/unit/test_head_follow.py holds it to `zoom.fov_y_for_level`.
+#
+# MuJoCo renders a square-pixel pinhole, so at OUT fx = fy = (H/2)/tan(fovy/2).
+# The barrel distortion at OUT is approximate (native_mujoco/zoom.py) and is NOT
+# modelled here, as in `project` generally.
+
+#: The published wide end of the lens's zoom range, degrees, read as diagonal.
+DIAGONAL_FOV_WIDE_DEG = 125.0
+#: The published narrow end of the zoom range (diagonal, degrees).
+DIAGONAL_FOV_TELE_DEG = 65.0
+
+
+def diagonal_to_fov_y_deg(diagonal_deg: float, width: int, height: int) -> float:
+    """Vertical field of view of a rectilinear pinhole whose DIAGONAL field of
+    view is ``diagonal_deg`` on a ``width`` x ``height`` frame."""
+    diag_px = math.hypot(width, height)
+    f = (diag_px / 2.0) / math.tan(math.radians(diagonal_deg) / 2.0)
+    return math.degrees(2.0 * math.atan((height / 2.0) / f))
+
+
+def fov_y_out_deg(width: int = 640, height: int = 480) -> float:
+    """Vertical field of view at zoom OUT, from the published 125 deg diagonal."""
+    return diagonal_to_fov_y_deg(DIAGONAL_FOV_WIDE_DEG, width, height)
+
+
+def cameras_for_zoom(level: str) -> Tuple[Tuple[str, float, float, float], ...]:
+    """Cameras shaped like `CAMERAS` for a zoom level.
+
+    "inter" and "zero" (the SDK's unset, treated as the calibrated level) are
+    exactly `CAMERAS`.  "out" is the wide field from the published diagonal.
+    "in" is the narrow end, 65 deg diagonal.  Both eyes share one focal length
+    off INTER (square pixels, no per-eye measurement exists there).
+    """
+    key = str(level).strip().lower()
+    if key in ("inter", "zero"):
+        return CAMERAS
+    if key == "out":
+        diagonal = DIAGONAL_FOV_WIDE_DEG
+    elif key == "in":
+        diagonal = DIAGONAL_FOV_TELE_DEG
+    else:
+        raise ValueError(f"unknown zoom level {level!r}; expected in, out, "
+                         "inter or zero")
+    w, h = IMAGE_SIZE
+    fovy = diagonal_to_fov_y_deg(diagonal, w, h)
+    f = (h / 2.0) / math.tan(math.radians(fovy) / 2.0)
+    return tuple((name, y, f, f) for name, y, _fx, _fy in CAMERAS)
+
+
 def project(point: XYZ, pitch_deg: float, yaw_deg: float = 0.0,
             camera: Tuple[str, float, float, float] = CAMERAS[0]
             ) -> Tuple[float, float]:
@@ -203,14 +260,17 @@ def project(point: XYZ, pitch_deg: float, yaw_deg: float = 0.0,
     return w / 2 + fx * right / fwd, h / 2 - fy * up / fwd
 
 
-def frame_margin(points, pitch_deg: float, yaw_deg: float = 0.0) -> float:
+def frame_margin(points, pitch_deg: float, yaw_deg: float = 0.0,
+                 cameras=CAMERAS) -> float:
     """Worst distance, in pixels, of any point inside either frame's edge.
 
     Negative when some point is outside a frame (or behind a camera).
+    ``cameras`` defaults to the measured INTER ones; pass
+    `cameras_for_zoom("out")` to judge "in both frames" at OUT.
     """
     w, h = IMAGE_SIZE
     worst = float("inf")
-    for cam in CAMERAS:
+    for cam in cameras:
         for p in points:
             u, v = project(p, pitch_deg, yaw_deg, cam)
             if math.isnan(u):
@@ -219,14 +279,15 @@ def frame_margin(points, pitch_deg: float, yaw_deg: float = 0.0) -> float:
     return worst
 
 
-def board_view_pose(points, step_deg: float = 0.1) -> dict:
+def board_view_pose(points, step_deg: float = 0.1, cameras=CAMERAS) -> dict:
     """Neck joint goals (degrees) that put every point in both frames, with the
     largest worst-case margin, inside the neck's travel.
 
     Pitch is searched over PITCH_LIMITS; at each pitch, yaw faces the points'
     centroid.  ``margin_px`` says how much room the worst point has; negative
     means one view cannot hold them all (then view near and far rows
-    separately).
+    separately).  ``cameras`` defaults to the measured INTER ones; head follow
+    passes `cameras_for_zoom("out")` (#215).
     """
     pts = list(points)
     centroid = tuple(sum(p[i] for p in pts) / len(pts)
@@ -236,7 +297,7 @@ def board_view_pose(points, step_deg: float = 0.1) -> dict:
     for i in range(n + 1):
         pitch = PITCH_LIMITS[0] + i * step_deg
         yaw = _clamp(_yaw_toward(centroid, pitch), *YAW_LIMITS)
-        m = frame_margin(pts, pitch, yaw)
+        m = frame_margin(pts, pitch, yaw, cameras)
         if best is None or m > best[2]:
             best = (pitch, yaw, m)
     return {"neck_roll": 0.0, "neck_pitch": round(best[0], 1),

@@ -13,6 +13,7 @@ Endpoints:
     GET /tasks/{id}     JSON task status, transcript and proposal
     POST /tasks         Submit a typed command  (issue #49)
     POST /tasks/{id}/reply | /confirm | /cancel
+    GET/POST /head-follow  head follow's own switch (#215; simulator only)
 
 Port is configurable via --port or REACHY_SIM_CAMERA_WEB_PORT (default 8080).
 The server binds to 127.0.0.1 by default (REACHY_SIM_CAMERA_WEB_HOST to override).
@@ -192,6 +193,9 @@ _INDEX_HTML = b"""\
       <div class="cardhead">
         <h2>TALK TO REACHY</h2>
         <span class="badge" id="mode">planning only &middot; scene data</span>
+        <label class="badge" id="hfwrap" title="Head follows the arm (simulator only)">
+          <input type="checkbox" id="hf" disabled> head follows arm:
+          <span id="hfstate">off</span></label>
       </div>
       <div id="convo" role="log" aria-live="polite" aria-label="Conversation"></div>
       <div id="proposal" hidden></div>
@@ -640,11 +644,35 @@ _INDEX_HTML = b"""\
           '. I will not say what is on the board.';
     }
 
+    // Head follow's own switch (#215).  The server holds the value; this only
+    // shows it and asks to change it.  Forced off (and disabled) on any backend
+    // that is not the simulator, and locked while a motion runs.
+    var hfEl = document.getElementById('hf');
+    function renderHeadFollow(h) {
+      if (!h) { return; }
+      hfEl.checked = !!h.enabled;
+      hfEl.disabled = !h.changeable;
+      document.getElementById('hfstate').textContent = h.enabled ? 'on'
+        : (h.forced_off ? 'off (forced)' : 'off');
+      document.getElementById('hfwrap').title = h.reason +
+        (h.locked_by_motion ? ' \\u00b7 locked while a motion runs' : '');
+    }
+    hfEl.onchange = function () {
+      var want = hfEl.checked;
+      fetch('/head-follow', {method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({enabled: want})})
+        .then(function (r) { return r.json(); })
+        .then(function (h) { if (h && h.reason) { renderHeadFollow(h); } })
+        .catch(function () {});
+    };
+
     function refreshCaps() {
       return fetch('/capabilities').then(function (r) { return r.json(); })
         .then(function (d) {
           caps = d.capabilities || caps;
           renderBadge(d.sim_link);
+          renderHeadFollow(d.head_follow);
           return d;
         });
     }
@@ -927,7 +955,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._serve_status()
         elif path == "/scene":
             self._serve_scene()
-        elif (path == "/capabilities" or path.startswith("/tasks")
+        elif (path == "/capabilities" or path == "/head-follow"
+              or path.startswith("/tasks")
               or path.startswith("/disposition")):
             self._serve_panel_get(path)
         else:
@@ -935,7 +964,8 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):  # noqa: N802
         path = self.path.split("?", 1)[0]
-        if not (path.startswith("/tasks") or path.startswith("/disposition")):
+        if not (path.startswith("/tasks") or path.startswith("/disposition")
+                or path == "/head-follow"):
             self.send_error(404, "Not Found")
             return
         self._serve_panel_post(path)

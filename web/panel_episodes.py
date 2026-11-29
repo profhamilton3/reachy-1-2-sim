@@ -235,10 +235,30 @@ class EpisodeRecorder:
             else:
                 store.complete_trial(trial_id, episode)
 
+            # The stereo pairs of the per-phase confirmations (#215), as
+            # artifacts of this trial.  They are files already written beside
+            # the other run artifacts; the store records path, size and sha256.
+            self._attach_confirmation_images(store, trial_id, evidence)
+
             dropped = store.prune_live_interactive(self._keep)
         if dropped:
             log.info("pruned %d old panel episodes", dropped)
         return trial_id
+
+    @staticmethod
+    def _attach_confirmation_images(store, trial_id, evidence) -> None:
+        confirmations = evidence.get("phase_confirmations") or {}
+        for n, rec in enumerate(confirmations.get("phases") or []):
+            for eye, image in sorted((rec.get("images") or {}).items()):
+                if not image or not image.get("path"):
+                    continue
+                try:
+                    store.attach_artifact(
+                        trial_id, "head_follow_%02d_%s_%s" % (
+                            n, str(rec.get("phase")).replace(" ", "-"), eye),
+                        image["path"], kind="image/jpeg")
+                except Exception:                     # noqa: BLE001 - never fail the record
+                    log.exception("could not attach %s", image.get("path"))
 
     def _route_json(self, proposal) -> str:
         """What flew, in place of a recipe.
@@ -290,6 +310,12 @@ class EpisodeRecorder:
             "recipe_id": getattr(proposal, "recipe_id", ""),
             "recipe_version": getattr(proposal, "recipe_version", 0),
             "recipe_policy_version": getattr(proposal, "recipe_policy_version", 0),
+            # HEAD FOLLOW (#215): the switch's state and the values in force,
+            # on every record (an episode flown with it off says so), and the
+            # per-phase confirmations with their graded captures (sim truth,
+            # labelled `input_source: sim_truth`).
+            "head_follow": evidence.get("head_follow"),
+            "phase_confirmations": evidence.get("phase_confirmations"),
             "recovery_needed": bool(evidence.get("recovery_needed", False)),
             "scene_changed": bool(evidence.get("scene_changed", False)),
         }

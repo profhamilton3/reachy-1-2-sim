@@ -23,6 +23,7 @@ import copy
 import logging
 import os
 import pathlib
+import queue as stdqueue
 import sys
 import threading
 import time
@@ -67,6 +68,14 @@ from protocol import (
     message_type,
     validate_joint_command,
     ControlAck,
+    MAX_PENDING_CAPTURES_PER_CONNECTION,
+    StereoCapture,
+    validate_capture_stereo,
+)
+from capture_grading import (
+    grade_points,
+    subtree_body_ids,
+    ungraded_points,
 )
 from calibration import (
     StereoCalibrationProfile,
@@ -665,6 +674,17 @@ class ReachyMujocoServer:
         # place_ack was fixed.
         self._reset_ack_qs: dict = {}
         self._place_ack_qs: dict = {}
+        # On-demand stereo capture (#215).  Requests are handed from the
+        # asyncio loop to the render thread through a BOUNDED queue; replies go
+        # back per connection, like reset_ack and place_ack.  Each connection
+        # may have only MAX_PENDING_CAPTURES_PER_CONNECTION waiting; a further
+        # request is refused with an error reply, never queued.
+        self._capture_qs: dict = {}
+        self._capture_requests: "stdqueue.Queue" = stdqueue.Queue(maxsize=8)
+        self._capture_pending: dict = {}
+        self._capture_lock = threading.Lock()
+        self._body_ids_by_name: Optional[Dict[str, int]] = None
+        self._body_names_by_id: Optional[Dict[int, str]] = None
         self._next_conn_id = 0
         # Execution lease (issue #51).  None, or a dict with conn_id /
         # client_id / motion_client_id / expires_at.  Only ever touched from
@@ -753,21 +773,7 @@ class ReachyMujocoServer:
                 for cam_name, fr in frames.items():
                     # R12-605: apply a pending zoom on this thread, where the
                     # renderer's cam_fovy and distortion maps are owned.
-                    if self._pending_zoom is not None:
-                        lvl, self._pending_zoom = self._pending_zoom, None
-                        fov = fov_y_for_level(
-                            lvl, _CAM_WIDTH, _CAM_HEIGHT,
-                            self._calibration.left_camera.fov_y_deg)
-                        try:
-                            renderer.set_zoom(fov)
-                        except ValueError as exc:
-                            log.warning("Zoom to %s refused: %s", lvl.value, exc)
-                        else:
-                            self._zoom_level = lvl
-                            log.info("Zoom now %s (fov_y %.1f°)%s", lvl.value, fov,
-                                     "" if lvl in (ZoomLevel.INTER, ZoomLevel.ZERO)
-                                     else " — barrel profile approximate off the "
-                                          "calibrated level")
+                    self._apply_pending_zoom(renderer)
 
                     # Apply sensor effects (R12-602)
                     pipe = effect_pipelines[cam_name]
@@ -797,6 +803,12 @@ class ReachyMujocoServer:
                     asyncio.run_coroutine_threadsafe(
                         self._broadcast(self._frame_qs, cam_msg), self._loop
                     )
+
+            # On-demand stereo captures (#215), from the SAME data copy as
+            # this tick's frames.  Cheap when nothing is waiting.
+            if (self._sim.step % cam_every == 0 and self._loop
+                    and not self._capture_requests.empty()):
+                self._serve_captures(renderer, data_copy)
 
             # Reset ack — routed to the connection that asked, not broadcast.
             if reset_info is not None and self._loop:
@@ -830,6 +842,177 @@ class ReachyMujocoServer:
 
         renderer.close()
         log.info("Sim thread stopped")
+
+    def _apply_pending_zoom(self, renderer: StereoRenderer) -> None:
+        """Apply a pending zoom.  Render thread only: cam_fovy and the
+        distortion maps are the renderer's state (R12-605)."""
+        if self._pending_zoom is None:
+            return
+        lvl, self._pending_zoom = self._pending_zoom, None
+        fov = fov_y_for_level(
+            lvl, _CAM_WIDTH, _CAM_HEIGHT,
+            self._calibration.left_camera.fov_y_deg)
+        try:
+            renderer.set_zoom(fov)
+        except ValueError as exc:
+            log.warning("Zoom to %s refused: %s", lvl.value, exc)
+        else:
+            self._zoom_level = lvl
+            log.info("Zoom now %s (fov_y %.1f°)%s", lvl.value, fov,
+                     "" if lvl in (ZoomLevel.INTER, ZoomLevel.ZERO)
+                     else " — barrel profile approximate off the "
+                          "calibrated level")
+
+    # ── On-demand stereo capture (#215) ──────────────────────────────────────
+
+    def _body_tables(self):
+        if self._body_ids_by_name is None:
+            by_name: Dict[str, int] = {}
+            by_id: Dict[int, str] = {}
+            for i in range(self._model.nbody):
+                name = mujoco.mj_id2name(self._model, mujoco.mjtObj.mjOBJ_BODY, i)
+                by_id[i] = name or str(i)
+                if name:
+                    by_name[name] = i
+            self._body_ids_by_name, self._body_names_by_id = by_name, by_id
+        return self._body_ids_by_name, self._body_names_by_id
+
+    def _submit_capture(self, conn_id: int, msg: Dict[str, Any]) -> str:
+        """Validate a capture_stereo and hand it to the render thread.
+
+        Returns an error string, or "" when it was accepted.  Never blocks and
+        never touches simulation state: a capture is read-only.
+        """
+        try:
+            validate_capture_stereo(msg)
+            by_name, _ = self._body_tables()
+            own_ids = subtree_body_ids(msg["own_bodies"], by_name,
+                                       self._model.body_parentid)
+        except KeyError as exc:
+            return f"unknown body name {exc.args[0]!r}"
+        except ValueError as exc:
+            return str(exc)
+        with self._capture_lock:
+            if self._capture_pending.get(conn_id, 0) >= MAX_PENDING_CAPTURES_PER_CONNECTION:
+                return (f"too many captures pending on this connection "
+                        f"(the most is {MAX_PENDING_CAPTURES_PER_CONNECTION})")
+            self._capture_pending[conn_id] = self._capture_pending.get(conn_id, 0) + 1
+        request = {
+            "conn_id": conn_id,
+            "request_id": str(msg.get("request_id") or ""),
+            "points": [{"name": p["name"],
+                        "xyz": [float(v) for v in p["xyz"]]} for p in msg["points"]],
+            "own_ids": own_ids,
+            "window_m": float(msg["window_m"]),
+            "depth_tol_m": float(msg["depth_tol_m"]),
+        }
+        try:
+            self._capture_requests.put_nowait(request)
+        except stdqueue.Full:
+            self._capture_done(conn_id)
+            return "the capture queue is full; try again"
+        return ""
+
+    def _capture_done(self, conn_id: int) -> None:
+        with self._capture_lock:
+            n = self._capture_pending.get(conn_id, 0) - 1
+            if n > 0:
+                self._capture_pending[conn_id] = n
+            else:
+                self._capture_pending.pop(conn_id, None)
+
+    def _serve_captures(self, renderer: StereoRenderer, data_copy) -> None:
+        """Answer every waiting capture from ONE render of ``data_copy`` (render
+        thread, at a camera tick).  Both eyes, depth and segmentation come from
+        that one copy, so the pair is one sim step; the buffers grade the
+        points and are dropped, not sent.  Reads state, advances nothing."""
+        waiting = []
+        while True:
+            try:
+                waiting.append(self._capture_requests.get_nowait())
+            except stdqueue.Empty:
+                break
+        if not waiting:
+            return
+        live = [r for r in waiting if r["conn_id"] in self._capture_qs]
+        for r in waiting:
+            if r not in live:
+                self._capture_done(r["conn_id"])      # the client went away
+        if not live:
+            return
+        step = self._sim.step
+        sim_time = float(data_copy.time)
+        revision = self._sim.scene_revision
+        # A zoom asked for before this capture applies before it renders, so
+        # the pair is at the level the client believes it set.
+        self._apply_pending_zoom(renderer)
+        try:
+            rendered = renderer.render_capture(data_copy)
+        except Exception as exc:                      # noqa: BLE001 - reply, do not die
+            log.exception("stereo capture render failed")
+            for r in live:
+                self._deliver(r, StereoCapture(
+                    request_id=r["request_id"],
+                    error=f"render failed: {exc.__class__.__name__}: {exc}"))
+            return
+        _, names_by_id = self._body_tables()
+        distorted = any(cr.distorted for cr in rendered.values())
+        nominal = {
+            "left_camera": self._calibration.left_camera.fov_y_deg,
+            "right_camera": self._calibration.right_camera.fov_y_deg,
+        }
+        for r in live:
+            cameras = {}
+            for cam_name, cr in rendered.items():
+                if cr.depth is None or cr.seg is None:
+                    fov = fov_y_for_level(self._zoom_level, _CAM_WIDTH, _CAM_HEIGHT,
+                                          nominal[cam_name])
+                    pts = ungraded_points(
+                        r["points"], cr.cam_pos, cr.cam_mat, fov, cr.width,
+                        cr.height,
+                        "lens distortion is active: depth and segmentation are "
+                        "not graded; u, v and in_frame are the undistorted "
+                        "pinhole projection")
+                else:
+                    pts = grade_points(
+                        cr.depth, cr.seg, r["points"], cr.cam_pos, cr.cam_mat,
+                        cr.fovy_deg, r["own_ids"], r["window_m"],
+                        r["depth_tol_m"], names_by_id)
+                cameras[cam_name] = {
+                    "jpeg_b64": jpeg_to_b64(cr.jpeg_bytes),
+                    "width": cr.width, "height": cr.height,
+                    "render_us": cr.render_us, "points": pts}
+            left = rendered["left_camera"]
+            self._deliver(r, StereoCapture(
+                request_id=r["request_id"], sim_step=step, sim_time_s=sim_time,
+                scene_revision=revision, zoom_level=self._zoom_level.value,
+                fov_y_deg=round(float(
+                    fov_y_for_level(self._zoom_level, _CAM_WIDTH, _CAM_HEIGHT,
+                                    nominal["left_camera"]) if left.distorted
+                    else left.fovy_deg), 4),
+                distortion=distorted, cameras=cameras))
+
+    def _deliver(self, request: Dict[str, Any], reply: StereoCapture) -> None:
+        """Hand a capture reply to the requesting connection only, and release
+        its pending slot.  Render thread; the put runs on the event loop."""
+        self._capture_done(request["conn_id"])
+        if self._loop is not None:
+            asyncio.run_coroutine_threadsafe(
+                self._deliver_capture(request["conn_id"], reply), self._loop)
+
+    async def _deliver_capture(self, conn_id, reply: StereoCapture) -> None:
+        """Put a capture reply on THIS connection's queue (never broadcast).
+        A missing queue means the client left; a full one means it is not
+        reading, and the reply is dropped (the client's own timeout reports
+        that), rather than blocking the loop."""
+        q = self._capture_qs.get(conn_id)
+        if q is None:
+            return
+        try:
+            q.put_nowait(reply)
+        except asyncio.QueueFull:
+            log.warning("stereo_capture reply dropped: connection %s is not reading",
+                        conn_id)
 
     async def _broadcast(self, queues: dict, msg) -> None:
         """Put `msg` on EVERY connected client's queue, newest wins.
@@ -1009,6 +1192,7 @@ class ReachyMujocoServer:
         self._next_conn_id += 1
         self._place_ack_qs[conn_id] = asyncio.Queue(maxsize=32)
         self._reset_ack_qs[conn_id] = asyncio.Queue(maxsize=4)
+        self._capture_qs[conn_id] = asyncio.Queue(maxsize=8)
         self._state_qs[conn_id] = asyncio.Queue(maxsize=10)
         self._frame_qs[conn_id] = asyncio.Queue(maxsize=4)
         log.info("Handshake complete with %s", addr)
@@ -1039,6 +1223,12 @@ class ReachyMujocoServer:
                 try:
                     pack = self._place_ack_qs[conn_id].get_nowait()
                     await ws.send(pack.encode())
+                except (asyncio.QueueEmpty, KeyError):
+                    pass
+                # Drain THIS connection's stereo captures (#215)
+                try:
+                    cap = self._capture_qs[conn_id].get_nowait()
+                    await ws.send(cap.encode())
                 except (asyncio.QueueEmpty, KeyError):
                     pass
                 await asyncio.sleep(0.002)
@@ -1126,6 +1316,16 @@ class ReachyMujocoServer:
                         self._pending_zoom = lvl
                         log.info("Zoom command: %s", lvl.value)
 
+                elif mtype == "capture_stereo":
+                    # #215.  Read-only: served on the render thread at its next
+                    # camera tick; the reply comes back on this connection's
+                    # capture queue.  A refusal is answered here, at once.
+                    why = self._submit_capture(conn_id, decoded)
+                    if why:
+                        await ws.send(StereoCapture(
+                            request_id=str(decoded.get("request_id") or ""),
+                            error=why).encode())
+
                 elif mtype == "heartbeat":
                     last_hb_recv = time.monotonic()
                     await ws.send(HeartbeatAck(
@@ -1185,6 +1385,9 @@ class ReachyMujocoServer:
             self._release_control(conn_id)
             self._place_ack_qs.pop(conn_id, None)
             self._reset_ack_qs.pop(conn_id, None)
+            self._capture_qs.pop(conn_id, None)
+            with self._capture_lock:
+                self._capture_pending.pop(conn_id, None)
             self._state_qs.pop(conn_id, None)
             self._frame_qs.pop(conn_id, None)
             log.info("Handler exited for %s", addr)
@@ -1193,6 +1396,9 @@ class ReachyMujocoServer:
         """What the handshake advertises (older clients ignore unknown keys)."""
         return {
             "execution_lease": True,
+            # #215: capture_stereo is understood (one stereo pair from one
+            # sim step, graded against sim depth and segmentation).
+            "stereo_capture": True,
             # The EFFECTIVE contact model (ADR-0005): clients and recordings
             # can tell no-slip on from off without guessing.
             "contact_model": dict(self._contact_model),

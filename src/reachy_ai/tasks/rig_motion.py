@@ -179,7 +179,7 @@ def check_start(arm, route, *, tol: float = 8.0) -> Tuple[bool, str]:
 
 
 def wave(arm, *, cycles: int = R.WAVE_CYCLES, should_abort: Abort = None,
-         on_phase: Phase = None, move=None) -> int:
+         on_phase: Phase = None, move=None, on_apex=None) -> int:
     """A bounded wave from PRESENT, ending back at PRESENT.
 
     `cycles` is capped at the measured count.  The 1.8 s a swing is measured
@@ -187,6 +187,12 @@ def wave(arm, *, cycles: int = R.WAVE_CYCLES, should_abort: Abort = None,
     degrees short and tripped the tracking guard.  Raising either without
     re-measuring is how a bounded behaviour stops being bounded, so the cap is
     here rather than in a comment asking callers not to.
+
+    ``on_apex(label)``, when given, is called with "a" or "b" after each move
+    to WAVE_A / WAVE_B has returned (including its re-stream), for the
+    per-phase visual confirmation (#215).  It is a report: it is not allowed to
+    change what the wave commands, and an exception from it is swallowed here
+    so a confirmation can never fail the wave.
     """
     move = move or sdk_move
     cycles = max(0, min(int(cycles), R.WAVE_CYCLES))
@@ -214,6 +220,11 @@ def wave(arm, *, cycles: int = R.WAVE_CYCLES, should_abort: Abort = None,
                 # notebook measured the lag ON: three weak joints reversing
                 # together at 0.9 s finished tens of degrees short.
                 move(arm, target, R.WAVE_SECONDS)
+            if on_apex is not None:
+                try:
+                    on_apex(label)
+                except Exception:                 # noqa: BLE001 - a report only
+                    pass
         done += 1
     if on_phase is not None:
         on_phase("returning to the presentation pose")
