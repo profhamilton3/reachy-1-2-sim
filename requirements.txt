@@ -19,3 +19,7 @@ Pillow>=9.0
 
 # MuJoCo remote backend WebSocket client (R12-403)
 websockets>=10.0,<14.0
+
+# Container test runner (#224): the apt pytest 4.6.9 has no pytest.MonkeyPatch.
+# pytest 8.3.x is the last series that supports Python 3.8.
+pytest==8.3.5

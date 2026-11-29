@@ -202,9 +202,16 @@ def _echoes(stub, cmds):
     return n
 
 
-HOVERISH = dict(R.HOVER)
-REST_SHUTISH = dict(R.REST_SHUT)
-RESTISH = dict(R.REST)
+# Test targets only: these checks are about what the SDK path reports, not about
+# the layout.  They are the pre-#192 HOVER / REST_SHUT / REST poses, kept here
+# because #192 removed HOVER and made REST the same pose as REST_SHUT, and the
+# split-command test below needs a REST that differs from REST_SHUT only in the
+# gripper (#224).
+HOVERISH = R.pose(r_gripper=R.SHUT, r_shoulder_pitch=-40.0, r_shoulder_roll=-10.0,
+                  r_elbow_pitch=-60.0, r_wrist_pitch=-15.0)
+REST_SHUTISH = R.pose(r_gripper=R.SHUT, r_shoulder_pitch=-40.0, r_shoulder_roll=-10.0,
+                      r_elbow_pitch=-45.0, r_wrist_pitch=-10.0, r_wrist_roll=30.0)
+RESTISH = dict(REST_SHUTISH, r_gripper=R.OPEN)
 
 
 # ── field filtering ──────────────────────────────────────────────────────────

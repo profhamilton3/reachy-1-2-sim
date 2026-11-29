@@ -1,0 +1,18 @@
+1 tests/integration/test_goal_reporting_sdk_path.py: 13 passed, 1 xfailed in 49.73s
+1 tests/unit/test_e1_identity.py: 149 passed in 7.08s
+1 tests/unit/test_mujoco_remote_backend.py: 59 passed in 22.65s
+1 tests/contract/test_camera_service.py: 14 passed in 0.85s
+1 tests/unit/test_motion_worker.py: 26 passed in 80.52s (0:01:20)
+1 tests/unit/test_stow_from_side.py: 11 passed in 0.68s
+2 tests/integration/test_goal_reporting_sdk_path.py: 13 passed, 1 xfailed in 49.38s
+2 tests/unit/test_e1_identity.py: 149 passed in 6.06s
+2 tests/unit/test_mujoco_remote_backend.py: 59 passed in 22.47s
+2 tests/contract/test_camera_service.py: 14 passed in 0.82s
+2 tests/unit/test_motion_worker.py: 26 passed in 79.98s (0:01:19)
+2 tests/unit/test_stow_from_side.py: 11 passed in 0.64s
+3 tests/integration/test_goal_reporting_sdk_path.py: 13 passed, 1 xfailed in 49.38s
+3 tests/unit/test_e1_identity.py: 149 passed in 5.07s
+3 tests/unit/test_mujoco_remote_backend.py: 59 passed in 22.64s
+3 tests/contract/test_camera_service.py: 14 passed in 0.80s
+3 tests/unit/test_motion_worker.py: 26 passed in 84.45s (0:01:24)
+3 tests/unit/test_stow_from_side.py: 11 passed in 0.59s

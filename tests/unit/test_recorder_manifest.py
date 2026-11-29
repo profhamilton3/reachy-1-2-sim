@@ -15,7 +15,12 @@ import os
 import sys
 import types
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "native_mujoco"))
+
+# native_mujoco/server.py imports mujoco at module level.
+pytest.importorskip("mujoco", reason="native MuJoCo not available (e.g. the Python 3.8 container, #224)")
 
 import server as native_server  # noqa: E402
 

@@ -61,6 +61,9 @@ python3 scripts/smoke_test_host.py     # must pass before any PR merge
 
 Exits 0 on success, nonzero on failure. Safe to run against the live container — no destructive motion, only bounded test commands.
 
+The pytest suite runs on the host (`python3 -m pytest tests`, MuJoCo tests) and in the container
+(`scripts/container_tests.sh`, SDK/gRPC tests on Python 3.8); see [docs/container-tests.md](docs/container-tests.md).
+
 ## Architecture
 
 The gRPC service on port 50051 is a **custom Python fake server** (`fake_reachy_server.py`), not Pollen's `reachy_sdk_server` running in fake mode. It implements the Reachy v1 gRPC API with kinematic joint simulation (no physics or camera rendering).

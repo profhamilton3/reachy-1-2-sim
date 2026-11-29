@@ -13,6 +13,8 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "native_mujoco"))
 
+pytest.importorskip("mujoco", reason="native MuJoCo not available (e.g. the Python 3.8 container, #224)")
+
 from dataset import (
     _ZOOM_SAMPLE_LEVELS,
     _ZOOM_SAMPLE_WEIGHTS,

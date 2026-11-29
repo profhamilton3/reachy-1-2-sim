@@ -54,27 +54,21 @@ RUN git clone https://github.com/novnc/noVNC /opt/novnc \
     && ln -sf /opt/novnc/vnc.html /opt/novnc/index.html
 
 # ── Python packages ────────────────────────────────────────────────────────────
-COPY requirements.txt /tmp/requirements.txt
 COPY requirements.container.lock /tmp/requirements.container.lock
-# Platform-specific (#235), arm64 only, two reasons:
+# The same install on both platforms (#235, made uniform in #224):
 #  1. Ubuntu 20.04's pip 20.0.2 cannot read the PEP 600 `manylinux_2_2x_aarch64` tags that the
-#     aarch64 wheels of pyzmq 27.1.0 and grpcio 1.70.0 carry, so it falls back to source builds
-#     (pyzmq's fails; grpcio's takes ~10 min).  pip 24.3.1 (the last series for Python 3.8) reads them.
-#  2. The locked set is not dependency-consistent: mobile-base-sdk 1.0.2 (pulled in by
-#     reachy-sdk-api) asks grpcio<=1.62.2, and the amd64 image has grpcio 1.70.0 because pip 20's
-#     legacy resolver did not enforce it.  pip 24's resolver refuses that set, so arm64 installs
-#     the lock itself, exactly and without dependency resolution (`--no-deps`); every requirement
-#     is in it (tests/unit/test_container_build_config.py).  `--ignore-installed` installs into
-#     /usr/local beside the apt copies (PyYAML 5.3.1 is a distutils install pip 24 cannot remove),
-#     which is the layout Debian's pip 20 produced on amd64.
+#     aarch64 wheels of pyzmq 27.1.0 carry, so it falls back to source builds (pyzmq's fails).
+#     pip 24.3.1 (the last series for Python 3.8) reads them.
+#  2. The lock is installed exactly and without dependency resolution (`--no-deps`): every
+#     requirement is in it (tests/unit/test_container_build_config.py), so amd64 and arm64 get
+#     the same set.  Until #224 amd64 resolved requirements.txt with pip 20's legacy resolver,
+#     which let in grpcio 1.70.0 although mobile-base-sdk 1.0.2 asks grpcio<=1.62.2.
+#  3. `--ignore-installed` installs into /usr/local beside the apt copies (PyYAML 5.3.1 is a
+#     distutils install pip 24 cannot remove), the layout Debian's pip 20 produced.
+# `pip check` (after the ROS workspace below) fails the build if the final set is inconsistent.
 # `python3 -m pip`, not `pip3`: the shell caches /usr/bin/pip3 (the old pip) after the first call.
-# amd64 keeps the distro pip and the install it was built and tested with.
-RUN if [ "$(dpkg --print-architecture)" = "arm64" ]; then \
-        python3 -m pip install --no-cache-dir "pip==24.3.1" && \
-        python3 -m pip install --no-cache-dir --no-deps --ignore-installed -r /tmp/requirements.container.lock; \
-    else \
-        pip3 install --no-cache-dir -c /tmp/requirements.container.lock -r /tmp/requirements.txt; \
-    fi
+RUN python3 -m pip install --no-cache-dir "pip==24.3.1" && \
+    python3 -m pip install --no-cache-dir --no-deps --ignore-installed -r /tmp/requirements.container.lock
 
 # ── ROS 2 workspace: SDK server + Reachy 1.2 (2021) URDF description ──────────
 # reachy_description (underscore) is the public Foxy package with reachy.URDF
@@ -93,6 +87,9 @@ RUN . /opt/ros/${ROS_DISTRO}/setup.sh && \
     cd ${REACHY_WS} && \
     colcon build --symlink-install && \
     echo "source ${REACHY_WS}/install/setup.bash" >> /etc/bash.bashrc
+
+# Every installed distribution's requirements are met (#224), checked after rosdep's apt installs.
+RUN python3 -m pip check
 
 # ── Fake gRPC server + ROS joint state bridge ─────────────────────────────────
 COPY fake_reachy_server.py /opt/fake_reachy_server.py

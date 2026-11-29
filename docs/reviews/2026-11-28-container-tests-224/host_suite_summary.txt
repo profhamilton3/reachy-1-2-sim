@@ -1,0 +1,7 @@
+command: /usr/local/bin/python3 -m pytest tests -q -rfs -p no:cacheprovider   (Python 3.14.0, MuJoCo 3.11.0, macOS arm64)
+start:  22:09  load averages: 7.29 29.62 28.87
+end:    22:51  load averages: 2.23 2.57 7.90
+FAILED tests/contract/test_panel_routes.py::test_explicit_command_proposes_then_confirms_without_motion   (#223)
+FAILED tests/contract/test_panel_routes.py::test_duplicate_confirmation_is_refused                         (#223)
+2 failed, 3907 passed, 7 skipped, 25 warnings in 2490.68s (0:41:30)
+skips: 5 SDK/gRPC files (no grpc/reachy_sdk on the host; they run in the container), 2 TABLETOP_AI_REPO not set

@@ -98,6 +98,17 @@ def _manifest_for(scene_path, *, contacts_tracked=True):
     return manifest
 
 
+@pytest.fixture(autouse=True)
+def _not_in_a_container_unless_told(monkeypatch):
+    """The default `in_container` reads the real /.dockerenv, so inside the
+    compatibility container every check that does not pass `in_container`
+    picked up the container refusal (#224).  Those tests are about other
+    reasons; TestContainerCheck passes `in_container` explicitly and still
+    covers the refusal."""
+    monkeypatch.setitem(ei.verify_simulator_identity.__kwdefaults__,
+                        "in_container", lambda: False)
+
+
 def _good_http_get(url):
     return {"backend": "mujoco-remote", "frames_stale": False}
 
@@ -179,7 +190,14 @@ class TestLiveRunDirectory:
             wall_clock_ns=lambda: 0, min_reads=1,
         )
         assert result.ok is False
-        assert any("is stale" in r or "old" in r for r in result.reasons)
+        # A sample older than max_state_age_s means no run directory is live.
+        # The old check (`"is stale" in r or "old" in r`) matched no reason
+        # text: it passed on macOS only because the reason quotes tmp_path,
+        # and "/var/folders/" contains "old" (#224: it failed in the container,
+        # whose tmp_path is /tmp/pytest-of-root/...).
+        assert any(r.startswith("no live physics run directory under ")
+                   and "has a sample within 1.0s of now" in r
+                   for r in result.reasons), result.reasons
 
     def test_sim_step_not_advancing_gives_a_distinct_reason(self, tmp_path):
         wall_time_ns = 10_000_000_000

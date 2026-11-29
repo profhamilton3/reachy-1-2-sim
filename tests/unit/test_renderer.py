@@ -13,6 +13,8 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "native_mujoco"))
 
+pytest.importorskip("mujoco", reason="native MuJoCo not available (e.g. the Python 3.8 container, #224)")
+
 from renderer import _encode_depth, _encode_seg, decode_depth, decode_seg
 
 
