@@ -12,6 +12,12 @@ Examples (the stack is up: `scripts/start_sim.sh`, image rebuilt from this branc
 
 Every run writes DIR/<scenario>_seed<N>.json; the set writes DIR/summary.json and
 DIR/manifest.json.  `--goal present` plans for a wave (PRESENT) instead of REST.
+
+A run is RECOVERED only when a flown proposal ARRIVED and the simulator reads REST
+or PRESENT at the end; otherwise it is STUCK, even if `posture_of` reads REST after
+a flight that stopped short.  Each run records the final posture, the last flight's
+stop reason, pair and force, and the look's inside / outside counts and shadow
+fraction; the summary counts stuck runs with their causes (design note section 8).
 """
 
 import argparse

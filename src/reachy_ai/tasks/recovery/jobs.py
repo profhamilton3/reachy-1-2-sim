@@ -142,7 +142,8 @@ def _look_points(prop) -> Dict[str, Any]:
             "cover": plan.cover, "predicted_seen_fraction": round(plan.predicted_seen_fraction, 4),
             "predicted_hidden": len(plan.predicted_hidden),
             "neck_margin_px": round(plan.neck_margin_px, 2), "truncated": truncated,
-            "excluded_in_start_volume": int(plan.points.excluded_in_start_volume)}
+            "excluded_in_start_volume": int(plan.points.excluded_in_start_volume),
+            "workspace": plan.workspace_record()}
 
 
 # -- fly ------------------------------------------------------------------------------

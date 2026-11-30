@@ -93,14 +93,35 @@ LOOK_MAX_POSES = 4
 #: Most of a candidate's sampled swept points that may be hidden SOLELY by the
 #: robot's own bodies (torso, head, pedestal, either arm's links) for its look to
 #: proceed anyway.  The denominator is every sampled swept point of the candidate
-#: AFTER the start-volume exclusion (`look.SweptPoints`, the points the look
-#: grades), and the count is the points unseen at every pose taken whose every
-#: hiding body is a robot body.  Above it the candidate refuses as before.
-#: A point hidden by the board, the table or a part, or out of frame at every
-#: pose, is never exempt.  Owner decision 2026-11-30 (design note §2.4).
+#: that lies INSIDE THE LOOK'S WORKSPACE (`recovery.workspace`), AFTER the
+#: start-volume exclusion (`look.SweptPoints`, the points the look grades), and
+#: the count is the points unseen at every pose taken whose every hiding body is a
+#: robot body.  Above it the candidate refuses as before.  A point hidden by the
+#: board, the table or a part, or out of frame at every pose, is never exempt.
+#: Owner decisions 2026-11-30 (design note §2.4).
 #: PROVISIONAL.  Checked against A1-A3: the best coverage observed offline was
 #: 98.3 %, and the share of candidates whose look proceeds.
 LOOK_ROBOT_SHADOW_MAX_FRACTION = 0.02
+
+#: How high above the table surface the look's workspace reaches, metres.  The
+#: workspace is the table_top footprint from the surface up to this height, less
+#: the keep-out columns below; a swept point above it is outside.  It is the
+#: highest the routes and the crane put the tip or a part:
+#: max(`rig_routes.POINT_LIFT_MAX`, `CraneSpec.via_rungs` x `rung_m` + the tallest
+#: manipulable part), 0.25 and 0.18 + 0.122 today.  A test holds this value to
+#: that derivation, so a change in either fails loudly and does not drift.
+#: Owner decision 2026-11-30 (Option 1).  PROVISIONAL.  Checked against A1-A3:
+#: the share of candidates whose look proceeds, with the points above the height
+#: counted and shown on the card.
+LOOK_WORKSPACE_HEIGHT_M = 0.302
+
+#: How far the keep-out columns round the robot's fixed bodies (torso, pedestal,
+#: right shoulder) are grown, metres: each body's xy extent grown by this, from the
+#: table surface up to the workspace height.  A swept point in a column is outside
+#: the workspace, so the model check alone guards it.  Owner decision 2026-11-30
+#: (Option 1).  PROVISIONAL.  Checked against A1-A3: the share of candidates whose
+#: look proceeds (5, 10 and 15 cm gave the same offline).
+LOOK_WORKSPACE_KEEPOUT_M = 0.05
 
 #: How old, in seconds of the panel's monotonic clock, the board read that backs
 #: the robot-shadow exemption may be.  The read must ALSO have been taken after the

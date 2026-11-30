@@ -28,6 +28,17 @@ on the server (`native_mujoco/swept_grading.grade_swept_points`).
      SDK's head IK (#222).  The LOS cover keeps every predicted-seen point
      `LOOK_NECK_OFFSET_DEG` inside the frame, for the neck's steady offset.
   4. A point no pose can frame is UNSEEN already, and forces a refusal.
+  4a. THE WORKSPACE (owner decisions 2026-11-30, `recovery.workspace`).  The look
+     grades only the points INSIDE the workspace: the table_top footprint from the
+     surface up to `LOOK_WORKSPACE_HEIGHT_M`, less a keep-out column round each of
+     the robot's fixed bodies.  `plan_look(..., workspace=ws)` splits the swept
+     points once: the inside points are the ones planned, graded and decided on
+     (every total, fraction and denominator below counts them and only them);
+     the outside points are counted and summarised (`LookPlan.outside`) and are
+     never graded and never a refusal reason, the model check alone guards them.
+     The poses are chosen on the inside points only: an outside point that no pose
+     can frame must not refuse, and the pose budget is not spent on points that
+     cannot refuse (the offline analysis found the same outcomes either way).
   5. `look_decision` turns the graded results into proceed / next pose / refuse;
      `look_exemption` applies the robot-shadow bounds (owner decision 2026-11-30).
 
@@ -49,6 +60,7 @@ from reachy_ai.motion import gaze
 from reachy_ai.motion import kinematics as K
 from reachy_ai.tasks import recovery_defaults as D
 from reachy_ai.tasks.recovery.check import LINK_STEP_DEG
+from reachy_ai.tasks.recovery import workspace as W
 from reachy_ai.tasks.recovery.paths import Candidate, sample_path
 
 ZOOM = "out"
@@ -91,6 +103,21 @@ class SweptPoints:
         return [{"name": point_name(int(i)),
                  "xyz": [round(float(v), 5) for v in self.xyz[int(i)]]}
                 for i in idx]
+
+
+def partition_swept(points: SweptPoints, workspace: "W.Workspace"
+                    ) -> Tuple[SweptPoints, Dict[str, Any]]:
+    """Split ``points`` by ``workspace``: the INSIDE points (a new `SweptPoints`,
+    in the original order, so their names ``s00000`` ... number the inside points)
+    and the summary of the OUTSIDE ones (`workspace.outside_summary`, with the
+    swept total).  The start-volume exclusion count is kept as it was."""
+    mask = workspace.inside_mask(points.xyz)
+    inside = SweptPoints(points.xyz[mask], points.excluded_in_start_volume,
+                         points.samples, points.step_deg, points.ring_points)
+    summary = W.outside_summary(points.xyz[~mask], workspace)
+    summary["swept_total"] = len(points)
+    summary["inside"] = int(mask.sum())
+    return inside, summary
 
 
 def _capsule_points(p0: np.ndarray, p1: np.ndarray, r: float, ring: int
@@ -201,6 +228,11 @@ class LookPlan:
     predicted_hidden: Tuple[int, ...] = ()
     #: The framing margin the LOS cover kept, pixels (the neck-offset allowance).
     neck_margin_px: float = 0.0
+    #: The workspace the swept points were split by (None: every point is graded,
+    #: the strict rule) and the summary of the points OUTSIDE it.  ``points`` and
+    #: every count of the plan are of the INSIDE points.
+    workspace: Optional["W.Workspace"] = None
+    outside: Optional[Dict[str, Any]] = None
 
     @property
     def total(self) -> int:
@@ -243,6 +275,28 @@ class LookPlan:
                     "allowed" % (len(self.unplanned), self.total, self.max_poses))
         return ""
 
+    def workspace_record(self) -> Optional[Dict[str, Any]]:
+        """What the card and the record show of the workspace: the inside and the
+        outside counts, the outside points' location summary (count, bounding box,
+        nearest fixed body), the region, the constants in force and the mast
+        caveat.  None when the plan was made without a workspace (every point is
+        graded)."""
+        if self.workspace is None:
+            return None
+        outside = dict(self.outside or {})
+        return {"inside": self.total, "outside": int(outside.get("count", 0)),
+                "swept_total": int(outside.get("swept_total", self.total)),
+                "excluded_in_start_volume": int(self.points.excluded_in_start_volume),
+                "denominator": ("sampled swept points inside the workspace, after "
+                                "the start-volume exclusion"),
+                "region": self.workspace.to_dict(),
+                "outside_points": outside,
+                "constants": self.workspace.constants_in_force(),
+                "outside_rule": ("points outside the workspace are guarded by the "
+                                 "model check alone and are never graded as a "
+                                 "refusal reason"),
+                "caveat": W.MAST_CAVEAT}
+
     def points_to_grade(self, pose_index: int) -> List[Dict[str, Any]]:
         """The ``{"name", "xyz"}`` list to grade at pose ``pose_index``."""
         return self.points.named(self.poses[pose_index].framed)
@@ -267,6 +321,7 @@ class LookPlan:
             "predicted_seen_fraction": round(self.predicted_seen_fraction, 4),
             "neck_margin_px": round(self.neck_margin_px, 2),
             "input_source": "sim_truth",
+            "workspace": self.workspace_record(),
         }
         if include_points:
             d["unframeable_points"] = self.points.named(self.unframeable)
@@ -292,12 +347,27 @@ LOS_FRAME_WEIGHT = 0.5
 
 def plan_look(points: SweptPoints, *, max_poses: Optional[int] = None,
               zoom: str = ZOOM, visibility: Any = None,
-              neck_offset_deg: Optional[float] = None) -> LookPlan:
+              neck_offset_deg: Optional[float] = None,
+              workspace: Optional["W.Workspace"] = None) -> LookPlan:
     """The greedy neck-pose cover of ``points`` (see the module doc).
     ``max_poses`` defaults to `LOOK_MAX_POSES`, read when called.  With a
     ``visibility`` model (`visibility.VisibilityModel`) the cover is by predicted
     line of sight and keeps ``neck_offset_deg`` (default `LOOK_NECK_OFFSET_DEG`)
-    inside the frame; without one it is the framing cover."""
+    inside the frame; without one it is the framing cover.  With a ``workspace``
+    the points are split first (`partition_swept`) and the plan is of the INSIDE
+    points; the outside ones are summarised in the plan and never planned or
+    graded."""
+    if workspace is None:
+        return _plan_look_points(points, max_poses, zoom, visibility, neck_offset_deg)
+    inside, outside = partition_swept(points, workspace)
+    plan = _plan_look_points(inside, max_poses, zoom, visibility, neck_offset_deg)
+    plan.workspace = workspace
+    plan.outside = outside
+    return plan
+
+
+def _plan_look_points(points: SweptPoints, max_poses: Optional[int], zoom: str,
+                      visibility: Any, neck_offset_deg: Optional[float]) -> LookPlan:
     max_poses = D.LOOK_MAX_POSES if max_poses is None else int(max_poses)
     cams = gaze.cameras_for_zoom(zoom)
     n = len(points)

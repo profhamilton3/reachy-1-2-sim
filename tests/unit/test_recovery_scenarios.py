@@ -202,6 +202,34 @@ class TestRecordPieces:
         assert s["A1"]["forearm_refusal_margins_um"][0]["margins"] == [-57.0]
         assert s["A3"]["not_reproduced"] == 1 and s["A3"]["stuck_runs"] == 0
 
+    def test_the_summary_reports_stuck_causes_look_coverage_and_the_two_margin_starts(self):
+        last = {"proposal": "x", "arrived": False, "status": "failed", "stop_reason": "contact",
+                "pair": ["r_gripper_thumb", "table_top"], "max_force_n": 9.4, "cap_n": 0.0}
+        recs = [
+            {"scenario": "A1", "seed": 1, "stuck": True, "recovered": False, "recovered_by": None,
+             "final_posture": "rest", "stuck_note": "the arm reads rest but no flown proposal arrived",
+             "start": {"start_id": "r_arm_yaw -9"}, "last_flight": last,
+             "plans": [{"reseat_refusal": {"checks": [{"pair": "forearm|table_top", "margin_um": -57.0}]}}],
+             "attempts": [{"proposal_id": "x", "workspace": {"inside": 200, "outside": 50,
+                                                              "shadow_fraction": 0.01}}]},
+            {"scenario": "A1", "seed": 3, "stuck": False, "recovered": True, "recovered_by": "reseat",
+             "final_posture": "rest", "start": {"start_id": "r_arm_yaw -20"},
+             "plans": [{"reseat_refusal": {"checks": [{"pair": "forearm|table_top", "margin_um": -12.5}]}}],
+             "attempts": [{"proposal_id": "y", "workspace": {"inside": 100, "outside": 10,
+                                                              "shadow_fraction": 0.0}}]},
+        ]
+        a1 = SM.summarise(recs)["A1"]
+        assert a1["stuck_runs"] == 1 and a1["recovered_runs"] == 1
+        (cause,) = a1["stuck_detail"]
+        assert cause["start"] == "r_arm_yaw -9" and cause["final_posture"] == "rest"
+        assert cause["last_flight"]["pair"] == ["r_gripper_thumb", "table_top"]
+        assert cause["last_flight"]["max_force_n"] == 9.4 and "no flown proposal arrived" in cause["note"]
+        cov = a1["look_coverage"]
+        assert cov["inside_points"]["max"] == 200 and cov["outside_points"]["total"] == 60
+        assert cov["shadow_fraction_of_inside"]["max"] == 0.01
+        assert a1["direct_reseat_forearm_margin_um_by_start"] == {
+            "r_arm_yaw -9": [-57.0], "r_arm_yaw -20": [-12.5]}
+
     def test_the_manifest_records_hashes_and_the_command(self):
         m = SM.manifest(_REPO, SCENE, ["x", "run"], {"seeds": [1]})
         assert len(m["scene_sha256"]) == 64 and len(m["model_sha256"]) == 64
@@ -345,6 +373,61 @@ class TestRunLoop:
         assert rec["stuck"] is True and rec["recovered_by"] is None
         assert all(a["flight"]["stop_reason"] == "contact" for a in rec["attempts"])
         assert all(a["stops"] for a in rec["attempts"])
+
+    def test_a_stopped_flight_is_stuck_even_when_the_arm_reads_rest(self, rig):
+        """A1 yaw -9 and pitch +15 (owner, 2026-11-30): a flight that stops short can leave
+        the arm inside REST's tolerance.  Nothing arrived, so the run is STUCK."""
+        runner, panel, sim, ex, _s = rig
+        ex.fly_result = {"status": "failed", "detail": "r_gripper_thumb presses the table",
+                         "final_posture": None, "stop_reason": "contact",
+                         "evidence": {"recovery": {"flight": {
+                             "arrived": False, "stopped": True, "stop_reason": "contact",
+                             "contacts": [{"leg": 0, "allowed": False,
+                                           "contact": {"body1": "r_gripper_thumb",
+                                                       "body2": "table_top", "samples": 4,
+                                                       "deepest_m": 0.0007},
+                                           "allowance": {"max_force_n": 9.4, "cap_n": 0.0}}]}}}}
+        real = ex.run_recovery_job
+
+        def run(kind, job, **kw):
+            out = real(kind, job, **kw)
+            if kind == "recovery_fly":
+                sim.arm.update(R.REST)                  # the stopped arm is within tolerance
+            return out
+        ex.run_recovery_job = run
+        rec = runner.run_joint_start("A1", 1)
+        assert rec["final_posture"] == "rest"
+        assert rec["stuck"] is True and rec["recovered"] is False and rec["recovered_by"] is None
+        assert "no flown proposal arrived" in rec["stuck_note"]
+        lf = rec["last_flight"]
+        assert lf["arrived"] is False and lf["stop_reason"] == "contact"
+        assert lf["pair"] == ["r_gripper_thumb", "table_top"] and lf["max_force_n"] == 9.4
+
+    def test_an_arrival_with_the_arm_not_at_rest_or_present_is_stuck(self, rig):
+        runner, panel, sim, ex, _s = rig
+        ex.fly_result = dict(ex.fly_result, final_posture="rest")
+        real = ex.run_recovery_job
+
+        def run(kind, job, **kw):
+            out = real(kind, job, **kw)
+            if kind == "recovery_fly":
+                sim.arm["r_arm_yaw"] = R.REST["r_arm_yaw"] + 30.0    # the simulator disagrees
+            return out
+        ex.run_recovery_job = run
+        rec = runner.run_joint_start("A1", 1)
+        assert rec["attempts"][0]["arrived"] is True
+        assert rec["final_posture"] is None and rec["stuck"] is True and rec["recovered_by"] is None
+
+    def test_a_recovery_that_arrived_records_its_last_flight_and_the_workspace(self, rig):
+        runner, panel, sim, ex, _s = rig
+        ex.fly_result = dict(ex.fly_result, final_posture="rest")
+        rec = runner.run_joint_start("A1", 1)
+        assert rec["recovered"] is True and rec["stuck"] is False
+        assert rec["last_flight"]["arrived"] is True and rec["last_flight"]["pair"] is None
+        w = rec["attempts"][0]["workspace"]
+        assert w["inside"] > 0 and w["outside"] > 0 and w["swept_total"] == w["inside"] + w["outside"]
+        assert w["shadow_fraction"] is not None
+        assert rec["plans"][0]["looks"][0]["workspace"]["inside"] == w["inside"]
 
     def test_a_trigger_that_is_not_recovery_needed_is_recorded_as_such(self, rig):
         runner, panel, sim, ex, _s = rig

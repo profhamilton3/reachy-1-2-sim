@@ -16,6 +16,13 @@ PER RUN, in order:
      proposals, then the arm is reported stuck;
   6. the final posture is read from the simulator, not from the panel.
 
+RECOVERED, STUCK.  A run is RECOVERED only when a flown proposal ARRIVED (the
+panel's flight ended `moved`, its recovery `done`) AND the final posture, read from
+the simulator, is REST or PRESENT.  Anything else is STUCK, whatever `posture_of`
+reads: a flight that stopped short can leave the arm within the posture's tolerance
+(A1 yaw -9 and pitch +15 do), and that arm was not recovered.  Every run records the
+final posture and the last flight's stop reason, pair and force (design note §8).
+
 The operator confirm is the tool's, as the lead's live runs are: it clicks nothing
 the page does not.  Nothing here loosens a check.
 """
@@ -213,6 +220,8 @@ class Runner:
                          "final_posture": fl.get("final_posture"),
                          "continued": fl.get("continued")}
         att["stops"] = stops_of(fl)
+        att["arrived"] = bool(att.get("state") == "done" and fl.get("status") == "moved")
+        att["workspace"] = workspace_of(p)
         att["records"] = card.get("records")
         att["card"] = card
         return att
@@ -250,10 +259,16 @@ class Runner:
         post = self.posture(joints)
         rec["final_posture"] = post
         rec["final_joints_deg"] = {k: round(v, 2) for k, v in joints.items()}
-        done = [a for a in rec["attempts"] if a.get("state") == "done"]
-        rec["recovered_by"] = (kind_group(done[-1].get("strategy", ""))
-                               if done else None)
-        rec["stuck"] = post not in ("rest", "present")
+        last = rec["attempts"][-1] if rec["attempts"] else None
+        arrived = bool(last and last.get("arrived"))
+        recovered = arrived and post in ("rest", "present")
+        rec["recovered"] = recovered
+        rec["recovered_by"] = kind_group(last.get("strategy", "")) if recovered else None
+        rec["stuck"] = not recovered
+        rec["last_flight"] = last_flight_of(last)
+        if rec["stuck"] and post in ("rest", "present"):
+            rec["stuck_note"] = ("the arm reads %s but no flown proposal arrived, so it "
+                                 "is not counted as recovered" % post)
         rec["plan_seconds"] = [p.get("seconds") for p in rec["plans"]]
         rec["flight_seconds"] = [(a.get("flight") or {}).get("seconds") for a in rec["attempts"]]
         rec["finished_utc"] = now_utc()
@@ -360,6 +375,35 @@ def _pose(joints, gripper_deg: float) -> Dict[str, float]:
     return pose
 
 
+def workspace_of(p: Dict[str, Any]) -> Dict[str, Any]:
+    """The look's workspace figures of a proposal as the card shows them: the inside
+    and outside counts, the shadow fraction of the INSIDE points (bound a's own
+    figure), the exempt count and the fixed body nearest the outside points."""
+    ws = (p.get("look_plan") or {}).get("workspace") or {}
+    d = p.get("look_decision") or {}
+    return {"inside": ws.get("inside"), "outside": ws.get("outside"),
+            "swept_total": ws.get("swept_total"),
+            "shadow_fraction": d.get("shadow_fraction"), "exempt": d.get("exempt"),
+            "nearest_outside_body": (ws.get("outside_points") or {}).get("nearest_body")}
+
+
+def last_flight_of(att: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """What stopped the last flown proposal: the stop reason, the pair and the force
+    of the contact that stopped it (the last judged contact that was NOT allowed,
+    else the last with a force).  None when nothing was flown."""
+    if not att:
+        return None
+    fl = att.get("flight") or {}
+    contacts = [s for s in att.get("stops") or [] if "pair" in s]
+    bad = [s for s in contacts if s.get("allowed") is False]
+    pick = (bad or [s for s in contacts if s.get("max_force_n") is not None] or [None])[-1]
+    return {"proposal": att.get("proposal_id"), "arrived": bool(att.get("arrived")),
+            "status": fl.get("status"), "stop_reason": fl.get("stop_reason"),
+            "detail": fl.get("detail"), "pair": (pick or {}).get("pair"),
+            "max_force_n": (pick or {}).get("max_force_n"),
+            "cap_n": (pick or {}).get("cap_n")}
+
+
 def looks_of(card: Dict[str, Any]) -> List[Dict[str, Any]]:
     """What each proposal's look said (design note 2.4, the robot-shadow rule): the
     action, which bound refused, the exempt count and fraction, coverage and the poses
@@ -374,6 +418,7 @@ def looks_of(card: Dict[str, Any]) -> List[Dict[str, Any]]:
                     "shadow_fraction": d.get("shadow_fraction"),
                     "blocked_by_environment": d.get("blocked_by_environment"),
                     "out_of_frame": d.get("out_of_frame"),
+                    "workspace": workspace_of(p),
                     "bound_b": (ex.get("bound_b") or {}).get("reason") if ex else None,
                     "board_read": (ex.get("bound_b") or {}).get("board_read_id") if ex else None})
     return out

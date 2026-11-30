@@ -50,6 +50,7 @@ strings limited.  Python 3.8 compatible.
 from __future__ import annotations
 
 import base64
+import copy
 import dataclasses
 import hashlib
 import logging
@@ -438,7 +439,8 @@ class RecoveryService:
                 bodies[b] = bodies.get(b, 0) + 1
         rec: Dict[str, Any] = {
             "exempt": len(decision.exempt), "total": total,
-            "denominator": "sampled swept points after the start-volume exclusion",
+            "denominator": ("sampled swept points inside the workspace, after the "
+                            "start-volume exclusion"),
             "fraction": round(decision.shadow_fraction, 5),
             "bound_a": {"max_fraction": D.LOOK_ROBOT_SHADOW_MAX_FRACTION,
                         "ok": decision.shadow_fraction <= D.LOOK_ROBOT_SHADOW_MAX_FRACTION},
@@ -486,6 +488,7 @@ class RecoveryService:
                                  "total": int(plan.get("total") or 0),
                                  "cover": plan.get("cover"),
                                  "predicted_seen_fraction": plan.get("predicted_seen_fraction"),
+                                 "workspace": copy.deepcopy(plan.get("workspace")),
                                  "motion_epoch": epoch,
                                  "input_source": "sim_truth", "zoom": "out",
                                  "note": ("the look grades simulator truth by line "
@@ -582,6 +585,12 @@ class RecoveryService:
                     decision, pts_by_name, last, bound, state["total"])
             elif unplanned or unframeable:
                 pass
+            if state.get("workspace"):
+                # the look's own figures beside the counts: the shadow fraction of
+                # the INSIDE points (the bound a denominator is `inside`)
+                state["workspace"]["shadow_fraction"] = round(decision.shadow_fraction, 5)
+                state["workspace"]["exempt"] = len(decision.exempt)
+                state["workspace"]["refused_by"] = decision.refused_by
             state["decision"] = ddict
             state["state"] = decision.action
         except Exception as exc:                        # noqa: BLE001 - the look refuses
@@ -942,6 +951,7 @@ def _look_record(look: Mapping[str, Any]) -> Dict[str, Any]:
             "coverage_fraction": dec.get("coverage_fraction"),
             "unseen": dec.get("unseen"), "decision": dec,
             "exemption": _public(look.get("exemption")),
+            "workspace": look.get("workspace"),
             "artifacts": [a for a in look.get("artifacts") or [] if a],
             "input_source": "sim_truth"}
 
@@ -959,6 +969,7 @@ def _look_card(look: Mapping[str, Any]) -> Dict[str, Any]:
             "cover": look.get("cover"),
             "predicted_seen_fraction": look.get("predicted_seen_fraction"),
             "exemption": _public(look.get("exemption")),
+            "workspace": look.get("workspace"),
             "poses": [{k: v for k, v in p.items() if k not in ("images", "grades")}
                       for p in look.get("poses") or []],
             "images": [{"pose": p["pose"], "sim_step": p["sim_step"],

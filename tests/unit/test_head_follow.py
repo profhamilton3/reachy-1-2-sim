@@ -48,7 +48,9 @@ class TestRecoveryDefaults:
                           "RESEAT_CONTACT_FORCE_FACTOR",
                           # the look rule's rows (#213, owner decision 2026-11-30)
                           "LOOK_ROBOT_SHADOW_MAX_FRACTION", "LOOK_BOARD_READ_MAX_AGE_S",
-                          "LOOK_BOARD_CELL_MARGIN_M", "LOOK_NECK_OFFSET_DEG"}
+                          "LOOK_BOARD_CELL_MARGIN_M", "LOOK_NECK_OFFSET_DEG",
+                          # the workspace rows (#213, owner decisions 2026-11-30)
+                          "LOOK_WORKSPACE_HEIGHT_M", "LOOK_WORKSPACE_KEEPOUT_M"}
         assert v["HEAD_FOLLOW_RATE_HZ"] == D.HEAD_FOLLOW_RATE_HZ
 
     def test_no_later_issue_constants_yet(self):

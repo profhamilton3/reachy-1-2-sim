@@ -1,6 +1,12 @@
 """The summary and the run manifest of a scenario set (design note section 8):
-stuck runs, recoveries by kind, plans and durations, stops with forces, and the
-seeds and hashes (the CLAUDE.md research hygiene).  Pure."""
+stuck runs, recoveries by kind, plans and durations, stops with forces, the look
+coverage of the flown proposals (inside and outside the workspace, the shadow
+fraction of the inside points), the direct re-seat's forearm refusal margin at the
+two margin starts, and the seeds and hashes (the CLAUDE.md research hygiene).  Pure.
+
+STUCK is the run record's own (`runner.Runner.finish`): a run is recovered only
+when a flown proposal arrived AND the simulator reads REST or PRESENT at the end.
+"""
 
 import hashlib
 import json
@@ -10,12 +16,22 @@ import sys
 from typing import Any, Dict, List, Optional
 
 
-def _stats(values: List[Optional[float]]) -> Optional[Dict[str, float]]:
+#: The two starts whose direct re-seat forearm refusal margin is evidence for #210.
+MARGIN_START_IDS = ("r_arm_yaw -9", "r_arm_yaw -20")
+
+
+def _stats(values: List[Optional[float]], digits: int = 2) -> Optional[Dict[str, float]]:
     v = sorted(float(x) for x in values if x is not None)
     if not v:
         return None
-    return {"n": len(v), "min": round(v[0], 2), "median": round(v[len(v) // 2], 2),
-            "max": round(v[-1], 2), "total": round(sum(v), 2)}
+    return {"n": len(v), "min": round(v[0], digits), "median": round(v[len(v) // 2], digits),
+            "max": round(v[-1], digits), "total": round(sum(v), digits)}
+
+
+def _forearm_margins(run: Dict[str, Any]) -> List[Optional[float]]:
+    return [c.get("margin_um") for p in (run.get("plans") or [])
+            for c in ((p.get("reseat_refusal") or {}).get("checks") or [])
+            if "forearm" in str(c.get("pair"))]
 
 
 def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -31,9 +47,23 @@ def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
                 for s in a.get("stops") or []:
                     if s.get("stop_reason") or s.get("allowed") is False:
                         stops.append(dict(s, seed=r["seed"], proposal=a.get("proposal_id")))
+        flown = [a for r in runs for a in (r.get("attempts") or [])]
+        wsp = [a.get("workspace") or {} for a in flown]
+        stuck_detail = [
+            {"seed": r["seed"], "start": (r.get("start") or {}).get("start_id"),
+             "final_posture": r.get("final_posture"), "note": r.get("note") or r.get("stuck_note"),
+             "last_flight": r.get("last_flight")}
+            for r in runs if r.get("stuck")]
         out[scen] = {
             "runs": len(runs), "seeds": [r["seed"] for r in runs],
             "stuck_runs": sum(1 for r in runs if r.get("stuck")),
+            "stuck_detail": stuck_detail,
+            "recovered_runs": sum(1 for r in runs if r.get("recovered")),
+            "proposals_flown": len(flown),
+            "look_coverage": {
+                "inside_points": _stats([w.get("inside") for w in wsp], 0),
+                "outside_points": _stats([w.get("outside") for w in wsp], 0),
+                "shadow_fraction_of_inside": _stats([w.get("shadow_fraction") for w in wsp], 5)},
             "not_reproduced": sum(1 for r in runs if r.get("stuck") is None),
             "recoveries_by_kind": by_kind,
             "final_postures": [r.get("final_posture") for r in runs],
@@ -44,10 +74,13 @@ def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
             "stops_with_forces": stops,
             "forearm_refusal_margins_um": [
                 {"seed": r["seed"], "start": (r.get("start") or {}).get("start_id"),
-                 "margins": [c.get("margin_um") for p in (r.get("plans") or [])
-                             for c in ((p.get("reseat_refusal") or {}).get("checks") or [])
-                             if "forearm" in str(c.get("pair"))]}
-                for r in runs if any((p.get("reseat_refusal") for p in (r.get("plans") or [])))]}
+                 "margins": _forearm_margins(r)}
+                for r in runs if any((p.get("reseat_refusal") for p in (r.get("plans") or [])))],
+            "direct_reseat_forearm_margin_um_by_start": {
+                sid: [m for r in runs if (r.get("start") or {}).get("start_id") == sid
+                      for m in _forearm_margins(r)]
+                for sid in MARGIN_START_IDS if any(
+                    (r.get("start") or {}).get("start_id") == sid for r in runs)}}
     return out
 
 
@@ -75,4 +108,15 @@ def manifest(repo: str, scene_path: str, argv: List[str], settings: Dict[str, An
             "scene": scene_path.rsplit("/", 1)[-1], "scene_sha256": sha256_file(scene_path),
             "model_sha256": sha256_file(repo + "/native_mujoco/model/reachy_1_2.xml"),
             "python": sys.version.split()[0], "platform": platform.platform(),
+            "load_average": _load(),
+            "timing_note": ("plan and flight durations are those measured in this "
+                            "run; the load average is the host's at the start"),
             "input_source": "sim_truth"}
+
+
+def _load() -> Optional[List[float]]:
+    try:
+        import os
+        return [round(v, 2) for v in os.getloadavg()]
+    except (AttributeError, OSError):
+        return None

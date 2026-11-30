@@ -10,7 +10,8 @@ scene, it
      off the board, then lower it onto REST from above (§1);
   3. builds every retreat candidate (§2.1);
   4. checks each against the live scene with the #55 rule (§2.2, §2.3);
-  5. ranks the passing ones and plans the look for each (§2.4);
+  5. ranks the passing ones and plans the look for each (§2.4), over the swept
+     points inside the look's workspace (the others are counted, not graded);
   6. returns the PROPOSAL SET (§6): one JSON shape, plus the objects stage B
      needs to fly a chosen proposal.
 
@@ -58,6 +59,7 @@ from reachy_ai.tasks.recovery.check import (CandidateCheck, check_candidate,
                                             rank_candidates)
 from reachy_ai.tasks.recovery.look import LookPlan, plan_look, swept_points
 from reachy_ai.tasks.recovery.visibility import VisibilityModel
+from reachy_ai.tasks.recovery.workspace import workspace_from_scene
 from reachy_ai.tasks.recovery.records import start_record
 from reachy_ai.tasks.recovery.reseat import reseat_plan
 
@@ -287,9 +289,15 @@ def plan_recovery(
         vis = VisibilityModel.for_start(
             [float(present[n]) for n in R.ARM7], float(present.get("r_gripper", 0.0)),
             live_scene(scene, live_poses, live_quats))
+    # The look grades the swept points INSIDE the workspace (owner decisions
+    # 2026-11-30, `recovery.workspace`): the table_top footprint up to
+    # `LOOK_WORKSPACE_HEIGHT_M`, less the keep-out columns round the fixed bodies,
+    # all from the scene and the model.  A scene without a table has none, and then
+    # every swept point is graded.
+    region = workspace_from_scene(scene)
     for chk in ordered:
         cand = chk.candidate
-        look = plan_look(swept_points(cand), visibility=vis)
+        look = plan_look(swept_points(cand), visibility=vis, workspace=region)
         if look.refused:
             refused.append(_refused_entry(cand.id, [{
                 "rule": "look", "rule_name": "the look",

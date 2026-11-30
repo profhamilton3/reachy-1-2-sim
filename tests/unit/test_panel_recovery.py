@@ -976,8 +976,103 @@ class TestRobotShadow:
             svc.shutdown()
 
 
+def board_first(planned):
+    """``planned`` with a proposal that has swept points above the board's cells
+    first, so the panel's first look is of it.  The look grades only the points
+    inside the workspace (owner decision 2026-11-30), and the top-ranked retreat of
+    this start sweeps none of them above the board, so bound (b) has nothing to
+    check there; the proposal that sweeps over the board is the one these tests need."""
+    out = copy.deepcopy(planned)
+    pts = out["recovery"]["look_points"]
+    over = [pid for pid, plan in pts.items()
+            if any(above_board(pose["points"]) for pose in plan["poses"])]
+    assert over, "the fixture needs a proposal with swept points above the board"
+    proposals = out["recovery"]["proposal_set"]["proposals"]
+    proposals.sort(key=lambda p: (p["id"] != over[0]))
+    return out
+
+
+class TestWorkspaceThroughTheService:
+    """The look grades the points inside the workspace (owner decisions 2026-11-30,
+    design note §2.4): the card and the record show the inside and outside counts,
+    the shadow fraction of the INSIDE points, the constants in force and the mast
+    caveat; bound a's denominator is the inside points."""
+
+    def test_the_card_shows_the_counts_the_constants_and_the_mast_caveat(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1)),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            card, p = look_of(svc, rid)
+            w = p["look_plan"]["workspace"]
+            lw = card["looks"][p["id"]]["workspace"]
+            assert w["inside"] > 50 and w["outside"] > 0
+            assert w["inside"] + w["outside"] == w["swept_total"]
+            assert lw["inside"] == w["inside"] == card["looks"][p["id"]]["total"]
+            assert lw["outside"] == w["outside"]
+            d = p["look_decision"]
+            assert lw["shadow_fraction"] == d["shadow_fraction"] > 0
+            assert lw["exempt"] == d["exempt"] and lw["refused_by"] == ""
+            assert lw["constants"] == {"LOOK_WORKSPACE_HEIGHT_M": 0.302,
+                                       "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+                                       "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02}
+            assert "#245" in lw["caveat"] and "mast" in lw["caveat"]
+            assert lw["outside_points"]["nearest_body"] and lw["outside_points"]["bbox_m"]
+            assert "workspace" in json.dumps(card)
+        finally:
+            svc.shutdown()
+
+    def test_the_record_keeps_the_workspace(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1)),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            rec = PRC._look_record(svc._items[rid].looks[p["id"]])
+            assert rec["workspace"]["inside"] == p["look_plan"]["workspace"]["inside"]
+            assert rec["workspace"]["outside"] > 0 and rec["workspace"]["caveat"]
+        finally:
+            svc.shutdown()
+
+    def test_bound_a_is_over_the_inside_points_not_every_swept_point(self, planned, tmp_path):
+        """2 unseen robot-shadow points are 2.7 % of the inside points (refused) and would
+        be 0.2 % of every swept point (proceed)."""
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(2)),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            card, p = look_of(svc, rid)
+            w = p["look_plan"]["workspace"]
+            assert w["inside"] < 100 and w["swept_total"] > 1000
+            d = p["look_decision"]
+            assert d["action"] == "refuse" and d["refused_by"] == "bound_a"
+            assert d["shadow_fraction"] == pytest.approx(d["exempt"] / float(w["inside"]), abs=1e-4)
+            assert p["exemption"]["total"] == w["inside"]
+            assert "inside the workspace" in p["exemption"]["denominator"]
+        finally:
+            svc.shutdown()
+
+    def test_a_point_outside_is_never_graded(self, planned, tmp_path):
+        link = ShadowLink(lambda pts: [])
+        svc, ex, _l = make(planned, tmp_path, link=link)
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            w = p["look_plan"]["workspace"]
+            graded = {pt["name"] for req in link.requests for pt in req}
+            assert len(graded) <= w["inside"] < w["swept_total"]
+        finally:
+            svc.shutdown()
+
+    def test_the_card_script_shows_the_workspace_line_and_the_caveat(self):
+        s = PAGE.SCRIPT
+        assert "workspace: " in s and "ws.caveat" in s and "LOOK_WORKSPACE_KEEPOUT_M" in s
+        assert "of the inside points" in s
+
+
 class TestBoundBThroughTheService:
     def shadow_over_board(self, planned, tmp_path, rd, **kw):
+        planned = board_first(planned)
         link = ShadowLink(lambda pts: above_board(pts)[:2] or [0])
         svc, ex, _l = make(planned, tmp_path, link=link, board_reader=rd, **kw)
         return svc, ex, link

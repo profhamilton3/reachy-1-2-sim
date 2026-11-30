@@ -112,6 +112,21 @@ SCRIPT = r"""
         (ld.coverage_fraction !== undefined ? ' (coverage ' +
            Math.round(100 * ld.coverage_fraction) + '%, ' + (ld.unseen || 0) + ' unseen)' : ''));
       box.appendChild(lk);
+      var ws = (p.look_plan && p.look_plan.workspace) || null;
+      if (ws) {
+        var c = ws.constants || {};
+        var sh = (p.look_decision && p.look_decision.shadow_fraction !== undefined)
+          ? '; shadowed by the robot: ' + (100 * p.look_decision.shadow_fraction).toFixed(2) +
+            ' % of the inside points' : '';
+        var out = ws.outside_points || {};
+        box.appendChild(el('div', 'why',
+          'workspace: ' + ws.inside + ' swept points inside (graded), ' + ws.outside +
+          ' outside' + (ws.outside ? ' (guarded by the model check alone' +
+            (out.nearest_body ? ', nearest ' + out.nearest_body : '') + ')' : '') + sh +
+          '; height ' + c.LOOK_WORKSPACE_HEIGHT_M + ' m, keep-out ' + c.LOOK_WORKSPACE_KEEPOUT_M +
+          ' m, bound a ' + (100 * c.LOOK_ROBOT_SHADOW_MAX_FRACTION).toFixed(0) + ' %. ' +
+          (ws.caveat || '')));
+      }
       var ex = p.exemption;
       if (ex && (ex.exempt || ex.refused_by)) {
         var bb = ex.bound_b || {};
