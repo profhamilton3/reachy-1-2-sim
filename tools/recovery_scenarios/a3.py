@@ -24,16 +24,23 @@ THE LIVE SETUP (#213 follow-up, 2026-11-30).  The simulator's arm tracks its
 commands with an offset of a few mm, so the commanded construction is not the
 measured one.  The first live A3 runs (2026-11-30) went straight to the
 construction: the measured finger started 1.2 mm INSIDE the cube, every refinement
-pushed it, and the palm ended 1.2-1.3 mm inside it.  The setup now treats the
-construction as the MEASURED pose wanted and never lets the hand reach the part
-before it knows the offset:
+pushed it, and the palm ended 1.2-1.3 mm inside it.  Two live probes of a
+compensated descent beside the cube still pushed it (the offset changed by up to
+3.7 mm between steps, more than the jaw's slack).  So the part is NOT THERE while
+the hand moves: the runner places it once to learn its cell pose, STOWS it, brings
+the hand to the construction against that pose, and places it on its cell again
+beside the measured hand.  The hand is brought there as follows, the construction
+being the MEASURED pose wanted:
 
-  1. the hand comes down the crane's own ladder to a STANDOFF above the
-     construction (`STANDOFF_RUNGS` rungs straight back along the approach axis:
-     the pads are above the part's top), opened to the release angle there;
+  1. the hand comes down the crane's own ladder only while the pads stay
+     `ABOVE_TOP_MM` above the part's top (`approach_rungs`; live, the open-loop
+     ladder already touched the cube one rung above the grasp), then to a
+     STANDOFF straight above the construction with the pads `ABOVE_TOP_MM` above
+     the top, and is set to the release angle there;
   2. at each step the measured joints give the offset (measured - commanded),
      and the next command is the WANTED measured pose minus that offset: down
-     the approach axis by `DESCENT_FRACTIONS` of the standoff, then at most
+     by `DESCENT_FRACTIONS` of the standoff height, the finger held
+     `DESCENT_SIDE_MARGIN_MM` wider than its target on the way, then at most
      `MAX_FINE_STEPS` fine steps that close `APPROACH_GAIN` of a remaining gap
      TOWARD the part and all of an error AWAY from it, for the finger pad (along
      the closing axis) and the palm (along the approach axis; its target is the
@@ -59,13 +66,18 @@ DELTA_RANGE_MM = (0.05, 0.45)
 DELTA_STEP_MM = 0.05
 #: How close the measured finger clearance must come to the target, mm.
 TOLERANCE_MM = 0.04
-#: The setup's standoff above the construction, in the crane's rungs
-#: (`CraneSpec.rung_m`), straight back along the approach axis.  A TOOL choice:
-#: the pads sit about 6 mm below the part's top at the construction, so two
-#: 1 cm rungs put them above it.
-STANDOFF_RUNGS = 2
-#: The descent from the standoff, as fractions of it still to go after each step.
-DESCENT_FRACTIONS = (0.5, 0.25, 0.0)
+#: How far above the part's top the pads' lowest corner stays on the ladder and
+#: at the standoff, mm (a TOOL choice: the pads reach about 32 mm below the top
+#: at the construction, and live the open-loop ladder touched the cube one rung
+#: above the grasp rung, 2026-11-30).
+ABOVE_TOP_MM = 10.0
+#: The descent from the standoff, as fractions of its height still to go after
+#: each step (smaller steps near the part, where the offset change matters).
+DESCENT_FRACTIONS = (0.7, 0.45, 0.25, 0.12, 0.05, 0.0)
+#: How much wider than its target the finger pad is held on the way down, mm;
+#: the fine steps close it.  A TOOL choice: under the jaw's slack (about 3.5 mm
+#: between the two pads at the release angle).
+DESCENT_SIDE_MARGIN_MM = 1.0
 #: Fine steps after the descent, at most.
 MAX_FINE_STEPS = 6
 #: Share of a remaining gap TOWARD the part a fine step closes (an error AWAY
@@ -256,11 +268,32 @@ def _seek(planner, plan, q: Sequence[float], axis, measure, want_m: float,
     return cur
 
 
+def _pads_above_top_mm(q: Sequence[float], gm: float, box) -> float:
+    """How far the pads' lowest corner is above ``box``'s top, mm (negative:
+    below it, beside the part)."""
+    G, _P, _S, _C, _H = _imports()
+    h = G.hand_frames(list(q), gm)
+    return 1000.0 * (min(h.thumb.lowest_z, h.finger.lowest_z) - box.highest_z)
+
+
+def approach_rungs(con: Dict[str, Any], box, gripper_deg: float = -65.0) -> List[List[float]]:
+    """The crane's ladder from the top down, as far as the pads stay
+    `ABOVE_TOP_MM` above the part's top (in the model, at ``gripper_deg``)."""
+    out = []
+    for q in reversed(con["ladder"]):
+        if _pads_above_top_mm(q, gripper_deg, box) < ABOVE_TOP_MM:
+            break
+        out.append([float(v) for v in q])
+    return out
+
+
 def setup_context(scene_path: str, object_id: str, cell: str, con: Dict[str, Any],
                   live_pos: Sequence[float], live_quat: Sequence[float]) -> Dict[str, Any]:
     """What the live setup aims at, from the construction ``con`` and the part
     where it was placed: the wanted MEASURED pose and its finger and palm
-    clearances, the approach and closing axes, the standoff pose and its height."""
+    clearances, the approach and closing axes, the standoff (straight above the
+    wanted pose, the pads `ABOVE_TOP_MM` above the part's top) and its height,
+    and the ladder rungs flown before it."""
     G, _P, _S, C, _H = _imports()
     built = build_plan(scene_path, object_id, cell, live_pos, live_quat)
     _scene, planner, plan, _obs = built
@@ -269,14 +302,36 @@ def setup_context(scene_path: str, object_id: str, cell: str, con: Dict[str, Any
     approach = np.asarray(h.approach, dtype=float)
     closing = np.asarray(G.pad_clearance(h, plan.obj).face_normal, dtype=float)
     clear = pad_clearances_mm(q_t, gm, plan.obj)
-    standoff_m = STANDOFF_RUNGS * float(plan.spec.rung_m)
-    standoff = _shift_along(planner, plan, q_t, -standoff_m * approach)
-    return {"built": built, "wanted": q_t, "gripper_deg": gm,
-            "approach": approach, "closing": closing, "standoff_m": standoff_m,
-            "standoff": standoff, "finger_target_mm": float(con["target_finger_mm"]),
+    up = np.array([0.0, 0.0, 1.0])
+
+    def finger(q):
+        return 1000.0 * float(G.obb_separation(G.hand_frames(q, gm).finger, plan.obj))
+    # The descent column: the construction with the finger DESCENT_SIDE_MARGIN_MM
+    # wider, set ONCE here where the pads are beside the part, then only
+    # translated straight up (a sideways seek above the top would chase the
+    # vertical distance and slide the finger over the part).
+    wide = _seek(planner, plan, q_t, closing / 1000.0, finger,
+                 float(con["target_finger_mm"]) + DESCENT_SIDE_MARGIN_MM)
+    standoff_m = (ABOVE_TOP_MM - _pads_above_top_mm(wide, gm, plan.obj)) / 1000.0
+    standoff = _shift_along(planner, plan, wide, standoff_m * up)
+    for _ in range(3):                    # the IK may tilt the hand a little
+        if standoff is None:
+            break
+        short = ABOVE_TOP_MM - min(_pads_above_top_mm(standoff, gm, plan.obj),
+                                   _pads_above_top_mm(standoff, -65.0, plan.obj))
+        if short <= 0.0:
+            break
+        standoff_m += short / 1000.0 + 0.0005
+        standoff = _shift_along(planner, plan, wide, standoff_m * up)
+    return {"built": built, "wanted": q_t, "wide": wide, "gripper_deg": gm,
+            "approach": approach, "closing": closing, "up": up,
+            "standoff_m": standoff_m, "standoff": standoff,
+            "rungs": approach_rungs(con, plan.obj),
+            "finger_target_mm": float(con["target_finger_mm"]),
             "palm_target_mm": float(clear["palm"]),
             "allowance_mm": float(con["allowance_mm"]),
-            "part_start": [float(v) for v in live_pos]}
+            "part_start": [float(v) for v in live_pos],
+            "part_quat": [float(v) for v in live_quat]}
 
 
 def step(ctx: Dict[str, Any], k: int, commanded: Sequence[float],
@@ -313,9 +368,10 @@ def step(ctx: Dict[str, Any], k: int, commanded: Sequence[float],
     n_desc = len(DESCENT_FRACTIONS)
     if k < n_desc:
         h = DESCENT_FRACTIONS[k] * ctx["standoff_m"]
-        wanted = (list(ctx["wanted"]) if h <= 0.0 else
-                  _shift_along(planner, plan, ctx["wanted"], -h * ctx["approach"]))
-        out["phase"] = "descend to %.1f mm above" % (1000.0 * h)
+        wanted = (list(ctx["wide"]) if h <= 0.0 else
+                  _shift_along(planner, plan, ctx["wide"], h * ctx["up"]))
+        out["phase"] = "descend to %.1f mm above, finger %.2f mm wide" % (
+            1000.0 * h, DESCENT_SIDE_MARGIN_MM)
     else:
         f_err = clear["finger"] - ctx["finger_target_mm"]
         p_err = clear["palm"] - ctx["palm_target_mm"]

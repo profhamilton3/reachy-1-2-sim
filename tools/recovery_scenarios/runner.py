@@ -321,13 +321,21 @@ class Runner:
         ctx = A3.setup_context(self.scene_path, self.object_id, scene_cell, con, pos, quat)
         rec["setup_target"] = {k: ctx[k] for k in ("finger_target_mm", "palm_target_mm",
                                                    "allowance_mm", "standoff_m")}
+        rec["setup_target"]["ladder_rungs_flown"] = len(ctx.get("rungs") or [])
         if ctx.get("standoff") is None:
             rec.update(note="A3 setup not verified: the IK found no standoff pose",
                        setup_failed=True, stuck=None, attempts=[], plans=[])
             return rec
+        # The hand is brought to the construction with the part STOWED (nothing
+        # there to push), against the pose the part was placed at; then the part
+        # is placed on its cell again, beside the measured hand.
+        self.sim.place(self.object_id, None)
         commanded, gm, aborted = self._a3_setup(rec, con, ctx)
         rec["setup_retargets"] = []
         while True:
+            if aborted is None:
+                self.sim.place(self.object_id, self.cell)
+                self._sleep(1.0)
             now = self.arm()
             joints = [now[n] for n in _ARM7]
             gripper = now.get("r_gripper", gm)
@@ -347,6 +355,7 @@ class Runner:
                                            "to_finger_mm": nxt,
                                            "clearance_mm": ver["clearance_mm"]})
             ctx["finger_target_mm"] = nxt
+            self.sim.place(self.object_id, None)
             commanded, aborted = self._a3_steps(rec, ctx, commanded, gm,
                                                 len(A3.DESCENT_FRACTIONS))
         rec["setup_verification"] = ver
@@ -372,7 +381,7 @@ class Runner:
         Returns (the last commanded pose, the release angle, the abort reason or None)."""
         self.to_present()
         gm = float(ctx["gripper_deg"])
-        path = [{"pose": _pose(q, -65.0), "seconds": 3.0} for q in reversed(con["ladder"][1:])]
+        path = [{"pose": _pose(q, -65.0), "seconds": 3.0} for q in ctx.get("rungs") or []]
         path.append({"pose": _pose(ctx["standoff"], -65.0), "seconds": 3.0})
         path.append({"pose": _pose(ctx["standoff"], gm), "seconds": 1.5})
         self.seeder.seed(path, hold_s=2.0)
@@ -382,16 +391,16 @@ class Runner:
 
     def _a3_steps(self, rec: Dict[str, Any], ctx: Dict[str, Any], commanded: List[float],
                   gm: float, k0: int):
-        """`a3.step` from step ``k0`` until it is done, aborts or runs out of steps.
+        """`a3.step` from step ``k0`` until it is done, aborts or runs out of steps,
+        with the part STOWED (judged against the pose it will be placed at).
         Returns (the last commanded pose, the abort reason or None)."""
         steps = rec.setdefault("setup_steps", [])
         for k in range(k0, len(A3.DESCENT_FRACTIONS) + A3.MAX_FINE_STEPS + 1):
             now = self.arm()
             joints = [now[j] for j in _ARM7]
-            live = object_from_state(self.sim.state(), self.object_id)
-            if live is None:
-                return commanded, "the part is no longer on the board"
-            st = A3.step(ctx, k, commanded, joints, now.get("r_gripper", gm), live[0], live[1])
+            # the part is stowed: the hand is judged against where it WILL be
+            st = A3.step(ctx, k, commanded, joints, now.get("r_gripper", gm),
+                         ctx["part_start"], ctx["part_quat"])
             steps.append({k2: v for k2, v in st.items() if k2 != "next_commanded"})
             if st.get("abort"):
                 return commanded, st["abort"]

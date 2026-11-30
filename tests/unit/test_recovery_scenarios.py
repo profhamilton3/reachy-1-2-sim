@@ -154,11 +154,47 @@ class TestA3:
             cmd = st["next_commanded"]
         return cmd, seen
 
-    def test_the_standoff_holds_the_pads_and_palm_well_clear_of_the_part(self, ctx_for):
-        _con, ctx, _pos = ctx_for()
-        assert ctx["standoff_m"] == pytest.approx(A3.STANDOFF_RUNGS * 0.01)
-        clear = A3.pad_clearances_mm(ctx["standoff"], ctx["gripper_deg"], ctx["built"][2].obj)
-        assert clear["palm"] > 10.0 and clear["finger"] > 2.0 and clear["thumb"] > 2.0
+    def test_the_standoff_and_the_ladder_keep_the_pads_above_the_part(self, ctx_for):
+        """Live (2026-11-30) the open-loop ladder touched the cube one rung above the
+        grasp rung and the move to a standoff beside it pushed the cube 4.5 mm: the
+        hand now stays above the part's top until the compensated descent."""
+        con, ctx, _pos = ctx_for()
+        box = ctx["built"][2].obj
+        for gm in (-65.0, ctx["gripper_deg"]):
+            assert A3._pads_above_top_mm(ctx["standoff"], gm, box) >= A3.ABOVE_TOP_MM - 1e-6
+        assert ctx["rungs"] and all(A3._pads_above_top_mm(q, -65.0, box) >= A3.ABOVE_TOP_MM
+                                    for q in ctx["rungs"])
+        assert len(ctx["rungs"]) < len(con["ladder"])          # the low rungs are skipped
+        assert A3._pads_above_top_mm(ctx["wanted"], ctx["gripper_deg"], box) < 0  # beside it
+        clear = A3.pad_clearances_mm(ctx["standoff"], ctx["gripper_deg"], box)
+        assert min(clear.values()) > 5.0
+
+    def test_the_descent_is_one_vertical_column_set_beside_the_part(self, ctx_for):
+        """Live probe 2026-11-30: seeking the finger clearance while the pads were
+        still above the top slid the finger over the cube.  The descent commands
+        keep the jaw-gap centre on one vertical line, ending at the wide pose."""
+        from reachy_ai.motion import grasp_alignment as G
+        _con, ctx, pos = ctx_for()
+        _cmd, seen = self.drive(ctx, pos, np.zeros(7))
+        n = len(A3.DESCENT_FRACTIONS)
+        mids = [G.hand_frames(st["next_commanded"], ctx["gripper_deg"]).gap_mid
+                for st in seen[:n] if st["next_commanded"]]
+        assert len(mids) == n
+        xy = np.asarray([m[:2] for m in mids])
+        assert float(np.max(np.linalg.norm(xy - xy[-1], axis=1))) < 0.0005
+        assert all(a[2] > b[2] for a, b in zip(mids, mids[1:]))      # strictly down
+        box = ctx["built"][2].obj
+        assert A3.pad_clearances_mm(ctx["wide"], ctx["gripper_deg"], box)["finger"] == \
+            pytest.approx(ctx["finger_target_mm"] + A3.DESCENT_SIDE_MARGIN_MM, abs=0.05)
+
+    def test_on_the_way_down_the_finger_is_held_wide_of_its_target(self, ctx_for):
+        _con, ctx, pos = ctx_for()
+        _cmd, seen = self.drive(ctx, pos, np.zeros(7))
+        n = len(A3.DESCENT_FRACTIONS)
+        arrived = [st for st in seen[1:n + 1]]      # measured after each descent command
+        for st in arrived[:-1]:
+            assert st["clearance_mm"]["finger"] >= ctx["finger_target_mm"] + 0.5 or \
+                st["clearance_mm"]["finger"] > 2.0
 
     def test_the_palm_target_is_the_constructions_own_and_clear_of_the_part(self, ctx_for):
         con, ctx, _pos = ctx_for()
@@ -597,6 +633,7 @@ class TestRunA3:
                "refused": True, "way_out": None, "reports": [], "ladder": [
                    [float(R.PRESENT[n]) for n in RN._ARM7]] * 2}
         ctx = {"standoff": list(con["joints"]), "gripper_deg": -57.0,
+               "part_start": [0.3, -0.1, 0.8], "part_quat": [1.0, 0.0, 0.0, 0.0],
                "finger_target_mm": 0.244, "palm_target_mm": 1.97,
                "allowance_mm": 0.494, "standoff_m": 0.02}
         calls = {"steps": [], "verify": []}
@@ -625,7 +662,8 @@ class TestRunA3:
         calls, _good = self.fake_a3(monkeypatch)
         ex.fly_result = dict(ex.fly_result, final_posture="rest")
         rec = runner.run_a3(3)
-        assert sim.placed == [("red_cube", "r3c2")]
+        # placed to learn its pose, stowed while the hand moves, placed beside it
+        assert sim.placed == [("red_cube", "r3c2"), ("red_cube", None), ("red_cube", "r3c2")]
         assert rec["requested_delta_mm"] == 0.25
         assert rec["setup_verification"]["verified"] is True
         assert calls["verify"][0]["window"] == {"ok": True, "monitoring": True, "pairs": []}
@@ -666,7 +704,7 @@ class TestRunA3:
         rec = runner.run_a3(3)
         assert rec["setup_retargets"] == [{"from_finger_mm": 0.244, "to_finger_mm": 0.194,
                                            "clearance_mm": not_refused["clearance_mm"]}]
-        assert (3, 0.194) in calls["steps"]                 # fine steps re-run, closer
+        assert (len(A3.DESCENT_FRACTIONS), 0.194) in calls["steps"]   # fine steps re-run, closer
         assert rec["setup_verification"]["verified"]
         assert [b for p, b in panel.posts if p == "/recovery/plan"]
 
