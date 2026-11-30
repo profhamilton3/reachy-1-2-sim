@@ -150,6 +150,7 @@ class RecoveryService:
         self._executor = executor
         self._link = link
         self._scene_file = scene_file
+        self._scene_name = None                          # read once, on first use
         self._task_lookup = task_lookup
         self._continue_task = continue_task
         self._artifact_dir = artifact_dir
@@ -299,7 +300,8 @@ class RecoveryService:
                "scene_file": self._scene_file,
                "live": {k: list(v) for k, v in snap.objects.items()},
                "live_quats": {k: list(v) for k, v in snap.quats.items()},
-               "history": history, "scene": getattr(snap, "scene_revision", "")}
+               "history": history, "scene": self._scene_name_for_jobs(),
+               "scene_revision": str(getattr(snap, "scene_revision", "") or "")}
         with self._lock:
             self._remember(rec)
         self._spawn(lambda: self._run_plan(rec, job))
@@ -359,6 +361,24 @@ class RecoveryService:
             self._look(rec, first)
         except Exception:                               # noqa: BLE001
             log.exception("the first look failed")
+
+    def _scene_name_for_jobs(self) -> str:
+        """The scene's NAME, as the task path sends it (`scene.name` in the executor's
+        job): the ``name`` of the resolved scene document, read with the loader the
+        panel's scene view uses (`scene_io.load_scene`), falling back to the file's
+        stem.  It is what `rig_routes.check_route` looks a route up by.  It is NOT the
+        simulator's scene REVISION (``initial``, ``rev1``...), which travels as its own
+        field, ``scene_revision``: a revision in the name's place made a route flown in
+        FWDCenterLabSivaPool read as "not flown in initial"."""
+        if self._scene_name is None:
+            name = ""
+            try:
+                from scene_io import load_scene
+                name = str((load_scene(self._scene_file) or {}).get("name") or "")
+            except Exception:                           # noqa: BLE001 - the stem stands in
+                log.warning("could not read the scene name from %s", self._scene_file)
+            self._scene_name = name or _scene_name(self._scene_file)
+        return self._scene_name
 
     # -- look ------------------------------------------------------------------------
 
@@ -699,7 +719,8 @@ class RecoveryService:
             return
         job = {"candidate": rec.wires[proposal_id], "then": list(entry.get("then") or []),
                "scene_file": self._scene_file,
-               "scene": getattr(snap, "scene_revision", ""),
+               "scene": self._scene_name_for_jobs(),
+               "scene_revision": str(getattr(snap, "scene_revision", "") or ""),
                "live": {k: list(v) for k, v in snap.objects.items()},
                "live_quats": {k: list(v) for k, v in snap.quats.items()}}
         out = self._executor.run_recovery_job(
@@ -805,7 +826,7 @@ class RecoveryService:
                 trigger_text=rec.trigger.get("text", ""),
                 present=_present8(rec),
                 neck=(pset.get("start") or {}).get("neck"),
-                scene_name=_scene_name(self._scene_file), scene_revision="",
+                scene_name=self._scene_name_for_jobs(), scene_revision="",
                 proposal=entry, look=_look_record(look),
                 confirms=[c for c in rec.confirms
                           if c["proposal_id"] == entry.get("id")],

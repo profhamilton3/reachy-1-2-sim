@@ -992,6 +992,87 @@ def board_first(planned):
     return out
 
 
+class TestSceneNameInTheJobs:
+    """Live A1 seed 2 (2026-11-30): the plan and fly jobs carried the simulator's scene
+    REVISION in the ``scene`` field, which `jobs._follow_on_lower_to_rest` hands to
+    `rig_routes.check_route` as the scene NAME, so LOWER_TO_REST was refused as "not
+    flown in initial".  ``scene`` is the scene's name, as the task path sends it;
+    the revision travels as ``scene_revision``.  The fixture's revision is "rev1", so
+    a revision cannot pass for the name."""
+
+    NAME = "FWDCenterLabSivaPool"
+
+    def jobs_of(self, ex, kind):
+        return [c[1] for c in ex.calls if c[0] == kind]
+
+    def test_the_plan_job_carries_the_scene_name_and_the_revision_apart(self, svc3):
+        svc, ex, link = svc3
+        assert link.snapshot().scene_revision == "rev1"
+        plan_now(svc)
+        (job,) = self.jobs_of(ex, "recovery_plan")
+        assert job["scene"] == self.NAME and job["scene"] != "rev1"
+        assert job["scene_revision"] == "rev1"
+
+    def test_the_fly_job_carries_the_scene_name_and_the_revision_apart(self, svc3):
+        svc, ex, _l = svc3
+        rid = plan_now(svc)
+        _c, p = look_of(svc, rid)
+        svc.confirm("s1", rid, p["id"])
+        svc.wait_idle(60.0)
+        (job,) = self.jobs_of(ex, "recovery_fly")
+        assert job["scene"] == self.NAME and job["scene"] != "rev1"
+        assert job["scene_revision"] == "rev1"
+
+    def test_the_name_is_the_one_the_task_path_sends(self, svc3):
+        """`scene.name` of the executor's job is the resolved document's ``name``."""
+        from scene_io import load_scene
+        svc, _e, _l = svc3
+        assert svc._scene_name_for_jobs() == load_scene(SCENE)["name"] == self.NAME
+
+    def test_a_scene_file_that_cannot_be_read_falls_back_to_its_stem(self, planned, tmp_path):
+        svc, _e, _l = make(planned, tmp_path)
+        svc._scene_file = str(tmp_path / "Elsewhere.yaml")
+        svc._scene_name = None
+        try:
+            assert svc._scene_name_for_jobs() == "Elsewhere"
+        finally:
+            svc.shutdown()
+
+    def test_the_lower_to_rest_follow_on_passes_the_real_route_check_for_this_scene(self, svc3):
+        """The job the service built, the follow-on of `run_fly`, the REAL
+        `rig_routes.check_route` (not a fake)."""
+        svc, ex, _l = svc3
+        rid = plan_now(svc)
+        _c, p = look_of(svc, rid)
+        svc.confirm("s1", rid, p["id"])
+        svc.wait_idle(60.0)
+        (job,) = self.jobs_of(ex, "recovery_fly")
+
+        class Io:
+            def present(self):
+                return dict(R.REST)
+
+            def monitor_read(self):
+                return None
+
+            def lower_to_rest(self, abort, phase, move):
+                return ["LOWER_TO_REST"]
+        asked = []
+
+        def real_check(route, scene):
+            asked.append(scene)
+            return R.check_route(route, scene)
+        out = J._follow_on_lower_to_rest(job, Io(), None, {}, lambda n: None, lambda: False,
+                                         None, real_check, time.monotonic)
+        assert asked == [self.NAME]
+        assert out["ok"] is True and out["route"] == "LOWER_TO_REST", out
+        assert "has not been flown" not in str(out.get("detail"))
+
+    def test_the_revision_in_the_names_place_is_what_the_live_run_refused(self):
+        ok, why = R.check_route("LOWER_TO_REST", "rev1")
+        assert not ok and "rev1" in why
+
+
 class TestWorkspaceThroughTheService:
     """The look grades the points inside the workspace (owner decisions 2026-11-30,
     design note §2.4): the card and the record show the inside and outside counts,
