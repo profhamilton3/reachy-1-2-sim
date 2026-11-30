@@ -220,6 +220,7 @@ class Runner:
                          "final_posture": fl.get("final_posture"),
                          "continued": fl.get("continued")}
         att["stops"] = stops_of(fl)
+        att["retreat_start_exemption"] = retreat_start_of(fl)
         att["arrived"] = bool(att.get("state") == "done" and fl.get("status") == "moved")
         att["workspace"] = workspace_of(p)
         att["records"] = card.get("records")
@@ -296,6 +297,10 @@ class Runner:
         return self.finish(rec)
 
     def run_a3(self, seed: int) -> Dict[str, Any]:
+        """A3 (design note §8): the 2026-10-07 case, a withdrawal refused beside the
+        part with nothing in it.  The setup is `a3`'s (offset-compensated, from a
+        standoff, aborting before it pushes the part) and is VERIFIED in the record
+        before any recovery is planned; an unverified setup plans nothing."""
         delta = round(0.05 + 0.1 * ((seed - 1) % 5), 2)
         rec: Dict[str, Any] = {"scenario": "A3", "seed": seed, "goal": self.goal,
                                "requested_delta_mm": delta, "started_utc": now_utc(),
@@ -308,52 +313,93 @@ class Runner:
             rec.update(note="the part is not on the board", stuck=None)
             return rec
         pos, quat = live
+        rec["part_placed"] = {"pos_xyz": list(pos), "quat_wxyz": list(quat)}
         scene_cell = "cell_" + self.cell
         con = A3.construct_refused(self.scene_path, self.object_id, scene_cell, delta,
                                    live_pos=pos, live_quat=quat)
         rec["construction"] = {k: v for k, v in con.items() if k not in ("ladder",)}
-        self.to_present()
-        gm_open = float(con.get("gripper_deg", -65.0))
-        path = [{"pose": _pose(q, -65.0), "seconds": 3.0} for q in reversed(con["ladder"])]
-        path.append({"pose": _pose(con["joints"], gm_open), "seconds": 3.0})
-        measured_gripper = gm_open
-        self.seeder.seed(path, hold_s=1.5)
-        commanded = list(con["joints"])
-        refine: Dict[str, Any] = {}
-        for k in range(6):
+        ctx = A3.setup_context(self.scene_path, self.object_id, scene_cell, con, pos, quat)
+        rec["setup_target"] = {k: ctx[k] for k in ("finger_target_mm", "palm_target_mm",
+                                                   "allowance_mm", "standoff_m")}
+        if ctx.get("standoff") is None:
+            rec.update(note="A3 setup not verified: the IK found no standoff pose",
+                       setup_failed=True, stuck=None, attempts=[], plans=[])
+            return rec
+        commanded, gm, aborted = self._a3_setup(rec, con, ctx)
+        rec["setup_retargets"] = []
+        while True:
             now = self.arm()
             joints = [now[n] for n in _ARM7]
-            measured_gripper = now.get("r_gripper", gm_open)
+            gripper = now.get("r_gripper", gm)
             live = object_from_state(self.sim.state(), self.object_id) or live
-            refine = A3.refine(self.scene_path, self.object_id, scene_cell, con, joints,
-                               measured_gripper, live[0], live[1], commanded)
-            rec.setdefault("refine", []).append(
-                {"n": k, "clearance_mm": refine["clearance_mm"], "error_mm": refine["error_mm"],
-                 "within": refine["within_tolerance"]})
-            if refine["within_tolerance"]:
+            window = self.sim.contacts(1.0) if hasattr(self.sim, "contacts") else None
+            ver = A3.verify(ctx, commanded, joints, gripper, live[0], live[1], window,
+                            self.object_id, aborted=aborted)
+            # The trigger is verified, not assumed (as `construct_refused` does for
+            # the commanded state): a measured state that is NOT refused takes the
+            # finger one `DELTA_STEP_MM` further inside the allowance, never past
+            # `DELTA_RANGE_MM`, and only when nothing else failed.
+            nxt = round(ctx["finger_target_mm"] - A3.DELTA_STEP_MM, 4)
+            if (ver["verified"] or ver["failed"] != ["withdrawal_refused"]
+                    or nxt < ctx["allowance_mm"] - A3.DELTA_RANGE_MM[1] - 1e-9):
                 break
-            commanded = list(refine["next_commanded"])
-            self.seeder.seed([{"pose": _pose(commanded, gm_open), "seconds": 2.0}], hold_s=1.0)
-        rec["measured_construction"] = {
-            "clearance_mm": refine.get("clearance_mm"), "refused": refine.get("refused"),
-            "way_out": refine.get("way_out"), "reports": refine.get("reports"),
-            "within_tolerance": refine.get("within_tolerance")}
-        rec["start_measured_deg"] = {k: round(v, 2) for k, v in self.arm().items()}
-        rec["start_posture"] = self.posture(self.arm())
-        rec["trigger"] = {"code": "withdrawal refused", "observed": bool(refine.get("refused")),
-                          "plan_way_out_refused": bool(refine.get("refused")),
-                          "reports": refine.get("reports")}
-        if not refine.get("refused"):
-            rec.update(note="the measured state's plan_way_out is NOT refused: the trigger "
-                            "was not reproduced; no recovery was planned",
-                       attempts=[], plans=[], stuck=None)
+            rec["setup_retargets"].append({"from_finger_mm": ctx["finger_target_mm"],
+                                           "to_finger_mm": nxt,
+                                           "clearance_mm": ver["clearance_mm"]})
+            ctx["finger_target_mm"] = nxt
+            commanded, aborted = self._a3_steps(rec, ctx, commanded, gm,
+                                                len(A3.DESCENT_FRACTIONS))
+        rec["setup_verification"] = ver
+        rec["start_measured_deg"] = {k: round(v, 2) for k, v in now.items()}
+        rec["start_posture"] = self.posture(now)
+        rec["trigger"] = {"code": "withdrawal refused", "observed": bool(ver["refused"]),
+                          "plan_way_out_refused": bool(ver["refused"]),
+                          "reports": ver.get("reports")}
+        if not ver["verified"]:
+            rec.update(note="A3 setup not verified (%s): no recovery was planned"
+                            % ", ".join(ver["failed"]),
+                       setup_failed=True, attempts=[], plans=[], stuck=None)
             return rec
         text = ("withdrawal refused: no clear way out of the hand beside %s (finger %.3f mm "
                 "from the part, allowance %s mm)" % (self.object_id,
-                                                      refine["clearance_mm"]["finger"],
-                                                      con.get("allowance_mm")))
+                                                      ver["clearance_mm"]["finger"],
+                                                      ver["allowance_mm"]))
         self.recover(rec, "", {"code": "withdrawal refused", "text": text})
         return self.finish(rec)
+
+    def _a3_setup(self, rec: Dict[str, Any], con: Dict[str, Any], ctx: Dict[str, Any]):
+        """Bring the hand to the construction from a standoff, step by step (`a3.step`).
+        Returns (the last commanded pose, the release angle, the abort reason or None)."""
+        self.to_present()
+        gm = float(ctx["gripper_deg"])
+        path = [{"pose": _pose(q, -65.0), "seconds": 3.0} for q in reversed(con["ladder"][1:])]
+        path.append({"pose": _pose(ctx["standoff"], -65.0), "seconds": 3.0})
+        path.append({"pose": _pose(ctx["standoff"], gm), "seconds": 1.5})
+        self.seeder.seed(path, hold_s=2.0)
+        rec["setup_steps"] = []
+        commanded, aborted = self._a3_steps(rec, ctx, list(ctx["standoff"]), gm, 0)
+        return commanded, gm, aborted
+
+    def _a3_steps(self, rec: Dict[str, Any], ctx: Dict[str, Any], commanded: List[float],
+                  gm: float, k0: int):
+        """`a3.step` from step ``k0`` until it is done, aborts or runs out of steps.
+        Returns (the last commanded pose, the abort reason or None)."""
+        steps = rec.setdefault("setup_steps", [])
+        for k in range(k0, len(A3.DESCENT_FRACTIONS) + A3.MAX_FINE_STEPS + 1):
+            now = self.arm()
+            joints = [now[j] for j in _ARM7]
+            live = object_from_state(self.sim.state(), self.object_id)
+            if live is None:
+                return commanded, "the part is no longer on the board"
+            st = A3.step(ctx, k, commanded, joints, now.get("r_gripper", gm), live[0], live[1])
+            steps.append({k2: v for k2, v in st.items() if k2 != "next_commanded"})
+            if st.get("abort"):
+                return commanded, st["abort"]
+            if st.get("done") or st.get("next_commanded") is None:
+                return commanded, None
+            commanded = list(st["next_commanded"])
+            self.seeder.seed([{"pose": _pose(commanded, gm), "seconds": 2.0}], hold_s=2.0)
+        return commanded, None
 
     # -- writing --------------------------------------------------------------------------------------------
 
@@ -441,6 +487,25 @@ def reseat_refusal(card: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 def _um(v) -> Optional[float]:
     return None if v is None else round(float(v) * 1e6, 1)
+
+
+def retreat_start_of(flight: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A retreat's start exemption as the flight recorded it (#213 follow-up):
+    active or why not, the pairs that used it, and per pair its start values,
+    every window judged, where it cleared and what broke it.  None when the
+    flight recorded none (not a retreat)."""
+    fl = ((flight.get("evidence") or {}).get("flight")) or {}
+    ex = fl.get("retreat_start_exemption")
+    if not ex:
+        return None
+    return {"active": ex.get("active"), "inactive_reason": ex.get("inactive_reason"),
+            "used": ex.get("used"),
+            "pairs": {k: {"start_last_depth_m": v.get("start_last_depth_m"),
+                          "start_last_force_n": v.get("start_last_force_n"),
+                          "start_max_force_n": v.get("start_max_force_n"),
+                          "cleared_at_leg": v.get("cleared_at_leg"),
+                          "broken": v.get("broken"), "windows": v.get("windows")}
+                      for k, v in (ex.get("pairs") or {}).items()}}
 
 
 def stops_of(flight: Dict[str, Any]) -> List[Dict[str, Any]]:

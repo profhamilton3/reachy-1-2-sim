@@ -65,6 +65,16 @@ def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "outside_points": _stats([w.get("outside") for w in wsp], 0),
                 "shadow_fraction_of_inside": _stats([w.get("shadow_fraction") for w in wsp], 5)},
             "not_reproduced": sum(1 for r in runs if r.get("stuck") is None),
+            # A3: a setup that was not verified plans nothing (#213 follow-up)
+            "setup_not_verified": [
+                {"seed": r["seed"], "failed": (r.get("setup_verification") or {}).get("failed"),
+                 "aborted": (r.get("setup_verification") or {}).get("aborted")}
+                for r in runs if r.get("setup_failed")],
+            "retreat_start_exemptions": [
+                {"seed": r["seed"], "proposal": a.get("proposal_id"),
+                 "used": (a.get("retreat_start_exemption") or {}).get("used")}
+                for r in runs for a in (r.get("attempts") or [])
+                if (a.get("retreat_start_exemption") or {}).get("used")],
             "recoveries_by_kind": by_kind,
             "final_postures": [r.get("final_posture") for r in runs],
             "plans_per_run": [len(r.get("plans") or []) for r in runs],

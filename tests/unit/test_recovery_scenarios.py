@@ -130,20 +130,100 @@ class TestA3:
         assert out["refused"] is True and out["delta_mm"] < 0.45
         assert 0.05 <= out["delta_mm"] <= 0.45
 
-    def test_the_live_loop_asks_for_the_correction_that_closes_the_error(self, built):
-        con = A3.construct(SCENE, "red_cube", "cell_r3c2", 0.25, built=built)
-        scene, planner, plan, obs = built
-        # a hand 0.3 mm too far from the part along the closing axis
-        n = np.asarray([1.0, 0.0, 0.0])
+    # -- the live setup (#213 follow-up): no push, no palm in the part, verified ------
+
+    @pytest.fixture(scope="class")
+    def ctx_for(self, built):
+        def make(delta=0.25):
+            con = A3.construct(SCENE, "red_cube", "cell_r3c2", delta, built=built)
+            pos = tuple(built[2].obj.center)
+            return con, A3.setup_context(SCENE, "red_cube", "cell_r3c2", con, pos,
+                                         (1.0, 0.0, 0.0, 0.0)), pos
+        return make
+
+    def drive(self, ctx, pos, offset, k0=0, commanded=None):
+        """The setup loop against an arm that tracks with a fixed joint offset."""
+        cmd = list(commanded or ctx["standoff"])
+        seen = []
+        for k in range(k0, len(A3.DESCENT_FRACTIONS) + A3.MAX_FINE_STEPS + 1):
+            meas = list(np.asarray(cmd) + offset)
+            st = A3.step(ctx, k, cmd, meas, ctx["gripper_deg"], pos, (1.0, 0.0, 0.0, 0.0))
+            seen.append(st)
+            if st["abort"] or st["done"] or st["next_commanded"] is None:
+                break
+            cmd = st["next_commanded"]
+        return cmd, seen
+
+    def test_the_standoff_holds_the_pads_and_palm_well_clear_of_the_part(self, ctx_for):
+        _con, ctx, _pos = ctx_for()
+        assert ctx["standoff_m"] == pytest.approx(A3.STANDOFF_RUNGS * 0.01)
+        clear = A3.pad_clearances_mm(ctx["standoff"], ctx["gripper_deg"], ctx["built"][2].obj)
+        assert clear["palm"] > 10.0 and clear["finger"] > 2.0 and clear["thumb"] > 2.0
+
+    def test_the_palm_target_is_the_constructions_own_and_clear_of_the_part(self, ctx_for):
+        con, ctx, _pos = ctx_for()
+        assert ctx["palm_target_mm"] == pytest.approx(
+            A3.pad_clearances_mm(con["joints"], con["gripper_deg"], ctx["built"][2].obj)["palm"])
+        assert ctx["palm_target_mm"] > ctx["allowance_mm"]       # the palm is not in V
+
+    @pytest.mark.parametrize("offset", [
+        [0.0] * 7, [0.3, -0.2, 0.4, 0.3, 0.0, 0.2, 0.0],
+        [-0.4, 0.1, -0.3, -0.5, 0.2, -0.3, 0.1]])
+    def test_the_setup_reaches_the_construction_through_a_tracking_offset(
+            self, ctx_for, offset):
+        """The first live runs went straight to the construction and the measured
+        finger started 1.2 mm in the cube.  Compensated from a standoff, the hand
+        never measures inside the part and ends at the target."""
+        _con, ctx, pos = ctx_for()
+        _cmd, seen = self.drive(ctx, pos, np.asarray(offset))
+        assert not any(st["abort"] for st in seen)
+        assert all(v >= 0.0 for st in seen for v in st["clearance_mm"].values())
+        assert seen[-1]["done"]
+        assert abs(seen[-1]["clearance_mm"]["finger"] - ctx["finger_target_mm"]) <= A3.TOLERANCE_MM
+
+    def test_a_pad_or_the_palm_inside_the_part_aborts_the_setup(self, ctx_for, built):
+        _con, ctx, pos = ctx_for()
         from reachy_ai.tasks import crane_pick_live as C
-        off, _m = C._shifted(planner, plan, con["joints"], 0.0003 * n)
-        out = A3.refine(SCENE, "red_cube", "cell_r3c2", con, off, con["gripper_deg"],
-                        tuple(plan.obj.center), (1.0, 0.0, 0.0, 0.0), con["joints"])
-        assert not out["within_tolerance"] and abs(out["error_mm"]) > 0.2
-        again = A3.refine(SCENE, "red_cube", "cell_r3c2", con, con["joints"],
-                          con["gripper_deg"], tuple(plan.obj.center), (1.0, 0.0, 0.0, 0.0),
-                          con["joints"])
-        assert again["within_tolerance"] and abs(again["error_mm"]) <= A3.TOLERANCE_MM
+        _s, planner, plan, _o = built
+        deep, _m = C._shifted(planner, plan, ctx["wanted"], 0.003 * ctx["approach"])
+        st = A3.step(ctx, 5, ctx["wanted"], list(deep), ctx["gripper_deg"], pos,
+                     (1.0, 0.0, 0.0, 0.0))
+        assert st["abort"] and "inside the part" in st["abort"] and "palm" in st["abort"]
+        assert st["next_commanded"] is None
+
+    def test_the_part_moving_aborts_the_setup(self, ctx_for):
+        _con, ctx, pos = ctx_for()
+        moved = (pos[0] + 0.0003, pos[1], pos[2])
+        st = A3.step(ctx, 0, ctx["standoff"], ctx["standoff"], ctx["gripper_deg"], moved,
+                     (1.0, 0.0, 0.0, 0.0))
+        assert st["abort"] and "the part moved" in st["abort"]
+
+    def test_verify_states_every_condition_and_needs_all_of_them(self, ctx_for, built):
+        _con, ctx, pos = ctx_for()
+        q, gm, quat = ctx["wanted"], ctx["gripper_deg"], (1.0, 0.0, 0.0, 0.0)
+        quiet = {"ok": True, "monitoring": True, "pairs": [
+            {"body1": "r_forearm", "body2": "table_top"}]}
+        ok = A3.verify(ctx, q, q, gm, pos, quat, quiet, "red_cube")
+        assert ok["verified"] and ok["failed"] == [] and ok["refused"]
+        assert ok["sim_contacts_checked"] and ok["sim_contacts_with_part"] == []
+        assert set(ok["checks"]) == {
+            "setup_completed", "finger_inside_allowance_not_touching", "thumb_not_in_part",
+            "palm_not_in_part", "no_arm_part_contact_in_sim", "part_not_moved",
+            "withdrawal_refused"}
+        touch = {"ok": True, "pairs": [{"body1": "r_gripper_finger", "body2": "red_cube"}]}
+        assert A3.verify(ctx, q, q, gm, pos, quat, touch, "red_cube")["failed"] == [
+            "no_arm_part_contact_in_sim"]
+        assert A3.verify(ctx, q, q, gm, pos, quat, None, "red_cube")["failed"] == [
+            "no_arm_part_contact_in_sim"]                      # unchecked is not clear
+        moved = (pos[0], pos[1] + 0.0005, pos[2])
+        assert "part_not_moved" in A3.verify(ctx, q, q, gm, moved, quat, quiet, "red_cube")["failed"]
+        assert A3.verify(ctx, q, q, gm, pos, quat, quiet, "red_cube",
+                         aborted="x")["failed"] == ["setup_completed"]
+        from reachy_ai.tasks import crane_pick_live as C
+        _s, planner, plan, _o = built
+        deep, _m = C._shifted(planner, plan, q, 0.003 * ctx["approach"])
+        bad = A3.verify(ctx, list(deep), list(deep), gm, pos, quat, quiet, "red_cube")
+        assert "palm_not_in_part" in bad["failed"] and not bad["verified"]
 
 
 # -- the record pieces ------------------------------------------------------------------------------------
@@ -255,6 +335,10 @@ class FakeSim:
     def place(self, obj, cell):
         self.placed.append((obj, cell))
         return {"ok": True}
+
+    def contacts(self, seconds=1.0):
+        self.contact_reads = getattr(self, "contact_reads", 0) + 1
+        return {"ok": True, "monitoring": True, "pairs": []}
 
 
 class FakeSeeder:
@@ -475,38 +559,98 @@ class TestRunLoop:
 
 
 class TestRunA3:
-    def fake_a3(self, monkeypatch, refused=True):
+    def fake_a3(self, monkeypatch, verdicts=None):
+        """The A3 pieces faked; ``verdicts`` is the list of `verify` results in
+        order (default: one verified state)."""
         con = {"object_id": "red_cube", "delta_mm": 0.25, "allowance_mm": 0.494,
                "target_finger_mm": 0.244, "clearance_mm": {"thumb": 3.3, "finger": 0.244},
                "joints": [float(R.PRESENT[n]) for n in RN._ARM7], "gripper_deg": -57.0,
                "refused": True, "way_out": None, "reports": [], "ladder": [
                    [float(R.PRESENT[n]) for n in RN._ARM7]] * 2}
+        ctx = {"standoff": list(con["joints"]), "gripper_deg": -57.0,
+               "finger_target_mm": 0.244, "palm_target_mm": 1.97,
+               "allowance_mm": 0.494, "standoff_m": 0.02}
+        calls = {"steps": [], "verify": []}
         monkeypatch.setattr(A3, "construct_refused", lambda *a, **k: dict(con))
-        monkeypatch.setattr(A3, "refine", lambda *a, **k: {
-            "clearance_mm": {"thumb": 3.3, "finger": 0.25}, "error_mm": 0.006,
-            "within_tolerance": True, "next_commanded": con["joints"],
-            "way_out": None if refused else "separating", "refused": refused,
-            "reports": [{"label": " direct", "ok": False}]})
+        monkeypatch.setattr(A3, "setup_context", lambda *a, **k: ctx)
 
-    def test_an_a3_run_places_the_part_seeds_the_hand_and_recovers(self, rig, monkeypatch):
+        def step(c, k, commanded, *a, **kw):
+            calls["steps"].append((k, c["finger_target_mm"]))
+            return {"k": k, "clearance_mm": {"finger": 0.25, "thumb": 3.3, "palm": 1.97},
+                    "abort": None, "done": k >= 3,
+                    "next_commanded": None if k >= 3 else list(commanded)}
+        monkeypatch.setattr(A3, "step", step)
+        good = {"verified": True, "failed": [], "refused": True, "reports": [],
+                "clearance_mm": {"finger": 0.25, "thumb": 3.3, "palm": 1.97},
+                "allowance_mm": 0.494}
+        seq = list(verdicts or [good])
+
+        def verify(c, *a, **kw):
+            calls["verify"].append({"window": a[5], "aborted": kw.get("aborted")})
+            return seq.pop(0) if len(seq) > 1 else seq[0]
+        monkeypatch.setattr(A3, "verify", verify)
+        return calls, good
+
+    def test_an_a3_run_is_verified_before_it_is_recovered(self, rig, monkeypatch):
         runner, panel, sim, ex, _s = rig
-        self.fake_a3(monkeypatch)
+        calls, _good = self.fake_a3(monkeypatch)
         ex.fly_result = dict(ex.fly_result, final_posture="rest")
         rec = runner.run_a3(3)
         assert sim.placed == [("red_cube", "r3c2")]
         assert rec["requested_delta_mm"] == 0.25
+        assert rec["setup_verification"]["verified"] is True
+        assert calls["verify"][0]["window"] == {"ok": True, "monitoring": True, "pairs": []}
+        assert [k for k, _t in calls["steps"]] == [0, 1, 2, 3]
         assert rec["trigger"]["code"] == "withdrawal refused" and rec["trigger"]["plan_way_out_refused"]
-        assert rec["measured_construction"]["refused"] is True
         assert rec["final_posture"] == "rest" and rec["stuck"] is False
         plan = [b for p, b in panel.posts if p == "/recovery/plan"][0]
         assert plan["trigger"]["code"] == "withdrawal refused" and "withdrawal refused" in plan["trigger"]["text"]
 
-    def test_a_state_whose_way_out_is_not_refused_is_not_a_trigger(self, rig, monkeypatch):
-        runner, panel, sim, ex, _s = rig
-        self.fake_a3(monkeypatch, refused=False)
+    @pytest.mark.parametrize("failed", [["palm_not_in_part"], ["part_not_moved"],
+                                        ["no_arm_part_contact_in_sim"], ["setup_completed"],
+                                        ["finger_inside_allowance_not_touching"]])
+    def test_an_unverified_setup_plans_nothing_and_is_not_counted(self, rig, monkeypatch, failed):
+        runner, panel, *_ = rig
+        bad = {"verified": False, "failed": failed, "refused": True, "reports": [],
+               "clearance_mm": {"finger": 0.25, "thumb": 3.3, "palm": -1.2},
+               "allowance_mm": 0.494}
+        self.fake_a3(monkeypatch, verdicts=[bad])
         rec = runner.run_a3(1)
-        assert rec["stuck"] is None and "NOT refused" in rec["note"]
+        assert rec["stuck"] is None and rec["setup_failed"] is True
+        assert "not verified" in rec["note"] and failed[0] in rec["note"]
         assert [b for p, b in panel.posts if p == "/recovery/plan"] == []
+
+    def test_a_state_whose_way_out_is_not_refused_steps_the_finger_closer(self, rig, monkeypatch):
+        """The trigger is verified, not assumed: one step closer, then it holds."""
+        runner, panel, sim, ex, _s = rig
+        not_refused = {"verified": False, "failed": ["withdrawal_refused"], "refused": False,
+                       "reports": [], "clearance_mm": {"finger": 0.25, "thumb": 3.3, "palm": 1.97},
+                       "allowance_mm": 0.494}
+        calls, good = self.fake_a3(monkeypatch)
+        calls_v = []
+
+        def verify(*a, **kw):
+            calls_v.append(1)
+            return not_refused if len(calls_v) == 1 else good
+        monkeypatch.setattr(A3, "verify", verify)
+        ex.fly_result = dict(ex.fly_result, final_posture="rest")
+        rec = runner.run_a3(3)
+        assert rec["setup_retargets"] == [{"from_finger_mm": 0.244, "to_finger_mm": 0.194,
+                                           "clearance_mm": not_refused["clearance_mm"]}]
+        assert (3, 0.194) in calls["steps"]                 # fine steps re-run, closer
+        assert rec["setup_verification"]["verified"]
+        assert [b for p, b in panel.posts if p == "/recovery/plan"]
+
+    def test_the_retarget_stops_at_the_end_of_the_range(self, rig, monkeypatch):
+        runner, panel, *_ = rig
+        not_refused = {"verified": False, "failed": ["withdrawal_refused"], "refused": False,
+                       "reports": [], "clearance_mm": {"finger": 0.05, "thumb": 3.3, "palm": 1.97},
+                       "allowance_mm": 0.494}
+        self.fake_a3(monkeypatch, verdicts=[not_refused])
+        rec = runner.run_a3(3)
+        assert len(rec["setup_retargets"]) == 4             # 0.244 -> 0.044, never past 0.45 in
+        assert rec["setup_retargets"][-1]["to_finger_mm"] == pytest.approx(0.044)
+        assert rec["setup_failed"] and [b for p, b in panel.posts if p == "/recovery/plan"] == []
 
     def test_the_a3_deltas_are_seeded_inside_the_range(self, rig, monkeypatch):
         runner, *_ = rig
@@ -578,3 +722,30 @@ class TestClients:
         assert main(["list"]) == 0
         out = capsys.readouterr().out
         assert "A1 16 starts" in out and "A2 8 starts" in out and "A3:" in out
+
+
+class TestFollowupRecordPieces:
+    def test_the_retreat_start_exemption_is_carried_into_the_run_record(self):
+        fl = {"evidence": {"flight": {"retreat_start_exemption": {
+            "active": True, "inactive_reason": "", "used": ["r_forearm|table_top"],
+            "pairs": {"r_forearm|table_top": {
+                "start_last_depth_m": 0.0003, "start_last_force_n": 5.0,
+                "start_max_force_n": 5.2, "cleared_at_leg": 2, "broken": None,
+                "windows": [{"leg": 0, "ok": True}]}}}}}}
+        out = RN.retreat_start_of(fl)
+        assert out["used"] == ["r_forearm|table_top"]
+        assert out["pairs"]["r_forearm|table_top"]["cleared_at_leg"] == 2
+        assert RN.retreat_start_of({"evidence": {"flight": {}}}) is None
+
+    def test_the_summary_lists_unverified_setups_and_the_exemptions_used(self):
+        recs = [{"scenario": "A3", "seed": 1, "stuck": None, "setup_failed": True,
+                 "setup_verification": {"failed": ["palm_not_in_part"], "aborted": None}},
+                {"scenario": "A1", "seed": 2, "stuck": False, "recovered": True,
+                 "recovered_by": "retreat", "attempts": [{"proposal_id": "retreat:joint:PRESENT",
+                  "retreat_start_exemption": {"used": ["r_forearm|table_top"]}}]}]
+        out = SM.summarise(recs)
+        assert out["A3"]["setup_not_verified"] == [
+            {"seed": 1, "failed": ["palm_not_in_part"], "aborted": None}]
+        assert out["A3"]["stuck_runs"] == 0
+        assert out["A1"]["retreat_start_exemptions"] == [
+            {"seed": 2, "proposal": "retreat:joint:PRESENT", "used": ["r_forearm|table_top"]}]
