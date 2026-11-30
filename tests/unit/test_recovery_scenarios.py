@@ -673,6 +673,24 @@ class TestRunA3:
         plan = [b for p, b in panel.posts if p == "/recovery/plan"][0]
         assert plan["trigger"]["code"] == "withdrawal refused" and "withdrawal refused" in plan["trigger"]["text"]
 
+    def test_the_hand_moves_only_while_the_part_is_stowed(self, rig, monkeypatch):
+        """2026-11-30: moving the hand beside the part pushed it, live; the part is
+        stowed for every setup move and placed again before the verification."""
+        runner, panel, sim, ex, _s = rig
+        calls, _good = self.fake_a3(monkeypatch)
+        seen = []
+        orig = runner.seeder.seed
+
+        def seed(waypoints, hold_s=1.0, timeout_s=0):
+            seen.append(list(sim.placed))
+            return orig(waypoints, hold_s=hold_s, timeout_s=timeout_s)
+        monkeypatch.setattr(runner.seeder, "seed", seed)
+        ex.fly_result = dict(ex.fly_result, final_posture="rest")
+        runner.run_a3(3)
+        setup_moves = [p for p in seen if len(p) >= 2]          # after the first placement
+        assert setup_moves and all(p[-1] == ("red_cube", None) for p in setup_moves)
+        assert sim.placed[-1] == ("red_cube", "r3c2")
+
     @pytest.mark.parametrize("failed", [["palm_not_in_part"], ["part_not_moved"],
                                         ["no_arm_part_contact_in_sim"], ["setup_completed"],
                                         ["finger_inside_allowance_not_touching"]])
