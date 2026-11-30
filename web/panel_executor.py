@@ -541,6 +541,15 @@ class SimulatorExecutor:
         self._sdk_port = sdk_port
         # One task at a time reaches the arm, whatever the coordinator thinks.
         self._motion_lock = threading.Lock()
+        # The MOTION EPOCH (#213): a counter bumped each time a job that may have
+        # moved the arm ENDS (a task, a recovery flight, a refusal after the lease
+        # was granted).  A board read records the epoch it was taken at and is fresh
+        # only while the epoch is unchanged: "taken since the last arm motion".  It
+        # counts the motion this panel started; an SDK client moving the arm on its
+        # own is not seen (a recovery flight checks the arm is where its plan was
+        # made).
+        self._motion_epoch = 0
+        self._epoch_lock = threading.Lock()
         # The arm is moved from a child process, not from here.  See #79 and
         # `motion_worker.py`: grpc.aio in this server's process wedges, and a
         # wedged blocking call in a thread cannot be reclaimed.
@@ -669,7 +678,18 @@ class SimulatorExecutor:
                     self._link.release_control()
                 except Exception:                     # noqa: BLE001
                     log.exception("could not release the lease")
+            if flight:
+                self._bump_motion_epoch()
             self._motion_lock.release()
+
+    def motion_epoch(self) -> int:
+        """How many arm-moving jobs have ended (see `__init__`)."""
+        with self._epoch_lock:
+            return self._motion_epoch
+
+    def _bump_motion_epoch(self) -> None:
+        with self._epoch_lock:
+            self._motion_epoch += 1
 
     # -- availability ------------------------------------------------------
 
@@ -915,6 +935,7 @@ class SimulatorExecutor:
         try:
             result = self._execute_locked(proposal, should_cancel, phases)
         finally:
+            self._bump_motion_epoch()
             self._motion_lock.release()
 
         # AFTER BOTH LOCKS.  The lease is released in the inner `finally` and

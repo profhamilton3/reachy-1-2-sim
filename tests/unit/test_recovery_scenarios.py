@@ -311,6 +311,16 @@ class TestRunLoop:
         assert confirms == [{"recovery_id": rec["plans"][0]["recovery_id"],
                              "proposal_id": att["proposal_id"]}]
 
+    def test_the_record_carries_each_proposals_look_and_its_exemption(self, rig):
+        runner, panel, sim, ex, _svc = rig
+        ex.fly_result = dict(ex.fly_result, final_posture="rest")
+        rec = runner.run_joint_start("A1", 1)
+        looks = rec["plans"][0]["looks"]
+        assert looks and all({"proposal", "action", "refused_by", "exempt", "shadow_fraction",
+                              "coverage"} <= set(x) for x in looks)
+        assert looks[0]["action"] == "proceed"
+        assert "exemption" in rec["attempts"][0] and "look" in rec["attempts"][0]
+
     def test_the_seeded_start_is_put_at_rest_plus_the_offset_and_measured(self, rig):
         runner, _p, sim, ex, _s = rig
         runner.run_joint_start("A1", 1)

@@ -112,6 +112,24 @@ SCRIPT = r"""
         (ld.coverage_fraction !== undefined ? ' (coverage ' +
            Math.round(100 * ld.coverage_fraction) + '%, ' + (ld.unseen || 0) + ' unseen)' : ''));
       box.appendChild(lk);
+      var ex = p.exemption;
+      if (ex && (ex.exempt || ex.refused_by)) {
+        var bb = ex.bound_b || {};
+        var line = 'robot-shadow exemption: ' + ex.exempt + ' of ' + ex.total +
+          ' points (' + (100 * ex.fraction).toFixed(2) + ' %, bound a ' +
+          (100 * (ex.bound_a ? ex.bound_a.max_fraction : 0)).toFixed(0) +
+          ' %) hidden only by the robot\u2019s own bodies' +
+          (ex.nearest_body ? ' (nearest: ' + ex.nearest_body + ')' : '') +
+          '; ' + (ex.board_points || 0) + ' above the board, ' +
+          (ex.off_board_points || 0) + ' off it';
+        if (bb.cells_needed && bb.cells_needed.length) {
+          line += '; board read ' + bb.board_read_id + ' at step ' + bb.sim_step +
+            ' [' + Object.keys(bb.cell_verdicts || {}).map(function (c) {
+              return c + ' ' + bb.cell_verdicts[c]; }).join(', ') + ']';
+        }
+        if (ex.refused_by) { line += ' \u2014 refused by ' + ex.refused_by; }
+        box.appendChild(el('div', ex.refused_by ? 'fail' : 'why', line));
+      }
       var acts = el('div', 'acts');
       var look = el('button', '', 'Take the look');
       look.disabled = !(rec.state === 'ready' || rec.state === 'stopped');

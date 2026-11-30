@@ -98,6 +98,10 @@ from distortion import LensDistorter, auto_margin
 from zoom import ZoomLevel, fov_y_for_level, parse_level
 from sensor_effects import EffectConfig, SensorEffectPipeline
 
+#: A hiding body whose name starts with one of these is one of the robot's own
+#: (right and left arm links, head, torso, pedestal): see `_hider_class`.
+HIDER_ROBOT_PREFIXES = ("r_", "l_", "head", "torso", "pedestal")
+
 log = logging.getLogger("reachy12.mujoco.server")
 
 _MODEL_DIR = pathlib.Path(__file__).parent / "model"
@@ -547,6 +551,9 @@ class ReachyMujocoServer:
         tracked_ids = None
         interactive_specs = None
         scene_doc = None
+        # The object ids the scene tracks (the parts): a swept capture names a
+        # hiding body as a PART when it is one of these (#213, hider classes).
+        self._tracked_names: set = set()
         # Set when the scene randomises colours: the seed and the colours it
         # gave, for the run manifest.
         self._color_randomization: Optional[dict] = None
@@ -589,6 +596,7 @@ class ReachyMujocoServer:
             xml = build_scene_model_xml(scene_doc, model_path)
             self._model = mujoco.MjModel.from_xml_string(xml)
             tracked_ids = tracked_object_ids(scene_doc)
+            self._tracked_names = set(tracked_ids)
             interactive_specs = _interactive_specs(scene_doc)
             log.info("Scene loaded: %d tracked objects, %d interactive controls",
                      len(tracked_ids), len(interactive_specs))
@@ -1077,11 +1085,32 @@ class ReachyMujocoServer:
                     if o is not None:
                         occluders[str(o)] = occluders.get(str(o), 0) + 1
             swept["occluders"] = occluders
+            # The hiding body of every point, per eye, as an index into a legend
+            # of body names (-1: not hidden), with each name's class: the look's
+            # robot-shadow exemption needs to know WHAT hid a point (#213, owner
+            # decision 2026-11-30).  Truth that grades; it feeds nothing.
+            names: List[str] = sorted(occluders)
+            index = {nm: i for i, nm in enumerate(names)}
+            for tag, cam in (("hider_left", "left_camera"), ("hider_right", "right_camera")):
+                swept[tag] = [index[str(g["nearest_occluder"])]
+                              if g.get("nearest_occluder") is not None else -1
+                              for g in eyes[cam]]
+            swept["hider_names"] = names
+            swept["hider_classes"] = [self._hider_class(nm) for nm in names]
         return StereoCapture(
             request_id=r["request_id"], sim_step=step, sim_time_s=sim_time,
             scene_revision=revision, zoom_level=self._zoom_level.value,
             fov_y_deg=round(float(left.fovy_deg), 4), distortion=distorted,
             cameras=cameras, grading=GRADING_SWEPT, swept=swept)
+
+    def _hider_class(self, name: str) -> str:
+        """``robot`` (the robot's own bodies), ``part`` (a tracked scene object) or
+        ``board`` (the table, the board, the rails, the floor: everything else)."""
+        if name.startswith(HIDER_ROBOT_PREFIXES):
+            return "robot"
+        if name in self._tracked_names:
+            return "part"
+        return "board"
 
     def _deliver(self, request: Dict[str, Any], reply: StereoCapture) -> None:
         """Hand a capture reply to the requesting connection only, and release
@@ -1532,7 +1561,10 @@ class ReachyMujocoServer:
             # #213: capture_stereo also takes grading "swept" (line of sight, up
             # to `max_points` points, no own-body exemption) for the recovery
             # look.
-            "swept_capture": {"version": 1, "max_points": MAX_SWEPT_POINTS},
+            # version 2 (#213): the reply names each point's hiding body per eye
+            # (`hider_left`/`hider_right`, `hider_names`, `hider_classes`).
+            "swept_capture": {"version": 2, "max_points": MAX_SWEPT_POINTS,
+                              "hider": True},
             # #213: monitor_contacts start/read/stop, the runtime arm/support
             # and arm/object contact monitor with per-pair normal force.
             "contact_monitor": {"version": 1, "max_pairs": MAX_MONITOR_PAIRS,

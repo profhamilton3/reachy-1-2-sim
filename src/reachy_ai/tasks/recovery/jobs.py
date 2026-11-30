@@ -117,17 +117,32 @@ def run_plan(job: Mapping[str, Any], *, present: Mapping[str, float],
         "history_used": bool(joints)}}
 
 
+#: Most points of one pose the look grades.  A pose lists every point framed at it
+#: (the grade needs the hiding body of the ones that stay hidden); a candidate with
+#: more is graded in the first this many and the rest are reported as truncated
+#: (unseen, so the candidate refuses).  Chunked into captures of MAX_SWEPT_POINTS.
+MAX_LOOK_POINTS_PER_POSE = 6144
+
+
 def _look_points(prop) -> Dict[str, Any]:
-    """The look plan's neck poses and, per pose, the swept points to grade,
-    bounded to what one capture takes."""
+    """The look plan's neck poses and, per pose, the swept points to grade (every
+    point framed at the pose, bounded by `MAX_LOOK_POINTS_PER_POSE`)."""
     plan = prop.look
     poses = []
+    truncated = 0
     for k, pose in enumerate(plan.poses):
         pts = plan.points_to_grade(k)
-        poses.append({"neck": pose.neck_goals(), "points": pts[:MAX_SWEPT_POINTS],
-                      "points_total": len(pts)})
+        if len(pts) > MAX_LOOK_POINTS_PER_POSE:
+            truncated += len(pts) - MAX_LOOK_POINTS_PER_POSE
+        poses.append({"neck": pose.neck_goals(), "points": pts[:MAX_LOOK_POINTS_PER_POSE],
+                      "points_total": len(pts),
+                      "predicted_seen": len(pose.seen_pred)})
     return {"poses": poses, "total": plan.total,
-            "unframeable": len(plan.unframeable), "unplanned": len(plan.unplanned)}
+            "unframeable": len(plan.unframeable), "unplanned": len(plan.unplanned),
+            "cover": plan.cover, "predicted_seen_fraction": round(plan.predicted_seen_fraction, 4),
+            "predicted_hidden": len(plan.predicted_hidden),
+            "neck_margin_px": round(plan.neck_margin_px, 2), "truncated": truncated,
+            "excluded_in_start_volume": int(plan.points.excluded_in_start_volume)}
 
 
 # -- fly ------------------------------------------------------------------------------

@@ -173,6 +173,7 @@ class Runner:
                                        for f in (r.get("failing_checks") or [])[:3]]}
                           for r in card.get("refused") or []]
         rec["reseat_refusal"] = reseat_refusal(card)
+        rec["looks"] = looks_of(card)
         return rec
 
     def pick(self, rid: str, card: Dict[str, Any], tried: List[str]) -> Optional[Dict[str, Any]]:
@@ -197,7 +198,8 @@ class Runner:
         att: Dict[str, Any] = {"proposal_id": p["id"], "strategy": p.get("strategy"),
                                "kind": p.get("kind"), "confirm_http": code,
                                "confirmed_utc": now_utc(),
-                               "look": p.get("look_decision")}
+                               "look": p.get("look_decision"),
+                               "exemption": p.get("exemption")}
         if code >= 400:
             att["error"] = body.get("error")
             return att
@@ -356,6 +358,25 @@ def _pose(joints, gripper_deg: float) -> Dict[str, float]:
     pose = {n: float(v) for n, v in zip(_ARM7, joints)}
     pose["r_gripper"] = float(gripper_deg)
     return pose
+
+
+def looks_of(card: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """What each proposal's look said (design note 2.4, the robot-shadow rule): the
+    action, which bound refused, the exempt count and fraction, coverage and the poses
+    taken, and the board read behind bound b."""
+    out: List[Dict[str, Any]] = []
+    for p in card.get("proposals") or []:
+        d = p.get("look_decision") or {}
+        ex = p.get("exemption") or {}
+        out.append({"proposal": p.get("id"), "look_state": p.get("look_state"),
+                    "action": d.get("action"), "refused_by": d.get("refused_by"),
+                    "coverage": d.get("coverage_fraction"), "exempt": d.get("exempt"),
+                    "shadow_fraction": d.get("shadow_fraction"),
+                    "blocked_by_environment": d.get("blocked_by_environment"),
+                    "out_of_frame": d.get("out_of_frame"),
+                    "bound_b": (ex.get("bound_b") or {}).get("reason") if ex else None,
+                    "board_read": (ex.get("bound_b") or {}).get("board_read_id") if ex else None})
+    return out
 
 
 def reseat_refusal(card: Dict[str, Any]) -> Optional[Dict[str, Any]]:

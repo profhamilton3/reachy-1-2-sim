@@ -37,6 +37,8 @@ log = logging.getLogger("reachy12.motion.recovery")
 #: applied by the simulator's render thread, seconds (bounds, not measurements).
 LOOK_SETTLE_S = 4.0
 LOOK_TOLERANCE_DEG = 1.0
+#: The neck has stopped moving when its reading changes by no more than this per poll.
+LOOK_STEADY_DEG = 0.05
 ZOOM_APPLY_S = 0.5
 #: How long the flight waits for the parent's answer to one monitor read.  A flight
 #: whose monitor does not answer is told so (stale feedback) and stops.
@@ -196,16 +198,25 @@ def run_recovery_look(job, conn, *, emit=None, should_abort=None,
         log.warning("turn_on(head): %r", exc)
     for name in NECK_JOINTS:
         getattr(head, name).compliant = False
+    from reachy_ai.tasks import recovery_defaults as D
     settled = 0
+    last = None
     t0 = time.monotonic()
     abort = should_abort or (lambda: False)
     while time.monotonic() - t0 < LOOK_SETTLE_S and not abort():
         head.neck_roll.goal_position = 0.0
         head.neck_pitch.goal_position = pitch
         head.neck_yaw.goal_position = yaw
-        err = max(abs(float(head.neck_pitch.present_position) - pitch),
-                  abs(float(head.neck_yaw.present_position) - yaw))
-        settled = settled + 1 if err <= LOOK_TOLERANCE_DEG else 0
+        now = (float(head.neck_pitch.present_position), float(head.neck_yaw.present_position))
+        # STEADY, not "at the goal": the neck holds about 1.3 deg off its goal at
+        # high pitch (measured live 2026-11-30), so it is settled when it has stopped
+        # moving and its offset is inside the allowance the look planner keeps
+        # (`LOOK_NECK_OFFSET_DEG`); the measured pose is returned and recorded.
+        steady = last is not None and max(abs(now[0] - last[0]),
+                                          abs(now[1] - last[1])) <= LOOK_STEADY_DEG
+        offset_ok = max(abs(now[0] - pitch), abs(now[1] - yaw)) <= D.LOOK_NECK_OFFSET_DEG
+        settled = settled + 1 if (steady and offset_ok) else 0
+        last = now
         if settled >= 5:
             break
         time.sleep(0.05)

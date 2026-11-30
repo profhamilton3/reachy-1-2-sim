@@ -934,7 +934,17 @@ def _build_recovery(executor):
     return RecoveryService(
         executor=executor, link=_SIM_LINK, scene_file=_SCENE_FILE,
         task_lookup=lambda session_id, task_id: _PANEL.coordinator.get(session_id, task_id),
-        continue_task=_continue_task)
+        continue_task=_continue_task, board_reader=_board_read)
+
+
+def _board_read(motion_epoch, now):
+    """Bound (b) of the look rule: a fresh board read from the panel's live scene
+    view (the existing board read; simulator truth, labelled), or None."""
+    from panel_recovery import board_read_from_view
+    try:
+        return board_read_from_view(_scene_view(), motion_epoch, now)
+    except Exception:
+        return None
 
 
 def _continue_task(session_id, task_id):

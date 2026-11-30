@@ -57,6 +57,7 @@ from reachy_ai.tasks.recovery import guard
 from reachy_ai.tasks.recovery.check import (CandidateCheck, check_candidate,
                                             rank_candidates)
 from reachy_ai.tasks.recovery.look import LookPlan, plan_look, swept_points
+from reachy_ai.tasks.recovery.visibility import VisibilityModel
 from reachy_ai.tasks.recovery.records import start_record
 from reachy_ai.tasks.recovery.reseat import reseat_plan
 
@@ -193,7 +194,8 @@ def plan_recovery(
         last_commanded: Optional[Sequence[float]] = None,
         last_commanded_gripper: Optional[float] = None,
         lift_steps_m: Optional[Sequence[float]] = None,
-        stop_after_first: bool = False) -> RecoveryPlan:
+        stop_after_first: bool = False,
+        line_of_sight: bool = True) -> RecoveryPlan:
     """Plan every recovery that applies from the MEASURED pose ``present``.
 
     ``present``: the eight SDK joints (degrees).  ``scene``: the scene model
@@ -216,6 +218,12 @@ def plan_recovery(
 
     ``stop_after_first``: plan the look only for the best passing candidate (the
     checks all run either way: the refused list is part of the answer).
+
+    ``line_of_sight`` (default True): the look's neck poses are chosen by PREDICTED
+    line of sight (`visibility.VisibilityModel`: the kinematic model's link capsules
+    at the START pose, the robot's fixed bodies and the scene model's geometry with
+    the live poses), not by framing alone.  A model prediction, never a render;
+    False is the framing cover.
 
     Not a motion, but a planning call whose only use is to fly: on a
     non-simulator backend it returns a set with NO proposals and the guard's
@@ -273,9 +281,15 @@ def plan_recovery(
     # neck pose can frame is refused here, before any motion.
     rest_goal = needed_posture in (None, R.POSTURE_REST)
     proposals: List[Proposal] = []
+    vis = None
+    if line_of_sight and ordered:
+        from reachy_ai.tasks.recovery.check import live_scene
+        vis = VisibilityModel.for_start(
+            [float(present[n]) for n in R.ARM7], float(present.get("r_gripper", 0.0)),
+            live_scene(scene, live_poses, live_quats))
     for chk in ordered:
         cand = chk.candidate
-        look = plan_look(swept_points(cand))
+        look = plan_look(swept_points(cand), visibility=vis)
         if look.refused:
             refused.append(_refused_entry(cand.id, [{
                 "rule": "look", "rule_name": "the look",

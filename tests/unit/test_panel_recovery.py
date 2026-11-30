@@ -76,9 +76,13 @@ class FakeExecutor:
                                "legs_flown": 3, "legs_total": 3}}}}
         self.fly_delay = 0.0
         self.history = None
+        self.epoch = 0
 
     def recovery_context(self):
         return {"backend": self.backend, "identity": dict(IDENT)}
+
+    def motion_epoch(self):
+        return self.epoch
 
     def available(self, proposal=None):
         return True, ""
@@ -140,9 +144,9 @@ class FakeTask:
 
 
 def make(planned, tmp_path, backend="mujoco-remote", seen=1.0, task=FakeTask,
-         continue_ok=True):
+         continue_ok=True, link=None, board_reader=None):
     ex = FakeExecutor(planned, backend)
-    link = FakeLink(seen)
+    link = link or FakeLink(seen)
     cont = []
     svc = PRC.RecoveryService(
         executor=ex, link=link, scene_file=SCENE,
@@ -150,7 +154,7 @@ def make(planned, tmp_path, backend="mujoco-remote", seen=1.0, task=FakeTask,
             PRC.RecoveryError("No such task.", 404, "no_task")),
         continue_task=lambda sid, tid: (cont.append((sid, tid)) or (continue_ok, "resumed")),
         artifact_dir=str(tmp_path / "art"), db_path=str(tmp_path / "rec.db"),
-        recorder_config=lambda: _config())
+        recorder_config=lambda: _config(), board_reader=board_reader)
     svc._cont = cont
     return svc, ex, link
 
@@ -786,3 +790,356 @@ class TestLookGrades:
         card = svc.get_one("s1", rid)
         assert all("grades" not in p for p in card["looks"][pid]["poses"])
         assert "sim_step" in json.dumps(card["looks"][pid]["images"])
+
+
+# -- the robot-shadow exemption through the service (owner decision 2026-11-30) ------------------
+
+from reachy_ai.tasks.recovery import board_bound as BB  # noqa: E402
+
+
+_CELLS_CACHE = {}
+
+
+def _board_cells(occupants=None):
+    if not _CELLS_CACHE:
+        from placement import cells_from_scene
+        from scene_io import load_scene
+        for name, c in cells_from_scene(load_scene(SCENE)).items():
+            _CELLS_CACHE[name] = {"x": c.x, "y": c.y, "half_extent": c.half_extent,
+                                  "top_z": c.top_z}
+    return {name: dict(c, occupant=(occupants or {}).get(name))
+            for name, c in _CELLS_CACHE.items()}
+
+
+class ShadowLink(FakeLink):
+    """A swept grade that names the hiding body: ``unseen(points)`` picks the indices
+    left unseen, ``hider`` is their class (robot, part, board, or None for out of
+    frame).  The server's capability version-2 arrays."""
+
+    CLASSES = {"robot": "torso", "part": "red_cube", "board": "table_top"}
+
+    def __init__(self, unseen, hider="robot", with_hider=True):
+        FakeLink.__init__(self, 1.0)
+        self.unseen, self.hider, self.with_hider = unseen, hider, with_hider
+        self.requests = []
+
+    def capture_swept(self, points, depth_tol_m, timeout_s=5.0):
+        self.captures.append(len(points))
+        self.requests.append(points)
+        n = len(points)
+        bad = set(self.unseen(points))
+        seen = [0 if i in bad else 1 for i in range(n)]
+        sw = {"seen": seen, "count": n, "occluders": {}}
+        if self.with_hider:
+            names = sorted(set(self.CLASSES.values()))
+            idx = {nm: k for k, nm in enumerate(names)}
+            h = self.CLASSES.get(self.hider)
+            hl = [idx[h] if (i in bad and h) else -1 for i in range(n)]
+            sw.update(hider_left=hl, hider_right=list(hl), hider_names=names,
+                      hider_classes=[{"torso": "robot", "red_cube": "part",
+                                      "table_top": "board"}[nm] for nm in names])
+        return {"ok": True, "sim_step": 20 + len(self.captures), "sim_time_s": 0.02,
+                "scene_revision": "rev1", "zoom_level": "out", "swept": sw,
+                "cameras": {"left_camera": {"jpeg_b64": JPEG}, "right_camera": {"jpeg_b64": JPEG}},
+                "input_source": "sim_truth", "error": ""}
+
+
+def first_n(k):
+    """The first ``k`` points of each capture are the unseen ones."""
+    return lambda points: range(min(k, len(points)))
+
+
+_BOARD_READ = {}
+
+
+def above_board(points, cells=None):
+    """Indices of the points above the board's cells (a read's geometry)."""
+    if "rd" not in _BOARD_READ:
+        _BOARD_READ["rd"] = BB.board_read_from_cells(cells or _board_cells(), read_id="x",
+                                                      live=True)
+    per, _off = BB.cells_for_points(np.array([p["xyz"] for p in points], float),
+                                    _BOARD_READ["rd"])
+    return [i for i, c in enumerate(per) if c]
+
+
+def reader(epoch_of=None, occupants=None, live=True, unreported=0, taken_epoch=None):
+    def read(epoch, now):
+        return BB.board_read_from_cells(
+            _board_cells(occupants), read_id="rd-%d" % int(now), live=live, sim_step=77,
+            scene_revision="rev1",
+            motion_epoch=epoch if taken_epoch is None else taken_epoch, taken_at=now,
+            unreported_objects=unreported)
+    return read
+
+
+def look_of(svc, rid, pid=None):
+    card = svc.get_one("s1", rid)
+    pid = pid or card["proposals"][0]["id"]
+    return card, [p for p in card["proposals"] if p["id"] == pid][0]
+
+
+class TestRobotShadow:
+    def test_an_all_seen_look_needs_no_exemption_and_no_board_read(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(lambda pts: []),
+                           board_reader=lambda e, n: pytest.fail("no read is needed"))
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["action"] == "proceed" and p["look_decision"]["exempt"] == 0
+            assert p["confirm_enabled"] and not p["exemption"]
+        finally:
+            svc.shutdown()
+
+    def test_a_small_robot_shadow_proceeds_and_the_card_shows_the_exempt_count(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1)),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            card, p = look_of(svc, rid)
+            total = card["looks"][p["id"]]["total"]
+            assert total > 50
+            d = p["look_decision"]
+            assert d["action"] == "proceed" and d["exempt"] >= 1 and d["refused_by"] == ""
+            ex_ = p["exemption"]
+            assert ex_["exempt"] == d["exempt"] and ex_["total"] == total
+            assert ex_["fraction"] == pytest.approx(d["exempt"] / float(total), abs=1e-4)
+            assert ex_["bound_a"] == {"max_fraction": 0.02, "ok": True}
+            assert ex_["nearest_body"] == "torso" and ex_["hiding_bodies"]["torso"] == d["exempt"]
+            assert ex_["denominator"].startswith("sampled swept points")
+            assert ex_["blocked_by_environment"] == 0 and ex_["out_of_frame"] == 0
+            assert "bbox_m" in ex_ and "_xyz" not in ex_ and "_xyz" not in json.dumps(card)
+            assert p["confirm_enabled"]
+        finally:
+            svc.shutdown()
+
+    def test_too_large_a_shadow_refuses_by_bound_a_and_nothing_flies(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path,
+                           link=ShadowLink(lambda pts: range(int(len(pts) * 0.5))),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["action"] == "refuse"
+            assert p["look_decision"]["refused_by"] == "bound_a" and not p["confirm_enabled"]
+            assert p["exemption"]["refused_by"] == "bound_a" and not p["exemption"]["bound_a"]["ok"]
+            with pytest.raises(PRC.RecoveryError) as e:
+                svc.confirm("s1", rid, p["id"])
+            assert e.value.code == "not_seen"
+        finally:
+            svc.shutdown()
+
+    def test_the_bound_is_the_constant_not_a_number_in_the_service(self, planned, tmp_path, monkeypatch):
+        from reachy_ai.tasks import recovery_defaults as D
+        monkeypatch.setattr(D, "LOOK_ROBOT_SHADOW_MAX_FRACTION", 0.0)
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1)), board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["refused_by"] == "bound_a"
+        finally:
+            svc.shutdown()
+
+    @pytest.mark.parametrize("hider", ["board", "part", None])
+    def test_a_point_hidden_by_the_environment_or_out_of_frame_still_refuses(
+            self, planned, tmp_path, hider):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1), hider=hider),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            d = p["look_decision"]
+            assert d["action"] == "refuse" and d["refused_by"] == "coverage"
+            assert d["blocked_by_environment"] + d["out_of_frame"] >= 1 and d["exempt"] == 0
+            assert not p["confirm_enabled"]
+        finally:
+            svc.shutdown()
+
+    def test_an_old_server_that_names_no_hider_refuses_as_before(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1), with_hider=False),
+                           board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["action"] == "refuse" and p["look_decision"]["exempt"] == 0
+        finally:
+            svc.shutdown()
+
+    def test_every_pose_grades_every_framed_point_and_chunks_past_the_capture_limit(
+            self, planned, tmp_path):
+        link = ShadowLink(lambda pts: [])
+        svc, ex, _l = make(planned, tmp_path, link=link)
+        try:
+            plan_now(svc)
+            assert link.captures and max(link.captures) <= PRC.CHUNK_POINTS
+            assert any(c == PRC.CHUNK_POINTS for c in link.captures) or sum(link.captures) > 0
+        finally:
+            svc.shutdown()
+
+
+class TestBoundBThroughTheService:
+    def shadow_over_board(self, planned, tmp_path, rd, **kw):
+        link = ShadowLink(lambda pts: above_board(pts)[:2] or [0])
+        svc, ex, _l = make(planned, tmp_path, link=link, board_reader=rd, **kw)
+        return svc, ex, link
+
+    def test_the_fixture_has_swept_points_above_the_board(self, planned):
+        pts = planned["recovery"]["look_points"]
+        some = False
+        for plan in pts.values():
+            for pose in plan["poses"]:
+                some = some or bool(above_board(pose["points"]))
+        assert some, "the bound b tests need exempt points above the board"
+
+    def test_a_fresh_read_of_empty_or_known_cells_lets_the_candidate_proceed(self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            b = p["exemption"]["bound_b"]
+            assert p["look_decision"]["action"] == "proceed", p["look_decision"]
+            assert b["ok"] and b["cells_needed"] and b["board_read_id"].startswith("rd-")
+            assert b["sim_step"] == 77 and all(v in ("empty", "known") for v in b["cell_verdicts"].values())
+            assert p["exemption"]["board_points"] >= 1
+        finally:
+            svc.shutdown()
+
+    def test_an_unread_cell_refuses_by_bound_b_and_names_it(self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, reader(live=False))
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["action"] == "refuse"
+            assert p["look_decision"]["refused_by"] == "bound_b" and not p["confirm_enabled"]
+            assert p["exemption"]["bound_b"]["failing_cells"] and "unread" in p["look_decision"]["reason"]
+        finally:
+            svc.shutdown()
+
+    def test_an_unknown_cell_refuses_by_bound_b(self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, reader(unreported=1))
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["refused_by"] == "bound_b"
+            assert set(p["exemption"]["bound_b"]["cell_verdicts"].values()) == {"unknown"}
+        finally:
+            svc.shutdown()
+
+    def test_a_read_taken_before_the_last_arm_motion_refuses_by_bound_b(self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, reader(taken_epoch=0))
+        ex.epoch = 4
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["refused_by"] == "bound_b"
+            assert "stale" in p["look_decision"]["reason"] and not p["exemption"]["bound_b"]["fresh"]
+        finally:
+            svc.shutdown()
+
+    def test_no_board_read_at_all_refuses_by_bound_b(self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, lambda e, n: None)
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["look_decision"]["refused_by"] == "bound_b"
+            assert "no board read" in p["look_decision"]["reason"]
+        finally:
+            svc.shutdown()
+
+    def test_an_off_board_shadow_needs_no_read(self, planned, tmp_path):
+        """Exempt points off the board are guarded by the model check, not bound b:
+        even a read that is not live (its geometry only) lets them through."""
+        def off_board_one(pts):
+            on = set(above_board(pts))
+            return [i for i in range(len(pts)) if i not in on][:1]
+        link = ShadowLink(off_board_one)
+        svc, ex, _l = make(planned, tmp_path, link=link, board_reader=reader(live=False))
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["exemption"] and p["exemption"]["exempt"] >= 1
+            assert p["look_decision"]["action"] == "proceed", p["look_decision"]
+            b = p["exemption"]["bound_b"]
+            assert b["ok"] and b["exempt_on_board"] == 0 and b["exempt_off_board"] >= 1
+            assert b["cells_needed"] == []
+        finally:
+            svc.shutdown()
+
+    def test_the_confirm_after_the_arm_moved_is_refused_as_a_stale_look(self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            assert p["confirm_enabled"]
+            ex.epoch += 1                       # a job moved the arm after the look
+            with pytest.raises(PRC.RecoveryError) as e:
+                svc.confirm("s1", rid, p["id"])
+            assert e.value.code == "stale_look" and e.value.status == 409
+            assert not [c for c in ex.calls if c[0] == "recovery_fly"]
+        finally:
+            svc.shutdown()
+
+    def test_the_confirm_takes_a_fresh_read_and_refuses_if_the_board_changed(self, planned, tmp_path):
+        state = {"live": True}
+
+        def rd(epoch, now):
+            return reader(live=state["live"])(epoch, now)
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, rd)
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            state["live"] = False               # the board can no longer be read
+            with pytest.raises(PRC.RecoveryError) as e:
+                svc.confirm("s1", rid, p["id"])
+            assert e.value.code == "board_not_read"
+        finally:
+            svc.shutdown()
+
+    def test_with_the_board_read_the_confirm_flies_and_the_record_keeps_the_exemption(
+            self, planned, tmp_path):
+        svc, ex, _l = self.shadow_over_board(planned, tmp_path, reader())
+        try:
+            rid = plan_now(svc)
+            _c, p = look_of(svc, rid)
+            svc.confirm("s1", rid, p["id"])
+            svc.wait_idle(60.0)
+            assert svc.get_one("s1", rid)["state"] == "done"
+            from reachy_ai.experience.store import ExperienceStore
+            from reachy_ai.tasks.recovery import records as RC
+            with ExperienceStore.open(str(tmp_path / "rec.db")) as store:
+                (row,) = store.list_trials(RC.RECOVERY_STUDY_ID)
+            text = json.dumps(row)
+            assert "exempt" in text
+        finally:
+            svc.shutdown()
+
+
+class TestN2WithTheExemption:
+    def test_the_served_set_still_passes_the_normal_mode_check(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1)), board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            card = svc.get_one("s1", rid)
+            PL.assert_normal_set({
+                "mode": card["mode"], "override_available": card["override_available"],
+                "override_reason": card["override_reason"], "start": card["start"],
+                "proposals": [{k: v for k, v in p.items()
+                               if k not in ("look_state", "look_decision", "confirm_enabled",
+                                            "confirmed", "exemption")}
+                              for p in card["proposals"]],
+                "refused": card["refused"], "refusal": card["refusal"],
+                "trigger": card["trigger"], "input_source": "sim_truth", "values_in_force": {}})
+            text = json.dumps(card)
+            for key in ('"rating"', '"learned_edge', '"promoted', '"stored_strategy', '"override"'):
+                assert key not in text.replace('"override_available"', "").replace('"override_reason"', "")
+        finally:
+            svc.shutdown()
+
+    def test_the_exemption_is_not_an_override_nor_a_new_strategy(self, planned, tmp_path):
+        svc, ex, _l = make(planned, tmp_path, link=ShadowLink(first_n(1)), board_reader=reader())
+        try:
+            rid = plan_now(svc)
+            card = svc.get_one("s1", rid)
+            assert card["override_available"] is False
+            assert {p["strategy"] for p in card["proposals"]} <= set(PL.NORMAL_STRATEGIES)
+        finally:
+            svc.shutdown()

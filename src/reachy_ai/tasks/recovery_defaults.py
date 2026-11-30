@@ -90,6 +90,39 @@ RETREAT_LIFT_STEPS_M = (0.05, 0.10, 0.15)
 #: candidate is refused.
 LOOK_MAX_POSES = 4
 
+#: Most of a candidate's sampled swept points that may be hidden SOLELY by the
+#: robot's own bodies (torso, head, pedestal, either arm's links) for its look to
+#: proceed anyway.  The denominator is every sampled swept point of the candidate
+#: AFTER the start-volume exclusion (`look.SweptPoints`, the points the look
+#: grades), and the count is the points unseen at every pose taken whose every
+#: hiding body is a robot body.  Above it the candidate refuses as before.
+#: A point hidden by the board, the table or a part, or out of frame at every
+#: pose, is never exempt.  Owner decision 2026-11-30 (design note §2.4).
+#: PROVISIONAL.  Checked against A1-A3: the best coverage observed offline was
+#: 98.3 %, and the share of candidates whose look proceeds.
+LOOK_ROBOT_SHADOW_MAX_FRACTION = 0.02
+
+#: How old, in seconds of the panel's monotonic clock, the board read that backs
+#: the robot-shadow exemption may be.  The read must ALSO have been taken after the
+#: last arm motion (the executor's motion epoch is unchanged): this bound only
+#: stops a read that is merely stale in time.  PROVISIONAL.  Checked against A1-A3:
+#: the read is taken during the look, seconds before the confirm.
+LOOK_BOARD_READ_MAX_AGE_S = 60.0
+
+#: How far outside a cell's footprint (its half extent about its centre), metres,
+#: an exempt point still maps to that cell for the board read, so an object that
+#: overhangs the taped square, or a point in the gap between two cells, is not
+#: left uncovered.  PROVISIONAL.  Checked against A1-A3: the cells the exempt
+#: points need.
+LOOK_BOARD_CELL_MARGIN_M = 0.02
+
+#: How far, in degrees, the neck may sit from the pose the look commands (the
+#: neck holds about 1.3 deg off its goal at high pitch, measured live 2026-11-30),
+#: which the look planner keeps inside the frame by this much (a framing margin of
+#: `f * tan(this)` pixels).  PROVISIONAL.  Checked against A1-A3: the poses'
+#: coverage by the grade, with and without the offset.
+LOOK_NECK_OFFSET_DEG = 1.5
+
 #: Width of the bins the start-pose cluster of a context key rounds each
 #: gross-joint error to, degrees.  PROVISIONAL.  Checked against A10, A1, A2:
 #: seeded repeats share a context key, different starts do not.

@@ -293,6 +293,8 @@ class TestServerMonitor:
         assert caps["contact_monitor"]["version"] == 1
         assert caps["contact_monitor"]["max_pairs"] == P.MAX_MONITOR_PAIRS
         assert caps["swept_capture"]["max_points"] == P.MAX_SWEPT_POINTS
+        # version 2 names the hiding body per point (#213, 2026-11-30)
+        assert caps["swept_capture"]["version"] == 2 and caps["swept_capture"]["hider"] is True
         assert caps["stereo_capture"] is True and caps["execution_lease"] is True
 
     def test_a_read_without_a_start_is_an_error_not_an_empty_window(self, srv):
@@ -418,6 +420,34 @@ class TestSweptCapture:
         assert any("r_" in o for o in sw["occluders"]) or sw["occluders"]
         # open space beside it and in front of it is seen
         assert by["beside"][0] == 1 and by["ahead_of_the_arm"][0] == 1
+
+    def test_the_reply_names_the_hiding_body_per_point_per_eye_and_its_class(self, served):
+        """#213, owner decision 2026-11-30: the robot-shadow exemption needs to know
+        WHAT hid a point.  Compact: an index into a legend of body names per eye
+        (-1: not hidden) and the class of each name (robot / part / board)."""
+        reply, names = served
+        sw = reply["swept"]
+        assert len(sw["hider_left"]) == len(sw["hider_right"]) == 4
+        assert len(sw["hider_names"]) == len(sw["hider_classes"])
+        i = names.index("behind_arm")
+        got = [sw["hider_names"][sw[k][i]] for k in ("hider_left", "hider_right") if sw[k][i] >= 0]
+        assert got and all(g.startswith("r_") for g in got)             # the arm hid it
+        classes = dict(zip(sw["hider_names"], sw["hider_classes"]))
+        assert all(classes[g] == "robot" for g in got)
+        # seen points and points behind the eyes name nobody
+        for n in ("beside", "ahead_of_the_arm", "in_head"):
+            j = names.index(n)
+            assert sw["hider_left"][j] == -1 and sw["hider_right"][j] == -1
+
+    def test_the_hider_classes_separate_the_robot_from_parts_and_the_board(self, srv):
+        srv._tracked_names = {"red_cube"}
+        assert srv._hider_class("torso") == "robot"
+        assert srv._hider_class("r_forearm") == "robot"
+        assert srv._hider_class("l_upper_arm") == "robot"
+        assert srv._hider_class("head") == "robot" and srv._hider_class("pedestal") == "robot"
+        assert srv._hider_class("red_cube") == "part"
+        assert srv._hider_class("table_top") == "board"
+        assert srv._hider_class("rig_rail_back") == "board" and srv._hider_class("world") == "board"
 
     def test_unseen_is_not_free_a_point_behind_the_eyes_is_unseen_and_not_hidden(self, served):
         reply, names = served

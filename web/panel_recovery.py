@@ -50,6 +50,7 @@ strings limited.  Python 3.8 compatible.
 from __future__ import annotations
 
 import base64
+import dataclasses
 import hashlib
 import logging
 import os
@@ -72,6 +73,8 @@ LOOK_DEADLINE_S = 60.0
 FLIGHT_DEADLINE_S = 420.0
 #: Longest a capture of a look pose waits, seconds.
 CAPTURE_TIMEOUT_S = 6.0
+#: Points per swept capture (the server's `MAX_SWEPT_POINTS`).
+CHUNK_POINTS = 2048
 #: Trigger codes the panel names.
 TRIGGER_RECOVERY_NEEDED = "RecoveryNeeded"
 TRIGGER_WITHDRAWAL_REFUSED = "withdrawal refused"
@@ -139,6 +142,7 @@ class RecoveryService:
                  continue_task: Optional[Callable[[str, Any], Tuple[bool, str]]] = None,
                  artifact_dir: str = "", db_path: str = "",
                  recorder_config: Optional[Callable[[], Any]] = None,
+                 board_reader: Optional[Callable[[int, float], Any]] = None,
                  clock: Callable[[], float] = time.monotonic,
                  wall: Callable[[], float] = time.time) -> None:
         _ensure_paths()
@@ -150,6 +154,10 @@ class RecoveryService:
         self._artifact_dir = artifact_dir
         self._db_path = db_path
         self._recorder_config = recorder_config
+        # bound (b) of the look rule: `board_reader(motion_epoch, now)` takes a fresh
+        # board read (`board_bound.BoardRead`) from the panel's live scene view, or
+        # returns None when there is none to take.
+        self._board_reader = board_reader
         self._clock = clock
         self._wall = wall
         self._lock = threading.Lock()
@@ -364,14 +372,121 @@ class RecoveryService:
         self._spawn(lambda: self._look(rec, proposal_id))
         return 202, self.get_one(session_id, recovery_id)
 
+    def _motion_epoch(self) -> int:
+        fn = getattr(self._executor, "motion_epoch", None)
+        try:
+            return int(fn()) if fn is not None else 0
+        except Exception:                               # noqa: BLE001
+            return 0
+
+    def _grade_pose(self, rec: _Recovery, points: List[Dict[str, Any]]
+                    ) -> Tuple[List[Dict[str, Any]], Dict[str, Any], bool]:
+        """Grade ``points`` at the pose the neck is at: one swept capture per
+        `MAX_SWEPT_POINTS` points (the arm is still, so the chunks agree), merged.
+        Returns the graded records ``{"name", "seen", "hider", "hider_body"}``, the
+        FIRST capture (its images and header) and whether the server named the
+        hiding bodies (capability version 2)."""
+        from reachy_ai.tasks import recovery_defaults as D
+        from reachy_ai.tasks.recovery import look as L
+        graded: List[Dict[str, Any]] = []
+        first: Dict[str, Any] = {}
+        steps: List[Any] = []
+        has_hider = True
+        for off in range(0, len(points), CHUNK_POINTS):
+            chunk = points[off:off + CHUNK_POINTS]
+            cap = self._link.capture_swept(chunk, depth_tol_m=D.CONFIRM_DEPTH_TOL_M,
+                                           timeout_s=CAPTURE_TIMEOUT_S)
+            if not cap.get("ok"):
+                raise RuntimeError("the capture failed: %s" % cap.get("error"))
+            if not first:
+                first = cap
+            steps.append(cap.get("sim_step"))
+            sw = cap.get("swept") or {}
+            seen = sw.get("seen") or []
+            hl, hr = sw.get("hider_left"), sw.get("hider_right")
+            names, classes = sw.get("hider_names") or [], sw.get("hider_classes") or []
+            if hl is None or hr is None:
+                has_hider = False
+            for i, pt in enumerate(chunk):
+                rec_i: Dict[str, Any] = {"name": pt["name"],
+                                         "seen": bool(seen[i]) if i < len(seen) else False,
+                                         "hider": None, "hider_body": None}
+                if hl is not None and hr is not None and i < len(hl) and i < len(hr):
+                    cls_l = classes[hl[i]] if 0 <= hl[i] < len(classes) else None
+                    cls_r = classes[hr[i]] if 0 <= hr[i] < len(classes) else None
+                    rec_i["hider"] = L.hider_of(cls_l, cls_r)
+                    body = hl[i] if hl[i] >= 0 else hr[i]
+                    rec_i["hider_body"] = names[body] if 0 <= body < len(names) else None
+                graded.append(rec_i)
+        first = dict(first, sim_steps=steps)
+        return graded, first, has_hider
+
+    def _exemption_record(self, decision: Any, pts_by_name: Mapping[str, List[float]],
+                          graded_last: Mapping[str, Mapping[str, Any]], bound: Any,
+                          total: int) -> Dict[str, Any]:
+        """What the card and the record show of the robot-shadow exemption: the
+        exempt count and fraction, the bound values, where the points are, the board
+        read used and which bound refused."""
+        from reachy_ai.tasks import recovery_defaults as D
+        from reachy_ai.tasks.recovery import look as L
+        names = [L.point_name(i) for i in decision.exempt]
+        xyz = [pts_by_name[n] for n in names if n in pts_by_name]
+        bodies: Dict[str, int] = {}
+        for n in names:
+            b = (graded_last.get(n) or {}).get("hider_body")
+            if b:
+                bodies[b] = bodies.get(b, 0) + 1
+        rec: Dict[str, Any] = {
+            "exempt": len(decision.exempt), "total": total,
+            "denominator": "sampled swept points after the start-volume exclusion",
+            "fraction": round(decision.shadow_fraction, 5),
+            "bound_a": {"max_fraction": D.LOOK_ROBOT_SHADOW_MAX_FRACTION,
+                        "ok": decision.shadow_fraction <= D.LOOK_ROBOT_SHADOW_MAX_FRACTION},
+            "bound_b": bound.to_dict() if bound is not None else None,
+            "blocked_by_environment": len(decision.blocked_by_environment),
+            "out_of_frame": len(decision.out_of_frame),
+            "nearest_body": max(bodies, key=bodies.get) if bodies else None,
+            "hiding_bodies": bodies,
+            "refused_by": decision.refused_by,
+            "input_source": "sim_truth"}
+        if xyz:
+            arr = [list(map(float, p)) for p in xyz]
+            lo = [min(p[k] for p in arr) for k in range(3)]
+            hi = [max(p[k] for p in arr) for k in range(3)]
+            rec["bbox_m"] = {"min": [round(v, 4) for v in lo], "max": [round(v, 4) for v in hi]}
+            if bound is not None:
+                rec["board_points"], rec["off_board_points"] = bound.on_board, bound.off_board
+        rec["_xyz"] = [list(map(float, p)) for p in xyz]          # internal: not served
+        return rec
+
+    def _board_check(self, exempt_xyz: List[List[float]], epoch: int) -> Tuple[Any, Any]:
+        """Bound (b): take a board read now (after the last arm motion, so at the
+        current epoch) and check the exempt points against it."""
+        import numpy as _np
+        from reachy_ai.tasks.recovery import board_bound as BB
+        now = self._clock()
+        read = None
+        if self._board_reader is not None:
+            try:
+                read = self._board_reader(epoch, now)
+            except Exception:                           # noqa: BLE001
+                log.exception("could not take a board read")
+        bound = BB.check_board_bound(_np.array(exempt_xyz, dtype=float).reshape(-1, 3),
+                                     read, motion_epoch_now=epoch, now=now)
+        return read, bound
+
     def _look(self, rec: _Recovery, proposal_id: str) -> None:
         from reachy_ai.tasks import recovery_defaults as D
         from reachy_ai.tasks.recovery import look as L
         plan = rec.look_points.get(proposal_id) or {}
         poses = plan.get("poses") or []
+        epoch = self._motion_epoch()
         state: Dict[str, Any] = {"proposal_id": proposal_id, "state": "looking",
                                  "poses": [], "decision": None, "artifacts": [],
                                  "total": int(plan.get("total") or 0),
+                                 "cover": plan.get("cover"),
+                                 "predicted_seen_fraction": plan.get("predicted_seen_fraction"),
+                                 "motion_epoch": epoch,
                                  "input_source": "sim_truth", "zoom": "out",
                                  "note": ("the look grades simulator truth by line "
                                           "of sight; it never feeds the plan")}
@@ -379,10 +494,14 @@ class RecoveryService:
             rec.looks[proposal_id] = state
             rec.state = "looking"
         graded: List[List[Dict[str, Any]]] = []
+        pts_by_name: Dict[str, List[float]] = {}
         previous_zoom: Optional[List[Any]] = None
         decision = None
+        has_hider = True
+        unframeable = int(plan.get("unframeable") or 0)
+        unplanned = int(plan.get("unplanned") or 0) + int(plan.get("truncated") or 0)
         try:
-            if int(plan.get("unframeable") or 0):
+            if unframeable:
                 poses = []                  # no neck pose frames them: refuse, no motion
             for k, pose in enumerate(poses):
                 if rec.cancel:
@@ -396,53 +515,79 @@ class RecoveryService:
                 look = res.get("look") or {}
                 if previous_zoom is None:
                     previous_zoom = look.get("previous_zoom")
-                cap = self._link.capture_swept(pose["points"],
-                                               depth_tol_m=D.CONFIRM_DEPTH_TOL_M,
-                                               timeout_s=CAPTURE_TIMEOUT_S)
-                if not cap.get("ok"):
-                    raise RuntimeError("the capture failed: %s" % cap.get("error"))
+                recs, cap, got_hider = self._grade_pose(rec, pose["points"])
+                has_hider = has_hider and got_hider
+                for pt in pose["points"]:
+                    pts_by_name[pt["name"]] = pt["xyz"]
+                graded.append(recs)
+                files = self._save_images(rec, proposal_id, k, cap)
                 sw = cap.get("swept") or {}
                 names = [p["name"] for p in pose["points"]]
-                seen = sw.get("seen") or []
-                graded.append([{"name": n, "seen": bool(seen[i]) if i < len(seen) else False}
-                               for i, n in enumerate(names)])
-                files = self._save_images(rec, proposal_id, k, cap)
+                seen = [1 if r["seen"] else 0 for r in recs]
+                hid = {}
+                for r in recs:
+                    if r["hider"]:
+                        hid[r["hider"]] = hid.get(r["hider"], 0) + 1
                 entry = {"pose": k, "neck": pose["neck"],
-                         "sim_step": cap.get("sim_step"), "sim_time_s": cap.get("sim_time_s"),
+                         "sim_step": cap.get("sim_step"), "sim_steps": cap.get("sim_steps"),
+                         "sim_time_s": cap.get("sim_time_s"),
                          "scene_revision": cap.get("scene_revision"),
                          "zoom_level": cap.get("zoom_level"),
                          "points": len(names), "seen": int(sum(seen)),
                          "unseen": len(names) - int(sum(seen)),
-                         "occluders": sw.get("occluders") or {},
+                         "predicted_seen": pose.get("predicted_seen"),
+                         "occluders": sw.get("occluders") or {}, "hiders": hid,
                          # the per-point grades, each carrying this capture's sim_step:
                          # kept for the record, not served to the page
                          "grades": {"sim_step": cap.get("sim_step"),
                                     "first_point": names[0] if names else None,
-                                    "seen": [int(v) for v in seen],
-                                    "count": len(names)},
-                         "neck_settled": look.get("settled"), "images": files,
+                                    "seen": seen, "count": len(names)},
+                         "neck_settled": look.get("settled"),
+                         "neck_measured": look.get("neck_measured"), "images": files,
                          "input_source": "sim_truth"}
                 with self._lock:
                     state["poses"].append(entry)
                     state["artifacts"].extend(
                         f for f in files.values() if f)
+                max_f = D.LOOK_ROBOT_SHADOW_MAX_FRACTION if has_hider else None
                 decision = L.look_decision_from_summary(
-                    state["total"], len(poses), int(plan.get("unframeable") or 0),
-                    int(plan.get("unplanned") or 0), graded)
+                    state["total"], len(poses), unframeable, unplanned, graded,
+                    robot_shadow_max_fraction=max_f)
                 if decision.action != L.NEXT_POSE:
                     break
             if decision is None:
                 decision = L.look_decision_from_summary(
-                    state["total"], len(poses), int(plan.get("unframeable") or 0),
-                    int(plan.get("unplanned") or 0), graded)
+                    state["total"], len(poses), unframeable, unplanned, graded,
+                    robot_shadow_max_fraction=(D.LOOK_ROBOT_SHADOW_MAX_FRACTION
+                                               if has_hider else None))
                 if state["total"] == 0 and not poses:
                     decision = L.LookDecision(L.PROCEED, 0, 0, (), None,
                                               "there is nothing to see")
-            state["decision"] = decision.to_dict()
+            ddict = decision.to_dict()
+            if decision.exempt or decision.refused_by in ("bound_a",):
+                last = {r["name"]: r for pose_recs in graded for r in pose_recs}
+                bound = None
+                if decision.action == L.PROCEED and decision.exempt:
+                    names_ex = [L.point_name(i) for i in decision.exempt]
+                    read, bound = self._board_check(
+                        [pts_by_name[n] for n in names_ex if n in pts_by_name], epoch)
+                    if read is not None:
+                        state["_board_read"] = read
+                    if not bound.ok:
+                        decision = dataclasses.replace(
+                            decision, action=L.REFUSE, refused_by="bound_b",
+                            reason=bound.reason)
+                        ddict = decision.to_dict()
+                state["exemption"] = self._exemption_record(
+                    decision, pts_by_name, last, bound, state["total"])
+            elif unplanned or unframeable:
+                pass
+            state["decision"] = ddict
             state["state"] = decision.action
         except Exception as exc:                        # noqa: BLE001 - the look refuses
             state["decision"] = {"action": "refuse", "reason": "the look failed: %s" % exc,
-                                 "coverage_fraction": 0.0, "input_source": "sim_truth"}
+                                 "coverage_fraction": 0.0, "input_source": "sim_truth",
+                                 "refused_by": "coverage"}
             state["state"] = "refuse"
         finally:
             if previous_zoom:
@@ -507,6 +652,19 @@ class RecoveryService:
                     "its look has not proceeded (%s)"
                     % ((look or {}).get("decision") or {}).get("reason", "no look yet"),
                     409, "not_seen")
+            epoch = self._motion_epoch()
+            if look.get("motion_epoch") is not None and look["motion_epoch"] != epoch:
+                raise RecoveryError(
+                    "the arm moved after this proposal's look was taken, so what it "
+                    "saw may be out of date: take the look again", 409, "stale_look")
+            ex = look.get("exemption") or {}
+            if ex.get("exempt") and ex.get("_xyz"):
+                # bound (b) again at the confirm: a read older than its limit is
+                # replaced by a fresh one, taken now at the same epoch
+                read, bound = self._board_check(ex["_xyz"], epoch)
+                if not bound.ok:
+                    raise RecoveryError(bound.reason, 409, "board_not_read")
+                ex["bound_b"] = bound.to_dict()
             rec.confirms.append({"proposal_id": proposal_id,
                                  "wall_utc": _utc(self._wall()),
                                  "mono": self._clock()})
@@ -702,6 +860,7 @@ class RecoveryService:
             proposals.append(dict(
                 p, look_state=(look or {}).get("state", "not taken"),
                 look_decision=decision,
+                exemption=_public((look or {}).get("exemption")),
                 confirm_enabled=(decision.get("action") == "proceed" and not confirmed
                                  and rec.state in ("ready", "stopped")),
                 confirmed=confirmed))
@@ -722,6 +881,27 @@ class RecoveryService:
 
 
 # -- module helpers ------------------------------------------------------------------------
+
+def board_read_from_view(view: Any, motion_epoch: int, now: float) -> Any:
+    """The panel's board read (`board_bound.BoardRead`) from its live scene view
+    (`panel_scene.SceneView` after `apply_snapshot`): each cell's occupant from the
+    simulator's object poses (labelled ``sim_truth``), an object the snapshot did not
+    report left UNKNOWN, a view with no live snapshot UNREAD.  The existing board
+    read; nothing new is perceived."""
+    _ensure_paths()
+    from reachy_ai.tasks.recovery import board_bound as BB
+    cells = {name: {"x": c.x, "y": c.y, "half_extent": c.half_extent, "top_z": c.top_z,
+                    "occupant": c.occupant}
+             for name, c in (getattr(view, "cells", None) or {}).items()}
+    objects = getattr(view, "objects", None) or {}
+    unreported = sum(1 for o in objects.values() if getattr(o, "on_board", None) is None)
+    return BB.board_read_from_cells(
+        cells, read_id=uuid.uuid4().hex[:12], live=bool(getattr(view, "live", False)),
+        sim_step=int(getattr(view, "sim_step", 0) or 0),
+        scene_revision=str(getattr(view, "scene_revision", "") or ""),
+        motion_epoch=motion_epoch, taken_at=now, unreported_objects=unreported)
+
+
 
 def _slug(text: str) -> str:
     return "".join(c if c.isalnum() else "-" for c in str(text))[:48].strip("-")
@@ -758,15 +938,27 @@ def _look_record(look: Mapping[str, Any]) -> Dict[str, Any]:
         return {}
     dec = look.get("decision") or {}
     return {"zoom": look.get("zoom"), "poses": look.get("poses"),
+            "cover": look.get("cover"),
             "coverage_fraction": dec.get("coverage_fraction"),
             "unseen": dec.get("unseen"), "decision": dec,
+            "exemption": _public(look.get("exemption")),
             "artifacts": [a for a in look.get("artifacts") or [] if a],
             "input_source": "sim_truth"}
+
+
+def _public(d: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+    """A dict without its internal (underscore) keys."""
+    if d is None:
+        return None
+    return {k: v for k, v in d.items() if not str(k).startswith("_")}
 
 
 def _look_card(look: Mapping[str, Any]) -> Dict[str, Any]:
     return {"proposal_id": look.get("proposal_id"), "state": look.get("state"),
             "decision": look.get("decision"), "total": look.get("total"),
+            "cover": look.get("cover"),
+            "predicted_seen_fraction": look.get("predicted_seen_fraction"),
+            "exemption": _public(look.get("exemption")),
             "poses": [{k: v for k, v in p.items() if k not in ("images", "grades")}
                       for p in look.get("poses") or []],
             "images": [{"pose": p["pose"], "sim_step": p["sim_step"],

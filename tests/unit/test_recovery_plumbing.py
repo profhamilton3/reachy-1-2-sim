@@ -273,6 +273,8 @@ def executor(link, worker, backend="mujoco-remote"):
     ex._link = link
     ex._worker = worker
     ex._motion_lock = threading.Lock()
+    ex._motion_epoch = 0
+    ex._epoch_lock = threading.Lock()
     ex._sdk_host, ex._sdk_port = "localhost", 50051
     ex.available = lambda proposal=None: (True, "")
     ex.recovery_context = lambda: {"backend": backend,
@@ -391,3 +393,125 @@ class TestHistoriesKept:
         assert ex.commanded_history("plan-0") is None
         assert ex.commanded_history("plan-%d" % (PE.SimulatorExecutor.HISTORIES_KEPT + 4))
         assert ex.commanded_history("never") is None
+
+
+# -- the look's neck: settled means steady, inside the offset allowance (#213, 2026-11-30) -----------
+
+class _Neck:
+    """A neck joint that approaches its goal plus a steady offset, like the live one
+    (about 1.3 deg off at high pitch)."""
+
+    def __init__(self, offset=0.0, steps=6):
+        self.offset, self.steps, self.compliant = offset, steps, True
+        self._goal, self._now, self._reads = 0.0, 0.0, 0
+
+    @property
+    def goal_position(self):
+        return self._goal
+
+    @goal_position.setter
+    def goal_position(self, v):
+        self._goal = float(v)
+
+    @property
+    def present_position(self):
+        self._reads += 1
+        target = self._goal + (self.offset if abs(self._goal) > 1.0 else 0.0)
+        step = 2.0                                   # degrees per read, then it holds
+        delta = target - self._now
+        self._now += max(-step, min(step, delta))
+        return self._now
+
+
+class _Cam:
+    def __init__(self):
+        self.zoom_level = "inter"
+
+
+class _Robot:
+    def __init__(self, pitch_offset, yaw_offset=0.0):
+        self.head = type("Head", (), {})()
+        self.head.neck_roll = _Neck()
+        self.head.neck_pitch = _Neck(pitch_offset)
+        self.head.neck_yaw = _Neck(yaw_offset)
+        self.left_camera, self.right_camera = _Cam(), _Cam()
+        self.turned = []
+
+    def turn_on(self, part):
+        self.turned.append(part)
+
+
+class _Conn:
+    def __init__(self, robot):
+        self._robot = robot
+
+    def robot(self):
+        return self._robot
+
+
+class TestLookNeckSettling:
+    JOB = {"backend": "mujoco-remote", "identity": {"model_sha256": "abc",
+                                                      "backend_name": "native_mujoco"},
+           "neck": {"neck_pitch": 55.0, "neck_yaw": -20.0}}
+
+    @pytest.fixture(autouse=True)
+    def fast(self, monkeypatch):
+        monkeypatch.setattr(RJ, "ZOOM_APPLY_S", 0.0)
+        monkeypatch.setattr(RJ, "LOOK_SETTLE_S", 6.0)
+
+    def run(self, offset):
+        return RJ.run_recovery_look(dict(self.JOB), _Conn(_Robot(offset)))
+
+    def test_a_neck_holding_the_measured_offset_is_settled_and_the_pose_is_reported(self):
+        out = self.run(1.3)
+        assert out["status"] == "looked" and out["look"]["settled"] is True
+        measured = out["look"]["neck_measured"]
+        assert measured["neck_pitch"] == pytest.approx(56.3, abs=0.05)
+        assert out["look"]["neck_goal"]["neck_pitch"] == 55.0
+
+    def test_a_neck_further_off_than_the_plans_allowance_is_not_settled(self):
+        from reachy_ai.tasks import recovery_defaults as D
+        out = self.run(D.LOOK_NECK_OFFSET_DEG + 1.5)
+        assert out["status"] == "looked" and out["look"]["settled"] is False
+        assert out["look"]["neck_measured"]["neck_pitch"] == pytest.approx(
+            55.0 + D.LOOK_NECK_OFFSET_DEG + 1.5, abs=0.05)
+
+    def test_off_the_simulator_it_refuses_before_touching_the_neck(self):
+        job = dict(self.JOB, backend="kinematic")
+        robot = _Robot(0.0)
+        out = RJ.run_recovery_look(job, _Conn(robot))
+        assert out["status"] == "failed" and robot.turned == []
+
+
+class TestMotionEpoch:
+    def executor(self):
+        ex = PE.SimulatorExecutor.__new__(PE.SimulatorExecutor)
+        ex._motion_epoch = 0
+        ex._epoch_lock = threading.Lock()
+        return ex
+
+    def test_the_epoch_counts_arm_moving_jobs_that_have_ended(self):
+        ex = self.executor()
+        assert ex.motion_epoch() == 0
+        ex._bump_motion_epoch()
+        ex._bump_motion_epoch()
+        assert ex.motion_epoch() == 2
+
+    def test_a_recovery_flight_bumps_it_and_a_look_or_plan_does_not(self):
+        link = StubLink()
+        ex = executor(link, StubWorker(link))
+        ex._motion_epoch = 0
+        ex._epoch_lock = threading.Lock()
+        ex.run_recovery_job("recovery_plan", {})
+        ex.run_recovery_job("recovery_look", {})
+        assert ex.motion_epoch() == 0
+        ex.run_recovery_job("recovery_fly", {}, flight=True)
+        assert ex.motion_epoch() == 1
+
+    def test_even_a_flight_that_fails_counts_as_arm_motion(self):
+        link = StubLink()
+        ex = executor(link, StubWorker(link, boom=True))
+        ex._motion_epoch = 0
+        ex._epoch_lock = threading.Lock()
+        out = ex.run_recovery_job("recovery_fly", {}, flight=True)
+        assert out["status"] == "failed" and ex.motion_epoch() == 1
