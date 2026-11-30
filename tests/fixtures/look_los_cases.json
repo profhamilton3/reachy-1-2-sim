@@ -1,0 +1,3120 @@
+{
+ "cases": [
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4612,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6175,
+   "points": 928,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3695,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5281,
+   "points": 1992,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7634,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9072,
+   "points": 1099,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.7529,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8379,
+   "points": 1647,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5499,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6916,
+   "points": 1644,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5579,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6765,
+   "points": 1796,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.58,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6944,
+   "points": 1924,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5835,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6842,
+   "points": 2711,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5665,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6678,
+   "points": 2962,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5693,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6656,
+   "points": 3146,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4612,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6175,
+   "points": 928,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2218,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3808,
+   "points": 1195,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2605,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3966,
+   "points": 1432,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3321,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4457,
+   "points": 1584,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3695,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5281,
+   "points": 1992,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3888,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5252,
+   "points": 2243,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4223,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5328,
+   "points": 2427,
+   "start": "A1s_yaw-9"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4648,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6151,
+   "points": 951,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.349,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4654,
+   "points": 2037,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.752,
+   "los_poses": 3,
+   "los_truth_coverage": 0.8983,
+   "points": 1101,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.752,
+   "los_poses": 4,
+   "los_truth_coverage": 0.834,
+   "points": 1645,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5324,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6457,
+   "points": 1713,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.4936,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5998,
+   "points": 1809,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5052,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5832,
+   "points": 2116,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5533,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6368,
+   "points": 2731,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5203,
+   "los_poses": 4,
+   "los_truth_coverage": 0.61,
+   "points": 3023,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5148,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5801,
+   "points": 3415,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4648,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6151,
+   "points": 951,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1829,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2848,
+   "points": 1208,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.221,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2936,
+   "points": 1502,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2698,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3314,
+   "points": 1853,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.349,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4654,
+   "points": 2037,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.359,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4568,
+   "points": 2329,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3741,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4425,
+   "points": 2721,
+   "start": "A1s_yaw-15"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4599,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6087,
+   "points": 961,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3145,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4225,
+   "points": 2102,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7518,
+   "los_poses": 3,
+   "los_truth_coverage": 0.8931,
+   "points": 1104,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.7536,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8289,
+   "points": 1648,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5025,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6132,
+   "points": 1807,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.4891,
+   "los_poses": 4,
+   "los_truth_coverage": 0.583,
+   "points": 1873,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.4522,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5213,
+   "points": 2229,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5098,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5837,
+   "points": 3048,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.4692,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5345,
+   "points": 3568,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4599,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6087,
+   "points": 961,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.115,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2437,
+   "points": 1313,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1578,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2773,
+   "points": 1540,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1916,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2661,
+   "points": 2056,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3145,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4225,
+   "points": 2102,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3266,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4235,
+   "points": 2361,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3183,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3947,
+   "points": 2881,
+   "start": "A1s_yaw-20"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2586,
+   "los_poses": 2,
+   "los_truth_coverage": 0.3448,
+   "points": 58,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4344,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5698,
+   "points": 960,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.379,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4574,
+   "points": 2322,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.7419,
+   "los_poses": 3,
+   "los_truth_coverage": 0.8501,
+   "points": 1201,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.748,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8219,
+   "points": 1623,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5647,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6291,
+   "points": 1925,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.5559,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6335,
+   "points": 2128,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.5483,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6159,
+   "points": 2265,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5508,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6191,
+   "points": 2985,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.5387,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6149,
+   "points": 3204,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4344,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5698,
+   "points": 960,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2918,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3597,
+   "points": 1679,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.379,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4574,
+   "points": 2322,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3987,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4675,
+   "points": 2541,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4077,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4587,
+   "points": 2688,
+   "start": "A1s_pitch+15"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.233,
+   "los_poses": 2,
+   "los_truth_coverage": 0.3592,
+   "points": 103,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4222,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5534,
+   "points": 983,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3442,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4145,
+   "points": 2461,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.7143,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8244,
+   "points": 1281,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5114,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5814,
+   "points": 2026,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.5066,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5863,
+   "points": 2284,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.4868,
+   "los_poses": 4,
+   "los_truth_coverage": 0.571,
+   "points": 2508,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.5068,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5746,
+   "points": 3364,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.492,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5571,
+   "points": 3583,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4222,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5534,
+   "points": 983,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.2587,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3179,
+   "points": 1875,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.2117,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3207,
+   "points": 2145,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3442,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4145,
+   "points": 2461,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.3661,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4272,
+   "points": 2718,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.3514,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4219,
+   "points": 2937,
+   "start": "A1s_pitch+20"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.0,
+   "los_poses": 1,
+   "los_truth_coverage": 0.3529,
+   "points": 17,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4646,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6243,
+   "points": 889,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.459,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6446,
+   "points": 1891,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7805,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9118,
+   "points": 1089,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7651,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8523,
+   "points": 1605,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6688,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7656,
+   "points": 1715,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6866,
+   "los_poses": 3,
+   "los_truth_coverage": 0.828,
+   "points": 1541,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6596,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7721,
+   "points": 1830,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.636,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7449,
+   "points": 2772,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6463,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7791,
+   "points": 2607,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6315,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7491,
+   "points": 2901,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1846,
+   "los_poses": 2,
+   "los_truth_coverage": 0.2308,
+   "points": 65,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4646,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6243,
+   "points": 889,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3827,
+   "los_poses": 4,
+   "los_truth_coverage": 0.474,
+   "points": 1249,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4198,
+   "los_poses": 3,
+   "los_truth_coverage": 0.5309,
+   "points": 1441,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4767,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6089,
+   "points": 2056,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.459,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6446,
+   "points": 1891,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4741,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6201,
+   "points": 2185,
+   "start": "A1s_yaw+15"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.0,
+   "los_poses": 1,
+   "los_truth_coverage": 0.3429,
+   "points": 35,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4695,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6278,
+   "points": 884,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4423,
+   "los_poses": 4,
+   "los_truth_coverage": 0.621,
+   "points": 1958,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7805,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9091,
+   "points": 1089,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7617,
+   "los_poses": 4,
+   "los_truth_coverage": 0.854,
+   "points": 1603,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6607,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7807,
+   "points": 1733,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.651,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7842,
+   "points": 1622,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 3,
+   "framing_truth_coverage": 0.6643,
+   "los_poses": 3,
+   "los_truth_coverage": 0.7773,
+   "points": 1805,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6311,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7428,
+   "points": 2792,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6358,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7562,
+   "points": 2875,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6291,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7568,
+   "points": 2677,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1978,
+   "los_poses": 2,
+   "los_truth_coverage": 0.2418,
+   "points": 91,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4695,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6278,
+   "points": 884,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3786,
+   "los_poses": 4,
+   "los_truth_coverage": 0.498,
+   "points": 1273,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4263,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5524,
+   "points": 1412,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4684,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6184,
+   "points": 2073,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4833,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6308,
+   "points": 2156,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4423,
+   "los_poses": 4,
+   "los_truth_coverage": 0.621,
+   "points": 1958,
+   "start": "A1s_yaw+20"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1111,
+   "los_poses": 2,
+   "los_truth_coverage": 0.1481,
+   "points": 27,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4783,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6209,
+   "points": 968,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4982,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6731,
+   "points": 1921,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.805,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9448,
+   "points": 1087,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7588,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8573,
+   "points": 1654,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6734,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8472,
+   "points": 1531,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6812,
+   "los_poses": 4,
+   "los_truth_coverage": 0.862,
+   "points": 1449,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6804,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8692,
+   "points": 1583,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6444,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8082,
+   "points": 2607,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.65,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8234,
+   "points": 2746,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.15,
+   "los_poses": 1,
+   "los_truth_coverage": 0.2,
+   "points": 80,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4783,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6209,
+   "points": 968,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4294,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5771,
+   "points": 1232,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5026,
+   "los_poses": 3,
+   "los_truth_coverage": 0.6447,
+   "points": 1323,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5228,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6806,
+   "points": 2016,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4982,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6731,
+   "points": 1921,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5476,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7039,
+   "points": 2060,
+   "start": "A1o_pitch-9"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1605,
+   "los_poses": 2,
+   "los_truth_coverage": 0.2963,
+   "points": 81,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.494,
+   "los_poses": 2,
+   "los_truth_coverage": 0.6278,
+   "points": 994,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5715,
+   "los_poses": 3,
+   "los_truth_coverage": 0.6742,
+   "points": 1860,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8178,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9648,
+   "points": 1081,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7629,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8572,
+   "points": 1653,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7269,
+   "los_poses": 3,
+   "los_truth_coverage": 0.8867,
+   "points": 1377,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6962,
+   "los_poses": 3,
+   "los_truth_coverage": 0.8725,
+   "points": 1333,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7328,
+   "los_poses": 3,
+   "los_truth_coverage": 0.8913,
+   "points": 1407,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.655,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8118,
+   "points": 2519,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1879,
+   "los_poses": 3,
+   "los_truth_coverage": 0.302,
+   "points": 149,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.494,
+   "los_poses": 2,
+   "los_truth_coverage": 0.6278,
+   "points": 994,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5428,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6308,
+   "points": 1181,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.452,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5567,
+   "points": 1146,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5907,
+   "los_poses": 4,
+   "los_truth_coverage": 0.683,
+   "points": 1268,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5715,
+   "los_poses": 3,
+   "los_truth_coverage": 0.6742,
+   "points": 1860,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5997,
+   "los_poses": 2,
+   "los_truth_coverage": 0.6967,
+   "points": 1896,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6176,
+   "los_poses": 2,
+   "los_truth_coverage": 0.711,
+   "points": 1948,
+   "start": "A1o_pitch-15"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1811,
+   "los_poses": 2,
+   "los_truth_coverage": 0.2835,
+   "points": 127,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5204,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6117,
+   "points": 1007,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6031,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7004,
+   "points": 1779,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8367,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9796,
+   "points": 1078,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7536,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8557,
+   "points": 1656,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7822,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9279,
+   "points": 1304,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7724,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9104,
+   "points": 1261,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7793,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9376,
+   "points": 1314,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7063,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8431,
+   "points": 2428,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7245,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8588,
+   "points": 2465,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7352,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8732,
+   "points": 2515,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2412,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3166,
+   "points": 199,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5204,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6117,
+   "points": 1007,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5708,
+   "los_poses": 4,
+   "los_truth_coverage": 0.667,
+   "points": 1144,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4919,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5908,
+   "points": 1112,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6276,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7309,
+   "points": 1219,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6031,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7004,
+   "points": 1779,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6272,
+   "los_poses": 4,
+   "los_truth_coverage": 0.723,
+   "points": 1816,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6431,
+   "los_poses": 4,
+   "los_truth_coverage": 0.746,
+   "points": 1866,
+   "start": "A1o_pitch-20"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1538,
+   "los_poses": 1,
+   "los_truth_coverage": 0.2308,
+   "points": 26,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4745,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6367,
+   "points": 746,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4227,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6192,
+   "points": 1980,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7791,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9148,
+   "points": 1091,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7892,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8676,
+   "points": 1518,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6026,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7618,
+   "points": 1608,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6377,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7783,
+   "points": 1714,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6279,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7688,
+   "points": 1795,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6159,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7456,
+   "points": 2752,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6347,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7484,
+   "points": 2902,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6286,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7474,
+   "points": 3005,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2338,
+   "los_poses": 2,
+   "los_truth_coverage": 0.3247,
+   "points": 77,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4745,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6367,
+   "points": 746,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2649,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4918,
+   "points": 1344,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.352,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5255,
+   "points": 1412,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3898,
+   "los_poses": 4,
+   "los_truth_coverage": 0.549,
+   "points": 1552,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4227,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6192,
+   "points": 1980,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4582,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6324,
+   "points": 2130,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4725,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6319,
+   "points": 2233,
+   "start": "A1o_roll-9"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2237,
+   "los_poses": 2,
+   "los_truth_coverage": 0.3421,
+   "points": 76,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4878,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6514,
+   "points": 654,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4503,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6418,
+   "points": 2041,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7862,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9165,
+   "points": 1090,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7863,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8848,
+   "points": 1441,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6092,
+   "los_poses": 3,
+   "los_truth_coverage": 0.7743,
+   "points": 1653,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6259,
+   "los_poses": 3,
+   "los_truth_coverage": 0.7725,
+   "points": 1732,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6313,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7878,
+   "points": 1744,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6407,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7599,
+   "points": 2828,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6537,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7641,
+   "points": 2934,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6547,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7717,
+   "points": 3018,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2518,
+   "los_poses": 2,
+   "los_truth_coverage": 0.3597,
+   "points": 139,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4878,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6514,
+   "points": 654,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3042,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5088,
+   "points": 1476,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3546,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5242,
+   "points": 1568,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3881,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5705,
+   "points": 1667,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4503,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6418,
+   "points": 2041,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4802,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6511,
+   "points": 2147,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4962,
+   "los_poses": 4,
+   "los_truth_coverage": 0.667,
+   "points": 2231,
+   "start": "A1o_roll-15"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.25,
+   "los_poses": 3,
+   "los_truth_coverage": 0.4083,
+   "points": 120,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4943,
+   "los_poses": 3,
+   "los_truth_coverage": 0.6453,
+   "points": 609,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4663,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6507,
+   "points": 2001,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7822,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9191,
+   "points": 1088,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.809,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8973,
+   "points": 1382,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6074,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7809,
+   "points": 1625,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6227,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7923,
+   "points": 1704,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6259,
+   "los_poses": 4,
+   "los_truth_coverage": 0.794,
+   "points": 1791,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6521,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7725,
+   "points": 2774,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6701,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7795,
+   "points": 2943,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6705,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7848,
+   "points": 3053,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2698,
+   "los_poses": 3,
+   "los_truth_coverage": 0.4127,
+   "points": 189,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4943,
+   "los_poses": 3,
+   "los_truth_coverage": 0.6453,
+   "points": 609,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2999,
+   "los_poses": 3,
+   "los_truth_coverage": 0.5229,
+   "points": 1547,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3522,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5653,
+   "points": 1661,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3759,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5824,
+   "points": 1777,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4663,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6507,
+   "points": 2001,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4954,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6728,
+   "points": 2170,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5246,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6803,
+   "points": 2280,
+   "start": "A1o_roll-20"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1111,
+   "los_poses": 1,
+   "los_truth_coverage": 0.3333,
+   "points": 18,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4206,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5703,
+   "points": 875,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.434,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5256,
+   "points": 2009,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7817,
+   "los_poses": 3,
+   "los_truth_coverage": 0.911,
+   "points": 1090,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.76,
+   "los_poses": 4,
+   "los_truth_coverage": 0.841,
+   "points": 1629,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6379,
+   "los_poses": 4,
+   "los_truth_coverage": 0.723,
+   "points": 1657,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6329,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7291,
+   "points": 1768,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6299,
+   "los_poses": 3,
+   "los_truth_coverage": 0.738,
+   "points": 1813,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6149,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6967,
+   "points": 2763,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6085,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7071,
+   "points": 2912,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6153,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7196,
+   "points": 2974,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1818,
+   "los_poses": 3,
+   "los_truth_coverage": 0.2,
+   "points": 55,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4206,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5703,
+   "points": 875,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3265,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3515,
+   "points": 1121,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.387,
+   "los_poses": 4,
+   "los_truth_coverage": 0.424,
+   "points": 1243,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4315,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4978,
+   "points": 1344,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.434,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5256,
+   "points": 2009,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4555,
+   "los_poses": 4,
+   "los_truth_coverage": 0.55,
+   "points": 2158,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4653,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5725,
+   "points": 2220,
+   "start": "A1o_elbow-9"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1429,
+   "los_poses": 3,
+   "los_truth_coverage": 0.2857,
+   "points": 49,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4033,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5221,
+   "points": 858,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4284,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5028,
+   "points": 1991,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7779,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9124,
+   "points": 1085,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.7652,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8342,
+   "points": 1610,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6498,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7136,
+   "points": 1662,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6787,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7832,
+   "points": 1656,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6248,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7626,
+   "points": 1807,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6271,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6919,
+   "points": 2743,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6439,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7416,
+   "points": 2814,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6302,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7379,
+   "points": 2999,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1753,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2577,
+   "points": 97,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4033,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5221,
+   "points": 858,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3031,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3241,
+   "points": 1191,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4245,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5053,
+   "points": 1126,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3772,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5327,
+   "points": 1421,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4284,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5028,
+   "points": 1991,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.467,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5752,
+   "points": 2062,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.435,
+   "los_poses": 4,
+   "los_truth_coverage": 0.585,
+   "points": 2246,
+   "start": "A1o_elbow-15"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1538,
+   "los_poses": 3,
+   "los_truth_coverage": 0.3205,
+   "points": 78,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3876,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4851,
+   "points": 841,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4161,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4977,
+   "points": 1985,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7768,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9105,
+   "points": 1084,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.7706,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8302,
+   "points": 1578,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6433,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7276,
+   "points": 1685,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5926,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6517,
+   "points": 2067,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6055,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6652,
+   "points": 2043,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6293,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6951,
+   "points": 2722,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5842,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6349,
+   "points": 3331,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6079,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6564,
+   "points": 3423,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.1805,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2932,
+   "points": 133,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3876,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4851,
+   "points": 841,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2986,
+   "los_poses": 4,
+   "los_truth_coverage": 0.374,
+   "points": 1246,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2922,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3238,
+   "points": 1742,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3508,
+   "los_poses": 2,
+   "los_truth_coverage": 0.3729,
+   "points": 1813,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4161,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4977,
+   "points": 1985,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4044,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4684,
+   "points": 2594,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4367,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5011,
+   "points": 2686,
+   "start": "A1o_elbow-20"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7804,
+   "los_poses": 4,
+   "los_truth_coverage": 0.9101,
+   "points": 1079,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.7416,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7946,
+   "points": 1490,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5838,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6325,
+   "points": 1970,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5472,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5815,
+   "points": 2449,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5511,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5828,
+   "points": 2936,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5637,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6029,
+   "points": 3115,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5406,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5706,
+   "points": 3866,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.5326,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5814,
+   "points": 4508,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2018,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3486,
+   "points": 218,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.309,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3866,
+   "points": 864,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2397,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2683,
+   "points": 1748,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2724,
+   "los_poses": 4,
+   "los_truth_coverage": 0.2973,
+   "points": 2445,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.366,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4106,
+   "points": 2489,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3849,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4222,
+   "points": 3240,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3171,
+   "los_poses": 4,
+   "los_truth_coverage": 0.3542,
+   "points": 3103,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4019,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4557,
+   "points": 3882,
+   "start": "A2_elbow-30"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8312,
+   "los_poses": 4,
+   "los_truth_coverage": 0.9253,
+   "points": 1084,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8425,
+   "los_poses": 4,
+   "los_truth_coverage": 0.9297,
+   "points": 1251,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5933,
+   "los_poses": 4,
+   "los_truth_coverage": 0.697,
+   "points": 1881,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6141,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7224,
+   "points": 2107,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6236,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8059,
+   "points": 3281,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5932,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7175,
+   "points": 3016,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2978,
+   "los_poses": 2,
+   "los_truth_coverage": 0.4389,
+   "points": 319,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4667,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6057,
+   "points": 525,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4903,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5915,
+   "points": 2054,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3741,
+   "los_poses": 4,
+   "los_truth_coverage": 0.4256,
+   "points": 2176,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6391,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7072,
+   "points": 2555,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5162,
+   "los_poses": 4,
+   "los_truth_coverage": 0.576,
+   "points": 2290,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5423,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6053,
+   "points": 2635,
+   "start": "A2_roll-30"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.862,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9822,
+   "points": 1065,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8435,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9703,
+   "points": 1246,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8313,
+   "los_poses": 4,
+   "los_truth_coverage": 0.9597,
+   "points": 1215,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.8555,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9823,
+   "points": 1246,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7694,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8348,
+   "points": 1665,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7543,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8524,
+   "points": 2243,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7807,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8654,
+   "points": 2289,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7909,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8814,
+   "points": 2276,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3061,
+   "los_poses": 3,
+   "los_truth_coverage": 0.3394,
+   "points": 330,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5338,
+   "los_poses": 4,
+   "los_truth_coverage": 0.5618,
+   "points": 1036,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.5848,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6289,
+   "points": 997,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6657,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7064,
+   "points": 1032,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7253,
+   "los_poses": 3,
+   "los_truth_coverage": 0.7679,
+   "points": 1034,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6487,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6834,
+   "points": 1614,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6741,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7078,
+   "points": 1660,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.6946,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7262,
+   "points": 1647,
+   "start": "A2_pitch-30"
+  },
+  {
+   "candidate": "reseat:rest",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.0435,
+   "los_poses": 1,
+   "los_truth_coverage": 0.413,
+   "points": 46,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "reseat:lift_lower",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4721,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6326,
+   "points": 860,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "reseat:lift_lower@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4459,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6262,
+   "points": 1942,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7806,
+   "los_poses": 3,
+   "los_truth_coverage": 0.9077,
+   "points": 1062,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.7666,
+   "los_poses": 4,
+   "los_truth_coverage": 0.8571,
+   "points": 1581,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6645,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7797,
+   "points": 1720,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.654,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7859,
+   "points": 1607,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6678,
+   "los_poses": 3,
+   "los_truth_coverage": 0.778,
+   "points": 1797,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6334,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7519,
+   "points": 2777,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6391,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7602,
+   "points": 2857,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "framing_poses": 2,
+   "framing_truth_coverage": 0.6294,
+   "los_poses": 4,
+   "los_truth_coverage": 0.7604,
+   "points": 2663,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.2115,
+   "los_poses": 2,
+   "los_truth_coverage": 0.2596,
+   "points": 104,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4721,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6326,
+   "points": 860,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.3874,
+   "los_poses": 3,
+   "los_truth_coverage": 0.5248,
+   "points": 1252,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4318,
+   "los_poses": 3,
+   "los_truth_coverage": 0.5647,
+   "points": 1422,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4732,
+   "los_poses": 4,
+   "los_truth_coverage": 0.625,
+   "points": 2056,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4902,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6372,
+   "points": 2136,
+   "start": "A2_yaw+30"
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "framing_poses": 1,
+   "framing_truth_coverage": 0.4459,
+   "los_poses": 4,
+   "los_truth_coverage": 0.6262,
+   "points": 1942,
+   "start": "A2_yaw+30"
+  }
+ ],
+ "input_source": "sim_truth",
+ "provenance": "Offline physics world (SimulationCore on FWDCenterLabSivaPool, calibration_measured_2026_08_27, zoom OUT), 22 starts of A1/A2 settled as in the stage A evaluation.  framing_*: the framing planner's poses graded by line of sight (look_coverage/out); los_*: the line-of-sight planner's poses graded the same way with the same candidates (look_coverage/out4).  Scripts (lookloop.py, lookworld.py, make_fixture.py) are kept with the 2026-11-30 look-rule re-run."
+}

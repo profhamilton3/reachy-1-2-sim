@@ -1239,10 +1239,54 @@ def _in_hand(qm: Sequence[float], gm: float, o: Observation) -> np.ndarray:
     return h.thumb_rot.T @ (np.asarray(o.position) - h.thumb.center)
 
 
+class _CommandedState(dict):
+    """The crane's `st` dict, recording every command it is given (#213 stage B).
+
+    Assigning ``st["cmd"]`` is the one place the crane says "this is the pose I
+    commanded".  Recording it here leaves the crane's own control flow exactly as
+    it was: the history is the input of the checked retreat's `reverse`
+    candidate (`recovery.history`), nothing in the crane reads it back.
+    """
+
+    def __init__(self, history, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self._history = history
+        if "cmd" in self:
+            history.record(self["cmd"])
+
+    def __setitem__(self, key, value) -> None:
+        super().__setitem__(key, value)
+        if key == "cmd":
+            self._history.record(value)
+
+
 def execute_crane_pick(robot, planner, scene: SceneModel, plan: CranePlan,
                        observe: Observe, *, on_event: Optional[EventLog] = None,
                        should_abort: Optional[Callable[[], bool]] = None,
                        stow: bool = True, place=None) -> Dict[str, object]:
+    """`_execute_crane_pick`, and the COMMANDED HISTORY it recorded under
+    ``outcome["commanded_history"]`` (`recovery.history.CommandHistory.as_input`:
+    the commanded poses, oldest first, thinned, and the last checked rung).  The
+    history is what a checked retreat's `reverse` candidate walks back along
+    after a refusal or a halt (#213).  Recording changes nothing the crane
+    commands."""
+    from reachy_ai.tasks.recovery.history import CommandHistory
+    history = CommandHistory()
+    outcome = _execute_crane_pick(robot, planner, scene, plan, observe,
+                                  on_event=on_event, should_abort=should_abort,
+                                  stow=stow, place=place, history=history)
+    try:
+        outcome["commanded_history"] = history.as_input()
+    except Exception:                                    # noqa: BLE001 - a record only
+        pass
+    return outcome
+
+
+def _execute_crane_pick(robot, planner, scene: SceneModel, plan: CranePlan,
+                        observe: Observe, *, on_event: Optional[EventLog] = None,
+                        should_abort: Optional[Callable[[], bool]] = None,
+                        stow: bool = True, place=None, history=None
+                        ) -> Dict[str, object]:
     """Fly a checked crane plan from PRESENT and back.  See the module doc.
 
     ``place`` (a `crane_place_live.PlacePlan` whose ``pick`` is ``plan``)
@@ -1291,8 +1335,8 @@ def execute_crane_pick(robot, planner, scene: SceneModel, plan: CranePlan,
     # `cmd`: the last commanded arm pose -- every move starts from it.
     # `ref`: where the object must stay while the monitor is on.
     # `above`: the highest ladder rung the arm is at or below.
-    st = {"monitor": False, "cmd": list(plan.present), "ref": c0.copy(),
-          "above": s.via_rungs}
+    st = _CommandedState(history, {"monitor": False, "cmd": list(plan.present),
+                                   "ref": c0.copy(), "above": s.via_rungs})
     cur = {"plan": plan}
 
     def P_() -> CranePlan:
@@ -1363,6 +1407,7 @@ def execute_crane_pick(robot, planner, scene: SceneModel, plan: CranePlan,
             P.execute_trajectory(arm, [q], R_ARM_JOINTS, rate_hz=STEP_HZ)
 
     def measure(rung: Optional[int], label: str):
+        history.mark_checked()                   # the pose just commanded is a checked rung
         plan_ = P_()
         qm, gm = _read(arm)
         cmd = st["cmd"]

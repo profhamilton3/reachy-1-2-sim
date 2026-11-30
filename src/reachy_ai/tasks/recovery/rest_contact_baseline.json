@@ -1,0 +1,123 @@
+{
+ "declared_pairs": [
+  "r_forearm",
+  "r_gripper_thumb"
+ ],
+ "history": [
+  {
+   "declared_pairs": [
+    "r_forearm",
+    "r_gripper_thumb"
+   ],
+   "method": "METHOD (recorded in the output, `method`): the world is `SimulationCore.from_paths(model, scene)` (the actuator and compliance model, the contact model and the scene the server loads); the right arm's motors are turned on and REST is commanded; the world runs ``SETTLE_S`` seconds; then for ``SAMPLE_S`` seconds, after every `core.advance()`, the normal force (`mujoco.mj_contactForce`, component 0 of the contact-frame force) of every contact between a robot body and the support (`table_top`, `board`) is summed PER ROBOT BODY, and the per-step sums are averaged (a step with no contact counts as 0 N).  Min and max are over the same steps.  The per-geom mean is recorded too (the thumb frame carries the thumb, palm and back-of-hand boxes, which are geoms of ONE body, `r_gripper_thumb`; MuJoCo has no separate palm body).",
+   "model": "reachy_1_2.xml",
+   "model_sha256": "da3aeed2040a42982f70f7fa5ea27b612cc31578c6ee16590a63e744ea7d97ab",
+   "mujoco_version": "3.11.0",
+   "pairs": {
+    "r_forearm": {
+     "deepest_penetration_mm": 0.2342,
+     "geoms_mean_n": {
+      "r_forearm_col": 10.928966
+     },
+     "max_n": 10.930169,
+     "mean_n": 10.928966,
+     "min_n": 10.927762,
+     "steps": 500,
+     "steps_in_contact": 500,
+     "support": [
+      "table_top",
+      "board"
+     ]
+    },
+    "r_gripper_thumb": {
+     "deepest_penetration_mm": 0.0,
+     "geoms_mean_n": {},
+     "max_n": 0.0,
+     "mean_n": 0.0,
+     "min_n": 0.0,
+     "note": "no contact with the support at REST in this world: a cap of factor x 0 is 0, any force stops the flight",
+     "steps": 500,
+     "steps_in_contact": 0,
+     "support": [
+      "table_top",
+      "board"
+     ]
+    }
+   },
+   "pose": "rig_routes.REST, motors on, gripper shut",
+   "reached_by": "commanded",
+   "sample_s": 1.0,
+   "scene": "FWDCenterLabSivaPool.yaml",
+   "scene_sha256": "8b3d66e90402864ef7da27991b79053e592223281977fa155d7ba98a69deb79f",
+   "schema": 1,
+   "settle_s": 3.0,
+   "timestep_s": 0.002
+  }
+ ],
+ "method": "REST AS NORMALLY REACHED (owner decision 2026-11-29).  The baseline is the force with the arm at REST after `LOWER_TO_REST` has been flown from PRESENT (PRESENT -> PRESENT_SHUT -> REST_OUT -> REST, each waypoint a minimum-jerk move of its measured seconds followed by `fly_route`'s re-stream passes until the gross joints are within TRACK_TOL), the way the system reaches REST.  (The first baseline commanded REST straight from the home keyframe; it is kept in the file's `history` for comparison.)  METHOD (recorded in the output, `method`): the world is `SimulationCore.from_paths(model, scene)` (the actuator and compliance model, the contact model and the scene the server loads); the right arm's motors are turned on; PRESENT is commanded and settled, then LOWER_TO_REST is flown as above; the world then runs ``SETTLE_S`` seconds; then for ``SAMPLE_S`` seconds, after every `core.advance()`, the normal force (`mujoco.mj_contactForce`, component 0 of the contact-frame force) of every contact between a robot body and the support (`table_top`, `board`) is summed PER ROBOT BODY, and the per-step sums are averaged (a step with no contact counts as 0 N).  Min and max are over the same steps.  The per-geom mean is recorded too (the thumb frame carries the thumb, palm and back-of-hand boxes, which are geoms of ONE body, `r_gripper_thumb`; MuJoCo has no separate palm body).",
+ "model": "reachy_1_2.xml",
+ "model_sha256": "da3aeed2040a42982f70f7fa5ea27b612cc31578c6ee16590a63e744ea7d97ab",
+ "mujoco_version": "3.11.0",
+ "notes": "REST as normally reached (LOWER_TO_REST flown from PRESENT), owner decision 2026-11-29; `history` holds the earlier measurements (REST commanded straight from the home keyframe)",
+ "pairs": {
+  "r_forearm": {
+   "deepest_penetration_mm": 0.0432,
+   "geoms_mean_n": {
+    "r_forearm_col": 5.122891
+   },
+   "max_n": 5.123385,
+   "mean_n": 5.122891,
+   "min_n": 5.122398,
+   "steps": 500,
+   "steps_in_contact": 500,
+   "support": [
+    "table_top",
+    "board"
+   ]
+  },
+  "r_gripper_thumb": {
+   "deepest_penetration_mm": 0.0,
+   "geoms_mean_n": {},
+   "max_n": 0.0,
+   "mean_n": 0.0,
+   "min_n": 0.0,
+   "note": "no contact with the support at REST in this world: a cap of factor x 0 is 0, any force stops the flight",
+   "steps": 500,
+   "steps_in_contact": 0,
+   "support": [
+    "table_top",
+    "board"
+   ]
+  }
+ },
+ "pose": "rig_routes.REST, motors on, gripper shut",
+ "reached_by": "lower_to_rest",
+ "route_flown": {
+  "from": "PRESENT",
+  "route": "LOWER_TO_REST",
+  "waypoints": [
+   {
+    "restream_passes": 0,
+    "seconds": 1.5,
+    "waypoint": "PRESENT_SHUT"
+   },
+   {
+    "restream_passes": 0,
+    "seconds": 3.0,
+    "waypoint": "REST_OUT"
+   },
+   {
+    "restream_passes": 0,
+    "seconds": 3.0,
+    "waypoint": "REST"
+   }
+  ]
+ },
+ "sample_s": 1.0,
+ "scene": "FWDCenterLabSivaPool.yaml",
+ "scene_hash_covers": "the named scene file only (its `extends:` parents are not hashed)",
+ "scene_sha256": "8b3d66e90402864ef7da27991b79053e592223281977fa155d7ba98a69deb79f",
+ "schema": 1,
+ "settle_s": 3.0,
+ "timestep_s": 0.002
+}

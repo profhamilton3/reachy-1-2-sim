@@ -1,0 +1,91 @@
+{
+ "A3": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "flight_seconds": null,
+  "forearm_refusal_margins_um": [],
+  "look_coverage": {
+   "inside_points": null,
+   "outside_points": null,
+   "shadow_fraction_of_inside": null
+  },
+  "not_reproduced": 0,
+  "plan_seconds": {
+   "max": 73.6,
+   "median": 71.54,
+   "min": 70.55,
+   "n": 5,
+   "total": 360.59
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proposals_flown": 0,
+  "recovered_runs": 0,
+  "recoveries_by_kind": {},
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stops_with_forces": [],
+  "stuck_detail": [
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is present, 89.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; it starts 1.323 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; the clearance does not increase (0.000370 -> -0.000111) while the pair is under its allowance; it starts 1.323 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; the clearance does not increase (-0.001323 -> -0.001649) while the pair is under its allowance; it starts 1.323 ",
+    "seed": 1,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is present, 89.3 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; it starts 1.233 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; a pair that started clear is 0.471 mm under its allowance; it starts 1.233 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; the clearance does not increase (-0.001233 -> -0.001559) while the pair is under its allowance; a pair that started clear is 0.031 mm under its allo",
+    "seed": 2,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is present, 89.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; it starts 1.259 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; a pair that started clear is 0.242 mm under its allowance; it starts 1.259 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; the clearance does not increase (-0.001259 -> -0.001582) while the pair is under its allowance; a pair that started clear is 0.002 mm under its allo",
+    "seed": 3,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is present, 89.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; it starts 1.217 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; a pair that started clear is 0.096 mm under its allowance; it starts 1.217 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; the clearance does not increase (-0.001217 -> -0.001541) while the pair is under its allowance; a pair that started clear is 0.016 mm under its allo",
+    "seed": 4,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is present, 89.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; it starts 1.263 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; a pair that started clear is 0.075 mm under its allowance; it starts 1.263 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically; the clearance does not increase (-0.001263 -> -0.001586) while the pair is under its allowance; a pair that started clear is 0.009 mm under its allo",
+    "seed": 5,
+    "start": null
+   }
+  ],
+  "stuck_runs": 5,
+  "total_recovery_seconds": {
+   "max": 73.6,
+   "median": 71.55,
+   "min": 70.55,
+   "n": 5,
+   "total": 360.61
+  }
+ }
+}

@@ -1,0 +1,5420 @@
+[
+ {
+  "start": "r_arm_yaw -9",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 10.24,
+     "r_shoulder_roll": 15.04,
+     "r_arm_yaw": -63.71,
+     "r_elbow_pitch": -80.78,
+     "r_forearm_yaw": 84.5,
+     "r_wrist_pitch": -4.49,
+     "r_wrist_roll": -17.42,
+     "r_gripper": 20.05
+    },
+    "plan_seconds": 67.3,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 139.88,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 166.31,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 216.95,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 221.01,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 226.84,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 323.68,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 334.09,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 343.57,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 83.59,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 83.59,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 190.01,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 199.94,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 210.12,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 14,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 240.97,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 240.97,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 251.38,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 260.85,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "reseat:rest",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.4 mm"
+      },
+      {
+       "id": "retreat:joint:REST",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.4 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "reseat_refusal": [
+     {
+      "rule": 4,
+      "pair": "table|forearm",
+      "sample": 4,
+      "clearance_um": -414.0,
+      "limit_um": -357.0,
+      "margin_um": -57.0,
+      "detail": "the exempt forearm is 0.414 mm below the table, deeper than max(its start depth 0.092 mm, its declared REST depth 0.357 mm)"
+     },
+     {
+      "rule": 4,
+      "pair": "table|thumb_pad",
+      "sample": 5,
+      "clearance_um": -16878.0,
+      "limit_um": -16782.0,
+      "margin_um": -96.0,
+      "detail": "the exempt thumb_pad is 16.878 mm below the table, deeper than max(its start depth 16.205 mm, its declared REST depth 16.782 mm)"
+     }
+    ],
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": false,
+     "stopped": true,
+     "stop_reason": "contact",
+     "detail": "a contact the rules do not allow: r_forearm (arm_link) on table_top (support) during recover at REST, 89 sample(s), 0.25 mm deep (arm_link on support is allowed only in a declared exception, and this was during recover)",
+     "legs_flown": 1,
+     "legs_total": 17,
+     "final_posture": "rest",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [
+      {
+       "pair": [
+        "r_forearm",
+        "table_top"
+       ],
+       "steps": 89,
+       "depth_mm": 0.254,
+       "max_force_n": 16.272
+      }
+     ],
+     "judged_contacts": [
+      {
+       "leg": 0,
+       "pair": [
+        "r_forearm",
+        "table_top"
+       ],
+       "allowed": false,
+       "steps": 89,
+       "allowance": null
+      }
+     ],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.503,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 1
+      }
+     ],
+     "sim_s": 0.5,
+     "wall_s": 0.4
+    }
+   },
+   {
+    "n": 2,
+    "present": {
+     "r_shoulder_pitch": 5.83,
+     "r_shoulder_roll": 12.9,
+     "r_arm_yaw": -60.19,
+     "r_elbow_pitch": -80.23,
+     "r_forearm_yaw": 79.81,
+     "r_wrist_pitch": -4.22,
+     "r_wrist_roll": -16.37,
+     "r_gripper": 20.08
+    },
+    "plan_seconds": 57.0,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 132.16,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 163.07,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 201.77,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 202.26,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 205.48,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 308.2,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 318.14,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 321.19,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 9,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 8.78,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 80.36,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 175.18,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 185.58,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 188.29,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 225.48,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 235.42,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 238.48,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "reseat",
+       "reason": "the arm is already at rest, so there is nothing to re-seat",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:REST_OUT>PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 38,
+     "legs_total": 38,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.52,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.555,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.647,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.735,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.821,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.903,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.982,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.056,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.76,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.729,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.709,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.771,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.842,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.975,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.035,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.091,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 17,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.143,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 18,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.19,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 19,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.231,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 20,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.268,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 21,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.299,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 22,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.324,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 23,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.344,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 24,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 25,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.122,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 26,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.108,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 27,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 28,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 29,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 30,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 31,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 32,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 33,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 34,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 35,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 36,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 37,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 18.76,
+     "wall_s": 15.0
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.39,
+   "r_shoulder_roll": -39.82,
+   "r_arm_yaw": 55.1,
+   "r_elbow_pitch": 1.29
+  },
+  "path": [
+   "retreat to PRESENT",
+   "retreat to PRESENT"
+  ],
+  "plans": 2,
+  "plan_seconds_total": 124.3,
+  "flight_sim_seconds_total": 19.3,
+  "total_recovery_seconds": 143.5
+ },
+ {
+  "start": "r_arm_yaw -15",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 10.43,
+     "r_shoulder_roll": 15.06,
+     "r_arm_yaw": -69.94,
+     "r_elbow_pitch": -80.49,
+     "r_forearm_yaw": 84.51,
+     "r_wrist_pitch": -4.5,
+     "r_wrist_roll": -17.42,
+     "r_gripper": 20.05
+    },
+    "plan_seconds": 62.5,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 142.93,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 168.08,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 227.28,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 233.8,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 241.08,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 333.1,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 346.54,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 359.32,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 85.37,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 85.37,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 200.61,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 213.51,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 226.7,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 14,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 250.38,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 250.38,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 263.82,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 276.61,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "reseat:rest",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.5 mm"
+      },
+      {
+       "id": "retreat:joint:REST",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.4 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "reseat_refusal": [
+     {
+      "rule": 4,
+      "pair": "table|forearm",
+      "sample": 5,
+      "clearance_um": -455.0,
+      "limit_um": -357.0,
+      "margin_um": -98.0,
+      "detail": "the exempt forearm is 0.455 mm below the table, deeper than max(its start depth -0.354 mm, its declared REST depth 0.357 mm)"
+     },
+     {
+      "rule": 4,
+      "pair": "table|palm",
+      "sample": 10,
+      "clearance_um": -7334.0,
+      "limit_um": -7158.0,
+      "margin_um": -176.0,
+      "detail": "the exempt palm is 7.334 mm below the table, deeper than max(its start depth 4.815 mm, its declared REST depth 7.158 mm)"
+     },
+     {
+      "rule": 4,
+      "pair": "table|thumb_pad",
+      "sample": 5,
+      "clearance_um": -16808.0,
+      "limit_um": -16782.0,
+      "margin_um": -26.0,
+      "detail": "the exempt thumb_pad is 16.808 mm below the table, deeper than max(its start depth 15.473 mm, its declared REST depth 16.782 mm)"
+     }
+    ],
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": false,
+     "stopped": true,
+     "stop_reason": "contact",
+     "detail": "a contact the rules do not allow: r_forearm (arm_link) on table_top (support) during recover, 79 sample(s), 0.30 mm deep (arm_link on support is allowed only in a declared exception, and this was during recover)",
+     "legs_flown": 1,
+     "legs_total": 17,
+     "final_posture": null,
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [
+      {
+       "pair": [
+        "r_forearm",
+        "table_top"
+       ],
+       "steps": 79,
+       "depth_mm": 0.305,
+       "max_force_n": 13.989
+      }
+     ],
+     "judged_contacts": [
+      {
+       "leg": 0,
+       "pair": [
+        "r_forearm",
+        "table_top"
+       ],
+       "allowed": false,
+       "steps": 79,
+       "allowance": null
+      }
+     ],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.504,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 1
+      }
+     ],
+     "sim_s": 0.5,
+     "wall_s": 0.4
+    }
+   },
+   {
+    "n": 2,
+    "present": {
+     "r_shoulder_pitch": 5.97,
+     "r_shoulder_roll": 12.93,
+     "r_arm_yaw": -66.06,
+     "r_elbow_pitch": -79.96,
+     "r_forearm_yaw": 79.82,
+     "r_wrist_pitch": -4.23,
+     "r_wrist_roll": -16.36,
+     "r_gripper": 20.08
+    },
+    "plan_seconds": 59.6,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 135.02,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 164.33,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 210.97,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 214.34,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 218.01,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 316.17,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 325.87,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 334.81,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 5.06,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 13.09,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 11,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 81.62,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 81.62,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 184.32,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 193.44,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 202.79,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 16,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 233.45,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 233.45,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 18,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 243.16,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 19,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 252.1,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:REST_OUT>PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 38,
+     "legs_total": 38,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.52,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.569,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.659,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.746,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.83,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.987,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.474,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.059,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.76,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.729,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.709,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.771,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.842,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.975,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.035,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.091,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 17,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.143,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 18,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.19,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 19,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.231,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 20,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.268,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 21,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.299,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 22,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.324,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 23,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.344,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 24,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 25,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.122,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 26,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.108,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 27,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 28,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 29,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 30,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 31,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 32,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 33,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 34,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 35,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 36,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 37,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 18.76,
+     "wall_s": 14.9
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.39,
+   "r_shoulder_roll": -39.82,
+   "r_arm_yaw": 55.1,
+   "r_elbow_pitch": 1.29
+  },
+  "path": [
+   "retreat to PRESENT",
+   "retreat to PRESENT"
+  ],
+  "plans": 2,
+  "plan_seconds_total": 122.1,
+  "flight_sim_seconds_total": 19.3,
+  "total_recovery_seconds": 141.4
+ },
+ {
+  "start": "r_arm_yaw -20",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 10.39,
+     "r_shoulder_roll": 15.07,
+     "r_arm_yaw": -74.92,
+     "r_elbow_pitch": -80.49,
+     "r_forearm_yaw": 84.51,
+     "r_wrist_pitch": -4.5,
+     "r_wrist_roll": -17.42,
+     "r_gripper": 20.05
+    },
+    "plan_seconds": 58.4,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 145.42,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 170.01,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 235.14,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 243.33,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 252.44,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 339.51,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 356.16,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 371.69,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 87.3,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 87.3,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 207.86,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 223.92,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 239.58,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 14,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 256.8,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 256.8,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 273.45,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 288.98,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "reseat:rest",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.5 mm"
+      },
+      {
+       "id": "retreat:joint:REST",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.4 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "reseat_refusal": [
+     {
+      "rule": 4,
+      "pair": "table|forearm",
+      "sample": 15,
+      "clearance_um": -464.0,
+      "limit_um": -357.0,
+      "margin_um": -107.0,
+      "detail": "the exempt forearm is 0.464 mm below the table, deeper than max(its start depth -2.369 mm, its declared REST depth 0.357 mm)"
+     },
+     {
+      "rule": 4,
+      "pair": "table|palm",
+      "sample": 20,
+      "clearance_um": -7342.0,
+      "limit_um": -7158.0,
+      "margin_um": -184.0,
+      "detail": "the exempt palm is 7.342 mm below the table, deeper than max(its start depth 1.572 mm, its declared REST depth 7.158 mm)"
+     },
+     {
+      "rule": 4,
+      "pair": "table|thumb_pad",
+      "sample": 15,
+      "clearance_um": -16814.0,
+      "limit_um": -16782.0,
+      "margin_um": -32.0,
+      "detail": "the exempt thumb_pad is 16.814 mm below the table, deeper than max(its start depth 12.174 mm, its declared REST depth 16.782 mm)"
+     }
+    ],
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 17,
+     "legs_total": 17,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.507,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.537,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.546,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.612,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.723,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.829,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.928,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.018,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.099,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.171,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.233,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.284,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.326,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.379,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.392,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.395,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 8.47,
+     "wall_s": 5.7
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.11,
+   "r_shoulder_roll": -39.66,
+   "r_arm_yaw": 54.76,
+   "r_elbow_pitch": 1.27
+  },
+  "path": [
+   "retreat to PRESENT"
+  ],
+  "plans": 1,
+  "plan_seconds_total": 58.4,
+  "flight_sim_seconds_total": 8.5,
+  "total_recovery_seconds": 66.9
+ },
+ {
+  "start": "r_shoulder_pitch +15",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 23.31,
+     "r_shoulder_roll": 14.14,
+     "r_arm_yaw": -53.25,
+     "r_elbow_pitch": -84.33,
+     "r_forearm_yaw": 83.65,
+     "r_wrist_pitch": -6.22,
+     "r_wrist_roll": -19.2,
+     "r_gripper": 20.04
+    },
+    "plan_seconds": 50.7,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 143.17,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 169.85,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 222.86,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 231.25,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 236.58,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 340.01,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 348.28,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 352.43,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 6.81,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 10,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 87.14,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 87.14,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 215.47,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 218.81,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 14,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 257.3,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 257.3,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 265.57,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 269.72,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:joint:REST",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|forearm -0.4 mm"
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|palm -7.2 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": false,
+     "stopped": true,
+     "stop_reason": "contact",
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 94 sample(s), 1.10 mm deep (no rule allows pad on support in any phase)",
+     "legs_flown": 1,
+     "legs_total": 19,
+     "final_posture": null,
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [
+      {
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "steps": 94,
+       "depth_mm": 1.104,
+       "max_force_n": 8.713
+      }
+     ],
+     "judged_contacts": [
+      {
+       "leg": 0,
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "allowed": false,
+       "steps": 94,
+       "allowance": null
+      }
+     ],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.491,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.476,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 1
+      }
+     ],
+     "sim_s": 0.49,
+     "wall_s": 0.3
+    }
+   },
+   {
+    "n": 2,
+    "present": {
+     "r_shoulder_pitch": 18.55,
+     "r_shoulder_roll": 12.26,
+     "r_arm_yaw": -50.52,
+     "r_elbow_pitch": -83.63,
+     "r_forearm_yaw": 79.51,
+     "r_wrist_pitch": -5.9,
+     "r_wrist_roll": -18.16,
+     "r_gripper": 20.08
+    },
+    "plan_seconds": 50.0,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 135.95,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 166.34,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 209.81,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 210.43,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 215.01,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 326.43,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 327.54,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 330.4,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 2.05,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 11.25,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 11,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 83.62,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 83.62,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 193.31,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 196.55,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 243.72,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 16,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 244.83,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 244.83,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 18,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 247.69,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|palm -7.2 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:REST_OUT>PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 38,
+     "legs_total": 38,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.482,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.538,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.631,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.722,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.811,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.897,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.98,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.466,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.058,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.76,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.729,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.709,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.771,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.842,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.975,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.035,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.091,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 17,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.143,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 18,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.19,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 19,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.231,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 20,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.268,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 21,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.299,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 22,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.324,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 23,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.344,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 24,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 25,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.122,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 26,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.108,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 27,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 28,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 29,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 30,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 31,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 32,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 33,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 34,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 35,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 36,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 37,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 18.69,
+     "wall_s": 11.4
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.39,
+   "r_shoulder_roll": -39.82,
+   "r_arm_yaw": 55.1,
+   "r_elbow_pitch": 1.29
+  },
+  "path": [
+   "retreat to PRESENT",
+   "retreat to PRESENT"
+  ],
+  "plans": 2,
+  "plan_seconds_total": 100.7,
+  "flight_sim_seconds_total": 19.2,
+  "total_recovery_seconds": 119.9
+ },
+ {
+  "start": "r_shoulder_pitch +20",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 28.41,
+     "r_shoulder_roll": 13.91,
+     "r_arm_yaw": -53.72,
+     "r_elbow_pitch": -84.63,
+     "r_forearm_yaw": 83.56,
+     "r_wrist_pitch": -5.94,
+     "r_wrist_roll": -19.16,
+     "r_gripper": 20.04
+    },
+    "plan_seconds": 51.2,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 146.59,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 172.46,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 235.86,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 247.11,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 253.07,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 354.83,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 365.49,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 369.66,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 11.91,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 10,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 89.75,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 89.75,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 233.8,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 237.0,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 14,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 272.12,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 272.12,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 282.78,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 286.94,
+       "look_poses": 2,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:joint:REST",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|finger_pad -0.2 mm"
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|finger_pad -0.0 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": false,
+     "stopped": true,
+     "stop_reason": "contact",
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 115 sample(s), 1.23 mm deep (no rule allows pad on support in any phase)",
+     "legs_flown": 1,
+     "legs_total": 20,
+     "final_posture": null,
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [
+      {
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "steps": 115,
+       "depth_mm": 1.228,
+       "max_force_n": 9.371
+      }
+     ],
+     "judged_contacts": [
+      {
+       "leg": 0,
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "allowed": false,
+       "steps": 115,
+       "allowance": null
+      }
+     ],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.492,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.457,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 1
+      }
+     ],
+     "sim_s": 0.49,
+     "wall_s": 0.3
+    }
+   },
+   {
+    "n": 2,
+    "present": {
+     "r_shoulder_pitch": 23.55,
+     "r_shoulder_roll": 12.14,
+     "r_arm_yaw": -51.06,
+     "r_elbow_pitch": -83.94,
+     "r_forearm_yaw": 79.63,
+     "r_wrist_pitch": -5.66,
+     "r_wrist_roll": -18.17,
+     "r_gripper": 20.07
+    },
+    "plan_seconds": 49.9,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 139.49,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 168.6,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 216.26,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 224.38,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 229.58,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 333.46,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 341.61,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 345.66,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 7.05,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 10,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 85.89,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 11,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 85.89,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 209.19,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 212.48,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 14,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 250.75,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 250.75,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 258.9,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 262.95,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:joint:REST",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|thumb_pad -16.8 mm"
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|palm -7.2 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:REST_OUT>PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 38,
+     "legs_total": 38,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.464,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.54,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.631,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.722,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.811,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.898,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.981,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.464,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.06,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.76,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.729,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.709,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.771,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.842,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.975,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.035,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.091,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 17,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.143,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 18,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.19,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 19,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.231,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 20,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.268,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 21,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.299,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 22,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.324,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 23,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.344,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 24,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 25,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.122,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 26,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.108,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 27,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 28,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 29,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 30,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 31,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 32,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 33,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 34,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 35,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 36,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 37,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 18.68,
+     "wall_s": 11.4
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.39,
+   "r_shoulder_roll": -39.82,
+   "r_arm_yaw": 55.1,
+   "r_elbow_pitch": 1.29
+  },
+  "path": [
+   "retreat to PRESENT",
+   "retreat to PRESENT"
+  ],
+  "plans": 2,
+  "plan_seconds_total": 101.1,
+  "flight_sim_seconds_total": 19.2,
+  "total_recovery_seconds": 120.3
+ },
+ {
+  "start": "r_arm_yaw +15",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 11.84,
+     "r_shoulder_roll": 12.32,
+     "r_arm_yaw": -45.28,
+     "r_elbow_pitch": -80.88,
+     "r_forearm_yaw": 84.17,
+     "r_wrist_pitch": -0.64,
+     "r_wrist_roll": -17.81,
+     "r_gripper": 20.05
+    },
+    "plan_seconds": 48.2,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 132.46,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 164.6,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 194.97,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 196.03,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 197.6,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 308.27,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 310.39,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 310.81,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 3.72,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 10.88,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 11,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 81.89,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 81.89,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 173.83,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 175.56,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 225.56,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 16,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 227.68,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 227.68,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 18,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 228.1,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|palm -7.2 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": false,
+     "stopped": true,
+     "stop_reason": "contact",
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 80 sample(s), 0.50 mm deep (no rule allows pad on support in any phase)",
+     "legs_flown": 1,
+     "legs_total": 17,
+     "final_posture": null,
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [
+      {
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "steps": 80,
+       "depth_mm": 0.502,
+       "max_force_n": 4.598
+      }
+     ],
+     "judged_contacts": [
+      {
+       "leg": 0,
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "allowed": false,
+       "steps": 80,
+       "allowance": null
+      }
+     ],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.495,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.506,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 1
+      }
+     ],
+     "sim_s": 0.5,
+     "wall_s": 0.3
+    }
+   },
+   {
+    "n": 2,
+    "present": {
+     "r_shoulder_pitch": 7.41,
+     "r_shoulder_roll": 10.31,
+     "r_arm_yaw": -42.81,
+     "r_elbow_pitch": -80.32,
+     "r_forearm_yaw": 79.5,
+     "r_wrist_pitch": -0.59,
+     "r_wrist_roll": -16.73,
+     "r_gripper": 20.08
+    },
+    "plan_seconds": 47.0,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 125.19,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 162.69,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 203.15,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 208.88,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 210.91,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 320.56,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 325.75,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 338.2,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 6.19,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 14.89,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 11,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 79.98,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 79.98,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 191.08,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 195.37,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 209.88,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 16,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 237.85,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 17,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 237.85,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 18,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 243.04,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 19,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 255.49,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:REST_OUT>PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 38,
+     "legs_total": 38,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.525,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.563,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.657,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.749,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.837,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.923,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.005,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.441,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.083,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.761,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.729,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.709,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.771,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.842,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.975,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.035,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.091,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 17,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.143,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 18,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.19,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 19,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.231,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 20,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.268,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 21,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.299,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 22,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.324,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 23,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.344,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 24,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 25,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.122,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 26,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.108,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 27,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 28,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 29,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 30,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 31,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 32,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 33,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 34,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 35,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 36,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 37,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 18.5,
+     "wall_s": 11.2
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.39,
+   "r_shoulder_roll": -39.82,
+   "r_arm_yaw": 55.1,
+   "r_elbow_pitch": 1.29
+  },
+  "path": [
+   "retreat to PRESENT",
+   "retreat to PRESENT"
+  ],
+  "plans": 2,
+  "plan_seconds_total": 95.1,
+  "flight_sim_seconds_total": 19.0,
+  "total_recovery_seconds": 114.1
+ },
+ {
+  "start": "r_arm_yaw +20",
+  "goal": "present",
+  "attempts": [
+   {
+    "n": 1,
+    "present": {
+     "r_shoulder_pitch": 12.54,
+     "r_shoulder_roll": 11.11,
+     "r_arm_yaw": -42.98,
+     "r_elbow_pitch": -80.72,
+     "r_forearm_yaw": 84.06,
+     "r_wrist_pitch": 1.29,
+     "r_wrist_roll": -17.79,
+     "r_gripper": 20.05
+    },
+    "plan_seconds": 48.4,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 131.72,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 164.57,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 194.3,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 195.62,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 196.7,
+       "look_poses": 3,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 307.78,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 310.03,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 310.15,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 6.02,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 14.06,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 11,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 81.85,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 81.85,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 173.6,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 174.98,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 225.07,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 227.32,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 17,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 227.44,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 18,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 227.44,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "reason": "",
+       "rules": [
+        4
+       ],
+       "first": "4 table|palm -7.2 mm"
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": false,
+     "stopped": true,
+     "stop_reason": "contact",
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 86 sample(s), 0.62 mm deep (no rule allows pad on support in any phase)",
+     "legs_flown": 1,
+     "legs_total": 17,
+     "final_posture": null,
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [
+      {
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "steps": 86,
+       "depth_mm": 0.622,
+       "max_force_n": 4.79
+      }
+     ],
+     "judged_contacts": [
+      {
+       "leg": 0,
+       "pair": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "allowed": false,
+       "steps": 86,
+       "allowance": null
+      }
+     ],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.494,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.507,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 1
+      }
+     ],
+     "sim_s": 0.49,
+     "wall_s": 0.3
+    }
+   },
+   {
+    "n": 2,
+    "present": {
+     "r_shoulder_pitch": 8.07,
+     "r_shoulder_roll": 9.18,
+     "r_arm_yaw": -40.62,
+     "r_elbow_pitch": -80.17,
+     "r_forearm_yaw": 79.39,
+     "r_wrist_pitch": 1.24,
+     "r_wrist_roll": -16.71,
+     "r_gripper": 20.08
+    },
+    "plan_seconds": 48.6,
+    "plan": {
+     "passed": [
+      {
+       "id": "retreat:joint:PRESENT",
+       "rank": 1,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 124.49,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>PRESENT",
+       "rank": 2,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 162.81,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@10cm",
+       "rank": 3,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 201.87,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@5cm",
+       "rank": 4,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 207.5,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:PRESENT@15cm",
+       "rank": 5,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 207.75,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+       "rank": 6,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 324.97,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+       "rank": 7,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 326.85,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+       "rank": 8,
+       "kind": "retreat",
+       "arrival": "present",
+       "swept_deg": 337.48,
+       "look_poses": 2,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:rest",
+       "rank": 9,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 8.38,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST",
+       "rank": 10,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 17.52,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower",
+       "rank": 11,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 80.1,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:joint:REST_OUT>REST",
+       "rank": 12,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 80.1,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@10cm",
+       "rank": 13,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 194.74,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@5cm",
+       "rank": 14,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 199.01,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST@15cm",
+       "rank": 15,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 209.43,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+       "rank": 16,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 242.26,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "reseat:lift_lower@5cm",
+       "rank": 17,
+       "kind": "reseat",
+       "arrival": "rest",
+       "swept_deg": 244.14,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+       "rank": 18,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 244.14,
+       "look_poses": 1,
+       "look_cov": 1.0
+      },
+      {
+       "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+       "rank": 19,
+       "kind": "retreat",
+       "arrival": "rest",
+       "swept_deg": 254.77,
+       "look_poses": 1,
+       "look_cov": 1.0
+      }
+     ],
+     "refused": [
+      {
+       "id": "retreat:reverse:PRESENT",
+       "reason": "no commanded history recorded",
+       "rules": [],
+       "first": ""
+      }
+     ],
+     "refusal": ""
+    },
+    "flown": "retreat:joint:REST_OUT>PRESENT",
+    "then": [],
+    "flight": {
+     "allowance_built": false,
+     "arrived": true,
+     "stopped": false,
+     "stop_reason": null,
+     "detail": "",
+     "legs_flown": 37,
+     "legs_total": 37,
+     "final_posture": "present",
+     "max_pad_force_n": 0.0,
+     "object_displacement_mm": {},
+     "contact_windows": [],
+     "judged_contacts": [],
+     "reseat_allowance": {},
+     "legs": [
+      {
+       "leg": 0,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.528,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 1,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.557,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 2,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.66,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 3,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.76,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 4,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.856,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 5,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.948,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 6,
+       "seconds": 0.488,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.034,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 7,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.758,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 8,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.729,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 9,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.709,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 10,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.771,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 11,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.842,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 12,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.91,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 13,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 0.975,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 14,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.035,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 15,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.091,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 16,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.143,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 17,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.19,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 18,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.231,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 19,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.268,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 20,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.299,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 21,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.324,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 22,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.344,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 23,
+       "seconds": 0.497,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.358,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 24,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.122,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 25,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.108,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 26,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 27,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 28,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 29,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 30,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 31,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 32,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.107,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 33,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 34,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 35,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      },
+      {
+       "leg": 36,
+       "seconds": 0.5,
+       "final_pass": false,
+       "worst_gross_error_deg": 1.106,
+       "age_s": 0.0,
+       "pad_force_n": 0.0,
+       "contacts": 0
+      }
+     ],
+     "sim_s": 18.38,
+     "wall_s": 11.9
+    }
+   }
+  ],
+  "recovered_by": "retreat to PRESENT (goal PRESENT: ends there)",
+  "final_posture": "present",
+  "final_gross_err_deg": {
+   "r_shoulder_pitch": -79.39,
+   "r_shoulder_roll": -39.82,
+   "r_arm_yaw": 55.1,
+   "r_elbow_pitch": 1.29
+  },
+  "path": [
+   "retreat to PRESENT",
+   "retreat to PRESENT"
+  ],
+  "plans": 2,
+  "plan_seconds_total": 97.0,
+  "flight_sim_seconds_total": 18.9,
+  "total_recovery_seconds": 115.9
+ }
+]

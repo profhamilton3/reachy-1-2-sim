@@ -75,7 +75,9 @@ def test_the_target_on_its_support_except_while_held(phase):
     """Standing there, being lifted off, being set down, standing again: yes.
     Dragged along the table while held (hold, carry): no."""
     j = judged("red_cube", "table_top", phase)
-    assert j.allowed is (phase not in (P.HOLD, P.CARRY)), j.why
+    # RECOVER (#213) is a recovery flight, which handles no target, and no rule
+    # allows anything in it: a TARGET role there is allowed nothing.
+    assert j.allowed is (phase not in (P.HOLD, P.CARRY, P.RECOVER)), j.why
 
 
 @pytest.mark.parametrize("phase", list(Phase))
@@ -121,8 +123,9 @@ def test_the_table_is_shared_and_unchanged_by_route():
 
 def test_the_exception_list_is_short_and_every_entry_says_why():
     # Two links (forearm, hand) at REST, on the two routes that end or start
-    # there (#192: the hand rests on its palm and back now).
-    assert len(CR.ROUTE_EXCEPTIONS) <= 4
+    # there (#192: the hand rests on its palm and back now), plus the same two
+    # for the REST re-seat (#213): six, and a seventh needs a reason.
+    assert len(CR.ROUTE_EXCEPTIONS) <= 6
     for e in CR.ROUTE_EXCEPTIONS:
         assert e.reason and len(e.reason) > 20, e
 

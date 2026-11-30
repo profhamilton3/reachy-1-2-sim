@@ -1,0 +1,3687 @@
+{
+ "label": "A1s_yaw-9",
+ "joint": "r_arm_yaw",
+ "offset": -9.0,
+ "present": {
+  "r_shoulder_pitch": 10.24,
+  "r_shoulder_roll": 15.043,
+  "r_arm_yaw": -63.707,
+  "r_elbow_pitch": -80.783,
+  "r_forearm_yaw": 84.505,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.424,
+  "r_gripper": 20.045
+ },
+ "posture": null,
+ "plan_refused": [
+  "retreat:reverse:PRESENT",
+  "reseat:rest",
+  "retreat:joint:REST"
+ ],
+ "n_union_points": 13615,
+ "candidates": [
+  {
+   "id": "reseat:lift_lower",
+   "rank": 1,
+   "kind": "reseat",
+   "arrival": "rest",
+   "then": [],
+   "points": 928,
+   "excluded_in_start_volume": 207,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -51.0,
+      "framed": 928
+     }
+    ],
+    "total": 928,
+    "seen": 428,
+    "coverage": 0.4612,
+    "occluders_eye_counts": {
+     "torso": 799,
+     "r_shoulder": 19
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 33.0,
+      "neck_yaw": -51.0
+     },
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -75.0
+     },
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -71.0
+     }
+    ],
+    "seen_after_each": [
+     573,
+     574,
+     576,
+     577
+    ],
+    "total": 928,
+    "coverage": 0.6218,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 578,
+    "total": 928,
+    "upper_bound": 0.6228
+   },
+   "d": {
+    "n": 350,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 350,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 0,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 282,
+     "right_arm": 0,
+     "robot_any": 350,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 350,
+     "r_shoulder": 62,
+     "r_upper_arm": 30
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 40,
+     "start_5_to_20mm": 93,
+     "start_20_to_50mm": 141,
+     "start_over_50mm": 76,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 0,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 51,
+     "required": 877,
+     "seen_of_required": 566,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 103,
+     "required": 825,
+     "seen_of_required": 547,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 196,
+     "required": 732,
+     "seen_of_required": 514,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 368,
+     "required": 560,
+     "seen_of_required": 440,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 282,
+     "required": 646,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 350,
+     "required": 578,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 350,
+     "required": 578,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 350,
+     "required": 578,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 413,
+     "required": 515,
+     "seen_of_required": 514,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 433,
+     "a_delta": 5,
+     "b_seen": 576,
+     "b_delta": -1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 424,
+     "a_delta": -4,
+     "b_seen": 570,
+     "b_delta": -7
+    },
+    "+0.0,+1.3": {
+     "a_seen": 430,
+     "a_delta": 2,
+     "b_seen": 572,
+     "b_delta": -5
+    },
+    "+0.0,-1.3": {
+     "a_seen": 428,
+     "a_delta": 0,
+     "b_seen": 570,
+     "b_delta": -7
+    }
+   }
+  },
+  {
+   "id": "reseat:lift_lower@5cm",
+   "rank": 2,
+   "kind": "reseat",
+   "arrival": "rest",
+   "then": [],
+   "points": 1992,
+   "excluded_in_start_volume": 682,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -51.0,
+      "framed": 1992
+     }
+    ],
+    "total": 1992,
+    "seen": 736,
+    "coverage": 0.3695,
+    "occluders_eye_counts": {
+     "torso": 2028,
+     "r_gripper_thumb": 40,
+     "r_shoulder": 24
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 62.0,
+      "neck_yaw": 6.0
+     },
+     {
+      "neck_pitch": 36.0,
+      "neck_yaw": -48.0
+     },
+     {
+      "neck_pitch": 56.0,
+      "neck_yaw": -72.0
+     }
+    ],
+    "seen_after_each": [
+     1047,
+     1053,
+     1059,
+     1063
+    ],
+    "total": 1992,
+    "coverage": 0.5336,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1066,
+    "total": 1992,
+    "upper_bound": 0.5351
+   },
+   "d": {
+    "n": 926,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 914,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 12,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 780,
+     "right_arm": 0,
+     "robot_any": 926,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 926,
+     "r_shoulder": 104,
+     "r_upper_arm": 65,
+     "r_gripper_thumb": 33
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 172,
+     "start_5_to_20mm": 345,
+     "start_20_to_50mm": 285,
+     "start_over_50mm": 124,
+     "below_table_top": 21,
+     "within_2cm_of_torso_or_pedestal": 59,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1992,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 205,
+     "required": 1787,
+     "seen_of_required": 1030,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 384,
+     "required": 1608,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 659,
+     "required": 1333,
+     "seen_of_required": 922,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1019,
+     "required": 973,
+     "seen_of_required": 781,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 780,
+     "required": 1212,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1992,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 926,
+     "required": 1066,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1992,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 21,
+     "required": 1971,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 926,
+     "required": 1066,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 926,
+     "required": 1066,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1068,
+     "required": 924,
+     "seen_of_required": 922,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 736,
+     "a_delta": 0,
+     "b_seen": 1060,
+     "b_delta": -3
+    },
+    "-1.3,+0.0": {
+     "a_seen": 737,
+     "a_delta": 1,
+     "b_seen": 1046,
+     "b_delta": -17
+    },
+    "+0.0,+1.3": {
+     "a_seen": 738,
+     "a_delta": 2,
+     "b_seen": 1051,
+     "b_delta": -12
+    },
+    "+0.0,-1.3": {
+     "a_seen": 735,
+     "a_delta": -1,
+     "b_seen": 1050,
+     "b_delta": -13
+    }
+   }
+  },
+  {
+   "id": "retreat:joint:PRESENT",
+   "rank": 3,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 1099,
+   "excluded_in_start_volume": 90,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 41.0,
+      "neck_yaw": -49.0,
+      "framed": 1099
+     }
+    ],
+    "total": 1099,
+    "seen": 839,
+    "coverage": 0.7634,
+    "occluders_eye_counts": {
+     "torso": 354
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -72.0
+     },
+     {
+      "neck_pitch": 61.0,
+      "neck_yaw": -12.0
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -91.0
+     }
+    ],
+    "seen_after_each": [
+     941,
+     983,
+     997
+    ],
+    "total": 1099,
+    "coverage": 0.9072,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 997,
+    "total": 1099,
+    "upper_bound": 0.9072
+   },
+   "d": {
+    "n": 102,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 102,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 0,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 101,
+     "right_arm": 0,
+     "robot_any": 102,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 102,
+     "r_upper_arm": 1
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 16,
+     "start_5_to_20mm": 34,
+     "start_20_to_50mm": 48,
+     "start_over_50mm": 4,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 0,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1099,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 21,
+     "required": 1078,
+     "seen_of_required": 992,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 37,
+     "required": 1062,
+     "seen_of_required": 989,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 71,
+     "required": 1028,
+     "seen_of_required": 976,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 137,
+     "required": 962,
+     "seen_of_required": 948,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2_static_body_only": {
+     "exempt": 101,
+     "required": 998,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1099,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 102,
+     "required": 997,
+     "seen_of_required": 997,
+     "proceeds": true,
+     "poses": 3
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1099,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 1099,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2+R3+R4a": {
+     "exempt": 102,
+     "required": 997,
+     "seen_of_required": 997,
+     "proceeds": true,
+     "poses": 3
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 102,
+     "required": 997,
+     "seen_of_required": 997,
+     "proceeds": true,
+     "poses": 3
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 123,
+     "required": 976,
+     "seen_of_required": 976,
+     "proceeds": true,
+     "poses": 3
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 846,
+     "a_delta": 7,
+     "b_seen": 996,
+     "b_delta": -1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 835,
+     "a_delta": -4,
+     "b_seen": 995,
+     "b_delta": -2
+    },
+    "+0.0,+1.3": {
+     "a_seen": 843,
+     "a_delta": 4,
+     "b_seen": 996,
+     "b_delta": -1
+    },
+    "+0.0,-1.3": {
+     "a_seen": 838,
+     "a_delta": -1,
+     "b_seen": 990,
+     "b_delta": -7
+    }
+   }
+  },
+  {
+   "id": "retreat:joint:REST_OUT>PRESENT",
+   "rank": 4,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 1647,
+   "excluded_in_start_volume": 117,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 46.0,
+      "neck_yaw": -61.0,
+      "framed": 1646
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -79.0,
+      "framed": 1209
+     }
+    ],
+    "total": 1647,
+    "seen": 1240,
+    "coverage": 0.7529,
+    "occluders_eye_counts": {
+     "torso": 1194,
+     "r_shoulder": 181,
+     "r_upper_arm": 1
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -57.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 33.0,
+      "neck_yaw": -76.0
+     },
+     {
+      "neck_pitch": 56.0,
+      "neck_yaw": -73.0
+     }
+    ],
+    "seen_after_each": [
+     1278,
+     1349,
+     1377,
+     1380
+    ],
+    "total": 1647,
+    "coverage": 0.8379,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1386,
+    "total": 1647,
+    "upper_bound": 0.8415
+   },
+   "d": {
+    "n": 261,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 255,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 6,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 188,
+     "right_arm": 0,
+     "robot_any": 261,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 261,
+     "r_shoulder": 70,
+     "r_upper_arm": 24
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 21,
+     "start_5_to_20mm": 46,
+     "start_20_to_50mm": 99,
+     "start_over_50mm": 95,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 0,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1647,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 28,
+     "required": 1619,
+     "seen_of_required": 1374,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 52,
+     "required": 1595,
+     "seen_of_required": 1365,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 97,
+     "required": 1550,
+     "seen_of_required": 1351,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 192,
+     "required": 1455,
+     "seen_of_required": 1319,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 188,
+     "required": 1459,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1647,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 261,
+     "required": 1386,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1647,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 1647,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 261,
+     "required": 1386,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 261,
+     "required": 1386,
+     "seen_of_required": 1381,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 291,
+     "required": 1356,
+     "seen_of_required": 1351,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1239,
+     "a_delta": -1,
+     "b_seen": 1379,
+     "b_delta": -1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 1241,
+     "a_delta": 1,
+     "b_seen": 1373,
+     "b_delta": -7
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1242,
+     "a_delta": 2,
+     "b_seen": 1377,
+     "b_delta": -3
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1237,
+     "a_delta": -3,
+     "b_seen": 1374,
+     "b_delta": -6
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:PRESENT@5cm",
+   "rank": 5,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 1644,
+   "excluded_in_start_volume": 517,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 50.0,
+      "neck_yaw": -57.0,
+      "framed": 1642
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -87.0,
+      "framed": 561
+     }
+    ],
+    "total": 1644,
+    "seen": 904,
+    "coverage": 0.5499,
+    "occluders_eye_counts": {
+     "torso": 1502,
+     "r_gripper_thumb": 39,
+     "r_shoulder": 9
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -21.0
+     },
+     {
+      "neck_pitch": 36.0,
+      "neck_yaw": -46.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 62.0,
+      "neck_yaw": 6.0
+     }
+    ],
+    "seen_after_each": [
+     1006,
+     1126,
+     1136,
+     1141
+    ],
+    "total": 1644,
+    "coverage": 0.694,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1141,
+    "total": 1644,
+    "upper_bound": 0.694
+   },
+   "d": {
+    "n": 503,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 491,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 12,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 449,
+     "right_arm": 0,
+     "robot_any": 503,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 503,
+     "r_shoulder": 20,
+     "r_upper_arm": 21,
+     "r_gripper_thumb": 33
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 137,
+     "start_5_to_20mm": 237,
+     "start_20_to_50mm": 128,
+     "start_over_50mm": 1,
+     "below_table_top": 21,
+     "within_2cm_of_torso_or_pedestal": 59,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1644,
+     "seen_of_required": 1141,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 161,
+     "required": 1483,
+     "seen_of_required": 1117,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 288,
+     "required": 1356,
+     "seen_of_required": 1097,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 456,
+     "required": 1188,
+     "seen_of_required": 1059,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 645,
+     "required": 999,
+     "seen_of_required": 989,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2_static_body_only": {
+     "exempt": 449,
+     "required": 1195,
+     "seen_of_required": 1141,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1644,
+     "seen_of_required": 1141,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 503,
+     "required": 1141,
+     "seen_of_required": 1141,
+     "proceeds": true,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1644,
+     "seen_of_required": 1141,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 21,
+     "required": 1623,
+     "seen_of_required": 1141,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 503,
+     "required": 1141,
+     "seen_of_required": 1141,
+     "proceeds": true,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 503,
+     "required": 1141,
+     "seen_of_required": 1141,
+     "proceeds": true,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 585,
+     "required": 1059,
+     "seen_of_required": 1059,
+     "proceeds": true,
+     "poses": 3
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 920,
+     "a_delta": 16,
+     "b_seen": 1142,
+     "b_delta": 1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 897,
+     "a_delta": -7,
+     "b_seen": 1132,
+     "b_delta": -9
+    },
+    "+0.0,+1.3": {
+     "a_seen": 908,
+     "a_delta": 4,
+     "b_seen": 1136,
+     "b_delta": -5
+    },
+    "+0.0,-1.3": {
+     "a_seen": 902,
+     "a_delta": -2,
+     "b_seen": 1135,
+     "b_delta": -6
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:PRESENT@10cm",
+   "rank": 6,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 1796,
+   "excluded_in_start_volume": 527,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 53.0,
+      "neck_yaw": -56.0,
+      "framed": 1790
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -87.0,
+      "framed": 603
+     }
+    ],
+    "total": 1796,
+    "seen": 1002,
+    "coverage": 0.5579,
+    "occluders_eye_counts": {
+     "torso": 1747,
+     "r_gripper_thumb": 30,
+     "r_shoulder": 27
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 35.0,
+      "neck_yaw": -48.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": 11.0
+     }
+    ],
+    "seen_after_each": [
+     1079,
+     1220,
+     1231
+    ],
+    "total": 1796,
+    "coverage": 0.6854,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1235,
+    "total": 1796,
+    "upper_bound": 0.6876
+   },
+   "d": {
+    "n": 561,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 546,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 15,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 543,
+     "right_arm": 0,
+     "robot_any": 561,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 561,
+     "r_shoulder": 3,
+     "r_upper_arm": 3,
+     "r_gripper_thumb": 15
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 219,
+     "start_5_to_20mm": 219,
+     "start_20_to_50mm": 118,
+     "start_over_50mm": 5,
+     "below_table_top": 11,
+     "within_2cm_of_torso_or_pedestal": 63,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1796,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 256,
+     "required": 1540,
+     "seen_of_required": 1198,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 396,
+     "required": 1400,
+     "seen_of_required": 1170,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 550,
+     "required": 1246,
+     "seen_of_required": 1123,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 737,
+     "required": 1059,
+     "seen_of_required": 1042,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2_static_body_only": {
+     "exempt": 543,
+     "required": 1253,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1796,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 561,
+     "required": 1235,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1796,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 11,
+     "required": 1785,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 561,
+     "required": 1235,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 561,
+     "required": 1235,
+     "seen_of_required": 1234,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 673,
+     "required": 1123,
+     "seen_of_required": 1123,
+     "proceeds": true,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1007,
+     "a_delta": 5,
+     "b_seen": 1229,
+     "b_delta": -2
+    },
+    "-1.3,+0.0": {
+     "a_seen": 985,
+     "a_delta": -17,
+     "b_seen": 1199,
+     "b_delta": -32
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1004,
+     "a_delta": 2,
+     "b_seen": 1220,
+     "b_delta": -11
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1000,
+     "a_delta": -2,
+     "b_seen": 1211,
+     "b_delta": -20
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:PRESENT@15cm",
+   "rank": 7,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 1924,
+   "excluded_in_start_volume": 588,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 56.0,
+      "neck_yaw": -57.0,
+      "framed": 1913
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -87.0,
+      "framed": 700
+     }
+    ],
+    "total": 1924,
+    "seen": 1116,
+    "coverage": 0.58,
+    "occluders_eye_counts": {
+     "torso": 1891,
+     "r_gripper_thumb": 5,
+     "r_shoulder": 52
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -18.0
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -88.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 50.0,
+      "neck_yaw": -4.0
+     }
+    ],
+    "seen_after_each": [
+     1204,
+     1333,
+     1338,
+     1342
+    ],
+    "total": 1924,
+    "coverage": 0.6975,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1342,
+    "total": 1924,
+    "upper_bound": 0.6975
+   },
+   "d": {
+    "n": 582,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 582,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 0,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 579,
+     "right_arm": 0,
+     "robot_any": 582,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 582,
+     "r_upper_arm": 3
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 154,
+     "start_5_to_20mm": 250,
+     "start_20_to_50mm": 164,
+     "start_over_50mm": 14,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 50,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1924,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 181,
+     "required": 1743,
+     "seen_of_required": 1315,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 331,
+     "required": 1593,
+     "seen_of_required": 1289,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 503,
+     "required": 1421,
+     "seen_of_required": 1243,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 716,
+     "required": 1208,
+     "seen_of_required": 1158,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2_static_body_only": {
+     "exempt": 579,
+     "required": 1345,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1924,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 582,
+     "required": 1342,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1924,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 1924,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 582,
+     "required": 1342,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 582,
+     "required": 1342,
+     "seen_of_required": 1341,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 681,
+     "required": 1243,
+     "seen_of_required": 1243,
+     "proceeds": true,
+     "poses": 3
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1119,
+     "a_delta": 3,
+     "b_seen": 1343,
+     "b_delta": 1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 1110,
+     "a_delta": -6,
+     "b_seen": 1330,
+     "b_delta": -12
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1120,
+     "a_delta": 4,
+     "b_seen": 1338,
+     "b_delta": -4
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1115,
+     "a_delta": -1,
+     "b_seen": 1333,
+     "b_delta": -9
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "rank": 8,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 2711,
+   "excluded_in_start_volume": 592,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 47.0,
+      "neck_yaw": -45.0,
+      "framed": 2707
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -79.0,
+      "framed": 1486
+     }
+    ],
+    "total": 2711,
+    "seen": 1582,
+    "coverage": 0.5835,
+    "occluders_eye_counts": {
+     "torso": 2714,
+     "r_gripper_thumb": 39,
+     "r_shoulder": 324,
+     "r_upper_arm": 2
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -20.0
+     },
+     {
+      "neck_pitch": 37.0,
+      "neck_yaw": -50.0
+     },
+     {
+      "neck_pitch": 59.0,
+      "neck_yaw": -71.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     }
+    ],
+    "seen_after_each": [
+     1674,
+     1833,
+     1845,
+     1859
+    ],
+    "total": 2711,
+    "coverage": 0.6857,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1874,
+    "total": 2711,
+    "upper_bound": 0.6913
+   },
+   "d": {
+    "n": 837,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 819,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 18,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 686,
+     "right_arm": 0,
+     "robot_any": 837,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 837,
+     "r_shoulder": 112,
+     "r_upper_arm": 59,
+     "r_gripper_thumb": 33
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 153,
+     "start_5_to_20mm": 298,
+     "start_20_to_50mm": 243,
+     "start_over_50mm": 143,
+     "below_table_top": 21,
+     "within_2cm_of_torso_or_pedestal": 59,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 2711,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 182,
+     "required": 2529,
+     "seen_of_required": 1836,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 333,
+     "required": 2378,
+     "seen_of_required": 1812,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 560,
+     "required": 2151,
+     "seen_of_required": 1756,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 843,
+     "required": 1868,
+     "seen_of_required": 1659,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 686,
+     "required": 2025,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 2711,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 837,
+     "required": 1874,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 2711,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 21,
+     "required": 2690,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 837,
+     "required": 1874,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 837,
+     "required": 1874,
+     "seen_of_required": 1859,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 946,
+     "required": 1765,
+     "seen_of_required": 1756,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1577,
+     "a_delta": -5,
+     "b_seen": 1856,
+     "b_delta": -3
+    },
+    "-1.3,+0.0": {
+     "a_seen": 1582,
+     "a_delta": 0,
+     "b_seen": 1845,
+     "b_delta": -14
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1583,
+     "a_delta": 1,
+     "b_seen": 1851,
+     "b_delta": -8
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1578,
+     "a_delta": -4,
+     "b_seen": 1848,
+     "b_delta": -11
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "rank": 9,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 2962,
+   "excluded_in_start_volume": 611,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 53.0,
+      "neck_yaw": -56.0,
+      "framed": 2955
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -79.0,
+      "framed": 1589
+     }
+    ],
+    "total": 2962,
+    "seen": 1678,
+    "coverage": 0.5665,
+    "occluders_eye_counts": {
+     "torso": 3148,
+     "r_gripper_thumb": 30,
+     "r_shoulder": 342
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 42.0,
+      "neck_yaw": -47.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": 11.0
+     },
+     {
+      "neck_pitch": 59.0,
+      "neck_yaw": -71.0
+     }
+    ],
+    "seen_after_each": [
+     1784,
+     1974,
+     1985,
+     1995
+    ],
+    "total": 2962,
+    "coverage": 0.6735,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 2011,
+    "total": 2962,
+    "upper_bound": 0.6789
+   },
+   "d": {
+    "n": 951,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 930,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 21,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 823,
+     "right_arm": 0,
+     "robot_any": 951,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 951,
+     "r_shoulder": 105,
+     "r_upper_arm": 48,
+     "r_gripper_thumb": 15
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 254,
+     "start_5_to_20mm": 265,
+     "start_20_to_50mm": 262,
+     "start_over_50mm": 170,
+     "below_table_top": 11,
+     "within_2cm_of_torso_or_pedestal": 63,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 2962,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 293,
+     "required": 2669,
+     "seen_of_required": 1964,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 454,
+     "required": 2508,
+     "seen_of_required": 1935,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 636,
+     "required": 2326,
+     "seen_of_required": 1882,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 935,
+     "required": 2027,
+     "seen_of_required": 1777,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 823,
+     "required": 2139,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 2962,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 951,
+     "required": 2011,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 2962,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 11,
+     "required": 2951,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 951,
+     "required": 2011,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 951,
+     "required": 2011,
+     "seen_of_required": 1995,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1068,
+     "required": 1894,
+     "seen_of_required": 1882,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1675,
+     "a_delta": -3,
+     "b_seen": 1991,
+     "b_delta": -4
+    },
+    "-1.3,+0.0": {
+     "a_seen": 1674,
+     "a_delta": -4,
+     "b_seen": 1969,
+     "b_delta": -26
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1683,
+     "a_delta": 5,
+     "b_seen": 1978,
+     "b_delta": -17
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1674,
+     "a_delta": -4,
+     "b_seen": 1976,
+     "b_delta": -19
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "rank": 10,
+   "kind": "retreat",
+   "arrival": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "points": 3146,
+   "excluded_in_start_volume": 643,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 56.0,
+      "neck_yaw": -58.0,
+      "framed": 3135
+     },
+     {
+      "neck_pitch": -45.0,
+      "neck_yaw": -79.0,
+      "framed": 1717
+     }
+    ],
+    "total": 3146,
+    "seen": 1791,
+    "coverage": 0.5693,
+    "occluders_eye_counts": {
+     "torso": 3456,
+     "r_gripper_thumb": 4,
+     "r_shoulder": 382
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -20.0
+     },
+     {
+      "neck_pitch": 45.0,
+      "neck_yaw": -48.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 57.0,
+      "neck_yaw": -76.0
+     }
+    ],
+    "seen_after_each": [
+     1908,
+     2070,
+     2090,
+     2099
+    ],
+    "total": 3146,
+    "coverage": 0.6672,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 2115,
+    "total": 3146,
+    "upper_bound": 0.6723
+   },
+   "d": {
+    "n": 1031,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 1025,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 6,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 892,
+     "right_arm": 0,
+     "robot_any": 1031,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 1031,
+     "r_shoulder": 123,
+     "r_upper_arm": 72
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 164,
+     "start_5_to_20mm": 322,
+     "start_20_to_50mm": 319,
+     "start_over_50mm": 226,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 51,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 3146,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 191,
+     "required": 2955,
+     "seen_of_required": 2082,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 358,
+     "required": 2788,
+     "seen_of_required": 2056,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 585,
+     "required": 2561,
+     "seen_of_required": 2010,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 900,
+     "required": 2246,
+     "seen_of_required": 1921,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 892,
+     "required": 2254,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 3146,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 1031,
+     "required": 2115,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 3146,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 3146,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 1031,
+     "required": 2115,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 1031,
+     "required": 2115,
+     "seen_of_required": 2105,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1130,
+     "required": 2016,
+     "seen_of_required": 2010,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1791,
+     "a_delta": 0,
+     "b_seen": 2099,
+     "b_delta": 0
+    },
+    "-1.3,+0.0": {
+     "a_seen": 1790,
+     "a_delta": -1,
+     "b_seen": 2084,
+     "b_delta": -15
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1797,
+     "a_delta": 6,
+     "b_seen": 2093,
+     "b_delta": -6
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1784,
+     "a_delta": -7,
+     "b_seen": 2085,
+     "b_delta": -14
+    }
+   }
+  },
+  {
+   "id": "retreat:joint:REST_OUT>REST",
+   "rank": 11,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 928,
+   "excluded_in_start_volume": 207,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -51.0,
+      "framed": 928
+     }
+    ],
+    "total": 928,
+    "seen": 428,
+    "coverage": 0.4612,
+    "occluders_eye_counts": {
+     "torso": 799,
+     "r_shoulder": 19
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 33.0,
+      "neck_yaw": -51.0
+     },
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -75.0
+     },
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -71.0
+     }
+    ],
+    "seen_after_each": [
+     573,
+     574,
+     576,
+     577
+    ],
+    "total": 928,
+    "coverage": 0.6218,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 578,
+    "total": 928,
+    "upper_bound": 0.6228
+   },
+   "d": {
+    "n": 350,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 350,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 0,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 282,
+     "right_arm": 0,
+     "robot_any": 350,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 350,
+     "r_shoulder": 62,
+     "r_upper_arm": 30
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 40,
+     "start_5_to_20mm": 93,
+     "start_20_to_50mm": 141,
+     "start_over_50mm": 76,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 0,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 51,
+     "required": 877,
+     "seen_of_required": 566,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 103,
+     "required": 825,
+     "seen_of_required": 547,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 196,
+     "required": 732,
+     "seen_of_required": 514,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 368,
+     "required": 560,
+     "seen_of_required": 440,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 282,
+     "required": 646,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 350,
+     "required": 578,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 928,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 350,
+     "required": 578,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 350,
+     "required": 578,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 413,
+     "required": 515,
+     "seen_of_required": 514,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 433,
+     "a_delta": 5,
+     "b_seen": 576,
+     "b_delta": -1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 424,
+     "a_delta": -4,
+     "b_seen": 570,
+     "b_delta": -7
+    },
+    "+0.0,+1.3": {
+     "a_seen": 430,
+     "a_delta": 2,
+     "b_seen": 572,
+     "b_delta": -5
+    },
+    "+0.0,-1.3": {
+     "a_seen": 428,
+     "a_delta": 0,
+     "b_seen": 570,
+     "b_delta": -7
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST@5cm",
+   "rank": 12,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 1195,
+   "excluded_in_start_volume": 914,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -51.0,
+      "framed": 1195
+     }
+    ],
+    "total": 1195,
+    "seen": 265,
+    "coverage": 0.2218,
+    "occluders_eye_counts": {
+     "torso": 1519,
+     "r_gripper_thumb": 39
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 62.0,
+      "neck_yaw": 6.0
+     },
+     {
+      "neck_pitch": 36.0,
+      "neck_yaw": -46.0
+     }
+    ],
+    "seen_after_each": [
+     450,
+     456,
+     460
+    ],
+    "total": 1195,
+    "coverage": 0.3849,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 460,
+    "total": 1195,
+    "upper_bound": 0.3849
+   },
+   "d": {
+    "n": 735,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 723,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 12,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 681,
+     "right_arm": 0,
+     "robot_any": 735,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 735,
+     "r_shoulder": 20,
+     "r_upper_arm": 21,
+     "r_gripper_thumb": 33
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 231,
+     "start_5_to_20mm": 377,
+     "start_20_to_50mm": 127,
+     "start_over_50mm": 0,
+     "below_table_top": 21,
+     "within_2cm_of_torso_or_pedestal": 93,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1195,
+     "seen_of_required": 460,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 277,
+     "required": 918,
+     "seen_of_required": 414,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 501,
+     "required": 694,
+     "seen_of_required": 372,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 786,
+     "required": 409,
+     "seen_of_required": 282,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1099,
+     "required": 96,
+     "seen_of_required": 96,
+     "proceeds": true,
+     "poses": 1
+    },
+    "R2_static_body_only": {
+     "exempt": 681,
+     "required": 514,
+     "seen_of_required": 460,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1195,
+     "seen_of_required": 460,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 735,
+     "required": 460,
+     "seen_of_required": 460,
+     "proceeds": true,
+     "poses": 3
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1195,
+     "seen_of_required": 460,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R4b_below_table_top": {
+     "exempt": 21,
+     "required": 1174,
+     "seen_of_required": 460,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R2+R3+R4a": {
+     "exempt": 735,
+     "required": 460,
+     "seen_of_required": 460,
+     "proceeds": true,
+     "poses": 3
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 735,
+     "required": 460,
+     "seen_of_required": 460,
+     "proceeds": true,
+     "poses": 3
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 913,
+     "required": 282,
+     "seen_of_required": 282,
+     "proceeds": true,
+     "poses": 2
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 265,
+     "a_delta": 0,
+     "b_seen": 456,
+     "b_delta": -4
+    },
+    "-1.3,+0.0": {
+     "a_seen": 266,
+     "a_delta": 1,
+     "b_seen": 447,
+     "b_delta": -13
+    },
+    "+0.0,+1.3": {
+     "a_seen": 265,
+     "a_delta": 0,
+     "b_seen": 452,
+     "b_delta": -8
+    },
+    "+0.0,-1.3": {
+     "a_seen": 264,
+     "a_delta": -1,
+     "b_seen": 449,
+     "b_delta": -11
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST@10cm",
+   "rank": 13,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 1432,
+   "excluded_in_start_volume": 946,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -43.0,
+      "framed": 1432
+     }
+    ],
+    "total": 1432,
+    "seen": 373,
+    "coverage": 0.2605,
+    "occluders_eye_counts": {
+     "torso": 1879,
+     "r_gripper_thumb": 31
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": 11.0
+     },
+     {
+      "neck_pitch": 35.0,
+      "neck_yaw": -48.0
+     }
+    ],
+    "seen_after_each": [
+     552,
+     563,
+     574
+    ],
+    "total": 1432,
+    "coverage": 0.4008,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 579,
+    "total": 1432,
+    "upper_bound": 0.4043
+   },
+   "d": {
+    "n": 853,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 838,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 15,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 835,
+     "right_arm": 0,
+     "robot_any": 853,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 853,
+     "r_shoulder": 3,
+     "r_upper_arm": 3,
+     "r_gripper_thumb": 15
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 370,
+     "start_5_to_20mm": 358,
+     "start_20_to_50mm": 124,
+     "start_over_50mm": 1,
+     "below_table_top": 11,
+     "within_2cm_of_torso_or_pedestal": 105,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1432,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 421,
+     "required": 1011,
+     "seen_of_required": 528,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 655,
+     "required": 777,
+     "seen_of_required": 468,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 935,
+     "required": 497,
+     "seen_of_required": 372,
+     "proceeds": false,
+     "poses": 3
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1224,
+     "required": 208,
+     "seen_of_required": 203,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R2_static_body_only": {
+     "exempt": 835,
+     "required": 597,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1432,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 853,
+     "required": 579,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1432,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 11,
+     "required": 1421,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 853,
+     "required": 579,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 853,
+     "required": 579,
+     "seen_of_required": 577,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1060,
+     "required": 372,
+     "seen_of_required": 372,
+     "proceeds": true,
+     "poses": 3
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 372,
+     "a_delta": -1,
+     "b_seen": 570,
+     "b_delta": -4
+    },
+    "-1.3,+0.0": {
+     "a_seen": 379,
+     "a_delta": 6,
+     "b_seen": 539,
+     "b_delta": -35
+    },
+    "+0.0,+1.3": {
+     "a_seen": 376,
+     "a_delta": 3,
+     "b_seen": 562,
+     "b_delta": -12
+    },
+    "+0.0,-1.3": {
+     "a_seen": 371,
+     "a_delta": -2,
+     "b_seen": 550,
+     "b_delta": -24
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST@15cm",
+   "rank": 14,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 1584,
+   "excluded_in_start_volume": 1017,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 59.0,
+      "neck_yaw": -47.0,
+      "framed": 1584
+     }
+    ],
+    "total": 1584,
+    "seen": 526,
+    "coverage": 0.3321,
+    "occluders_eye_counts": {
+     "torso": 1920,
+     "r_gripper_thumb": 6
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 50.0,
+      "neck_yaw": -4.0
+     }
+    ],
+    "seen_after_each": [
+     704,
+     708
+    ],
+    "total": 1584,
+    "coverage": 0.447,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 708,
+    "total": 1584,
+    "upper_bound": 0.447
+   },
+   "d": {
+    "n": 876,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 876,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 0,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 874,
+     "right_arm": 0,
+     "robot_any": 876,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 876,
+     "r_upper_arm": 2
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 249,
+     "start_5_to_20mm": 435,
+     "start_20_to_50mm": 186,
+     "start_over_50mm": 6,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 93,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1584,
+     "seen_of_required": 708,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 294,
+     "required": 1290,
+     "seen_of_required": 663,
+     "proceeds": false,
+     "poses": 1
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 549,
+     "required": 1035,
+     "seen_of_required": 623,
+     "proceeds": false,
+     "poses": 1
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 875,
+     "required": 709,
+     "seen_of_required": 517,
+     "proceeds": false,
+     "poses": 1
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1202,
+     "required": 382,
+     "seen_of_required": 341,
+     "proceeds": false,
+     "poses": 1
+    },
+    "R2_static_body_only": {
+     "exempt": 874,
+     "required": 710,
+     "seen_of_required": 708,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1584,
+     "seen_of_required": 708,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 876,
+     "required": 708,
+     "seen_of_required": 708,
+     "proceeds": true,
+     "poses": 2
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1584,
+     "seen_of_required": 708,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 1584,
+     "seen_of_required": 708,
+     "proceeds": false,
+     "poses": 2
+    },
+    "R2+R3+R4a": {
+     "exempt": 876,
+     "required": 708,
+     "seen_of_required": 708,
+     "proceeds": true,
+     "poses": 2
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 876,
+     "required": 708,
+     "seen_of_required": 708,
+     "proceeds": true,
+     "poses": 2
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1067,
+     "required": 517,
+     "seen_of_required": 517,
+     "proceeds": true,
+     "poses": 1
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 527,
+     "a_delta": 1,
+     "b_seen": 708,
+     "b_delta": 0
+    },
+    "-1.3,+0.0": {
+     "a_seen": 520,
+     "a_delta": -6,
+     "b_seen": 694,
+     "b_delta": -14
+    },
+    "+0.0,+1.3": {
+     "a_seen": 527,
+     "a_delta": 1,
+     "b_seen": 701,
+     "b_delta": -7
+    },
+    "+0.0,-1.3": {
+     "a_seen": 526,
+     "a_delta": 0,
+     "b_seen": 695,
+     "b_delta": -13
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "rank": 15,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 1992,
+   "excluded_in_start_volume": 682,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -51.0,
+      "framed": 1992
+     }
+    ],
+    "total": 1992,
+    "seen": 736,
+    "coverage": 0.3695,
+    "occluders_eye_counts": {
+     "torso": 2028,
+     "r_gripper_thumb": 40,
+     "r_shoulder": 24
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 62.0,
+      "neck_yaw": 6.0
+     },
+     {
+      "neck_pitch": 36.0,
+      "neck_yaw": -48.0
+     },
+     {
+      "neck_pitch": 56.0,
+      "neck_yaw": -72.0
+     }
+    ],
+    "seen_after_each": [
+     1047,
+     1053,
+     1059,
+     1063
+    ],
+    "total": 1992,
+    "coverage": 0.5336,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1066,
+    "total": 1992,
+    "upper_bound": 0.5351
+   },
+   "d": {
+    "n": 926,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 914,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 12,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 780,
+     "right_arm": 0,
+     "robot_any": 926,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 926,
+     "r_shoulder": 104,
+     "r_upper_arm": 65,
+     "r_gripper_thumb": 33
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 172,
+     "start_5_to_20mm": 345,
+     "start_20_to_50mm": 285,
+     "start_over_50mm": 124,
+     "below_table_top": 21,
+     "within_2cm_of_torso_or_pedestal": 59,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 1992,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 205,
+     "required": 1787,
+     "seen_of_required": 1030,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 384,
+     "required": 1608,
+     "seen_of_required": 997,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 659,
+     "required": 1333,
+     "seen_of_required": 922,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1019,
+     "required": 973,
+     "seen_of_required": 781,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 780,
+     "required": 1212,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 1992,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 926,
+     "required": 1066,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 1992,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 21,
+     "required": 1971,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 926,
+     "required": 1066,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 926,
+     "required": 1066,
+     "seen_of_required": 1063,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1068,
+     "required": 924,
+     "seen_of_required": 922,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 736,
+     "a_delta": 0,
+     "b_seen": 1060,
+     "b_delta": -3
+    },
+    "-1.3,+0.0": {
+     "a_seen": 737,
+     "a_delta": 1,
+     "b_seen": 1046,
+     "b_delta": -17
+    },
+    "+0.0,+1.3": {
+     "a_seen": 738,
+     "a_delta": 2,
+     "b_seen": 1051,
+     "b_delta": -12
+    },
+    "+0.0,-1.3": {
+     "a_seen": 735,
+     "a_delta": -1,
+     "b_seen": 1050,
+     "b_delta": -13
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "rank": 16,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 2243,
+   "excluded_in_start_volume": 701,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 55.0,
+      "neck_yaw": -43.0,
+      "framed": 2243
+     }
+    ],
+    "total": 2243,
+    "seen": 872,
+    "coverage": 0.3888,
+    "occluders_eye_counts": {
+     "torso": 2328,
+     "r_gripper_thumb": 31,
+     "r_shoulder": 26
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 37.0,
+      "neck_yaw": -52.0
+     },
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": 11.0
+     },
+     {
+      "neck_pitch": 34.0,
+      "neck_yaw": -49.0
+     }
+    ],
+    "seen_after_each": [
+     1165,
+     1179,
+     1190,
+     1193
+    ],
+    "total": 2243,
+    "coverage": 0.5319,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1203,
+    "total": 2243,
+    "upper_bound": 0.5363
+   },
+   "d": {
+    "n": 1040,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 1025,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 15,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 917,
+     "right_arm": 0,
+     "robot_any": 1040,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 1040,
+     "r_shoulder": 97,
+     "r_upper_arm": 54,
+     "r_gripper_thumb": 15
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 273,
+     "start_5_to_20mm": 312,
+     "start_20_to_50mm": 304,
+     "start_over_50mm": 151,
+     "below_table_top": 11,
+     "within_2cm_of_torso_or_pedestal": 63,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 2243,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 316,
+     "required": 1927,
+     "seen_of_required": 1157,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 505,
+     "required": 1738,
+     "seen_of_required": 1118,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 735,
+     "required": 1508,
+     "seen_of_required": 1050,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1111,
+     "required": 1132,
+     "seen_of_required": 901,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 917,
+     "required": 1326,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 2243,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 1040,
+     "required": 1203,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 2243,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 11,
+     "required": 2232,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 1040,
+     "required": 1203,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 1040,
+     "required": 1203,
+     "seen_of_required": 1194,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1190,
+     "required": 1053,
+     "seen_of_required": 1050,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 876,
+     "a_delta": 4,
+     "b_seen": 1193,
+     "b_delta": 0
+    },
+    "-1.3,+0.0": {
+     "a_seen": 869,
+     "a_delta": -3,
+     "b_seen": 1150,
+     "b_delta": -43
+    },
+    "+0.0,+1.3": {
+     "a_seen": 878,
+     "a_delta": 6,
+     "b_seen": 1174,
+     "b_delta": -19
+    },
+    "+0.0,-1.3": {
+     "a_seen": 870,
+     "a_delta": -2,
+     "b_seen": 1168,
+     "b_delta": -25
+    }
+   }
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "rank": 17,
+   "kind": "retreat",
+   "arrival": "rest",
+   "then": [],
+   "points": 2427,
+   "excluded_in_start_volume": 733,
+   "a": {
+    "poses": [
+     {
+      "neck_pitch": 59.0,
+      "neck_yaw": -47.0,
+      "framed": 2427
+     }
+    ],
+    "total": 2427,
+    "seen": 1025,
+    "coverage": 0.4223,
+    "occluders_eye_counts": {
+     "torso": 2458,
+     "r_gripper_thumb": 6,
+     "r_shoulder": 21
+    }
+   },
+   "b": {
+    "poses": [
+     {
+      "neck_pitch": 64.0,
+      "neck_yaw": -16.0
+     },
+     {
+      "neck_pitch": 41.0,
+      "neck_yaw": -57.0
+     },
+     {
+      "neck_pitch": 50.0,
+      "neck_yaw": -4.0
+     },
+     {
+      "neck_pitch": 30.0,
+      "neck_yaw": -52.0
+     }
+    ],
+    "seen_after_each": [
+     1287,
+     1298,
+     1302,
+     1303
+    ],
+    "total": 2427,
+    "coverage": 0.5369,
+    "proceeds": false
+   },
+   "c": {
+    "upper_bound_seen": 1307,
+    "total": 2427,
+    "upper_bound": 0.5385
+   },
+   "d": {
+    "n": 1120,
+    "never_in_view_of_either_eye": 0,
+    "primary_hiding_group": {
+     "torso": 1120,
+     "pedestal": 0,
+     "head": 0,
+     "l_arm": 0,
+     "r_arm": 0,
+     "parts": 0,
+     "env": 0
+    },
+    "hidden_only_by": {
+     "static_robot": 986,
+     "right_arm": 0,
+     "robot_any": 1120,
+     "involves_env_or_parts": 0
+    },
+    "by_body": {
+     "torso": 1120,
+     "r_shoulder": 115,
+     "r_upper_arm": 78
+    },
+    "location": {
+     "inside_or_within_5mm_of_start_volume": 183,
+     "start_5_to_20mm": 369,
+     "start_20_to_50mm": 361,
+     "start_over_50mm": 207,
+     "below_table_top": 0,
+     "within_2cm_of_torso_or_pedestal": 51,
+     "within_2cm_of_head": 0
+    }
+   },
+   "rules": {
+    "none": {
+     "exempt": 0,
+     "required": 2427,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_5mm": {
+     "exempt": 214,
+     "required": 2213,
+     "seen_of_required": 1275,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_10mm": {
+     "exempt": 409,
+     "required": 2018,
+     "seen_of_required": 1239,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_20mm": {
+     "exempt": 684,
+     "required": 1743,
+     "seen_of_required": 1174,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_start_dilation_40mm": {
+     "exempt": 1076,
+     "required": 1351,
+     "seen_of_required": 1043,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2_static_body_only": {
+     "exempt": 986,
+     "required": 1441,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R3_arm_links_only": {
+     "exempt": 0,
+     "required": 2427,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3_robot_body_only": {
+     "exempt": 1120,
+     "required": 1307,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4a_never_in_view": {
+     "exempt": 0,
+     "required": 2427,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R4b_below_table_top": {
+     "exempt": 0,
+     "required": 2427,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a": {
+     "exempt": 1120,
+     "required": 1307,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R2+R3+R4a+R4b": {
+     "exempt": 1120,
+     "required": 1307,
+     "seen_of_required": 1305,
+     "proceeds": false,
+     "poses": 4
+    },
+    "R1_20mm+R2+R3+R4a+R4b": {
+     "exempt": 1252,
+     "required": 1175,
+     "seen_of_required": 1174,
+     "proceeds": false,
+     "poses": 4
+    }
+   },
+   "neck_offset": {
+    "+1.3,+0.0": {
+     "a_seen": 1034,
+     "a_delta": 9,
+     "b_seen": 1304,
+     "b_delta": 1
+    },
+    "-1.3,+0.0": {
+     "a_seen": 1014,
+     "a_delta": -11,
+     "b_seen": 1277,
+     "b_delta": -26
+    },
+    "+0.0,+1.3": {
+     "a_seen": 1027,
+     "a_delta": 2,
+     "b_seen": 1292,
+     "b_delta": -11
+    },
+    "+0.0,-1.3": {
+     "a_seen": 1024,
+     "a_delta": -1,
+     "b_seen": 1282,
+     "b_delta": -21
+    }
+   }
+  }
+ ],
+ "table_top_z": 0.74,
+ "union_unseen": {
+  "n": 4567,
+  "never_in_view_of_either_eye": 0,
+  "primary_hiding_group": {
+   "torso": 4534,
+   "pedestal": 0,
+   "head": 0,
+   "l_arm": 0,
+   "r_arm": 33,
+   "parts": 0,
+   "env": 0
+  },
+  "hidden_only_by": {
+   "static_robot": 4158,
+   "right_arm": 0,
+   "robot_any": 4567,
+   "involves_env_or_parts": 0
+  },
+  "by_body": {
+   "torso": 4567,
+   "r_shoulder": 323,
+   "r_upper_arm": 199,
+   "r_gripper_thumb": 48
+  },
+  "location": {
+   "inside_or_within_5mm_of_start_volume": 1023,
+   "start_5_to_20mm": 1703,
+   "start_20_to_50mm": 1323,
+   "start_over_50mm": 518,
+   "below_table_top": 32,
+   "within_2cm_of_torso_or_pedestal": 323,
+   "within_2cm_of_head": 0
+  }
+ },
+ "n_poses_evaluated": 6950,
+ "dense": true,
+ "seconds": 371.9
+}

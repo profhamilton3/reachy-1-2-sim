@@ -1,0 +1,6412 @@
+{
+ "recovery_id": "9bda49db16864dfb",
+ "task_id": "928f4420d47b42c1b43f3d060e1bad06",
+ "state": "ready",
+ "detail": "",
+ "phase": "planning the recovery",
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "text": "probe"
+ },
+ "goal": "rest",
+ "plan_seconds": 66.19,
+ "previous_recovery_id": "",
+ "mode": "normal",
+ "override_available": false,
+ "override_reason": "learning mode does not exist until #214a",
+ "start": {
+  "arm_joints": {
+   "r_shoulder_pitch": 10.53,
+   "r_shoulder_roll": 15.05,
+   "r_arm_yaw": -55.0,
+   "r_elbow_pitch": -100.44,
+   "r_forearm_yaw": 84.5,
+   "r_wrist_pitch": -4.49,
+   "r_wrist_roll": -17.44
+  },
+  "gripper_deg": 20.05,
+  "neck": {
+   "neck_roll": -0.0,
+   "neck_pitch": 0.53,
+   "neck_yaw": -0.0
+  },
+  "posture_of": null,
+  "nearest_posture": "rest",
+  "nearest_worst_error_deg": 19.44,
+  "nearest_gross_errors_deg": {
+   "r_shoulder_pitch": 0.03,
+   "r_shoulder_roll": 0.05,
+   "r_arm_yaw": 0.0,
+   "r_elbow_pitch": -19.44
+  }
+ },
+ "proposals": [
+  {
+   "id": "reseat:rest",
+   "kind": "reseat",
+   "strategy": "reseat",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "correction_deg": {
+     "r_elbow_pitch": 13.44
+    },
+    "worst_error_deg": 19.44
+   },
+   "path_summary": {
+    "legs": 1,
+    "swept_joint_deg": 13.44,
+    "waypoints": [
+     "start",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -87.0,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "RESEAT_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "reseat:rest",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.11049,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 142.496,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 117.898,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 337.676,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 237.749,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 110.49,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 516.64,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 217.502,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 8
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 39.767,
+     "forearm": 23.358,
+     "palm": 25.501,
+     "thumb_pad": 20.795,
+     "upper_arm": 109.198
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 23,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 39.0,
+       "neck_yaw": -55.0
+      },
+      "framed": 78,
+      "new": 78,
+      "margin_px": 29.1
+     }
+    ],
+    "points_total": 78,
+    "points_excluded_in_start_volume": 76,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 8,
+    "input_source": "sim_truth"
+   },
+   "rank": 1,
+   "confirm_required": true,
+   "look_state": "refuse",
+   "look_decision": {
+    "action": "refuse",
+    "seen": 13,
+    "total": 78,
+    "coverage_fraction": 0.1667,
+    "unseen": 65,
+    "next_pose": null,
+    "reason": "65 of 78 swept points stay unseen after 1 neck pose(s)",
+    "input_source": "sim_truth"
+   },
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "reseat:lift_lower",
+   "kind": "reseat",
+   "strategy": "reseat:lift_lower",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "final_approach": "LOWER_TO_REST (REST_OUT -> REST)"
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 87.1,
+    "waypoints": [
+     "start",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "RESEAT_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "reseat:lift_lower",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 126.234,
+        "end": -0.357,
+        "samples": 162
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 145,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 209.909,
+        "end": -7.158,
+        "samples": 162
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 145,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 228.407,
+        "end": -16.782,
+        "samples": 162
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 145,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 516.64,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.505,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 140.146,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 96.717
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 145,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 126.234,
+       "end": -0.357,
+       "samples": 162
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 145,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 209.909,
+       "end": -7.158,
+       "samples": 162
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 145,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 228.407,
+       "end": -16.782,
+       "samples": 162
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 145,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 51.0,
+       "neck_yaw": -63.0
+      },
+      "framed": 841,
+      "new": 841,
+      "margin_px": 25.0
+     }
+    ],
+    "points_total": 841,
+    "points_excluded_in_start_volume": 294,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 42,
+    "input_source": "sim_truth"
+   },
+   "rank": 2,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "reseat:lift_lower@5cm",
+   "kind": "reseat",
+   "strategy": "reseat:lift_lower",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "final_approach": "LOWER_TO_REST (REST_OUT -> REST)",
+    "lift_m": 0.05
+   },
+   "path_summary": {
+    "legs": 3,
+    "swept_joint_deg": 234.34,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "RESEAT_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "reseat:lift_lower@5cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 126.234,
+        "end": -0.357,
+        "samples": 429
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 412,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 209.909,
+        "end": -7.158,
+        "samples": 429
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 412,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 228.407,
+        "end": -16.782,
+        "samples": 429
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 412,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 510.021,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.52,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 139.774,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 96.717
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 412,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 126.234,
+       "end": -0.357,
+       "samples": 429
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 412,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 209.909,
+       "end": -7.158,
+       "samples": 429
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 412,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 228.407,
+       "end": -16.782,
+       "samples": 429
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 412,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -47.0
+      },
+      "framed": 1983,
+      "new": 1983,
+      "margin_px": 25.9
+     }
+    ],
+    "points_total": 1983,
+    "points_excluded_in_start_volume": 925,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 109,
+    "input_source": "sim_truth"
+   },
+   "rank": 3,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:joint:PRESENT",
+   "kind": "retreat",
+   "strategy": "retreat:joint",
+   "target": "PRESENT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {},
+   "path_summary": {
+    "legs": 1,
+    "swept_joint_deg": 137.83,
+    "waypoints": [
+     "start",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:joint:PRESENT",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.138548,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 143.548,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 151.823,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 516.64,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 138.548,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 196.832,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 44
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 98.283
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 41.0,
+       "neck_yaw": -55.0
+      },
+      "framed": 1084,
+      "new": 1084,
+      "margin_px": 20.3
+     }
+    ],
+    "points_total": 1084,
+    "points_excluded_in_start_volume": 105,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 44,
+    "input_source": "sim_truth"
+   },
+   "rank": 4,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:joint:REST_OUT>PRESENT",
+   "kind": "retreat",
+   "strategy": "retreat:joint",
+   "target": "REST_OUT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "finish": "present"
+   },
+   "path_summary": {
+    "legs": 3,
+    "swept_joint_deg": 169.81,
+    "waypoints": [
+     "start",
+     "REST_OUT",
+     "PRESENT_SHUT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:joint:REST_OUT>PRESENT",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.139505,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 144.505,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 145.146,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 516.64,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.505,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 140.146,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 66
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.725,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 96.722
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 46.0,
+       "neck_yaw": -61.0
+      },
+      "framed": 1577,
+      "new": 1577,
+      "margin_px": 6.9
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -79.0
+      },
+      "framed": 1211,
+      "new": 1,
+      "margin_px": 0.4
+     }
+    ],
+    "points_total": 1578,
+    "points_excluded_in_start_volume": 186,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 66,
+    "input_source": "sim_truth"
+   },
+   "rank": 5,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:PRESENT@5cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "PRESENT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "lift_m": 0.05,
+    "tip_rise_m": 0.048
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 200.94,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:PRESENT@5cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.138907,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 143.907,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 151.823,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 510.021,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 138.907,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 192.941,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 87
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 97.593
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 51.0,
+       "neck_yaw": -54.0
+      },
+      "framed": 1679,
+      "new": 1679,
+      "margin_px": 0.1
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -87.0
+      },
+      "framed": 667,
+      "new": 4,
+      "margin_px": 0.0
+     }
+    ],
+    "points_total": 1683,
+    "points_excluded_in_start_volume": 631,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 87,
+    "input_source": "sim_truth"
+   },
+   "rank": 6,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:PRESENT@10cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "PRESENT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "lift_m": 0.1,
+    "tip_rise_m": 0.0978
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 223.63,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:PRESENT@10cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.139623,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 144.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 151.823,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 480.092,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 164.679,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 96
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 95.002
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 52.0,
+       "neck_yaw": -55.0
+      },
+      "framed": 2062,
+      "new": 2062,
+      "margin_px": 1.4
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -87.0
+      },
+      "framed": 983,
+      "new": 5,
+      "margin_px": 0.0
+     }
+    ],
+    "points_total": 2067,
+    "points_excluded_in_start_volume": 526,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 96,
+    "input_source": "sim_truth"
+   },
+   "rank": 7,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:PRESENT@15cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "PRESENT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "lift_m": 0.15,
+    "tip_rise_m": 0.1387
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 230.86,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:PRESENT@15cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.139623,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 144.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 151.823,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 497.903,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 162.168,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 94
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 95.038
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 50.0,
+       "neck_yaw": -58.0
+      },
+      "framed": 2041,
+      "new": 2041,
+      "margin_px": 3.7
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -87.0
+      },
+      "framed": 1100,
+      "new": 2,
+      "margin_px": 0.0
+     }
+    ],
+    "points_total": 2043,
+    "points_excluded_in_start_volume": 496,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 94,
+    "input_source": "sim_truth"
+   },
+   "rank": 8,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST_OUT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "lift_m": 0.05,
+    "tip_rise_m": 0.048,
+    "finish": "present"
+   },
+   "path_summary": {
+    "legs": 4,
+    "swept_joint_deg": 317.06,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "PRESENT_SHUT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.139623,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 144.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 144.774,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 510.021,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 139.774,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 133
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 97.27
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 51.0,
+       "neck_yaw": -54.0
+      },
+      "framed": 2714,
+      "new": 2714,
+      "margin_px": 0.6
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -79.0
+      },
+      "framed": 1655,
+      "new": 6,
+      "margin_px": 0.0
+     }
+    ],
+    "points_total": 2720,
+    "points_excluded_in_start_volume": 817,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 133,
+    "input_source": "sim_truth"
+   },
+   "rank": 9,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST_OUT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "lift_m": 0.1,
+    "tip_rise_m": 0.0978,
+    "finish": "present"
+   },
+   "path_summary": {
+    "legs": 4,
+    "swept_joint_deg": 346.95,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "PRESENT_SHUT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.138407,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 144.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 143.407,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 480.092,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 138.407,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 145
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 101.953
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 52.0,
+       "neck_yaw": -54.0
+      },
+      "framed": 3324,
+      "new": 3324,
+      "margin_px": 3.3
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -79.0
+      },
+      "framed": 1981,
+      "new": 7,
+      "margin_px": 0.1
+     }
+    ],
+    "points_total": 3331,
+    "points_excluded_in_start_volume": 566,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 145,
+    "input_source": "sim_truth"
+   },
+   "rank": 10,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST_OUT",
+   "arrival_posture": "present",
+   "then": [
+    "LOWER_TO_REST"
+   ],
+   "parameters": {
+    "lift_m": 0.15,
+    "tip_rise_m": 0.1387,
+    "finish": "present"
+   },
+   "path_summary": {
+    "legs": 4,
+    "swept_joint_deg": 357.38,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "PRESENT_SHUT",
+     "PRESENT"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     -70.0,
+     -25.0,
+     0.0,
+     -80.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arrival_posture": "present",
+    "contact_route": "",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.138687,
+     "table_exemptions": []
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 144.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 143.687,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 366.748,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 271.693,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 151.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 497.903,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.623,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 138.687,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 147
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 127.667,
+     "forearm": 79.982,
+     "palm": 97.231,
+     "thumb_pad": 102.485,
+     "upper_arm": 100.049
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": null,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 50.0,
+       "neck_yaw": -59.0
+      },
+      "framed": 3419,
+      "new": 3419,
+      "margin_px": 1.2
+     },
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": -45.0,
+       "neck_yaw": -79.0
+      },
+      "framed": 2170,
+      "new": 4,
+      "margin_px": 0.1
+     }
+    ],
+    "points_total": 3423,
+    "points_excluded_in_start_volume": 528,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 147,
+    "input_source": "sim_truth"
+   },
+   "rank": 11,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:joint:REST",
+   "kind": "retreat",
+   "strategy": "retreat:joint",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {},
+   "path_summary": {
+    "legs": 1,
+    "swept_joint_deg": 19.44,
+    "waypoints": [
+     "start",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:joint:REST",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 79.982,
+        "end": -0.357,
+        "samples": 40
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 23,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 97.231,
+        "end": -7.158,
+        "samples": 40
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 23,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 102.485,
+        "end": -16.782,
+        "samples": 40
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 23,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 516.64,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.597,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 217.27,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 11
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 109.107
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 23,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 79.982,
+       "end": -0.357,
+       "samples": 40
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 23,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 97.231,
+       "end": -7.158,
+       "samples": 40
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 23,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 102.485,
+       "end": -16.782,
+       "samples": 40
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 23,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 47.0,
+       "neck_yaw": -63.0
+      },
+      "framed": 133,
+      "new": 133,
+      "margin_px": 20.5
+     }
+    ],
+    "points_total": 133,
+    "points_excluded_in_start_volume": 96,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 11,
+    "input_source": "sim_truth"
+   },
+   "rank": 12,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:joint:REST_OUT>REST",
+   "kind": "retreat",
+   "strategy": "retreat:joint",
+   "target": "REST_OUT",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "finish": "rest"
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 87.1,
+    "waypoints": [
+     "start",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:joint:REST_OUT>REST",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 126.234,
+        "end": -0.357,
+        "samples": 162
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 145,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 209.909,
+        "end": -7.158,
+        "samples": 162
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 145,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 228.407,
+        "end": -16.782,
+        "samples": 162
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 145,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 516.64,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.505,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 140.146,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 42
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 96.717
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 145,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 126.234,
+       "end": -0.357,
+       "samples": 162
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 145,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 209.909,
+       "end": -7.158,
+       "samples": 162
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 145,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 228.407,
+       "end": -16.782,
+       "samples": 162
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 145,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 51.0,
+       "neck_yaw": -63.0
+      },
+      "framed": 841,
+      "new": 841,
+      "margin_px": 25.0
+     }
+    ],
+    "points_total": 841,
+    "points_excluded_in_start_volume": 294,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 42,
+    "input_source": "sim_truth"
+   },
+   "rank": 13,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST@5cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "lift_m": 0.05,
+    "tip_rise_m": 0.048
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 184.38,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST@5cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 115.227,
+        "end": -0.357,
+        "samples": 349
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 303,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 143.145,
+        "end": -7.158,
+        "samples": 349
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 303,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 162.114,
+        "end": -16.782,
+        "samples": 349
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 303,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 510.021,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.597,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 215.862,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 89
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 109.107
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 303,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 115.227,
+       "end": -0.357,
+       "samples": 349
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 303,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 143.145,
+       "end": -7.158,
+       "samples": 349
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 303,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 162.114,
+       "end": -16.782,
+       "samples": 349
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 303,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -47.0
+      },
+      "framed": 1246,
+      "new": 1246,
+      "margin_px": 25.9
+     }
+    ],
+    "points_total": 1246,
+    "points_excluded_in_start_volume": 976,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 89,
+    "input_source": "sim_truth"
+   },
+   "rank": 14,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST@10cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "lift_m": 0.1,
+    "tip_rise_m": 0.0978
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 217.63,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST@10cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 122.423,
+        "end": -0.357,
+        "samples": 397
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 356,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 192.993,
+        "end": -7.158,
+        "samples": 397
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 356,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 211.962,
+        "end": -16.782,
+        "samples": 397
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 356,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 480.092,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.597,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 190.351,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 101
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 108.943
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 356,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 122.423,
+       "end": -0.357,
+       "samples": 397
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 356,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 192.993,
+       "end": -7.158,
+       "samples": 397
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 356,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 211.962,
+       "end": -16.782,
+       "samples": 397
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 356,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -47.0
+      },
+      "framed": 1743,
+      "new": 1743,
+      "margin_px": 21.3
+     }
+    ],
+    "points_total": 1743,
+    "points_excluded_in_start_volume": 871,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 101,
+    "input_source": "sim_truth"
+   },
+   "rank": 15,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST@15cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "lift_m": 0.15,
+    "tip_rise_m": 0.1387
+   },
+   "path_summary": {
+    "legs": 2,
+    "swept_joint_deg": 229.6,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST@15cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 111.789,
+        "end": -0.357,
+        "samples": 409
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 371,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 229.852,
+        "end": -7.158,
+        "samples": 409
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 371,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 251.884,
+        "end": -16.782,
+        "samples": 409
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 371,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 497.903,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.597,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 176.338,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 103
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 105.129
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 371,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 111.789,
+       "end": -0.357,
+       "samples": 409
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 371,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 229.852,
+       "end": -7.158,
+       "samples": 409
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 371,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 251.884,
+       "end": -16.782,
+       "samples": 409
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 371,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -55.0
+      },
+      "framed": 1815,
+      "new": 1815,
+      "margin_px": 31.3
+     }
+    ],
+    "points_total": 1815,
+    "points_excluded_in_start_volume": 838,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 103,
+    "input_source": "sim_truth"
+   },
+   "rank": 16,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST_OUT",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "lift_m": 0.05,
+    "tip_rise_m": 0.048,
+    "finish": "rest"
+   },
+   "path_summary": {
+    "legs": 3,
+    "swept_joint_deg": 234.34,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 126.234,
+        "end": -0.357,
+        "samples": 429
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 412,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 209.909,
+        "end": -7.158,
+        "samples": 429
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 412,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 228.407,
+        "end": -16.782,
+        "samples": 429
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 412,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 510.021,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.52,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 139.774,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 109
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 96.717
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 412,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 126.234,
+       "end": -0.357,
+       "samples": 429
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 412,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 209.909,
+       "end": -7.158,
+       "samples": 429
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 412,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 228.407,
+       "end": -16.782,
+       "samples": 429
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 412,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -47.0
+      },
+      "framed": 1983,
+      "new": 1983,
+      "margin_px": 25.9
+     }
+    ],
+    "points_total": 1983,
+    "points_excluded_in_start_volume": 925,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 109,
+    "input_source": "sim_truth"
+   },
+   "rank": 17,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST_OUT",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "lift_m": 0.1,
+    "tip_rise_m": 0.0978,
+    "finish": "rest"
+   },
+   "path_summary": {
+    "legs": 3,
+    "swept_joint_deg": 264.24,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 126.234,
+        "end": -0.357,
+        "samples": 477
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 460,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 209.909,
+        "end": -7.158,
+        "samples": 477
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 460,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 228.407,
+        "end": -16.782,
+        "samples": 477
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 460,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 480.092,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.52,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 138.407,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 121
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 96.717
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 460,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 126.234,
+       "end": -0.357,
+       "samples": 477
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 460,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 209.909,
+       "end": -7.158,
+       "samples": 477
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 460,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 228.407,
+       "end": -16.782,
+       "samples": 477
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 460,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -47.0
+      },
+      "framed": 2594,
+      "new": 2594,
+      "margin_px": 21.3
+     }
+    ],
+    "points_total": 2594,
+    "points_excluded_in_start_volume": 674,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 121,
+    "input_source": "sim_truth"
+   },
+   "rank": 18,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  },
+  {
+   "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "kind": "retreat",
+   "strategy": "retreat:lift_traverse",
+   "target": "REST_OUT",
+   "arrival_posture": "rest",
+   "then": [],
+   "parameters": {
+    "lift_m": 0.15,
+    "tip_rise_m": 0.1387,
+    "finish": "rest"
+   },
+   "path_summary": {
+    "legs": 3,
+    "swept_joint_deg": 274.67,
+    "waypoints": [
+     "start",
+     "LIFT",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_joints": [
+     10.53,
+     15.05,
+     -55.0,
+     -100.44,
+     84.5,
+     -4.49,
+     -17.44
+    ],
+    "end_joints": [
+     10.5,
+     15.0,
+     -55.0,
+     -81.0,
+     84.5,
+     -4.5,
+     -17.5
+    ],
+    "arrival_posture": "rest",
+    "contact_route": "LOWER_TO_REST",
+    "offset_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "checks": {
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+    "verdict": {
+     "retreat_rule_version": 1,
+     "passed": true,
+     "in_v": [],
+     "rules": {
+      "1": {
+       "name": "no deep start",
+       "passed": true
+      },
+      "2": {
+       "name": "strictly separating",
+       "passed": true
+      },
+      "3": {
+       "name": "nothing else gets worse",
+       "passed": true
+      },
+      "4": {
+       "name": "the table",
+       "passed": true
+      }
+     },
+     "failures": [],
+     "min_after_v_m": 0.094541,
+     "table_exemptions": [
+      {
+       "link": "forearm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -0.357,
+       "profile_mm": {
+        "start": 79.982,
+        "min": -0.357,
+        "max": 126.234,
+        "end": -0.357,
+        "samples": 489
+       },
+       "max_depth_mm": 0.357,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 472,
+       "bound_clearance_mm": -0.357,
+       "bound_depth_mm": 0.357,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "palm",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -7.158,
+       "profile_mm": {
+        "start": 97.231,
+        "min": -7.158,
+        "max": 229.852,
+        "end": -7.158,
+        "samples": 489
+       },
+       "max_depth_mm": 7.158,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 472,
+       "bound_clearance_mm": -7.158,
+       "bound_depth_mm": 7.158,
+       "bound_is": "declared REST depth"
+      },
+      {
+       "link": "thumb_pad",
+       "reasons": [
+        "start within the reseat radius of REST",
+        "end at REST"
+       ],
+       "declared_rest_clearance_mm": -16.782,
+       "profile_mm": {
+        "start": 102.485,
+        "min": -16.782,
+        "max": 251.884,
+        "end": -16.782,
+        "samples": 489
+       },
+       "max_depth_mm": 16.782,
+       "cleared_at_sample": null,
+       "arrived_at_sample": 472,
+       "bound_clearance_mm": -16.782,
+       "bound_depth_mm": 16.782,
+       "bound_is": "declared REST depth"
+      }
+     ]
+    },
+    "pairs": {
+     "forearm|rig_rail_inner_left": {
+      "start_mm": 199.729,
+      "min_mm": 199.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "forearm|rig_rail_inner_right": {
+      "start_mm": 144.623,
+      "min_mm": 138.834,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "forearm|rig_rail_outer_left": {
+      "start_mm": 424.48,
+      "min_mm": 424.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "forearm|rig_rail_outer_right": {
+      "start_mm": 151.823,
+      "min_mm": 103.768,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "hand|rig_rail_inner_left": {
+      "start_mm": 366.748,
+      "min_mm": 323.531,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "hand|rig_rail_inner_right": {
+      "start_mm": 271.693,
+      "min_mm": 221.954,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "hand|rig_rail_outer_right": {
+      "start_mm": 151.623,
+      "min_mm": 94.541,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "upper_arm|rig_rail_back": {
+      "start_mm": 516.64,
+      "min_mm": 497.903,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "upper_arm|rig_rail_inner_left": {
+      "start_mm": 194.729,
+      "min_mm": 194.729,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "upper_arm|rig_rail_inner_right": {
+      "start_mm": 139.623,
+      "min_mm": 139.52,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "upper_arm|rig_rail_outer_left": {
+      "start_mm": 419.48,
+      "min_mm": 419.48,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     },
+     "upper_arm|rig_rail_outer_right": {
+      "start_mm": 217.502,
+      "min_mm": 138.687,
+      "allowance_mm": 0.0,
+      "in_v": false,
+      "samples": 123
+     }
+    },
+    "pairs_total": 105,
+    "table_min_mm": {
+     "finger_pad": 2.517,
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782,
+     "upper_arm": 96.717
+    },
+    "beside_parts": [],
+    "steps_deg": {
+     "links": 2.0,
+     "pads": 2.0,
+     "table": 0.5
+    },
+    "pad_allowance_mm": 0.494,
+    "rest_exemption_from_sample": 472,
+    "rest_exemption_from_start": true,
+    "exempt_bounds_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "declared_rest_clearance_mm": {
+     "forearm": -0.357,
+     "palm": -7.158,
+     "thumb_pad": -16.782
+    },
+    "table_exemptions": [
+     {
+      "link": "forearm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -0.357,
+      "profile_mm": {
+       "start": 79.982,
+       "min": -0.357,
+       "max": 126.234,
+       "end": -0.357,
+       "samples": 489
+      },
+      "max_depth_mm": 0.357,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 472,
+      "bound_clearance_mm": -0.357,
+      "bound_depth_mm": 0.357,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "palm",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -7.158,
+      "profile_mm": {
+       "start": 97.231,
+       "min": -7.158,
+       "max": 229.852,
+       "end": -7.158,
+       "samples": 489
+      },
+      "max_depth_mm": 7.158,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 472,
+      "bound_clearance_mm": -7.158,
+      "bound_depth_mm": 7.158,
+      "bound_is": "declared REST depth"
+     },
+     {
+      "link": "thumb_pad",
+      "reasons": [
+       "start within the reseat radius of REST",
+       "end at REST"
+      ],
+      "declared_rest_clearance_mm": -16.782,
+      "profile_mm": {
+       "start": 102.485,
+       "min": -16.782,
+       "max": 251.884,
+       "end": -16.782,
+       "samples": 489
+      },
+      "max_depth_mm": 16.782,
+      "cleared_at_sample": null,
+      "arrived_at_sample": 472,
+      "bound_clearance_mm": -16.782,
+      "bound_depth_mm": 16.782,
+      "bound_is": "declared REST depth"
+     }
+    ],
+    "input_source": "sim_truth",
+    "live_objects": [
+     "blue_cylinder",
+     "foam_block",
+     "part110_a",
+     "part110_b",
+     "part111_a",
+     "part111_b",
+     "part120_a",
+     "part120_b",
+     "part121_a",
+     "part121_b",
+     "part210_a",
+     "part210_b",
+     "part211_a",
+     "part211_b",
+     "part220_a",
+     "part220_b",
+     "part221_a",
+     "part221_b",
+     "pool_box_1",
+     "pool_box_2",
+     "pool_box_3",
+     "pool_box_4",
+     "pool_box_5",
+     "pool_cyl_1",
+     "pool_cyl_2",
+     "pool_cyl_3",
+     "pool_cyl_4",
+     "pool_cyl_5",
+     "red_cube",
+     "soda_can"
+    ]
+   },
+   "look_plan": {
+    "zoom": "out",
+    "cameras": "out (125 deg diagonal, square pixels, distortion not modelled)",
+    "poses": [
+     {
+      "neck": {
+       "neck_roll": 0.0,
+       "neck_pitch": 55.0,
+       "neck_yaw": -55.0
+      },
+      "framed": 2686,
+      "new": 2686,
+      "margin_px": 31.3
+     }
+    ],
+    "points_total": 2686,
+    "points_excluded_in_start_volume": 636,
+    "coverage_fraction": 1.0,
+    "unframeable": 0,
+    "unplanned": 0,
+    "refused": false,
+    "reason": "",
+    "max_poses": 4,
+    "ring_points": 8,
+    "samples": 123,
+    "input_source": "sim_truth"
+   },
+   "rank": 19,
+   "confirm_required": true,
+   "look_state": "not taken",
+   "look_decision": {},
+   "confirm_enabled": false,
+   "confirmed": false
+  }
+ ],
+ "refused": [
+  {
+   "candidate": "retreat:reverse:PRESENT",
+   "failing_checks": [],
+   "reason": "no commanded history recorded"
+  }
+ ],
+ "refusal": "",
+ "looks": {
+  "reseat:rest": {
+   "proposal_id": "reseat:rest",
+   "state": "refuse",
+   "decision": {
+    "action": "refuse",
+    "seen": 13,
+    "total": 78,
+    "coverage_fraction": 0.1667,
+    "unseen": 65,
+    "next_pose": null,
+    "reason": "65 of 78 swept points stay unseen after 1 neck pose(s)",
+    "input_source": "sim_truth"
+   },
+   "total": 78,
+   "poses": [
+    {
+     "pose": 0,
+     "neck": {
+      "neck_roll": 0.0,
+      "neck_pitch": 39.0,
+      "neck_yaw": -55.0
+     },
+     "sim_step": 211431,
+     "sim_time_s": 422.862000001291,
+     "scene_revision": "initial",
+     "zoom_level": "out",
+     "points": 78,
+     "seen": 13,
+     "unseen": 65,
+     "occluders": {
+      "torso": 76,
+      "r_gripper_thumb": 29,
+      "r_forearm": 8
+     },
+     "neck_settled": false,
+     "input_source": "sim_truth"
+    }
+   ],
+   "images": [
+    {
+     "pose": 0,
+     "sim_step": 211431,
+     "left": true,
+     "right": true
+    }
+   ],
+   "zoom": "out",
+   "input_source": "sim_truth",
+   "note": "the look grades simulator truth by line of sight; it never feeds the plan"
+  }
+ },
+ "confirms": [],
+ "flights": [],
+ "records": [],
+ "input_source": "sim_truth"
+}

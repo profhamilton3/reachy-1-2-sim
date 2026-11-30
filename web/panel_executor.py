@@ -71,6 +71,7 @@ grasp slipped.
 
 from __future__ import annotations
 
+import collections
 import inspect
 import json
 import logging
@@ -286,7 +287,8 @@ class MotionWorker:
             should_cancel: Optional[Callable[[], bool]] = None,
             feed: Optional[Callable[[], Optional[Dict[str, Any]]]] = None,
             deadline_s: Optional[float] = None,
-            on_confirm: Optional[Callable[[Dict[str, Any]], Any]] = None
+            on_confirm: Optional[Callable[[Dict[str, Any]], Any]] = None,
+            on_monitor: Optional[Callable[[Dict[str, Any]], Any]] = None
             ) -> Dict[str, Any]:
         """Send one job, forward its phases, and always return a result.
 
@@ -305,6 +307,13 @@ class MotionWorker:
         under the task lock, so it must hand the line over and return (the
         executor's hands it to a bounded queue); an exception from it is
         logged and swallowed, never allowed to lose the result.
+
+        ``on_monitor`` (#213) answers the contact-monitor requests of a recovery
+        flight: each ``{"monitor": {"seq": n}}`` line the worker writes is handed
+        to it and what it returns (a `contact_window` reply, or None) is written
+        back as ``{"monitor_reply": {"seq": n, "window": ...}}``.  The worker waits
+        a bounded time for the answer and treats silence as stale feedback, which
+        stops its flight.  Without one, a worker that asks gets silence.
         """
         if self._proc is None or self._proc.poll() is not None:
             self.close()
@@ -327,7 +336,7 @@ class MotionWorker:
         try:
             return self._wait_for_result(on_phase, should_cancel, forwarding,
                                          self._deadline if deadline_s is None else deadline_s,
-                                         on_confirm)
+                                         on_confirm, on_monitor)
         finally:
             if forwarding is not None:
                 forwarding.stop()
@@ -337,7 +346,8 @@ class MotionWorker:
                                 dropped)
 
     def _wait_for_result(self, on_phase, should_cancel, forwarding,
-                         limit_s: float, on_confirm=None) -> Dict[str, Any]:
+                         limit_s: float, on_confirm=None,
+                         on_monitor=None) -> Dict[str, Any]:
         deadline = time.monotonic() + limit_s
         cancelled = False
         while True:
@@ -380,8 +390,30 @@ class MotionWorker:
                     on_confirm(message["confirm"])
                 except Exception:                     # noqa: BLE001 - a report only
                     log.exception("could not hand over a confirmation")
+            if "monitor" in message:
+                self._answer_monitor(message["monitor"], on_monitor)
             if "result" in message:
                 return message["result"]
+
+    def _answer_monitor(self, request, on_monitor) -> None:
+        """Answer one contact-monitor request of a recovery flight (#213).  The
+        reader runs the callback on the result loop, which is blocked on this
+        answer anyway; the callback has its own short timeout.  Never raises."""
+        seq = request.get("seq") if isinstance(request, dict) else None
+        window = None
+        if on_monitor is not None:
+            try:
+                window = on_monitor(request)
+            except Exception:                         # noqa: BLE001 - silence is the answer
+                log.exception("the contact monitor read failed")
+        try:
+            with self._write_lock:
+                if self._proc is not None:
+                    self._proc.stdin.write(json.dumps(
+                        {"monitor_reply": {"seq": seq, "window": window}}) + "\n")
+                    self._proc.stdin.flush()
+        except Exception:                             # noqa: BLE001 - dead pipe
+            pass
 
     def _send_observation(self, obs: Dict[str, Any]) -> bool:
         """Never blocks: if the pipe is full the line is dropped (a newer one
@@ -509,6 +541,15 @@ class SimulatorExecutor:
         self._sdk_port = sdk_port
         # One task at a time reaches the arm, whatever the coordinator thinks.
         self._motion_lock = threading.Lock()
+        # The MOTION EPOCH (#213): a counter bumped each time a job that may have
+        # moved the arm ENDS (a task, a recovery flight, a refusal after the lease
+        # was granted).  A board read records the epoch it was taken at and is fresh
+        # only while the epoch is unchanged: "taken since the last arm motion".  It
+        # counts the motion this panel started; an SDK client moving the arm on its
+        # own is not seen (a recovery flight checks the arm is where its plan was
+        # made).
+        self._motion_epoch = 0
+        self._epoch_lock = threading.Lock()
         # The arm is moved from a child process, not from here.  See #79 and
         # `motion_worker.py`: grpc.aio in this server's process wedges, and a
         # wedged blocking call in a thread cannot be reclaimed.
@@ -525,6 +566,130 @@ class SimulatorExecutor:
         self.head_follow = head_follow or HeadFollowSwitch()
         self.head_follow.bind_motion_busy(self._motion_lock.locked)
         self._artifact_dir = artifact_dir
+        # The crane's commanded history, by plan id, for the checked retreat's
+        # `reverse` candidate (#213).  Bounded: the last few lifts only.
+        self._histories: "collections.OrderedDict" = collections.OrderedDict()
+
+    # -- the crane's commanded history (#213) --------------------------------
+
+    HISTORIES_KEPT = 8
+
+    def _remember_history(self, plan_id: str, history: Dict[str, Any]) -> None:
+        self._histories[plan_id] = history
+        while len(self._histories) > self.HISTORIES_KEPT:
+            self._histories.popitem(last=False)
+
+    def commanded_history(self, plan_id: str) -> Optional[Dict[str, Any]]:
+        """The commanded history of the lift or placement ``plan_id`` flew (the
+        input of `retreat:reverse`), or None."""
+        return self._histories.get(plan_id)
+
+    # -- recovery jobs (#213) --------------------------------------------------
+
+    def recovery_context(self) -> Dict[str, Any]:
+        """The backend and simulator identity every recovery job carries, for
+        the simulator-only guard (N4): the backend from the deployment's own
+        variable, the identity the panel's recorder would stamp (a compiled
+        model hash, backend `sdk_bridge`)."""
+        _ensure_paths()
+        backend = os.environ.get("REACHY_SIM_BACKEND", "").strip().lower()
+        identity: Dict[str, Any] = {}
+        try:
+            ident = _P.IdentityCache(self._scene_file,
+                                     backend_name="sdk_bridge").for_scene("")
+            identity = {"model_sha256": ident.model_sha256,
+                        "scene_sha256": ident.scene_sha256,
+                        "backend_name": ident.backend_name}
+        except Exception:                             # noqa: BLE001 - guard refuses it
+            log.exception("could not build the simulator identity")
+        return {"backend": backend, "identity": identity}
+
+    def run_recovery_job(self, kind: str, job: Dict[str, Any], *,
+                         on_phase: Optional[Callable[[str], None]] = None,
+                         should_cancel: Optional[Callable[[], bool]] = None,
+                         deadline_s: float = MOTION_DEADLINE_S,
+                         flight: bool = False) -> Dict[str, Any]:
+        """Run one recovery job in the motion process, under the motion lock.
+
+        ``flight`` takes the execution lease for the job (a flight moves the arm;
+        planning and the look do not) and runs the contact monitor around it:
+        `monitor_start` before, `monitor_read` for every window the worker asks
+        for, `monitor_stop` after, always.  Returns the worker's result, or a
+        failed result saying why nothing ran.  Never raises."""
+        ok, why = self.available()
+        if not ok:
+            return {"status": "failed", "detail": why}
+        # N4: simulator only, before the lock, the lease or the worker.
+        context = self.recovery_context()
+        from reachy_ai.experience.models import SimulatorIdentity
+        from reachy_ai.tasks.recovery import guard as _guard
+        ident = context.get("identity") or {}
+        allowed, refusal = _guard.recovery_allowed(
+            context.get("backend"),
+            SimulatorIdentity(model_sha256=str(ident.get("model_sha256") or ""),
+                              backend_name=str(ident.get("backend_name") or "")))
+        if not allowed:
+            return {"status": "failed", "detail": refusal,
+                    "evidence": {"recovery_refused": True}}
+        if not self._motion_lock.acquire(blocking=False):
+            return {"status": "failed",
+                    "detail": "another task is already using the arm"}
+        granted = False
+        monitoring = False
+        try:
+            if flight:
+                if not getattr(self._link, "supports_contact_monitor", False):
+                    return {"status": "failed", "detail": (
+                        "this simulator does not advertise the contact monitor, "
+                        "so I will not fly a recovery without one")}
+                granted, why = self._link.acquire_control(
+                    MOTION_CLIENT_ID, reason="recovery", ttl_s=LEASE_TTL_S)
+                if not granted:
+                    return {"status": "failed", "detail":
+                            "I could not take control of the scene: %s" % why}
+                started = self._link.monitor_start()
+                monitoring = bool(started.get("ok"))
+                if not monitoring:
+                    return {"status": "failed", "detail": (
+                        "the contact monitor did not start: %s"
+                        % started.get("error", "no answer"))}
+            msg = dict(job, kind=kind, backend=context["backend"],
+                       identity=context["identity"],
+                       sdk={"host": self._sdk_host, "port": self._sdk_port})
+            extra: Dict[str, Any] = {}
+            if flight and _accepts(self._worker.run, "on_monitor"):
+                extra["on_monitor"] = lambda _req: self._link.monitor_read()
+            return self._worker.run(msg, on_phase=on_phase,
+                                    should_cancel=should_cancel,
+                                    deadline_s=deadline_s, **extra)
+        except Exception as exc:                      # noqa: BLE001 - reported
+            log.exception("a recovery job failed")
+            return {"status": "failed",
+                    "detail": "the recovery job failed: %s: %s"
+                              % (exc.__class__.__name__, exc)}
+        finally:
+            if monitoring:
+                try:
+                    self._link.monitor_stop()
+                except Exception:                     # noqa: BLE001
+                    log.exception("could not stop the contact monitor")
+            if granted:
+                try:
+                    self._link.release_control()
+                except Exception:                     # noqa: BLE001
+                    log.exception("could not release the lease")
+            if flight:
+                self._bump_motion_epoch()
+            self._motion_lock.release()
+
+    def motion_epoch(self) -> int:
+        """How many arm-moving jobs have ended (see `__init__`)."""
+        with self._epoch_lock:
+            return self._motion_epoch
+
+    def _bump_motion_epoch(self) -> None:
+        with self._epoch_lock:
+            self._motion_epoch += 1
 
     # -- availability ------------------------------------------------------
 
@@ -770,6 +935,7 @@ class SimulatorExecutor:
         try:
             result = self._execute_locked(proposal, should_cancel, phases)
         finally:
+            self._bump_motion_epoch()
             self._motion_lock.release()
 
         # AFTER BOTH LOCKS.  The lease is released in the inner `finally` and
@@ -905,6 +1071,13 @@ class SimulatorExecutor:
                 # Always joined, and a bounded wait for what is outstanding.
                 if collector is not None:
                     hf_info["confirmations"] = collector.finish()
+            # The crane's commanded history is the recovery's input, not evidence
+            # for the task card: kept here, by plan id, and out of the record.
+            crane_out = out.get("crane")
+            if isinstance(crane_out, dict) and "commanded_history" in crane_out:
+                recorded = crane_out.pop("commanded_history")
+                if recorded:
+                    self._remember_history(proposal.plan_id, recorded)
             if proposal.task_type in CRANE_ABILITIES and RESTART_WORKER_AFTER_LIFT:
                 # Backstop: a lift streams thousands of commands, and a
                 # process kept between lifts carries whatever any of them

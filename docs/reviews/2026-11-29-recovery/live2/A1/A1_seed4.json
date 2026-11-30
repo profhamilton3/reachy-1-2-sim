@@ -1,0 +1,569 @@
+{
+ "attempts": [
+  {
+   "arrived": true,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-11-30T17:02:02Z",
+   "exemption": null,
+   "flight": {
+    "continued": null,
+    "detail": "",
+    "final_posture": "rest",
+    "seconds": 1.09,
+    "status": "moved",
+    "stop_reason": null
+   },
+   "kind": "reseat",
+   "look": {
+    "action": "proceed",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 1.0,
+    "exempt": 0,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "there is nothing to see",
+    "refused_by": "",
+    "seen": 0,
+    "shadow_fraction": 0.0,
+    "shadow_max_fraction": null,
+    "total": 0,
+    "unseen": 0
+   },
+   "proposal_id": "reseat:rest",
+   "records": [
+    "f058a8c41779422cb229512713b26078"
+   ],
+   "seconds_wall": 2.14,
+   "state": "done",
+   "stops": [],
+   "strategy": "reseat",
+   "workspace": {
+    "exempt": 0,
+    "inside": 0,
+    "nearest_outside_body": "r_shoulder",
+    "outside": 26,
+    "shadow_fraction": 0.0,
+    "swept_total": 26
+   }
+  }
+ ],
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -54.89,
+  "r_elbow_pitch": -79.94,
+  "r_forearm_yaw": 84.52,
+  "r_gripper": 20.09,
+  "r_shoulder_pitch": 10.52,
+  "r_shoulder_roll": 9.13,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.36
+ },
+ "final_posture": "rest",
+ "finished_utc": "2026-11-30T17:02:04Z",
+ "flight_seconds": [
+  1.09
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": true,
+  "cap_n": null,
+  "detail": "",
+  "max_force_n": null,
+  "pair": null,
+  "proposal": "reseat:rest",
+  "status": "moved",
+  "stop_reason": null
+ },
+ "plan_seconds": [
+  138.93
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "looks": [
+    {
+     "action": "proceed",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 1.0,
+     "exempt": 0,
+     "look_state": "proceed",
+     "out_of_frame": 0,
+     "proposal": "reseat:rest",
+     "refused_by": "",
+     "shadow_fraction": 0.0,
+     "workspace": {
+      "exempt": 0,
+      "inside": 0,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 26,
+      "shadow_fraction": 0.0,
+      "swept_total": 26
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 96,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 651,
+      "shadow_fraction": null,
+      "swept_total": 747
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 174,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1807,
+      "shadow_fraction": null,
+      "swept_total": 1981
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 227,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 864,
+      "shadow_fraction": null,
+      "swept_total": 1091
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 103,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1415,
+      "shadow_fraction": null,
+      "swept_total": 1518
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 187,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1421,
+      "shadow_fraction": null,
+      "swept_total": 1608
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 201,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1513,
+      "shadow_fraction": null,
+      "swept_total": 1714
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 188,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1607,
+      "shadow_fraction": null,
+      "swept_total": 1795
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 181,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2571,
+      "shadow_fraction": null,
+      "swept_total": 2752
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 201,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2701,
+      "shadow_fraction": null,
+      "swept_total": 2902
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 208,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2797,
+      "shadow_fraction": null,
+      "swept_total": 3005
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 4,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 73,
+      "shadow_fraction": null,
+      "swept_total": 77
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>REST",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 96,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 651,
+      "shadow_fraction": null,
+      "swept_total": 747
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 12,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1332,
+      "shadow_fraction": null,
+      "swept_total": 1344
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 18,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1394,
+      "shadow_fraction": null,
+      "swept_total": 1412
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 21,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1530,
+      "shadow_fraction": null,
+      "swept_total": 1551
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 174,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1807,
+      "shadow_fraction": null,
+      "swept_total": 1981
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 194,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1937,
+      "shadow_fraction": null,
+      "swept_total": 2131
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 201,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2033,
+      "shadow_fraction": null,
+      "swept_total": 2234
+     }
+    }
+   ],
+   "plan_seconds_server": 137.98,
+   "proposal_ids": [
+    "reseat:rest",
+    "reseat:lift_lower",
+    "reseat:lift_lower@5cm",
+    "retreat:joint:PRESENT",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:PRESENT@5cm",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:REST",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST@5cm",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm",
+    "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "2902a2f353c24e87",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    }
+   ],
+   "requested_utc": "2026-11-30T16:59:43Z",
+   "reseat_refusal": null,
+   "seconds": 138.93,
+   "state": "ready"
+  }
+ ],
+ "recovered": true,
+ "recovered_by": "reseat",
+ "scenario": "A1",
+ "seed": 4,
+ "start": {
+  "base_offset_deg": -9.0,
+  "jitter_deg": 0.0,
+  "joint": "r_shoulder_roll",
+  "offset_deg": -9.0,
+  "scenario": "A1",
+  "seed": 4,
+  "start_id": "r_shoulder_roll -9"
+ },
+ "start_measured_deg": {
+  "r_antenna": 0.0,
+  "r_arm_yaw": -54.93,
+  "r_elbow_pitch": -80.47,
+  "r_forearm_yaw": 84.51,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.51,
+  "r_shoulder_roll": 6.19,
+  "r_wrist_pitch": -4.5,
+  "r_wrist_roll": -17.43
+ },
+ "start_posture": null,
+ "started_utc": "2026-11-30T16:59:29Z",
+ "stuck": false,
+ "total_recovery_seconds": 141.09,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 9 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "87a82268a25742fd940e963564b17ed0",
+  "task_state": "failed"
+ }
+}

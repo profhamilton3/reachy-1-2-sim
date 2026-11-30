@@ -1,0 +1,96 @@
+[
+ {
+  "rule": "cap every window",
+  "id": "m1 cap only out of tolerance (skipped at pose rest)",
+  "file": "flight.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_force_cap_applies_to_windows_judged_at_pose_rest_too"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:566: AssertionError: assert ('allowance' in {'allowed': True, 'contact': {'body1': 'r_gripper_thumb', 'body2': 'table_top', 'deepest_m': 0.0008, 'phase': 'recover', ...}, 'leg': 1, 'predicted': False, ...})"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_force_cap_applies_to_windows_judged_at_pose_rest_too"
+ },
+ {
+  "rule": "cap every window",
+  "id": "m2 cap skipped when the route exception allows the contact",
+  "file": "flight.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_force_cap_applies_to_windows_judged_at_pose_rest_too"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:566: AssertionError: assert ('allowance' in {'allowed': True, 'contact': {'body1': 'r_gripper_thumb', 'body2': 'table_top', 'deepest_m': 0.0008, 'phase': 'recover', ...}, 'leg': 1, 'predicted': False, ...})"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_force_cap_applies_to_windows_judged_at_pose_rest_too"
+ },
+ {
+  "rule": "lift_lower context",
+  "id": "m3 lift-and-lower offered outside the context",
+  "file": "candidates.py",
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestLiftLower::test_it_is_never_offered_outside_a_rest_reseat_context[present0]",
+   "tests/unit/test_recovery_candidates.py::TestLiftLower::test_it_is_never_offered_outside_a_rest_reseat_context[present1]",
+   "tests/unit/test_recovery_candidates.py::TestLiftLower::test_it_is_never_offered_outside_a_rest_reseat_context[present2]",
+   "tests/unit/test_recovery_candidates.py::TestLiftLower::test_it_is_never_offered_outside_a_rest_reseat_context[present3]",
+   "tests/unit/test_recovery_candidates.py::TestLiftLower::test_it_is_never_offered_outside_a_rest_reseat_context[present4]"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_candidates.py:750: AssertionError: assert not True",
+   "<repo>/tests/unit/test_recovery_candidates.py:750: AssertionError: assert not True",
+   "<repo>/tests/unit/test_recovery_candidates.py:750: AssertionError: assert not True",
+   "<repo>/tests/unit/test_recovery_candidates.py:750: AssertionError: assert not True",
+   "<repo>/tests/unit/test_recovery_candidates.py:750: AssertionError: assert not True"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_candidates.py::TestLiftLower::test_it_is_never_offered_outside_a_rest_reseat_context[present4]"
+ },
+ {
+  "rule": "lift_lower order",
+  "id": "m4 lift-and-lower after the retreats",
+  "file": "plan.py",
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestOrder::test_goal_rest_or_none_direct_reseat_then_lift_lower_then_the_retreats[rest]",
+   "tests/unit/test_recovery_candidates.py::TestOrder::test_goal_rest_or_none_direct_reseat_then_lift_lower_then_the_retreats[None]",
+   "tests/unit/test_recovery_records.py::TestGoalAndOrder::test_goal_rest_direct_reseat_then_lift_lower_then_the_retreats",
+   "tests/unit/test_recovery_records.py::TestGoalAndOrder::test_no_goal_is_the_rest_goal",
+   "tests/unit/test_recovery_records.py::TestGoalAndOrder::test_when_the_direct_reseat_is_refused_the_lift_and_lower_comes_next"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_candidates.py:821: AssertionError: assert ['retreat:joi...oint:PRESENT'] == ['reseat:lift...ft_lower@5cm']",
+   "<repo>/tests/unit/test_recovery_candidates.py:821: AssertionError: assert ['retreat:joi...t:joint:REST'] == ['reseat:lift...ft_lower@5cm']",
+   "<repo>/tests/unit/test_recovery_records.py:523: AssertionError: assert (['retreat:joi...rse:REST@5cm'] == ['reseat:lift...ft_lower@5cm']",
+   "<repo>/tests/unit/test_recovery_records.py:539: AssertionError: assert ('reseat:rest' == 'reseat:rest'",
+   "<repo>/tests/unit/test_recovery_records.py:559: AssertionError: assert False"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_records.py::TestGoalAndOrder::test_when_the_direct_reseat_is_refused_the_lift_and_lower_comes_next"
+ },
+ {
+  "rule": "lift_lower order",
+  "id": "m5 no direct re-seat first",
+  "file": "plan.py",
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestOrder::test_goal_rest_or_none_direct_reseat_then_lift_lower_then_the_retreats[rest]",
+   "tests/unit/test_recovery_candidates.py::TestOrder::test_goal_rest_or_none_direct_reseat_then_lift_lower_then_the_retreats[None]",
+   "tests/unit/test_recovery_records.py::TestGoalAndOrder::test_goal_rest_direct_reseat_then_lift_lower_then_the_retreats",
+   "tests/unit/test_recovery_records.py::TestGoalAndOrder::test_no_goal_is_the_rest_goal"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_candidates.py:820: AssertionError: assert 'reseat:lift_lower' == 'reseat:rest'",
+   "<repo>/tests/unit/test_recovery_candidates.py:820: AssertionError: assert 'reseat:lift_lower' == 'reseat:rest'",
+   "<repo>/tests/unit/test_recovery_records.py:522: AssertionError: assert 'reseat:lift_lower' == 'reseat:rest'",
+   "<repo>/tests/unit/test_recovery_records.py:539: AssertionError: assert ('reseat:lift_lower' == 'reseat:rest'"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_records.py::TestGoalAndOrder::test_no_goal_is_the_rest_goal"
+ },
+ {
+  "rule": "goal",
+  "id": "m6 follow-on to REST also with goal PRESENT",
+  "file": "plan.py",
+  "failed": [
+   "tests/unit/test_recovery_records.py::TestGoalAndOrder::test_goal_present_ends_at_present_and_the_instruction_continues"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_records.py:546: assert False"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_records.py::TestGoalAndOrder::test_goal_present_ends_at_present_and_the_instruction_continues"
+ }
+]

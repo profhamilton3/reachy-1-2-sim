@@ -1,0 +1,72 @@
+{
+ "label": "A2_yaw-25",
+ "start": "r_arm_yaw -25",
+ "goal": "rest",
+ "framing_planner": false,
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 10.36,
+    "r_shoulder_roll": 15.08,
+    "r_arm_yaw": -79.9,
+    "r_elbow_pitch": -80.49,
+    "r_forearm_yaw": 84.51,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.42,
+    "r_gripper": 20.05
+   },
+   "posture_before": null,
+   "plan_seconds": 68.0,
+   "refused": [
+    "reseat",
+    "retreat:reverse:PRESENT",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:PRESENT",
+    "retreat:lift_traverse:PRESENT@5cm",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:joint:REST",
+    "retreat:lift_traverse:REST@5cm",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm"
+   ],
+   "refused_detail": {
+    "reseat": "no named posture is within 20 degrees on every gross joint (the nearest is rest, 24.9 degrees off on its worst joint), so the arm goes to the checked retreat",
+    "retreat:reverse:PRESENT": "no commanded history recorded",
+    "retreat:joint:REST_OUT>REST": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:REST_OUT>REST@5cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:REST_OUT>REST@10cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:REST_OUT>REST@15cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:joint:REST_OUT>PRESENT": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:joint:PRESENT": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:PRESENT@5cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:PRESENT@10cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:lift_traverse:PRESENT@15cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi",
+    "retreat:joint:REST": "4: the forearm would be 0.031 mm below the table surface (it is exempt only from a start with",
+    "retreat:lift_traverse:REST@5cm": "4: the finger_pad would be 0.027 mm below the table surface",
+    "retreat:lift_traverse:REST@10cm": "4: the finger_pad would be 0.166 mm below the table surface",
+    "retreat:lift_traverse:REST@15cm": "4: the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start wi"
+   },
+   "refusal": "no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is rest, 24.9 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); th",
+   "proposals": [],
+   "runner_takes": null
+  }
+ ],
+ "final_posture": null,
+ "stuck": true,
+ "plans": 1,
+ "plan_seconds_total": 68.0,
+ "flight_sim_seconds_total": 0.0,
+ "recovered_by": null
+}

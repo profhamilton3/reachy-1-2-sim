@@ -1,0 +1,38 @@
+{
+ "label": "A2_yaw-25",
+ "start": "r_arm_yaw -25",
+ "goal": "rest",
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 10.36,
+    "r_shoulder_roll": 15.08,
+    "r_arm_yaw": -79.9,
+    "r_elbow_pitch": -80.49,
+    "r_forearm_yaw": 84.51,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.42,
+    "r_gripper": 20.05
+   },
+   "plan_seconds": 123.2,
+   "proposals": [],
+   "refused_at_look": [],
+   "checks_passed": 0,
+   "runner_takes": null
+  }
+ ],
+ "product_commit_tree": "working tree (uncommitted)",
+ "load_average_at_start": [
+  41.66,
+  33.11,
+  17.95
+ ],
+ "final_posture": null,
+ "recovered": false,
+ "stuck": true,
+ "recovered_by": null,
+ "plans": 1,
+ "plan_seconds_total": 123.2,
+ "flight_sim_seconds_total": 0.0
+}

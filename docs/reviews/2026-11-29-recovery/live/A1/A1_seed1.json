@@ -1,0 +1,159 @@
+{
+ "attempts": [],
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -63.69,
+  "r_elbow_pitch": -80.79,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.23,
+  "r_shoulder_roll": 15.06,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "final_posture": null,
+ "finished_utc": "2026-11-30T06:43:47Z",
+ "flight_seconds": [],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "note": "no proposal of an untried kind passed its look",
+ "plan_seconds": [
+  71.58
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "plan_seconds_server": 70.87,
+   "proposal_ids": [
+    "reseat:lift_lower",
+    "reseat:lift_lower@5cm",
+    "retreat:joint:PRESENT",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:PRESENT@5cm",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST@5cm",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm",
+    "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "34f89c66b5904099",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "the exempt forearm is 0.416 mm below the table, deeper than max(its start depth 0.099 mm, its declared REST depth 0.357 mm)",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the exempt thumb_pad is 16.897 mm below the table, deeper than max(its start depth 16.234 mm, its declared REST depth 16.782 mm)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the exempt forearm is 0.369 mm below the table, deeper than max(its start depth 0.099 mm, its declared REST depth 0.357 mm)",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the exempt thumb_pad is 16.787 mm below the table, deeper than max(its start depth 16.234 mm, its declared REST depth 16.782 mm)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-11-30T06:41:19Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -416.0,
+      "detail": "the exempt forearm is 0.416 mm below the table, deeper than max(its start depth 0.099 mm, its declared REST depth 0.357 mm)",
+      "limit_um": -357.0,
+      "margin_um": -59.0,
+      "pair": "table|forearm",
+      "rule": 4,
+      "sample": 4
+     },
+     {
+      "clearance_um": -16897.0,
+      "detail": "the exempt thumb_pad is 16.897 mm below the table, deeper than max(its start depth 16.234 mm, its declared REST depth 16.782 mm)",
+      "limit_um": -16782.0,
+      "margin_um": -115.0,
+      "pair": "table|thumb_pad",
+      "rule": 4,
+      "sample": 5
+     }
+    ]
+   },
+   "seconds": 71.58,
+   "state": "ready"
+  }
+ ],
+ "recovered_by": null,
+ "scenario": "A1",
+ "seed": 1,
+ "start": {
+  "base_offset_deg": -9.0,
+  "jitter_deg": 0.0,
+  "joint": "r_arm_yaw",
+  "offset_deg": -9.0,
+  "scenario": "A1",
+  "seed": 1,
+  "start_id": "r_arm_yaw -9"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -63.69,
+  "r_elbow_pitch": -80.79,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.23,
+  "r_shoulder_roll": 15.06,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "start_posture": null,
+ "started_utc": "2026-11-30T06:41:07Z",
+ "stuck": true,
+ "total_recovery_seconds": 148.63,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 9 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "4e440b89b0bd4097a5014a36ccd228cb",
+  "task_state": "failed"
+ }
+}

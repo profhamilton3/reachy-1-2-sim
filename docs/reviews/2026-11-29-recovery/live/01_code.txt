@@ -1,0 +1,16 @@
+d562de3
+ docs/design/recovery-and-learning.md      |  12 +++
+ docs/remote_protocol.md                   |  43 ++++++++
+ docs/sdk-capability-matrix.md             |   3 +
+ native_mujoco/protocol.py                 | 145 ++++++++++++++++++++++++++-
+ native_mujoco/server.py                   | 145 ++++++++++++++++++++++++++-
+ src/reachy_ai/tasks/crane_pick_live.py    |  49 ++++++++-
+ src/reachy_ai/tasks/recovery/look.py      |  31 ++++++
+ tests/unit/test_crane_grasp_alignment.py  |  32 ++++++
+ tests/unit/test_normal_mode_regression.py |  46 ++++++++-
+ web/camera_server.py                      |  51 +++++++++-
+ web/motion_worker.py                      |  13 ++-
+ web/panel_executor.py                     | 158 +++++++++++++++++++++++++++++-
+ web/panel_routes.py                       |  65 +++++++++++-
+ web/panel_sim_link.py                     |  83 +++++++++++++++-
+ 14 files changed, 853 insertions(+), 23 deletions(-)

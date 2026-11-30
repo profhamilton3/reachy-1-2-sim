@@ -718,7 +718,15 @@ FOOTPRINT_LEGS: Dict[str, Tuple[Dict[str, float], ...]] = {
 }
 
 
-def posture_of(present: Dict[str, float], tol: float = 8.0) -> Optional[str]:
+#: How far each GROSS joint may be from a named posture and still be "at" it,
+#: degrees.  It was the default argument of `posture_of`; it is named so the
+#: re-seat (`tasks/recovery`, design note §1) lands inside the SAME number
+#: rather than restating it.  The value and the behaviour are unchanged.
+POSTURE_TOL_DEG = 8.0
+
+
+def posture_of(present: Dict[str, float],
+               tol: float = POSTURE_TOL_DEG) -> Optional[str]:
     """Which named posture the arm is standing at, or None.
 
     Judged on the gross joints: the wrist angles and the gripper do not decide

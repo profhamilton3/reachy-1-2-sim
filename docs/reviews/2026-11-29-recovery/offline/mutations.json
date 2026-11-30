@@ -1,0 +1,279 @@
+[
+ {
+  "rule": "a start exemption",
+  "id": "a1 never applies (check)",
+  "file": "check.py",
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_an_arm_link_below_the_table_is_refused_even_when_nothing_else_is",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_start_within_the_radius_may_leave_the_table_without_going_deeper",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_deepening_exempt_pair_is_refused_in_the_model",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_finger_pad_below_the_table_is_never_excused_by_the_start_exemption",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_bound_is_start_depth_or_declared_rest_depth_whichever_is_deeper",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_check_record_carries_the_exemption_and_the_profile",
+   "tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_reseat_check_from_within_the_radius_gives_an_allowance",
+   "tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_retreat_check_gets_none"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_candidates.py:306: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_candidates.py:369: AssertionError: [{'allowance_m': 0.0, 'detail': 'the forearm would be 0.357 mm below the table surface (it is exempt only from a start...s exempt only from a start within the reseat radius of REST, and at REST)', 'pair': 'table|thumb_pad', 'rule': 4, ...}]",
+   "<repo>/tests/unit/test_recovery_candidates.py:404: AssertionError: assert (set() <= {'table|forearm', 'table|palm', 'table|thumb_pad'} and [])",
+   "<repo>/tests/unit/test_recovery_candidates.py:410: AssertionError: assert (False)",
+   "<repo>/tests/unit/test_recovery_candidates.py:419: AssertionError: assert dict_keys([]) == dict_keys(['f...pad', 'palm'])",
+   "<repo>/tests/unit/test_recovery_candidates.py:435: assert False is True"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_retreat_check_gets_none"
+ },
+ {
+  "rule": "a start exemption",
+  "id": "a2 always applies (check)",
+  "file": "check.py",
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_rest_contacts_are_exempt_only_at_the_end_of_a_path_to_rest",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_arriving_deeper_than_rest_is_refused",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_start_outside_the_radius_gets_no_exemption"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_candidates.py:335: AssertionError: assert (64 is not None and not True)",
+   "<repo>/tests/unit/test_recovery_candidates.py:362: AssertionError: assert set() == {'table|forea...le|thumb_pad'}",
+   "<repo>/tests/unit/test_recovery_candidates.py:383: AssertionError: assert (not True)"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_candidates.py::TestCheck::test_a_start_outside_the_radius_gets_no_exemption"
+ },
+ {
+  "rule": "a start exemption",
+  "id": "a3 never applies (rule55)",
+  "file": "rule55.py",
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_the_start_exemption_needs_the_start_to_be_within_the_radius",
+   "tests/unit/test_recovery_rule55.py::test_an_exempt_pair_deeper_than_its_bound_at_any_sample_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_the_bound_is_the_declared_rest_depth_when_the_start_is_shallower_or_above",
+   "tests/unit/test_recovery_rule55.py::test_the_bound_applies_at_every_sample_after_the_pair_has_cleared_too",
+   "tests/unit/test_recovery_rule55.py::test_arrival_deeper_than_the_declared_depth_is_refused_even_if_the_start_was_deeper",
+   "tests/unit/test_recovery_rule55.py::test_another_object_is_never_exempt",
+   "tests/unit/test_recovery_rule55.py::test_the_verdict_records_which_pairs_were_used_why_their_bound_and_profile",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_start_within_the_radius_may_leave_the_table_without_going_deeper",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_deepening_exempt_pair_is_refused_in_the_model",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_check_record_carries_the_exemption_and_the_profile",
+   "tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_retreat_check_gets_none"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_rule55.py:214: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_rule55.py:225: AssertionError: assert ('table|palm' == 'table|palm'",
+   "<repo>/tests/unit/test_recovery_rule55.py:234: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_rule55.py:248: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_rule55.py:257: AssertionError: assert ({4} == {4}",
+   "<repo>/tests/unit/test_recovery_rule55.py:283: assert {1, 2, 4} == {1, 2}"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_retreat_check_gets_none"
+ },
+ {
+  "rule": "a start exemption",
+  "id": "a4 flight allowance active outside the radius",
+  "file": "allowance.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_it_needs_the_start_within_the_reseat_radius"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:622: AssertionError: assert None == 'contact'"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_it_needs_the_start_within_the_reseat_radius"
+ },
+ {
+  "rule": "a start exemption",
+  "id": "a5 flight allowance never active",
+  "file": "allowance.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_declared_contact_stands_in_flight_within_both_bounds",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_allowance_is_recorded_on_the_contact_and_the_flight",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_thumb_frame_is_allowed_at_zero_force_and_stopped_by_any_force",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_over_the_cap_stops_the_flight",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_the_monitor_did_not_report_stops_the_flight",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_model_depth_beyond_the_bound_stops_the_flight_even_without_contact",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_every_other_stop_still_applies"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:544: AssertionError: assert (False)",
+   "<repo>/tests/unit/test_recovery_flight.py:553: KeyError: 'allowance'",
+   "<repo>/tests/unit/test_recovery_flight.py:572: AssertionError: assert (False)",
+   "<repo>/tests/unit/test_recovery_flight.py:581: AssertionError: assert ('over its cap' in 'a contact the rules do not allow: r_forearm (arm_link) on table_top (support) during recover on RESEAT_REST, 7 sample(s), 0.80 mm deep (arm_link on support is allowed only in a declared exception, and this was during recover)')",
+   "<repo>/tests/unit/test_recovery_flight.py:587: AssertionError: assert ('contact' == 'contact'",
+   "<repo>/tests/unit/test_recovery_flight.py:597: AssertionError: assert None == 'contact'"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_every_other_stop_still_applies"
+ },
+ {
+  "rule": "a start exemption",
+  "id": "a6 the finger pad becomes an exempt pair",
+  "file": "check.py",
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_an_arm_link_below_the_table_is_refused_even_when_nothing_else_is",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_declared_rest_depths_are_the_models_and_are_pinned",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_rest_contacts_are_exempt_only_at_the_end_of_a_path_to_rest",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_arriving_deeper_than_rest_is_refused",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_deepening_exempt_pair_is_refused_in_the_model",
+   "tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_reseat_check_from_within_the_radius_gives_an_allowance"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_candidates.py:310: assert ([])",
+   "<repo>/tests/unit/test_recovery_candidates.py:317: AssertionError: assert {'finger_pad'..., 'thumb_pad'} == {'forearm', '..., 'thumb_pad'}",
+   "<repo>/tests/unit/test_recovery_candidates.py:350: AssertionError: assert 'finger_pad' not in ('forearm', 'thumb_pad', 'palm', 'finger_pad')",
+   "<repo>/tests/unit/test_recovery_candidates.py:362: AssertionError: assert {'table|finge...le|thumb_pad'} == {'table|forea...le|thumb_pad'}",
+   "<repo>/tests/unit/test_recovery_candidates.py:404: AssertionError: assert ({'table|finge...le|thumb_pad'} <= {'table|forea...le|thumb_pad'}",
+   "<repo>/tests/unit/test_recovery_flight.py:679: AssertionError: assert ({'finger_pad'...8479003960588} == {'finger_pad'...8479003960588}"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestAllowanceFromACheck::test_a_reseat_check_from_within_the_radius_gives_an_allowance"
+ },
+ {
+  "rule": "b REST-depth bound",
+  "id": "b1 no bound from a start-exempt path",
+  "file": "rule55.py",
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_an_exempt_pair_deeper_than_its_bound_at_any_sample_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_the_bound_is_the_declared_rest_depth_when_the_start_is_shallower_or_above",
+   "tests/unit/test_recovery_rule55.py::test_the_bound_applies_at_every_sample_after_the_pair_has_cleared_too",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_a_deepening_exempt_pair_is_refused_in_the_model"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_rule55.py:223: assert set() == {4}",
+   "<repo>/tests/unit/test_recovery_rule55.py:238: assert (set() == {4}",
+   "<repo>/tests/unit/test_recovery_rule55.py:251: assert (set() == {4}",
+   "<repo>/tests/unit/test_recovery_candidates.py:404: AssertionError: assert (set() <= {'table|forearm', 'table|palm', 'table|thumb_pad'} and [])"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_candidates.py::TestCheck::test_a_deepening_exempt_pair_is_refused_in_the_model"
+ },
+ {
+  "rule": "b REST-depth bound",
+  "id": "b2 no arrival check",
+  "file": "rule55.py",
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_arriving_deeper_than_the_declared_rest_depth_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_arrival_deeper_than_the_declared_depth_is_refused_even_if_the_start_was_deeper",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_arriving_deeper_than_rest_is_refused"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_rule55.py:191: assert set() == {4}",
+   "<repo>/tests/unit/test_recovery_rule55.py:257: assert (set() == {4}",
+   "<repo>/tests/unit/test_recovery_candidates.py:362: AssertionError: assert set() == {'table|forea...le|thumb_pad'}"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_candidates.py::TestCheck::test_arriving_deeper_than_rest_is_refused"
+ },
+ {
+  "rule": "b REST-depth bound",
+  "id": "b3 bound is the declared depth only",
+  "file": "rule55.py",
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_the_start_exemption_needs_the_start_to_be_within_the_radius",
+   "tests/unit/test_recovery_rule55.py::test_an_exempt_pair_deeper_than_its_bound_at_any_sample_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_the_bound_applies_at_every_sample_after_the_pair_has_cleared_too",
+   "tests/unit/test_recovery_rule55.py::test_arrival_deeper_than_the_declared_depth_is_refused_even_if_the_start_was_deeper",
+   "tests/unit/test_recovery_rule55.py::test_another_object_is_never_exempt",
+   "tests/unit/test_recovery_rule55.py::test_the_verdict_records_which_pairs_were_used_why_their_bound_and_profile",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_bound_is_start_depth_or_declared_rest_depth_whichever_is_deeper"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_rule55.py:214: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_rule55.py:225: AssertionError: assert ('table|palm' == 'table|palm'",
+   "<repo>/tests/unit/test_recovery_rule55.py:248: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_rule55.py:257: AssertionError: assert ({4} == {4}",
+   "<repo>/tests/unit/test_recovery_rule55.py:283: assert {1, 2, 4} == {1, 2}",
+   "<repo>/tests/unit/test_recovery_rule55.py:292: AssertionError: [{'allowance_m': -0.0168, 'detail': 'the exempt thumb_pad is 30.000 mm below the table, deeper than max(its start depth 30.000 mm, its declared REST depth 16.800 mm)', 'pair': 'table|thumb_pad', 'rule': 4, ...}]"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_candidates.py::TestCheck::test_the_bound_is_start_depth_or_declared_rest_depth_whichever_is_deeper"
+ },
+ {
+  "rule": "b REST-depth bound",
+  "id": "b4 bound is the start depth only",
+  "file": "rule55.py",
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_the_bound_is_the_declared_rest_depth_when_the_start_is_shallower_or_above",
+   "tests/unit/test_recovery_rule55.py::test_the_verdict_records_which_pairs_were_used_why_their_bound_and_profile",
+   "tests/unit/test_recovery_rule55.py::test_a_path_that_uses_no_exemption_records_none",
+   "tests/unit/test_recovery_candidates.py::TestCheck::test_the_bound_is_start_depth_or_declared_rest_depth_whichever_is_deeper"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_rule55.py:234: AssertionError: assert False",
+   "<repo>/tests/unit/test_recovery_rule55.py:292: AssertionError: [{'allowance_m': 0.05, 'detail': 'the exempt forearm is -40.000 mm below the table, deeper than max(its start depth -50.000 mm, its declared REST depth 0.400 mm)', 'pair': 'table|forearm', 'rule': 4, ...}]",
+   "<repo>/tests/unit/test_recovery_rule55.py:320: AssertionError: assert (False)",
+   "<repo>/tests/unit/test_recovery_candidates.py:426: assert 0.031637935900596784 == -0.0003574041...7864 \u00b1 3.6e-10"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_candidates.py::TestCheck::test_the_bound_is_start_depth_or_declared_rest_depth_whichever_is_deeper"
+ },
+ {
+  "rule": "b REST-depth bound",
+  "id": "b5 no model depth check in flight",
+  "file": "flight.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_model_depth_beyond_the_bound_stops_the_flight_even_without_contact"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:597: AssertionError: assert None == 'contact'"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_model_depth_beyond_the_bound_stops_the_flight_even_without_contact"
+ },
+ {
+  "rule": "c force cap",
+  "id": "c1 no force comparison",
+  "file": "flight.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_thumb_frame_is_allowed_at_zero_force_and_stopped_by_any_force",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_over_the_cap_stops_the_flight"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:575: AssertionError: assert (None == 'contact')",
+   "<repo>/tests/unit/test_recovery_flight.py:580: AssertionError: assert None == 'contact'"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_over_the_cap_stops_the_flight"
+ },
+ {
+  "rule": "c force cap",
+  "id": "c2 an unreported force is not a problem",
+  "file": "flight.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_the_monitor_did_not_report_stops_the_flight"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:587: AssertionError: assert ('error' == 'contact'"
+  ],
+  "summary": "FAILED tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_the_monitor_did_not_report_stops_the_flight"
+ },
+ {
+  "rule": "c force cap",
+  "id": "c3 the factor is not applied",
+  "file": "baseline.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_declared_contact_stands_in_flight_within_both_bounds",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_allowance_is_recorded_on_the_contact_and_the_flight",
+   "tests/unit/test_rest_contact_baseline.py::test_the_cap_is_the_factor_times_the_mean_with_no_floor",
+   "tests/unit/test_rest_contact_baseline.py::test_the_factor_is_read_from_the_config_when_called"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:544: AssertionError: assert (False)",
+   "<repo>/tests/unit/test_recovery_flight.py:557: assert 10.928966 == 16.393449 \u00b1 1.6e-05",
+   "<repo>/tests/unit/test_rest_contact_baseline.py:68: assert 10.928966 == 16.393449 \u00b1 1.6e-05",
+   "<repo>/tests/unit/test_rest_contact_baseline.py:78: assert 10.928966 == 32.786898 \u00b1 3.3e-05"
+  ],
+  "summary": "FAILED tests/unit/test_rest_contact_baseline.py::test_the_factor_is_read_from_the_config_when_called"
+ },
+ {
+  "rule": "c force cap",
+  "id": "c4 the cap is huge",
+  "file": "baseline.py",
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_baseline_file_is_what_the_cap_is_made_of",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_allowance_is_recorded_on_the_contact_and_the_flight",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_the_thumb_frame_is_allowed_at_zero_force_and_stopped_by_any_force",
+   "tests/unit/test_recovery_flight.py::TestReseatAllowance::test_a_force_over_the_cap_stops_the_flight",
+   "tests/unit/test_rest_contact_baseline.py::test_the_cap_is_the_factor_times_the_mean_with_no_floor",
+   "tests/unit/test_rest_contact_baseline.py::test_the_factor_is_read_from_the_config_when_called"
+  ],
+  "lines": [
+   "<repo>/tests/unit/test_recovery_flight.py:537: AssertionError: assert 1000000.0 == 0.0",
+   "<repo>/tests/unit/test_recovery_flight.py:557: assert 1000016.393449 == 16.393449 \u00b1 1.6e-05",
+   "<repo>/tests/unit/test_recovery_flight.py:572: AssertionError: assert (True and 1000000.0 == 0.0)",
+   "<repo>/tests/unit/test_recovery_flight.py:580: AssertionError: assert None == 'contact'",
+   "<repo>/tests/unit/test_rest_contact_baseline.py:68: assert 1000016.393449 == 16.393449 \u00b1 1.6e-05",
+   "<repo>/tests/unit/test_rest_contact_baseline.py:78: assert 1000032.786898 == 32.786898 \u00b1 3.3e-05"
+  ],
+  "summary": "FAILED tests/unit/test_rest_contact_baseline.py::test_the_factor_is_read_from_the_config_when_called"
+ }
+]

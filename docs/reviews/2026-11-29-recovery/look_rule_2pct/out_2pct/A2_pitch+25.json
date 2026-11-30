@@ -1,0 +1,72 @@
+{
+ "label": "A2_pitch+25",
+ "start": "r_shoulder_pitch +25",
+ "goal": "rest",
+ "framing_planner": false,
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 33.86,
+    "r_shoulder_roll": 13.81,
+    "r_arm_yaw": -54.5,
+    "r_elbow_pitch": -84.14,
+    "r_forearm_yaw": 83.66,
+    "r_wrist_pitch": -5.35,
+    "r_wrist_roll": -18.82,
+    "r_gripper": 20.04
+   },
+   "posture_before": null,
+   "plan_seconds": 72.0,
+   "refused": [
+    "reseat",
+    "retreat:reverse:PRESENT",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:PRESENT",
+    "retreat:lift_traverse:PRESENT@5cm",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:joint:REST",
+    "retreat:lift_traverse:REST@5cm",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm"
+   ],
+   "refused_detail": {
+    "reseat": "no named posture is within 20 degrees on every gross joint (the nearest is rest, 23.4 degrees off on its worst joint), so the arm goes to the checked retreat",
+    "retreat:reverse:PRESENT": "no commanded history recorded",
+    "retreat:joint:REST_OUT>REST": "4: the finger_pad would be 4.063 mm below the table surface",
+    "retreat:lift_traverse:REST_OUT>REST@5cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:REST_OUT>REST@10cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:REST_OUT>REST@15cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:joint:REST_OUT>PRESENT": "4: the finger_pad would be 4.063 mm below the table surface",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:joint:PRESENT": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:PRESENT@5cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:PRESENT@10cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:PRESENT@15cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:joint:REST": "4: the finger_pad would be 4.063 mm below the table surface",
+    "retreat:lift_traverse:REST@5cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:REST@10cm": "4: the finger_pad would be 4.097 mm below the table surface",
+    "retreat:lift_traverse:REST@15cm": "4: the finger_pad would be 4.097 mm below the table surface"
+   },
+   "refusal": "no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is rest, 23.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; the finger_pad would be 4.063 mm below the table surface; the palm would be 7.794 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 23.152 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the finger_pad would be 4.097 mm below the table surface; the palm would be 7.794 mm",
+   "proposals": [],
+   "runner_takes": null
+  }
+ ],
+ "final_posture": null,
+ "stuck": true,
+ "plans": 1,
+ "plan_seconds_total": 72.0,
+ "flight_sim_seconds_total": 0.0,
+ "recovered_by": null
+}

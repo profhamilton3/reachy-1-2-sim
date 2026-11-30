@@ -1,0 +1,2849 @@
+{
+ "schema": 1,
+ "head_follow": "off",
+ "abilities": {
+  "travel_rest_to_present (LIFT_TO_PRESENT)": {
+   "ability": "travel_rest_to_present (LIFT_TO_PRESENT)",
+   "lag": 1.0,
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "result": [
+    "REST_OUT",
+    "PRESENT_SHUT",
+    "PRESENT"
+   ],
+   "final_posture": "present",
+   "final_pose": {
+    "r_shoulder_pitch": -70.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": 0.0,
+    "r_elbow_pitch": -80.0,
+    "r_forearm_yaw": 0.0,
+    "r_wrist_pitch": 0.0,
+    "r_wrist_roll": 0.0,
+    "r_gripper": -45.0
+   }
+  },
+  "travel_rest_to_present_lagging": {
+   "ability": "travel_rest_to_present_lagging",
+   "lag": 0.6,
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.6,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.6,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "result": [
+    "REST_OUT",
+    "PRESENT_SHUT",
+    "PRESENT"
+   ],
+   "final_posture": "present",
+   "final_pose": {
+    "r_shoulder_pitch": -68.190797,
+    "r_shoulder_roll": -24.934464,
+    "r_arm_yaw": -1.408,
+    "r_elbow_pitch": -80.0256,
+    "r_forearm_yaw": 2.1632,
+    "r_wrist_pitch": -0.1152,
+    "r_wrist_roll": -0.448,
+    "r_gripper": -19.0
+   }
+  },
+  "travel_present_to_rest_lagging": {
+   "ability": "travel_present_to_rest_lagging",
+   "lag": 0.6,
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.6,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       10.5
+      ],
+      [
+       "r_shoulder_roll",
+       15.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       10.5
+      ],
+      [
+       "r_shoulder_roll",
+       15.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       10.5
+      ],
+      [
+       "r_shoulder_roll",
+       15.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.6,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "result": [
+    "PRESENT_SHUT",
+    "REST_OUT",
+    "REST"
+   ],
+   "final_posture": "rest",
+   "final_pose": {
+    "r_shoulder_pitch": 9.54128,
+    "r_shoulder_roll": 12.44,
+    "r_arm_yaw": -54.77472,
+    "r_elbow_pitch": -80.995904,
+    "r_forearm_yaw": 84.153888,
+    "r_wrist_pitch": -4.481568,
+    "r_wrist_roll": -17.42832,
+    "r_gripper": 19.893504
+   }
+  },
+  "travel_from_no_posture_refuses": {
+   "ability": "travel_from_no_posture_refuses",
+   "lag": 1.0,
+   "calls": [],
+   "result": "refused: my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST_OUT, 0 degrees away. I will not guess a path from here.",
+   "final_posture": null,
+   "final_pose": {
+    "r_shoulder_pitch": 0.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": -55.0,
+    "r_elbow_pitch": -81.0,
+    "r_forearm_yaw": 84.5,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.5,
+    "r_gripper": 20.0
+   }
+  },
+  "travel_present_to_rest (LOWER_TO_REST)": {
+   "ability": "travel_present_to_rest (LOWER_TO_REST)",
+   "lag": 1.0,
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       10.5
+      ],
+      [
+       "r_shoulder_roll",
+       15.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "result": [
+    "PRESENT_SHUT",
+    "REST_OUT",
+    "REST"
+   ],
+   "final_posture": "rest",
+   "final_pose": {
+    "r_shoulder_pitch": 10.5,
+    "r_shoulder_roll": 15.0,
+    "r_arm_yaw": -55.0,
+    "r_elbow_pitch": -81.0,
+    "r_forearm_yaw": 84.5,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.5,
+    "r_gripper": 20.0
+   }
+  },
+  "wave_from_present": {
+   "ability": "wave_from_present",
+   "lag": 1.0,
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "result": [
+    "wave x3"
+   ],
+   "final_posture": "present",
+   "final_pose": {
+    "r_shoulder_pitch": -70.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": 0.0,
+    "r_elbow_pitch": -80.0,
+    "r_forearm_yaw": 0.0,
+    "r_wrist_pitch": 0.0,
+    "r_wrist_roll": 0.0,
+    "r_gripper": -45.0
+   }
+  },
+  "ability_wave_from_present": {
+   "ability": "ability_wave_from_present",
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "phases": [
+    "connecting to the arm",
+    "wave 1a",
+    "wave 1b",
+    "wave 2a",
+    "wave 2b",
+    "wave 3a",
+    "wave 3b",
+    "returning to the presentation pose"
+   ],
+   "result": {
+    "status": "moved",
+    "flown": [
+     "wave x3"
+    ],
+    "start_posture": "present",
+    "final_posture": "present"
+   },
+   "detail": null,
+   "final_pose": {
+    "r_shoulder_pitch": -70.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": 0.0,
+    "r_elbow_pitch": -80.0,
+    "r_forearm_yaw": 0.0,
+    "r_wrist_pitch": 0.0,
+    "r_wrist_roll": 0.0,
+    "r_gripper": -45.0
+   }
+  },
+  "ability_wave_from_rest": {
+   "ability": "ability_wave_from_rest",
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       -60.0
+      ],
+      [
+       "r_wrist_pitch",
+       25.0
+      ],
+      [
+       "r_wrist_roll",
+       -30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       60.0
+      ],
+      [
+       "r_wrist_pitch",
+       -25.0
+      ],
+      [
+       "r_wrist_roll",
+       30.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.8,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "phases": [
+    "connecting to the arm",
+    "leaving rest",
+    "LIFT_TO_PRESENT",
+    "REST_OUT",
+    "PRESENT_SHUT",
+    "PRESENT",
+    "wave 1a",
+    "wave 1b",
+    "wave 2a",
+    "wave 2b",
+    "wave 3a",
+    "wave 3b",
+    "returning to the presentation pose"
+   ],
+   "result": {
+    "status": "moved",
+    "flown": [
+     "REST_OUT",
+     "PRESENT_SHUT",
+     "PRESENT",
+     "wave x3"
+    ],
+    "start_posture": "rest",
+    "final_posture": "present"
+   },
+   "detail": null,
+   "final_pose": {
+    "r_shoulder_pitch": -70.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": 0.0,
+    "r_elbow_pitch": -80.0,
+    "r_forearm_yaw": 0.0,
+    "r_wrist_pitch": 0.0,
+    "r_wrist_roll": 0.0,
+    "r_gripper": -45.0
+   }
+  },
+  "ability_rest_forearm_from_present": {
+   "ability": "ability_rest_forearm_from_present",
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       10.5
+      ],
+      [
+       "r_shoulder_roll",
+       15.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "phases": [
+    "connecting to the arm",
+    "LOWER_TO_REST",
+    "PRESENT_SHUT",
+    "REST_OUT",
+    "REST"
+   ],
+   "result": {
+    "status": "moved",
+    "flown": [
+     "PRESENT_SHUT",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_posture": "present",
+    "final_posture": "rest"
+   },
+   "detail": null,
+   "final_pose": {
+    "r_shoulder_pitch": 10.5,
+    "r_shoulder_roll": 15.0,
+    "r_arm_yaw": -55.0,
+    "r_elbow_pitch": -81.0,
+    "r_forearm_yaw": 84.5,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.5,
+    "r_gripper": 20.0
+   }
+  },
+  "ability_refusal_no_posture": {
+   "ability": "ability_refusal_no_posture",
+   "calls": [],
+   "phases": [
+    "connecting to the arm"
+   ],
+   "result": {
+    "status": "failed",
+    "flown": null,
+    "start_posture": null,
+    "final_posture": null
+   },
+   "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST_OUT, 0 degrees away. I will not guess a path from here.",
+   "final_pose": {
+    "r_shoulder_pitch": 0.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": -55.0,
+    "r_elbow_pitch": -81.0,
+    "r_forearm_yaw": 84.5,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.5,
+    "r_gripper": 20.0
+   }
+  },
+  "ability_refusal_no_measured_way": {
+   "ability": "ability_refusal_no_measured_way",
+   "calls": [],
+   "phases": [
+    "connecting to the arm"
+   ],
+   "result": {
+    "status": "failed",
+    "flown": null,
+    "start_posture": null,
+    "final_posture": null
+   },
+   "detail": "my arm is at present and that needs to start at nowhere. There is no measured way from present to nowhere, so I will not invent one.",
+   "final_pose": {
+    "r_shoulder_pitch": -70.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": 0.0,
+    "r_elbow_pitch": -80.0,
+    "r_forearm_yaw": 0.0,
+    "r_wrist_pitch": 0.0,
+    "r_wrist_roll": 0.0,
+    "r_gripper": -45.0
+   }
+  },
+  "ability_stow_arm_from_present": {
+   "ability": "ability_stow_arm_from_present",
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       0.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       10.5
+      ],
+      [
+       "r_shoulder_roll",
+       15.0
+      ],
+      [
+       "r_arm_yaw",
+       -55.0
+      ],
+      [
+       "r_elbow_pitch",
+       -81.0
+      ],
+      [
+       "r_forearm_yaw",
+       84.5
+      ],
+      [
+       "r_wrist_pitch",
+       -4.5
+      ],
+      [
+       "r_wrist_roll",
+       -17.5
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 3.0,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "phases": [
+    "connecting to the arm",
+    "LOWER_TO_REST",
+    "PRESENT_SHUT",
+    "REST_OUT",
+    "REST"
+   ],
+   "result": {
+    "status": "moved",
+    "flown": [
+     "PRESENT_SHUT",
+     "REST_OUT",
+     "REST"
+    ],
+    "start_posture": "present",
+    "final_posture": "rest"
+   },
+   "detail": null,
+   "final_pose": {
+    "r_shoulder_pitch": 10.5,
+    "r_shoulder_roll": 15.0,
+    "r_arm_yaw": -55.0,
+    "r_elbow_pitch": -81.0,
+    "r_forearm_yaw": 84.5,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.5,
+    "r_gripper": 20.0
+   }
+  },
+  "ability_point_cell_r2c2_from_present": {
+   "ability": "ability_point_cell_r2c2_from_present",
+   "calls": [
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -61.570547
+      ],
+      [
+       "r_shoulder_roll",
+       -25.066392
+      ],
+      [
+       "r_arm_yaw",
+       10.611259
+      ],
+      [
+       "r_elbow_pitch",
+       -85.130019
+      ],
+      [
+       "r_forearm_yaw",
+       -6.389682
+      ],
+      [
+       "r_wrist_pitch",
+       7.496198
+      ],
+      [
+       "r_wrist_roll",
+       -1.4263
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -61.570547
+      ],
+      [
+       "r_shoulder_roll",
+       -25.066392
+      ],
+      [
+       "r_arm_yaw",
+       10.611259
+      ],
+      [
+       "r_elbow_pitch",
+       -85.130019
+      ],
+      [
+       "r_forearm_yaw",
+       -6.389682
+      ],
+      [
+       "r_wrist_pitch",
+       7.496198
+      ],
+      [
+       "r_wrist_roll",
+       -1.4263
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -53.141093
+      ],
+      [
+       "r_shoulder_roll",
+       -25.132783
+      ],
+      [
+       "r_arm_yaw",
+       21.222519
+      ],
+      [
+       "r_elbow_pitch",
+       -90.260038
+      ],
+      [
+       "r_forearm_yaw",
+       -12.779365
+      ],
+      [
+       "r_wrist_pitch",
+       14.992396
+      ],
+      [
+       "r_wrist_roll",
+       -2.852601
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -53.141093
+      ],
+      [
+       "r_shoulder_roll",
+       -25.132783
+      ],
+      [
+       "r_arm_yaw",
+       21.222519
+      ],
+      [
+       "r_elbow_pitch",
+       -90.260038
+      ],
+      [
+       "r_forearm_yaw",
+       -12.779365
+      ],
+      [
+       "r_wrist_pitch",
+       14.992396
+      ],
+      [
+       "r_wrist_roll",
+       -2.852601
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -44.71164
+      ],
+      [
+       "r_shoulder_roll",
+       -25.199175
+      ],
+      [
+       "r_arm_yaw",
+       31.833778
+      ],
+      [
+       "r_elbow_pitch",
+       -95.390058
+      ],
+      [
+       "r_forearm_yaw",
+       -19.169047
+      ],
+      [
+       "r_wrist_pitch",
+       22.488593
+      ],
+      [
+       "r_wrist_roll",
+       -4.278901
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -44.71164
+      ],
+      [
+       "r_shoulder_roll",
+       -25.199175
+      ],
+      [
+       "r_arm_yaw",
+       31.833778
+      ],
+      [
+       "r_elbow_pitch",
+       -95.390058
+      ],
+      [
+       "r_forearm_yaw",
+       -19.169047
+      ],
+      [
+       "r_wrist_pitch",
+       22.488593
+      ],
+      [
+       "r_wrist_roll",
+       -4.278901
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -36.282187
+      ],
+      [
+       "r_shoulder_roll",
+       -25.265566
+      ],
+      [
+       "r_arm_yaw",
+       42.445038
+      ],
+      [
+       "r_elbow_pitch",
+       -100.520077
+      ],
+      [
+       "r_forearm_yaw",
+       -25.558729
+      ],
+      [
+       "r_wrist_pitch",
+       29.984791
+      ],
+      [
+       "r_wrist_roll",
+       -5.705202
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -36.282187
+      ],
+      [
+       "r_shoulder_roll",
+       -25.265566
+      ],
+      [
+       "r_arm_yaw",
+       42.445038
+      ],
+      [
+       "r_elbow_pitch",
+       -100.520077
+      ],
+      [
+       "r_forearm_yaw",
+       -25.558729
+      ],
+      [
+       "r_wrist_pitch",
+       29.984791
+      ],
+      [
+       "r_wrist_roll",
+       -5.705202
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -27.852734
+      ],
+      [
+       "r_shoulder_roll",
+       -25.331958
+      ],
+      [
+       "r_arm_yaw",
+       53.056297
+      ],
+      [
+       "r_elbow_pitch",
+       -105.650096
+      ],
+      [
+       "r_forearm_yaw",
+       -31.948412
+      ],
+      [
+       "r_wrist_pitch",
+       37.480989
+      ],
+      [
+       "r_wrist_roll",
+       -7.131502
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -27.852734
+      ],
+      [
+       "r_shoulder_roll",
+       -25.331958
+      ],
+      [
+       "r_arm_yaw",
+       53.056297
+      ],
+      [
+       "r_elbow_pitch",
+       -105.650096
+      ],
+      [
+       "r_forearm_yaw",
+       -31.948412
+      ],
+      [
+       "r_wrist_pitch",
+       37.480989
+      ],
+      [
+       "r_wrist_roll",
+       -7.131502
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -19.42328
+      ],
+      [
+       "r_shoulder_roll",
+       -25.398349
+      ],
+      [
+       "r_arm_yaw",
+       63.667557
+      ],
+      [
+       "r_elbow_pitch",
+       -110.780115
+      ],
+      [
+       "r_forearm_yaw",
+       -38.338094
+      ],
+      [
+       "r_wrist_pitch",
+       44.977187
+      ],
+      [
+       "r_wrist_roll",
+       -8.557802
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -19.42328
+      ],
+      [
+       "r_shoulder_roll",
+       -25.398349
+      ],
+      [
+       "r_arm_yaw",
+       63.667557
+      ],
+      [
+       "r_elbow_pitch",
+       -110.780115
+      ],
+      [
+       "r_forearm_yaw",
+       -38.338094
+      ],
+      [
+       "r_wrist_pitch",
+       44.977187
+      ],
+      [
+       "r_wrist_roll",
+       -8.557802
+      ],
+      [
+       "r_gripper",
+       20.0
+      ]
+     ],
+     "seconds": 0.4,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 2.5,
+     "mode": "MINIMUM_JERK"
+    },
+    {
+     "op": "goto",
+     "goals": [
+      [
+       "r_shoulder_pitch",
+       -70.0
+      ],
+      [
+       "r_shoulder_roll",
+       -25.0
+      ],
+      [
+       "r_arm_yaw",
+       0.0
+      ],
+      [
+       "r_elbow_pitch",
+       -80.0
+      ],
+      [
+       "r_forearm_yaw",
+       0.0
+      ],
+      [
+       "r_wrist_pitch",
+       0.0
+      ],
+      [
+       "r_wrist_roll",
+       0.0
+      ],
+      [
+       "r_gripper",
+       -45.0
+      ]
+     ],
+     "seconds": 1.5,
+     "mode": "MINIMUM_JERK"
+    }
+   ],
+   "phases": [
+    "connecting to the arm",
+    "planning a hover 12 cm over cell_r2c2",
+    "approaching cell_r2c2",
+    "back to the raised pose"
+   ],
+   "result": {
+    "status": "moved",
+    "flown": [
+     "point: cell_r2c2 at a 12 cm hover",
+     "point: missed by 0.0 cm",
+     "point: lifted 0 cm"
+    ],
+    "start_posture": "present",
+    "final_posture": "present"
+   },
+   "detail": null,
+   "final_pose": {
+    "r_shoulder_pitch": -70.0,
+    "r_shoulder_roll": -25.0,
+    "r_arm_yaw": 0.0,
+    "r_elbow_pitch": -80.0,
+    "r_forearm_yaw": 0.0,
+    "r_wrist_pitch": 0.0,
+    "r_wrist_roll": 0.0,
+    "r_gripper": -45.0
+   }
+  }
+ }
+}

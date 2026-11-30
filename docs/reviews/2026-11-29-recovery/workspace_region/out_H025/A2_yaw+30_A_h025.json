@@ -1,0 +1,7148 @@
+{
+ "label": "A2_yaw+30",
+ "start": "r_arm_yaw +30",
+ "goal": "rest",
+ "variant": "A",
+ "workspace": {
+  "x0": 0.16000000000000003,
+  "x1": 0.7468,
+  "y0": -0.34925,
+  "y1": 0.34925,
+  "z0": 0.74,
+  "z1": 0.99,
+  "height": 0.25,
+  "tallest": 0.122,
+  "crane_reach": 0.302,
+  "point_lift_max": 0.25,
+  "footprint": "table",
+  "keepout": [],
+  "keepout_m": null
+ },
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 13.38,
+    "r_shoulder_roll": 9.56,
+    "r_arm_yaw": -40.15,
+    "r_elbow_pitch": -80.5,
+    "r_forearm_yaw": 83.92,
+    "r_wrist_pitch": 3.74,
+    "r_wrist_roll": -17.75,
+    "r_gripper": 20.05
+   },
+   "plan_seconds": 80.7,
+   "candidates": [
+    {
+     "id": "reseat:rest",
+     "rank": 1,
+     "kind": "reseat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 46,
+       "n_inside": 20,
+       "share_inside": 0.4348,
+       "seen_inside": 0,
+       "exempt": 20,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 1.0,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.062,
+        0.088,
+        0.113
+       ]
+      },
+      "all": {
+       "n_all": 46,
+       "n_inside": 20,
+       "share_inside": 0.4348,
+       "seen_inside": 0,
+       "exempt": 20,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.43478,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.062,
+        0.088,
+        0.113
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 46,
+       "n_inside": 20,
+       "share_inside": 0.4348,
+       "seen_inside": 0,
+       "exempt": 20,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 1.0,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.802,
+        9.828,
+        9.853
+       ]
+      },
+      "all": {
+       "n_all": 46,
+       "n_inside": 20,
+       "share_inside": 0.4348,
+       "seen_inside": 0,
+       "exempt": 20,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.43478,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.802,
+        9.828,
+        9.853
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4348,
+        0.43478
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        0.19565
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        0.19565
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        0.19565
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        0.19565
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        0.19565
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1957,
+        0.19565
+       ]
+      }
+     }
+    },
+    {
+     "id": "reseat:lift_lower",
+     "rank": 2,
+     "kind": "lift_lower",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.44737,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.112,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09884,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.112,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.44737,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.852,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.09884,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.852,
+        9.896
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.207,
+        0.46067
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.207,
+        0.09535
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.7325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.3407
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.73
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.33953
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.7325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.3407
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.7325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.3407
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0151,
+        0.69231
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0151,
+        0.01047
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0151,
+        0.69231
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0151,
+        0.01047
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0151,
+        0.69231
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0151,
+        0.01047
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.96581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.1314
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.96581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.1314
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.96581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.1314
+       ]
+      }
+     }
+    },
+    {
+     "id": "reseat:lift_lower@5cm",
+     "rank": 3,
+     "kind": "lift_lower",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.29094,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.104,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09423,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.104,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.29094,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.844,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.09423,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.844,
+        9.896
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3131,
+        0.29276
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3131,
+        0.09166
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.39815
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.04428
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.39815
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.04428
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.39815
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.04428
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.72516
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.17662
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.72516
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.17662
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.72516
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.17662
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:joint:PRESENT",
+     "rank": 4,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1062,
+       "n_inside": 292,
+       "share_inside": 0.275,
+       "seen_inside": 287,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.01712,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 4,
+        "off_board": 1
+       },
+       "exempt_height_above_surface_m": [
+        0.113,
+        0.131,
+        0.132
+       ]
+      },
+      "all": {
+       "n_all": 1062,
+       "n_inside": 292,
+       "share_inside": 0.275,
+       "seen_inside": 287,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.00471,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 4,
+        "off_board": 1
+       },
+       "exempt_height_above_surface_m": [
+        0.113,
+        0.131,
+        0.132
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1062,
+       "n_inside": 292,
+       "share_inside": 0.275,
+       "seen_inside": 287,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.01712,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 4,
+        "off_board": 1
+       },
+       "exempt_height_above_surface_m": [
+        9.853,
+        9.871,
+        9.872
+       ]
+      },
+      "all": {
+       "n_all": 1062,
+       "n_inside": 292,
+       "share_inside": 0.275,
+       "seen_inside": 287,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.00471,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 4,
+        "off_board": 1
+       },
+       "exempt_height_above_surface_m": [
+        9.853,
+        9.871,
+        9.872
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1441,
+        0.03268
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.1441,
+        0.00471
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2166,
+        0.02174
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.2166,
+        0.00471
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2166,
+        0.02174
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.2166,
+        0.00471
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "proceed",
+        "",
+        0.275,
+        0.01712
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.275,
+        0.00471
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "proceed",
+        "",
+        0.275,
+        0.01712
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.275,
+        0.00471
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6309,
+        0.14627
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6309,
+        0.09228
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6309,
+        0.14627
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6309,
+        0.09228
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7137,
+        0.12929
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7137,
+        0.09228
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7721,
+        0.11951
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7721,
+        0.09228
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0565,
+        0.08333
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0565,
+        0.00471
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0734,
+        0.0641
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0734,
+        0.00471
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0734,
+        0.0641
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0734,
+        0.00471
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2731,
+        0.31379
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2731,
+        0.08569
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2863,
+        0.29934
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2863,
+        0.08569
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2863,
+        0.29934
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2863,
+        0.08569
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:joint:REST_OUT>PRESENT",
+     "rank": 5,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1581,
+       "n_inside": 120,
+       "share_inside": 0.0759,
+       "seen_inside": 80,
+       "exempt": 40,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.33333,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.067,
+        0.117,
+        0.158
+       ]
+      },
+      "all": {
+       "n_all": 1581,
+       "n_inside": 120,
+       "share_inside": 0.0759,
+       "seen_inside": 80,
+       "exempt": 40,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.0253,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.067,
+        0.117,
+        0.158
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1581,
+       "n_inside": 120,
+       "share_inside": 0.0759,
+       "seen_inside": 81,
+       "exempt": 39,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.325,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.807,
+        9.858,
+        9.898
+       ]
+      },
+      "all": {
+       "n_all": 1581,
+       "n_inside": 120,
+       "share_inside": 0.0759,
+       "seen_inside": 81,
+       "exempt": 39,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.02467,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.807,
+        9.858,
+        9.898
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0519,
+        0.41463
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0519,
+        0.02151
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0689,
+        0.36697
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0689,
+        0.0253
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0689,
+        0.3578
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0689,
+        0.02467
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0759,
+        0.33333
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0759,
+        0.0253
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0759,
+        0.325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0759,
+        0.02467
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3574,
+        0.37522
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3574,
+        0.13409
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3574,
+        0.37345
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3574,
+        0.13346
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4092,
+        0.32767
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4092,
+        0.13409
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4307,
+        0.31131
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4307,
+        0.13409
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "proceed",
+        "",
+        0.0019,
+        0.0
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0019,
+        0.0
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "proceed",
+        "",
+        0.0019,
+        0.0
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0019,
+        0.0
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "proceed",
+        "",
+        0.0019,
+        0.0
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0019,
+        0.0
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1094,
+        0.45665
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1094,
+        0.04997
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1195,
+        0.41799
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1195,
+        0.04997
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1195,
+        0.41799
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1195,
+        0.04997
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@10cm",
+     "rank": 6,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1720,
+       "n_inside": 621,
+       "share_inside": 0.361,
+       "seen_inside": 525,
+       "exempt": 96,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.15459,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.125,
+        0.149
+       ]
+      },
+      "all": {
+       "n_all": 1720,
+       "n_inside": 621,
+       "share_inside": 0.361,
+       "seen_inside": 525,
+       "exempt": 96,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.05581,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.125,
+        0.149
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1720,
+       "n_inside": 621,
+       "share_inside": 0.361,
+       "seen_inside": 519,
+       "exempt": 102,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.16425,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.863,
+        9.889
+       ]
+      },
+      "all": {
+       "n_all": 1720,
+       "n_inside": 621,
+       "share_inside": 0.361,
+       "seen_inside": 519,
+       "exempt": 102,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.0593,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.863,
+        9.889
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2547,
+        0.21918
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2547,
+        0.05581
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3128,
+        0.17844
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3128,
+        0.05581
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3128,
+        0.18959
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3128,
+        0.0593
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.361,
+        0.15459
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.361,
+        0.05581
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.361,
+        0.16425
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.361,
+        0.0593
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6616,
+        0.27241
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6616,
+        0.18023
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6616,
+        0.27153
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6616,
+        0.17965
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7174,
+        0.25122
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7174,
+        0.18023
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7599,
+        0.23718
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7599,
+        0.18023
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1512,
+        0.36154
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1512,
+        0.05465
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1762,
+        0.31023
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1762,
+        0.05465
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1849,
+        0.2956
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1849,
+        0.05465
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3634,
+        0.4224
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3634,
+        0.15349
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.41315
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.15349
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.41315
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.15349
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@5cm",
+     "rank": 7,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1607,
+       "n_inside": 597,
+       "share_inside": 0.3715,
+       "seen_inside": 517,
+       "exempt": 80,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.134,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.063,
+        0.066,
+        0.133
+       ]
+      },
+      "all": {
+       "n_all": 1607,
+       "n_inside": 597,
+       "share_inside": 0.3715,
+       "seen_inside": 517,
+       "exempt": 80,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.04978,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.063,
+        0.066,
+        0.133
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1607,
+       "n_inside": 597,
+       "share_inside": 0.3715,
+       "seen_inside": 517,
+       "exempt": 80,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.134,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.803,
+        9.806,
+        9.873
+       ]
+      },
+      "all": {
+       "n_all": 1607,
+       "n_inside": 597,
+       "share_inside": 0.3715,
+       "seen_inside": 517,
+       "exempt": 80,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.04978,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.803,
+        9.806,
+        9.873
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2831,
+        0.17582
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2831,
+        0.04978
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3304,
+        0.15066
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3304,
+        0.04978
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3304,
+        0.15066
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3304,
+        0.04978
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.134
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.04978
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.134
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3715,
+        0.04978
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6845,
+        0.26636
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6845,
+        0.18233
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6845,
+        0.26636
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6845,
+        0.18233
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7405,
+        0.24622
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7405,
+        0.18233
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7822,
+        0.23309
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7822,
+        0.18233
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1581,
+        0.31496
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1581,
+        0.04978
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1717,
+        0.28986
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1717,
+        0.04978
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1736,
+        0.28674
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1736,
+        0.04978
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3597,
+        0.42907
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3597,
+        0.15432
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3684,
+        0.41892
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3684,
+        0.15432
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3684,
+        0.41892
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3684,
+        0.15432
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@15cm",
+     "rank": 8,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1797,
+       "n_inside": 634,
+       "share_inside": 0.3528,
+       "seen_inside": 516,
+       "exempt": 118,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.18612,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.135,
+        0.176
+       ]
+      },
+      "all": {
+       "n_all": 1797,
+       "n_inside": 634,
+       "share_inside": 0.3528,
+       "seen_inside": 516,
+       "exempt": 118,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.06566,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.135,
+        0.176
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1797,
+       "n_inside": 634,
+       "share_inside": 0.3528,
+       "seen_inside": 516,
+       "exempt": 118,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.18612,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.875,
+        9.916
+       ]
+      },
+      "all": {
+       "n_all": 1797,
+       "n_inside": 634,
+       "share_inside": 0.3528,
+       "seen_inside": 516,
+       "exempt": 118,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.06566,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.875,
+        9.916
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1998,
+        0.2507
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1998,
+        0.05008
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3005,
+        0.21852
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3005,
+        0.06566
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3005,
+        0.21852
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3005,
+        0.06566
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3528,
+        0.18612
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3528,
+        0.06566
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3528,
+        0.18612
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3528,
+        0.06566
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6511,
+        0.2812
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6511,
+        0.18308
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6511,
+        0.2812
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6511,
+        0.18308
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7073,
+        0.25885
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7073,
+        0.18308
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.7529,
+        0.24316
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.7529,
+        0.18308
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1258,
+        0.38496
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1258,
+        0.04841
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1848,
+        0.34639
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1848,
+        0.064
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1987,
+        0.32213
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1987,
+        0.064
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3717,
+        0.42066
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3717,
+        0.15637
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3795,
+        0.41202
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3795,
+        0.15637
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3795,
+        0.41202
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3795,
+        0.15637
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "rank": 9,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2777,
+       "n_inside": 607,
+       "share_inside": 0.2186,
+       "seen_inside": 426,
+       "exempt": 181,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.29819,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.126,
+        0.158
+       ]
+      },
+      "all": {
+       "n_all": 2777,
+       "n_inside": 607,
+       "share_inside": 0.2186,
+       "seen_inside": 426,
+       "exempt": 181,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.06518,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.126,
+        0.158
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2777,
+       "n_inside": 607,
+       "share_inside": 0.2186,
+       "seen_inside": 439,
+       "exempt": 168,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.27677,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.867,
+        9.898
+       ]
+      },
+      "all": {
+       "n_all": 2777,
+       "n_inside": 607,
+       "share_inside": 0.2186,
+       "seen_inside": 439,
+       "exempt": 168,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.0605,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.867,
+        9.898
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1912,
+        0.3258
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1912,
+        0.0623
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2146,
+        0.30369
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2146,
+        0.06518
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2146,
+        0.28188
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2146,
+        0.0605
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2186,
+        0.29819
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2186,
+        0.06518
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2186,
+        0.27677
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2186,
+        0.0605
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4692,
+        0.46201
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4692,
+        0.21678
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4692,
+        0.4528
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4692,
+        0.21246
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4987,
+        0.43466
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4987,
+        0.21678
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.511,
+        0.42424
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.511,
+        0.21678
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0814,
+        0.48673
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0814,
+        0.03961
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0814,
+        0.48673
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0814,
+        0.03961
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0814,
+        0.48673
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0814,
+        0.03961
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1966,
+        0.61905
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1966,
+        0.12171
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2024,
+        0.60142
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2024,
+        0.12171
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2024,
+        0.60142
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2024,
+        0.12171
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "rank": 10,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2857,
+       "n_inside": 661,
+       "share_inside": 0.2314,
+       "seen_inside": 476,
+       "exempt": 185,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.27988,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.139,
+        0.176
+       ]
+      },
+      "all": {
+       "n_all": 2857,
+       "n_inside": 661,
+       "share_inside": 0.2314,
+       "seen_inside": 476,
+       "exempt": 185,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.06475,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.139,
+        0.176
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2857,
+       "n_inside": 661,
+       "share_inside": 0.2314,
+       "seen_inside": 479,
+       "exempt": 182,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.27534,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.879,
+        9.916
+       ]
+      },
+      "all": {
+       "n_all": 2857,
+       "n_inside": 661,
+       "share_inside": 0.2314,
+       "seen_inside": 479,
+       "exempt": 182,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.0637,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.879,
+        9.916
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.161,
+        0.27174
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.161,
+        0.04375
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2258,
+        0.28682
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2258,
+        0.06475
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2258,
+        0.28217
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2258,
+        0.0637
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2314,
+        0.27988
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2314,
+        0.06475
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2314,
+        0.27534
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2314,
+        0.0637
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4736,
+        0.44494
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4736,
+        0.21071
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4736,
+        0.44715
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4736,
+        0.21176
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5023,
+        0.41951
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5023,
+        0.21071
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5142,
+        0.4098
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5142,
+        0.21071
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0711,
+        0.39409
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0711,
+        0.028
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0935,
+        0.44944
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0935,
+        0.042
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0935,
+        0.44944
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0935,
+        0.042
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2055,
+        0.59284
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2055,
+        0.12181
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2111,
+        0.57711
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2111,
+        0.12181
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2111,
+        0.57711
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2111,
+        0.12181
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "rank": 11,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2663,
+       "n_inside": 559,
+       "share_inside": 0.2099,
+       "seen_inside": 416,
+       "exempt": 143,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.25581,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.063,
+        0.104,
+        0.158
+       ]
+      },
+      "all": {
+       "n_all": 2663,
+       "n_inside": 559,
+       "share_inside": 0.2099,
+       "seen_inside": 416,
+       "exempt": 143,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.0537,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.063,
+        0.104,
+        0.158
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2663,
+       "n_inside": 559,
+       "share_inside": 0.2099,
+       "seen_inside": 422,
+       "exempt": 137,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.24508,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.803,
+        9.844,
+        9.898
+       ]
+      },
+      "all": {
+       "n_all": 2663,
+       "n_inside": 559,
+       "share_inside": 0.2099,
+       "seen_inside": 422,
+       "exempt": 137,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.05145,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.803,
+        9.844,
+        9.898
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1923,
+        0.26367
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1923,
+        0.05069
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2058,
+        0.26095
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2058,
+        0.0537
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2058,
+        0.25
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2058,
+        0.05145
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2099,
+        0.25581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2099,
+        0.0537
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2099,
+        0.24508
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2099,
+        0.05145
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.475,
+        0.45296
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.475,
+        0.21517
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.475,
+        0.4498
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.475,
+        0.21367
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5058,
+        0.42539
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5058,
+        0.21517
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5186,
+        0.41492
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5186,
+        0.21517
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0774,
+        0.38835
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0774,
+        0.03004
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0774,
+        0.38835
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0774,
+        0.03004
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0774,
+        0.38835
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0774,
+        0.03004
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1986,
+        0.5879
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1986,
+        0.11679
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2047,
+        0.57064
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2047,
+        0.11679
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2047,
+        0.57064
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2047,
+        0.11679
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:joint:REST",
+     "rank": 12,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 104,
+       "n_inside": 32,
+       "share_inside": 0.3077,
+       "seen_inside": 0,
+       "exempt": 32,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 1.0,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.069,
+        0.079
+       ]
+      },
+      "all": {
+       "n_all": 104,
+       "n_inside": 32,
+       "share_inside": 0.3077,
+       "seen_inside": 0,
+       "exempt": 32,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.30769,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.069,
+        0.079
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 104,
+       "n_inside": 32,
+       "share_inside": 0.3077,
+       "seen_inside": 0,
+       "exempt": 32,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 1.0,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.809,
+        9.819
+       ]
+      },
+      "all": {
+       "n_all": 104,
+       "n_inside": 32,
+       "share_inside": 0.3077,
+       "seen_inside": 0,
+       "exempt": 32,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.30769,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.809,
+        9.819
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        0.53846
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        0.53846
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        0.53846
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5385,
+        0.53846
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3077,
+        0.30769
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4615,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4615,
+        0.46154
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4615,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4615,
+        0.46154
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4615,
+        1.0
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4615,
+        0.46154
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:joint:REST_OUT>REST",
+     "rank": 13,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.44737,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.112,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09884,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.112,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.44737,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.852,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 860,
+       "n_inside": 190,
+       "share_inside": 0.2209,
+       "seen_inside": 105,
+       "exempt": 85,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.09884,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.852,
+        9.896
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.207,
+        0.46067
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.207,
+        0.09535
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.44737
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2209,
+        0.09884
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.7325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.3407
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.73
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.33953
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.7325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.3407
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.7325
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4651,
+        0.3407
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0151,
+        0.69231
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0151,
+        0.01047
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0151,
+        0.69231
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0151,
+        0.01047
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0151,
+        0.69231
+       ],
+       "all": [
+        "proceed",
+        "",
+        0.0151,
+        0.01047
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.96581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.1314
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.96581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.1314
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.96581
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.136,
+        0.1314
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST@10cm",
+     "rank": 14,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1252,
+       "n_inside": 591,
+       "share_inside": 0.472,
+       "seen_inside": 370,
+       "exempt": 221,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.37394,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.121,
+        0.148
+       ]
+      },
+      "all": {
+       "n_all": 1252,
+       "n_inside": 591,
+       "share_inside": 0.472,
+       "seen_inside": 370,
+       "exempt": 221,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.17652,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.121,
+        0.148
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1252,
+       "n_inside": 591,
+       "share_inside": 0.472,
+       "seen_inside": 370,
+       "exempt": 221,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.37394,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.861,
+        9.888
+       ]
+      },
+      "all": {
+       "n_all": 1252,
+       "n_inside": 591,
+       "share_inside": 0.472,
+       "seen_inside": 370,
+       "exempt": 221,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.17652,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.861,
+        9.888
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4696,
+        0.37585
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4696,
+        0.17652
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.37394
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.17652
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.37394
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.17652
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.37394
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.17652
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.37394
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.472,
+        0.17652
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.55795
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.373
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.55795
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.373
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.55795
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.373
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.55795
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6685,
+        0.373
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2979,
+        0.59249
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2979,
+        0.17652
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2979,
+        0.59249
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2979,
+        0.17652
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2979,
+        0.59249
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2979,
+        0.17652
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4289,
+        0.71695
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4289,
+        0.30751
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4289,
+        0.71695
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4289,
+        0.30751
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4289,
+        0.71695
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4289,
+        0.30751
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST@15cm",
+     "rank": 15,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1422,
+       "n_inside": 672,
+       "share_inside": 0.4726,
+       "seen_inside": 440,
+       "exempt": 232,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.34524,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.132,
+        0.176
+       ]
+      },
+      "all": {
+       "n_all": 1422,
+       "n_inside": 672,
+       "share_inside": 0.4726,
+       "seen_inside": 440,
+       "exempt": 232,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.16315,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.132,
+        0.176
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1422,
+       "n_inside": 672,
+       "share_inside": 0.4726,
+       "seen_inside": 440,
+       "exempt": 232,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.34524,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.872,
+        9.916
+       ]
+      },
+      "all": {
+       "n_all": 1422,
+       "n_inside": 672,
+       "share_inside": 0.4726,
+       "seen_inside": 440,
+       "exempt": 232,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.16315,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.872,
+        9.916
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3868,
+        0.33091
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3868,
+        0.12799
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4705,
+        0.34679
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4705,
+        0.16315
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4705,
+        0.34679
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4705,
+        0.16315
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4726,
+        0.34524
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4726,
+        0.16315
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4726,
+        0.34524
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4726,
+        0.16315
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.51913
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.33404
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.51913
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.33404
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.51913
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.33404
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.51913
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.6435,
+        0.33404
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2391,
+        0.53529
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2391,
+        0.12799
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2918,
+        0.55904
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2918,
+        0.16315
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2918,
+        0.55904
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2918,
+        0.16315
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4058,
+        0.68284
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4058,
+        0.27707
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4058,
+        0.68284
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4058,
+        0.27707
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.4058,
+        0.68284
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.4058,
+        0.27707
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "rank": 16,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2056,
+       "n_inside": 677,
+       "share_inside": 0.3293,
+       "seen_inside": 463,
+       "exempt": 214,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.3161,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.123,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 2056,
+       "n_inside": 677,
+       "share_inside": 0.3293,
+       "seen_inside": 463,
+       "exempt": 214,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.10409,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.123,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2056,
+       "n_inside": 677,
+       "share_inside": 0.3293,
+       "seen_inside": 463,
+       "exempt": 214,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.3161,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.863,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 2056,
+       "n_inside": 677,
+       "share_inside": 0.3293,
+       "seen_inside": 463,
+       "exempt": 214,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.10409,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.863,
+        9.896
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.305,
+        0.33333
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.305,
+        0.10165
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.3161
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.10409
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.3161
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.10409
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.3161
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.10409
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.3161
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3293,
+        0.10409
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.59315
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.32831
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.59139
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.32733
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.59315
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.32831
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.59315
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5535,
+        0.32831
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1148,
+        0.46186
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1148,
+        0.05302
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1148,
+        0.46186
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1148,
+        0.05302
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1148,
+        0.46186
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1148,
+        0.05302
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2383,
+        0.74082
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2383,
+        0.17656
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2383,
+        0.74082
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2383,
+        0.17656
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2383,
+        0.74082
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2383,
+        0.17656
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "rank": 17,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2136,
+       "n_inside": 731,
+       "share_inside": 0.3422,
+       "seen_inside": 503,
+       "exempt": 228,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.3119,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.136,
+        0.176
+       ]
+      },
+      "all": {
+       "n_all": 2136,
+       "n_inside": 731,
+       "share_inside": 0.3422,
+       "seen_inside": 503,
+       "exempt": 228,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.10674,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.136,
+        0.176
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2136,
+       "n_inside": 731,
+       "share_inside": 0.3422,
+       "seen_inside": 503,
+       "exempt": 228,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.3119,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.876,
+        9.916
+       ]
+      },
+      "all": {
+       "n_all": 2136,
+       "n_inside": 731,
+       "share_inside": 0.3422,
+       "seen_inside": 503,
+       "exempt": 228,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.10674,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.876,
+        9.916
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2603,
+        0.31115
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2603,
+        0.08099
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3399,
+        0.31405
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3399,
+        0.10674
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3399,
+        0.31405
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3399,
+        0.10674
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3422,
+        0.3119
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3422,
+        0.10674
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3422,
+        0.3119
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3422,
+        0.10674
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.57492
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.31976
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.57492
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.31976
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.57492
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.31976
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.57492
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5562,
+        0.31976
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.0997,
+        0.42254
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.0997,
+        0.04213
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1297,
+        0.4657
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1297,
+        0.06039
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1297,
+        0.4657
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1297,
+        0.06039
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2486,
+        0.72128
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2486,
+        0.17931
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2486,
+        0.72128
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2486,
+        0.17931
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2486,
+        0.72128
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2486,
+        0.17931
+       ]
+      }
+     }
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "rank": 18,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.29094,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.104,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09423,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.061,
+        0.104,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.29094,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.844,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 1942,
+       "n_inside": 629,
+       "share_inside": 0.3239,
+       "seen_inside": 446,
+       "exempt": 183,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.09423,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.801,
+        9.844,
+        9.896
+       ]
+      }
+     },
+     "sens": {
+      "A|table|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3131,
+        0.29276
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3131,
+        0.09166
+       ]
+      },
+      "A|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "B|table|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "A|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "B|table|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.29094
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.3239,
+        0.09423
+       ]
+      },
+      "A|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "B|table|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "A|table|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "A|table|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.59273
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.5664,
+        0.33574
+       ]
+      },
+      "A|grid|0.150": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.39815
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.04428
+       ]
+      },
+      "A|grid|0.200": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.39815
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.04428
+       ]
+      },
+      "A|grid|0.250": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.39815
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.1112,
+        0.04428
+       ]
+      },
+      "A|grid|0.350": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.72516
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.17662
+       ]
+      },
+      "A|grid|0.400": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.72516
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.17662
+       ]
+      },
+      "A|grid|0.500": {
+       "inside": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.72516
+       ],
+       "all": [
+        "refuse",
+        "bound_a",
+        0.2436,
+        0.17662
+       ]
+      }
+     }
+    }
+   ],
+   "runner_takes": "retreat:joint:PRESENT",
+   "flight": {
+    "allowance_built": false,
+    "arrived": false,
+    "stopped": true,
+    "stop_reason": "contact",
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 93 sample(s), 0.74 mm deep (no rule allows pad on support in any phase)",
+    "legs_flown": 1,
+    "legs_total": 17,
+    "final_posture": null,
+    "max_pad_force_n": 0.0,
+    "object_displacement_mm": {},
+    "contact_windows": [
+     {
+      "pair": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "steps": 93,
+      "depth_mm": 0.736,
+      "max_force_n": 5.41
+     }
+    ],
+    "judged_contacts": [
+     {
+      "leg": 0,
+      "pair": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "allowed": false,
+      "steps": 93,
+      "allowance": null
+     }
+    ],
+    "reseat_allowance": {},
+    "legs": [
+     {
+      "leg": 0,
+      "seconds": 0.494,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.508,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 1
+     }
+    ],
+    "sim_s": 0.49
+   }
+  },
+  {
+   "n": 2,
+   "present": {
+    "r_shoulder_pitch": 8.85,
+    "r_shoulder_roll": 7.73,
+    "r_arm_yaw": -37.94,
+    "r_elbow_pitch": -79.96,
+    "r_forearm_yaw": 79.26,
+    "r_wrist_pitch": 3.55,
+    "r_wrist_roll": -16.68,
+    "r_gripper": 20.08
+   },
+   "plan_seconds": 59.1,
+   "candidates": [
+    {
+     "id": "reseat:rest",
+     "rank": 1,
+     "kind": "reseat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 86,
+       "n_inside": 26,
+       "share_inside": 0.3023,
+       "seen_inside": 4,
+       "exempt": 22,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.84615,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.062,
+        0.079,
+        0.115
+       ]
+      },
+      "all": {
+       "n_all": 86,
+       "n_inside": 26,
+       "share_inside": 0.3023,
+       "seen_inside": 4,
+       "exempt": 22,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.25581,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.062,
+        0.079,
+        0.115
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 86,
+       "n_inside": 26,
+       "share_inside": 0.3023,
+       "seen_inside": 4,
+       "exempt": 22,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.84615,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.802,
+        9.819,
+        9.855
+       ]
+      },
+      "all": {
+       "n_all": 86,
+       "n_inside": 26,
+       "share_inside": 0.3023,
+       "seen_inside": 4,
+       "exempt": 22,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.25581,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.802,
+        9.819,
+        9.855
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "reseat:lift_lower",
+     "rank": 2,
+     "kind": "lift_lower",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 116,
+       "exempt": 79,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.40513,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.107,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 116,
+       "exempt": 79,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09294,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.107,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 118,
+       "exempt": 77,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.39487,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.848,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 118,
+       "exempt": 77,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.09059,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.848,
+        9.896
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "reseat:lift_lower@5cm",
+     "rank": 3,
+     "kind": "lift_lower",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 410,
+       "exempt": 82,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.16667,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.116,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 410,
+       "exempt": 82,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.04745,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.116,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 411,
+       "exempt": 81,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.16463,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.856,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 411,
+       "exempt": 81,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.04688,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.856,
+        9.896
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:joint:PRESENT",
+     "rank": 4,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1006,
+       "n_inside": 263,
+       "share_inside": 0.2614,
+       "seen_inside": 262,
+       "exempt": 1,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.0038,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 1,
+        "off_board": 0
+       },
+       "exempt_height_above_surface_m": [
+        0.132,
+        0.132,
+        0.132
+       ]
+      },
+      "all": {
+       "n_all": 1006,
+       "n_inside": 263,
+       "share_inside": 0.2614,
+       "seen_inside": 262,
+       "exempt": 1,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.00099,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 1,
+        "off_board": 0
+       },
+       "exempt_height_above_surface_m": [
+        0.132,
+        0.132,
+        0.132
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1006,
+       "n_inside": 263,
+       "share_inside": 0.2614,
+       "seen_inside": 261,
+       "exempt": 2,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.0076,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 2,
+        "off_board": 0
+       },
+       "exempt_height_above_surface_m": [
+        9.872,
+        9.873,
+        9.873
+       ]
+      },
+      "all": {
+       "n_all": 1006,
+       "n_inside": 263,
+       "share_inside": 0.2614,
+       "seen_inside": 261,
+       "exempt": 2,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.00199,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 2,
+        "off_board": 0
+       },
+       "exempt_height_above_surface_m": [
+        9.872,
+        9.873,
+        9.873
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:joint:REST_OUT>PRESENT",
+     "rank": 5,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1558,
+       "n_inside": 116,
+       "share_inside": 0.0745,
+       "seen_inside": 94,
+       "exempt": 22,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.18966,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.065,
+        0.137,
+        0.158
+       ]
+      },
+      "all": {
+       "n_all": 1558,
+       "n_inside": 116,
+       "share_inside": 0.0745,
+       "seen_inside": 94,
+       "exempt": 22,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.01412,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [],
+        "verdicts": {},
+        "on_board": 0,
+        "off_board": 22
+       },
+       "exempt_height_above_surface_m": [
+        0.065,
+        0.137,
+        0.158
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1558,
+       "n_inside": 116,
+       "share_inside": 0.0745,
+       "seen_inside": 95,
+       "exempt": 21,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.18103,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.805,
+        9.878,
+        9.898
+       ]
+      },
+      "all": {
+       "n_all": 1558,
+       "n_inside": 116,
+       "share_inside": 0.0745,
+       "seen_inside": 95,
+       "exempt": 21,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.01348,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [],
+        "verdicts": {},
+        "on_board": 0,
+        "off_board": 21
+       },
+       "exempt_height_above_surface_m": [
+        9.805,
+        9.878,
+        9.898
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@10cm",
+     "rank": 6,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1672,
+       "n_inside": 564,
+       "share_inside": 0.3373,
+       "seen_inside": 490,
+       "exempt": 74,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.13121,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.087,
+        0.113,
+        0.143
+       ]
+      },
+      "all": {
+       "n_all": 1672,
+       "n_inside": 564,
+       "share_inside": 0.3373,
+       "seen_inside": 490,
+       "exempt": 74,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.04426,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.087,
+        0.113,
+        0.143
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1672,
+       "n_inside": 564,
+       "share_inside": 0.3373,
+       "seen_inside": 491,
+       "exempt": 73,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.12943,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.827,
+        9.853,
+        9.881
+       ]
+      },
+      "all": {
+       "n_all": 1672,
+       "n_inside": 564,
+       "share_inside": 0.3373,
+       "seen_inside": 491,
+       "exempt": 73,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.04366,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.827,
+        9.853,
+        9.881
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@15cm",
+     "rank": 7,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1964,
+       "n_inside": 661,
+       "share_inside": 0.3366,
+       "seen_inside": 472,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.28593,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.124,
+        0.179
+       ]
+      },
+      "all": {
+       "n_all": 1964,
+       "n_inside": 661,
+       "share_inside": 0.3366,
+       "seen_inside": 472,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09623,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.124,
+        0.179
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1964,
+       "n_inside": 661,
+       "share_inside": 0.3366,
+       "seen_inside": 472,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.28593,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.864,
+        9.919
+       ]
+      },
+      "all": {
+       "n_all": 1964,
+       "n_inside": 661,
+       "share_inside": 0.3366,
+       "seen_inside": 472,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.09623,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.864,
+        9.919
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@5cm",
+     "rank": 8,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1457,
+       "n_inside": 417,
+       "share_inside": 0.2862,
+       "seen_inside": 412,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.01199,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 3,
+        "off_board": 2
+       },
+       "exempt_height_above_surface_m": [
+        0.092,
+        0.132,
+        0.133
+       ]
+      },
+      "all": {
+       "n_all": 1457,
+       "n_inside": 417,
+       "share_inside": 0.2862,
+       "seen_inside": 412,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.00343,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 3,
+        "off_board": 2
+       },
+       "exempt_height_above_surface_m": [
+        0.092,
+        0.132,
+        0.133
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1457,
+       "n_inside": 417,
+       "share_inside": 0.2862,
+       "seen_inside": 412,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.01199,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 3,
+        "off_board": 2
+       },
+       "exempt_height_above_surface_m": [
+        9.832,
+        9.872,
+        9.873
+       ]
+      },
+      "all": {
+       "n_all": 1457,
+       "n_inside": 417,
+       "share_inside": 0.2862,
+       "seen_inside": 412,
+       "exempt": 5,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.00343,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 3,
+        "off_board": 2
+       },
+       "exempt_height_above_surface_m": [
+        9.832,
+        9.872,
+        9.873
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "rank": 9,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2825,
+       "n_inside": 593,
+       "share_inside": 0.2099,
+       "seen_inside": 455,
+       "exempt": 138,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.23272,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.087,
+        0.123,
+        0.158
+       ]
+      },
+      "all": {
+       "n_all": 2825,
+       "n_inside": 593,
+       "share_inside": 0.2099,
+       "seen_inside": 455,
+       "exempt": 138,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.04885,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.087,
+        0.123,
+        0.158
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2825,
+       "n_inside": 593,
+       "share_inside": 0.2099,
+       "seen_inside": 458,
+       "exempt": 135,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.22766,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.827,
+        9.862,
+        9.898
+       ]
+      },
+      "all": {
+       "n_all": 2825,
+       "n_inside": 593,
+       "share_inside": 0.2099,
+       "seen_inside": 458,
+       "exempt": 135,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.04779,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.827,
+        9.862,
+        9.898
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "rank": 10,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2436,
+       "n_inside": 413,
+       "share_inside": 0.1695,
+       "seen_inside": 386,
+       "exempt": 27,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.06538,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.092,
+        0.14,
+        0.158
+       ]
+      },
+      "all": {
+       "n_all": 2436,
+       "n_inside": 413,
+       "share_inside": 0.1695,
+       "seen_inside": 386,
+       "exempt": 27,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.01108,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 6,
+        "off_board": 21
+       },
+       "exempt_height_above_surface_m": [
+        0.092,
+        0.14,
+        0.158
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2436,
+       "n_inside": 413,
+       "share_inside": 0.1695,
+       "seen_inside": 386,
+       "exempt": 27,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.06538,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.832,
+        9.88,
+        9.898
+       ]
+      },
+      "all": {
+       "n_all": 2436,
+       "n_inside": 413,
+       "share_inside": 0.1695,
+       "seen_inside": 386,
+       "exempt": 27,
+       "env": 0,
+       "oof": 0,
+       "poses": 2,
+       "shadow_fraction": 0.01108,
+       "action": "proceed",
+       "refused_by": "",
+       "bound_b": {
+        "ok": true,
+        "cells": [
+         "r1c3"
+        ],
+        "verdicts": {
+         "r1c3": "empty"
+        },
+        "on_board": 6,
+        "off_board": 21
+       },
+       "exempt_height_above_surface_m": [
+        9.832,
+        9.88,
+        9.898
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "rank": 11,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 3223,
+       "n_inside": 709,
+       "share_inside": 0.22,
+       "seen_inside": 408,
+       "exempt": 301,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.42454,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.138,
+        0.179
+       ]
+      },
+      "all": {
+       "n_all": 3223,
+       "n_inside": 709,
+       "share_inside": 0.22,
+       "seen_inside": 408,
+       "exempt": 301,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09339,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.079,
+        0.138,
+        0.179
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 3223,
+       "n_inside": 709,
+       "share_inside": 0.22,
+       "seen_inside": 415,
+       "exempt": 294,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.41467,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.878,
+        9.919
+       ]
+      },
+      "all": {
+       "n_all": 3223,
+       "n_inside": 709,
+       "share_inside": 0.22,
+       "seen_inside": 415,
+       "exempt": 294,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.09122,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.819,
+        9.878,
+        9.919
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:joint:REST",
+     "rank": 12,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 131,
+       "n_inside": 41,
+       "share_inside": 0.313,
+       "seen_inside": 1,
+       "exempt": 40,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.97561,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.069,
+        0.099
+       ]
+      },
+      "all": {
+       "n_all": 131,
+       "n_inside": 41,
+       "share_inside": 0.313,
+       "seen_inside": 1,
+       "exempt": 40,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.30534,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.069,
+        0.099
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 131,
+       "n_inside": 41,
+       "share_inside": 0.313,
+       "seen_inside": 1,
+       "exempt": 40,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.97561,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.809,
+        9.839
+       ]
+      },
+      "all": {
+       "n_all": 131,
+       "n_inside": 41,
+       "share_inside": 0.313,
+       "seen_inside": 1,
+       "exempt": 40,
+       "env": 0,
+       "oof": 0,
+       "poses": 1,
+       "shadow_fraction": 0.30534,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.809,
+        9.839
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:joint:REST_OUT>REST",
+     "rank": 13,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 116,
+       "exempt": 79,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.40513,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.107,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 116,
+       "exempt": 79,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.09294,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.107,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 118,
+       "exempt": 77,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.39487,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.848,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 850,
+       "n_inside": 195,
+       "share_inside": 0.2294,
+       "seen_inside": 118,
+       "exempt": 77,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.09059,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.848,
+        9.896
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST@10cm",
+     "rank": 14,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1339,
+       "n_inside": 594,
+       "share_inside": 0.4436,
+       "seen_inside": 360,
+       "exempt": 234,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.39394,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.108,
+        0.149
+       ]
+      },
+      "all": {
+       "n_all": 1339,
+       "n_inside": 594,
+       "share_inside": 0.4436,
+       "seen_inside": 360,
+       "exempt": 234,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.17476,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.108,
+        0.149
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1339,
+       "n_inside": 594,
+       "share_inside": 0.4436,
+       "seen_inside": 360,
+       "exempt": 234,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.39394,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.848,
+        9.889
+       ]
+      },
+      "all": {
+       "n_all": 1339,
+       "n_inside": 594,
+       "share_inside": 0.4436,
+       "seen_inside": 360,
+       "exempt": 234,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.17476,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.848,
+        9.889
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST@5cm",
+     "rank": 15,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1058,
+       "n_inside": 411,
+       "share_inside": 0.3885,
+       "seen_inside": 322,
+       "exempt": 89,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.21655,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.104,
+        0.148
+       ]
+      },
+      "all": {
+       "n_all": 1058,
+       "n_inside": 411,
+       "share_inside": 0.3885,
+       "seen_inside": 322,
+       "exempt": 89,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.08412,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.104,
+        0.148
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1058,
+       "n_inside": 411,
+       "share_inside": 0.3885,
+       "seen_inside": 322,
+       "exempt": 89,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.21655,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.844,
+        9.888
+       ]
+      },
+      "all": {
+       "n_all": 1058,
+       "n_inside": 411,
+       "share_inside": 0.3885,
+       "seen_inside": 322,
+       "exempt": 89,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.08412,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.844,
+        9.888
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST@15cm",
+     "rank": 16,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1778,
+       "n_inside": 792,
+       "share_inside": 0.4454,
+       "seen_inside": 336,
+       "exempt": 456,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.57576,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.0,
+        0.122,
+        0.179
+       ]
+      },
+      "all": {
+       "n_all": 1778,
+       "n_inside": 792,
+       "share_inside": 0.4454,
+       "seen_inside": 336,
+       "exempt": 456,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.25647,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.0,
+        0.122,
+        0.179
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1778,
+       "n_inside": 792,
+       "share_inside": 0.4454,
+       "seen_inside": 336,
+       "exempt": 456,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.57576,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.74,
+        9.862,
+        9.919
+       ]
+      },
+      "all": {
+       "n_all": 1778,
+       "n_inside": 792,
+       "share_inside": 0.4454,
+       "seen_inside": 336,
+       "exempt": 456,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.25647,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.74,
+        9.862,
+        9.919
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "rank": 17,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2117,
+       "n_inside": 672,
+       "share_inside": 0.3174,
+       "seen_inside": 483,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.28125,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.118,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 2117,
+       "n_inside": 672,
+       "share_inside": 0.3174,
+       "seen_inside": 483,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.08928,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.118,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2117,
+       "n_inside": 672,
+       "share_inside": 0.3174,
+       "seen_inside": 483,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.28125,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.858,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 2117,
+       "n_inside": 672,
+       "share_inside": 0.3174,
+       "seen_inside": 483,
+       "exempt": 189,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.08928,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.858,
+        9.896
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "rank": 18,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 410,
+       "exempt": 82,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.16667,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.116,
+        0.156
+       ]
+      },
+      "all": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 410,
+       "exempt": 82,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.04745,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.116,
+        0.156
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 411,
+       "exempt": 81,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.16463,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.856,
+        9.896
+       ]
+      },
+      "all": {
+       "n_all": 1728,
+       "n_inside": 492,
+       "share_inside": 0.2847,
+       "seen_inside": 411,
+       "exempt": 81,
+       "env": 0,
+       "oof": 0,
+       "poses": 3,
+       "shadow_fraction": 0.04688,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.856,
+        9.896
+       ]
+      }
+     },
+     "sens": {}
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "rank": 19,
+     "kind": "retreat",
+     "refused_at_look_plan": false,
+     "A": {
+      "inside": {
+       "n_all": 2515,
+       "n_inside": 788,
+       "share_inside": 0.3133,
+       "seen_inside": 439,
+       "exempt": 349,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.44289,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.129,
+        0.179
+       ]
+      },
+      "all": {
+       "n_all": 2515,
+       "n_inside": 788,
+       "share_inside": 0.3133,
+       "seen_inside": 439,
+       "exempt": 349,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.13877,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        0.03,
+        0.129,
+        0.179
+       ]
+      }
+     },
+     "B": {
+      "inside": {
+       "n_all": 2515,
+       "n_inside": 788,
+       "share_inside": 0.3133,
+       "seen_inside": 440,
+       "exempt": 348,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.44162,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.869,
+        9.919
+       ]
+      },
+      "all": {
+       "n_all": 2515,
+       "n_inside": 788,
+       "share_inside": 0.3133,
+       "seen_inside": 440,
+       "exempt": 348,
+       "env": 0,
+       "oof": 0,
+       "poses": 4,
+       "shadow_fraction": 0.13837,
+       "action": "refuse",
+       "refused_by": "bound_a",
+       "exempt_height_above_surface_m": [
+        9.77,
+        9.869,
+        9.919
+       ]
+      }
+     },
+     "sens": {}
+    }
+   ],
+   "runner_takes": null
+  }
+ ],
+ "final_posture": null,
+ "stuck": true,
+ "plans": 2,
+ "plan_seconds_total": 139.8,
+ "flight_sim_seconds_total": 0.5,
+ "recovered_by": null
+}
