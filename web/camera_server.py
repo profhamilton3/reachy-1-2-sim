@@ -520,6 +520,7 @@ _INDEX_HTML = b"""\
       var unchanged = task && task.task_id === t.task_id &&
                       task.version === t.version && task.state === t.state;
       task = t;
+      window.__reachyTask = t;      // read by the recovery card (#213)
       if (!unchanged) {
         renderConvo(t);
         renderProposal(t);
@@ -721,6 +722,18 @@ _INDEX_HTML = b"""\
 </html>
 """
 
+# The recovery card (#213): its style, markup and script live in
+# `panel_recovery_page` and are inserted here, so the big literal above stays what
+# it was.
+import panel_recovery_page as _RECOVERY_PAGE  # noqa: E402
+
+_INDEX_HTML = (_INDEX_HTML
+               .replace(b"  </style>", _RECOVERY_PAGE.CSS.encode() + b"  </style>", 1)
+               .replace(b"  <script>\n  (function () {\n    var scene = null",
+                        _RECOVERY_PAGE.HTML.encode()
+                        + b"  <script>\n  (function () {\n    var scene = null", 1)
+               .replace(b"</body>", _RECOVERY_PAGE.SCRIPT.encode() + b"</body>", 1))
+
 
 def _read_jpeg(path: str) -> bytes:
     try:
@@ -909,6 +922,38 @@ def _build_disposition(executor):
         mover=SimPlaceClient())
 
 
+def _build_recovery(executor):
+    """The recovery service (#213): re-seat, lift-and-lower, the checked retreat,
+    normal mode.  Needs the simulator executor (it flies through its motion
+    process); a deployment without one has no recovery.  Built lazily with the
+    panel, never at import."""
+    from panel_executor import SimulatorExecutor
+    if not isinstance(executor, SimulatorExecutor):
+        return None
+    from panel_recovery import RecoveryService
+    return RecoveryService(
+        executor=executor, link=_SIM_LINK, scene_file=_SCENE_FILE,
+        task_lookup=lambda session_id, task_id: _PANEL.coordinator.get(session_id, task_id),
+        continue_task=_continue_task)
+
+
+def _continue_task(session_id, task_id):
+    """Resume the instruction a recovery interrupted, from PRESENT: the SAME
+    confirmed proposal, revalidated against the board as it is now.  (ok, why)."""
+    from panel_planner import LiveProposalValidator
+    task = _PANEL.coordinator.get(session_id, task_id)
+    proposal = task.proposal
+    if proposal is None:
+        return False, "there is no instruction to resume"
+    ok, why = LiveProposalValidator(_scene_view)(proposal)
+    if not ok:
+        return False, "the instruction no longer matches the board: %s" % why
+    result = _PANEL.executor.execute(proposal, should_cancel=lambda: False)
+    status = getattr(result, "status", "failed")
+    return status == "completed", "resumed: %s (%s)" % (
+        status, getattr(result, "detail", "") or status)
+
+
 _PANEL = None
 
 
@@ -935,6 +980,7 @@ def _panel():
         _PANEL = PanelRoutes(_scene_view, link=_SIM_LINK, executor=executor,
                              scene_file=_SCENE_FILE,
                              disposition=_build_disposition(executor))
+        _PANEL.recovery = _build_recovery(executor)
     return _PANEL
 
 
@@ -957,7 +1003,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._serve_scene()
         elif (path == "/capabilities" or path == "/head-follow"
               or path.startswith("/tasks")
-              or path.startswith("/disposition")):
+              or path.startswith("/disposition")
+              or path == "/recovery" or path.startswith("/recovery/")):
             self._serve_panel_get(path)
         else:
             self.send_error(404, "Not Found")
@@ -965,7 +1012,7 @@ class _Handler(BaseHTTPRequestHandler):
     def do_POST(self):  # noqa: N802
         path = self.path.split("?", 1)[0]
         if not (path.startswith("/tasks") or path.startswith("/disposition")
-                or path == "/head-follow"):
+                or path.startswith("/recovery/") or path == "/head-follow"):
             self.send_error(404, "Not Found")
             return
         self._serve_panel_post(path)

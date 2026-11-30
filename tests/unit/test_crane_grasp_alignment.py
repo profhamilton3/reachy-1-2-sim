@@ -505,3 +505,35 @@ def test_release_grip_stops_where_the_grip_lets_go(monkeypatch):
     assert arm.r_gripper.goal_position == goal
     full = P.release_grip(_Arm(C.present_joints(), -25.0), -65.0, lambda: False, 0.8)
     assert full == pytest.approx(-65.0)
+
+
+# -- #213 stage B: the commanded history the crane records -------------------------------------
+
+def test_the_crane_returns_the_poses_it_commanded_for_the_checked_retreat(rig):
+    """`outcome["commanded_history"]` is the input of the `reverse` candidate:
+    the commanded poses oldest first, from PRESENT, with the last checked rung
+    marked.  Recording changes nothing the crane commands."""
+    _scene_, arm, _planner, plan = rig
+    out, _events, _arm = _run(rig, _observer(arm, plan))
+    hist = out["commanded_history"]
+    assert hist["joints"] and all(len(q) == 7 for q in hist["joints"])
+    assert hist["joints"][0] == pytest.approx(list(plan.present)[:7], abs=1e-6)
+    assert 0 <= hist["last_checked_index"] < len(hist["joints"])
+    assert hist["last_checked_index"] > 0           # a rung was checked on the way
+    assert len(hist["joints"]) <= 400               # bounded
+
+
+def test_the_recording_state_is_a_plain_dict_that_records_only_commands():
+    """`_CommandedState` behaves as the dict the crane always used; only an
+    assignment to ``cmd`` is recorded."""
+    from reachy_ai.tasks.recovery.history import CommandHistory
+    hist = CommandHistory()
+    q0 = [float(v) for v in C.present_joints()][:7]
+    st = C._CommandedState(hist, {"monitor": False, "cmd": list(q0), "above": 3})
+    assert len(hist) == 1 and st["above"] == 3 and st["monitor"] is False
+    st["monitor"] = True
+    st["above"] = 2
+    assert len(hist) == 1                              # not a command
+    st["cmd"] = [v + 10.0 for v in q0]
+    assert len(hist) == 2 and st["cmd"][0] == pytest.approx(q0[0] + 10.0)
+    assert dict(st)["monitor"] is True

@@ -171,3 +171,46 @@ Server to client, to the requesting connection ONLY (never broadcast; the same p
 - A pending zoom command is applied before the capture renders.
 - Refusal: `error` is set and `cameras` is empty. Reasons include invalid input, an unknown body, more than 2 captures already pending on the connection, a full request queue (8), a failed render.
 - Bounded: at most 2 pending captures per connection, 8 queued in all; beyond that the reply is an error, never a longer queue. A reply for a connection that has gone is dropped.
+
+## Swept grading (`capture_stereo` with `"grading": "swept"`, #213)
+
+Additive again (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"swept_capture": {"version": 1, "max_points": 2048}`. A client must not send it to a server that does not advertise it.
+
+**Purpose.** The recovery look (design note section 2.4): is every point the arm will sweep through SEEN, by line of sight, in BOTH eyes? Same read-only request, same per-connection routing, same `"input_source": "sim_truth"`, same one-step pair. Unseen is not free.
+
+```json
+{"type": "capture_stereo", "request_id": "…", "grading": "swept", "depth_tol_m": 0.04,
+ "points": [{"name": "s00000", "xyz": [x, y, z]}, …]}
+```
+
+- `points`: 1 to 2048 entries with unique names. NO `own_bodies`, NO `window_m`: the arm itself in front of a point hides it (that is the point of the look). `depth_tol_m`: finite, 0 to 1, as for the tip grading.
+- Per eye, a point is graded with the same pixel rule as the tip (clipped block of `block_px`, in frame, nearer surface than `point_depth - depth_tol_m` hides it); a point is SEEN only if it is in frame, not hidden, in BOTH eyes.
+- Reply: the usual `stereo_capture` envelope plus `"grading": "swept"` and, instead of per-point objects, compact integer arrays in request order: `"swept": {"count": N, "seen": [0|1…], "left": […], "right": […], "in_frame": […], "hidden": […], "depth_tol_m": …, "block_px": …, "reason": null, "occluders": {"r_forearm": 12, …}}`. With lens distortion active nothing is graded: every point is unseen and `reason` says why.
+- Bounded like the tip capture (2 pending per connection, 8 queued).
+
+## Contact monitor (`monitor_contacts` / `contact_window`, #213)
+
+Additive (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"contact_monitor": {"version": 1, "max_pairs": 64, "max_clients": 4, "max_objects": 64}`. A client must not send it to a server that does not advertise it.
+
+**Purpose.** The runtime stop signal of a recovery flight (design note section 2.5): the arm's contacts with the support and with objects, windowed since the last read, plus the pad force and the object positions. SIMULATOR TRUTH, labelled `"input_source": "sim_truth"`: it is the flight's monitor and nothing else, never planning data.
+
+**Read-only.** It never advances or edits the simulation, is answered to the requesting connection ONLY, and is not refused by the execution lease. The monitor switch is per connection (`start`, `read`, `stop`); a connection's window is dropped when it disconnects. While no connection has started it the physics loop does no extra work.
+
+```json
+{"type": "monitor_contacts", "request_id": "…", "action": "start" | "read" | "stop"}
+```
+
+```json
+{"type": "contact_window", "request_id": "…", "action": "read", "ok": true, "error": "",
+ "monitoring": true, "sim_step": 0, "sim_time_s": 0.0, "scene_revision": "…",
+ "age_s": 0.0, "paused": false,
+ "window": {"first_sim_step": 0, "last_sim_step": 0, "steps": 0},
+ "pairs": [{"body1": "r_forearm", "body2": "table_top", "steps": 0, "deepest_m": 0.0,
+            "max_force_n": 0.0, "min_dist_m": 0.0, "first_sim_step": 0, "last_sim_step": 0}],
+ "dropped_pairs": 0, "pad_force_n": 0.0, "objects": {"red_cube": [x, y, z]},
+ "input_source": "sim_truth"}
+```
+
+- A pair is an arm body (`r_*`) and any body that is not part of the robot (`r_`/`l_`/torso/head). A contact counts when its distance is <= 0. Per physics step the monitor sums the normal force (`mj_contactForce`, component 0) over a pair's active contacts; `max_force_n` is the MAXIMUM of those per-step sums over the window, `steps` the number of steps the pair was in contact, `deepest_m` the deepest penetration, `min_dist_m` the smallest signed distance.
+- A `read` returns the window since the previous `read` (or `start`) and starts a new one. `age_s` is how old the state behind `sim_step` is; `paused` says the simulation is paused. A client treats a missing, refused, `monitoring: false`, paused or stale reply as STALE FEEDBACK (the recovery flight stops on it).
+- Bounds: at most 64 pairs per window (the rest counted in `dropped_pairs`, the deepest kept), 64 objects, 4 monitoring connections at once. A fifth `start` is refused (`ok: false`, `error`).

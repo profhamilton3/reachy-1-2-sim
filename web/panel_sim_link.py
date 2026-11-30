@@ -17,8 +17,9 @@ takes nothing away from the browser panel's own socket.
 
 WHAT IT IS ALLOWED TO SEND
 --------------------------
-`hello`, `heartbeat_ack`, the two execution-lease messages, and `capture_stereo`
-(#215) — nothing else.
+`hello`, `heartbeat_ack`, the two execution-lease messages, `capture_stereo`
+(#215, also with grading "swept" for the recovery look, #213) and
+`monitor_contacts` (#213) — nothing else.
 
 Never `place_object`: that teleports scene state, it is scene setup rather than
 a grasp, and using it to report task success is the specific false claim the
@@ -36,6 +37,12 @@ own depth and segmentation.  It moves nothing, edits nothing and never advances
 the simulation; the server serves it on its render thread, at the next camera
 tick, and answers this connection only.  The result is truth used to GRADE a
 motion (`input_source: sim_truth`), never to plan or aim one.
+
+`monitor_contacts` (#213) is read-only as well: it starts, reads and stops THIS
+connection's contact window (arm/support and arm/object pairs with per-pair
+normal force), the runtime monitor of a recovery flight.  It moves nothing and
+never advances the simulation; the reply is `input_source: sim_truth` and feeds
+the flight's stop decision as its monitor (§2.5) and nothing else.
 
 HEARTBEATS ARE NOT OPTIONAL
 ---------------------------
@@ -284,7 +291,7 @@ class SimLink:
             raw = await asyncio.wait_for(ws.recv(), timeout=30.0)
             msg = json.loads(raw)
             mtype = msg.get("type")
-            if mtype in ("control_ack", "stereo_capture"):
+            if mtype in ("control_ack", "stereo_capture", "contact_window"):
                 waiter = self._pending.pop(str(msg.get("request_id") or ""), None)
                 if waiter is not None:
                     waiter.put(msg)
@@ -389,6 +396,76 @@ class SimLink:
         if reply.get("error"):
             return {"ok": False, "error": str(reply["error"])}
         return dict(reply, ok=True)
+
+    @property
+    def supports_swept_capture(self) -> bool:
+        """Whether the server advertises grading "swept" (#213)."""
+        return bool(self._server_capabilities.get("swept_capture"))
+
+    def capture_swept(self, points, *, depth_tol_m: float,
+                      timeout_s: float = 5.0) -> Dict[str, Any]:
+        """One stereo pair from one sim step with ``points`` graded by LINE OF
+        SIGHT, no own-body exemption (#213, the recovery look).  Returns the
+        server's reply plus ``"ok": True``, or ``{"ok": False, "error": why}``.
+        Never raises, one deadline for sending and waiting.
+
+        READ-ONLY, and simulator truth: it GRADES what the look saw
+        (``input_source: sim_truth``); it must not feed planning.  An unseen
+        point is not a free one."""
+        try:
+            pts = [{"name": str(p["name"]),
+                    "xyz": [float(v) for v in p["xyz"]]} for p in points]
+        except Exception as exc:                          # noqa: BLE001
+            return {"ok": False, "error": f"bad points: {exc}"}
+        if not pts or len(pts) > 2048:
+            return {"ok": False, "error": "a swept capture needs 1..2048 points"}
+        if not self.supports_swept_capture:
+            return {"ok": False, "error": ("this simulator does not advertise "
+                                           "the swept capture")}
+        ok, reply = self._request_until({
+            "type": "capture_stereo", "client_id": _CLIENT_ID, "points": pts,
+            "grading": "swept", "depth_tol_m": float(depth_tol_m)}, timeout_s)
+        if not ok:
+            return {"ok": False, "error": str(reply)}
+        if not isinstance(reply, dict) or reply.get("type") != "stereo_capture":
+            err = reply.get("error") if isinstance(reply, dict) else None
+            return {"ok": False, "error": str(err or "unexpected reply")}
+        if reply.get("error"):
+            return {"ok": False, "error": str(reply["error"])}
+        return dict(reply, ok=True)
+
+    # -- the contact monitor (#213) -------------------------------------------
+
+    @property
+    def supports_contact_monitor(self) -> bool:
+        return bool(self._server_capabilities.get("contact_monitor"))
+
+    def _monitor(self, action: str, timeout_s: float) -> Dict[str, Any]:
+        if not self.supports_contact_monitor:
+            return {"ok": False, "error": ("this simulator does not advertise "
+                                           "the contact monitor")}
+        ok, reply = self._request_until({
+            "type": "monitor_contacts", "client_id": _CLIENT_ID,
+            "action": action}, timeout_s)
+        if not ok:
+            return {"ok": False, "error": str(reply)}
+        if not isinstance(reply, dict) or reply.get("type") != "contact_window":
+            err = reply.get("error") if isinstance(reply, dict) else None
+            return {"ok": False, "error": str(err or "unexpected reply")}
+        return dict(reply)
+
+    def monitor_start(self, timeout_s: float = 2.0) -> Dict[str, Any]:
+        """Open this connection's contact window.  Never raises."""
+        return self._monitor("start", timeout_s)
+
+    def monitor_read(self, timeout_s: float = 1.0) -> Dict[str, Any]:
+        """The window since the last read, from the simulator, for the flight's
+        monitor.  ``{"ok": False, ...}`` if there is none: a flight reads that as
+        stale feedback and stops."""
+        return self._monitor("read", timeout_s)
+
+    def monitor_stop(self, timeout_s: float = 2.0) -> Dict[str, Any]:
+        return self._monitor("stop", timeout_s)
 
     def _request_until(self, message: dict, timeout_s: float) -> Tuple[bool, Any]:
         """`_request` with ONE deadline for sending and waiting together."""

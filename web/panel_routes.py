@@ -63,13 +63,17 @@ class PanelRoutes:
                  capabilities: Optional[Capabilities] = None,
                  link: Any = None, executor: Any = None,
                  scene_file: str = "", recipes: Any = DEFAULT_RECIPES,
-                 language: Any = DEFAULT_LANGUAGE, disposition: Any = None) -> None:
+                 language: Any = DEFAULT_LANGUAGE, disposition: Any = None,
+                 recovery: Any = None) -> None:
         self.capabilities = capabilities or Capabilities()
         self.link = link
         self.executor = executor
         # The disposition consumer (#216), or None when this deployment has none.  Built by the caller, because it
         # needs the truth provider and the simulator mover, which are deployment wiring, not routing.
         self.disposition = disposition
+        # The recovery service (#213), or None when this deployment has none: the
+        # re-seat, the lift-and-lower and the checked retreat, normal mode only.
+        self.recovery = recovery
         # Promoted recipes, if this deployment has any (#90).  Built here
         # rather than inside the planner so a planner under test opens no
         # database, and passed at construction so retrieval happens while the
@@ -192,6 +196,9 @@ class PanelRoutes:
         if path.startswith("/disposition"):
             return self._disposition_get(path, session_id)
 
+        if path == "/recovery" or path.startswith("/recovery/"):
+            return self._recovery_get(path, session_id)
+
         task_id = self._task_id(path)
         if task_id is None:
             return None
@@ -210,6 +217,9 @@ class PanelRoutes:
 
         if path.startswith("/disposition"):
             return self._disposition_post(path, session_id, payload)
+
+        if path.startswith("/recovery/"):
+            return self._recovery_post(path, session_id, payload)
 
         if path == "/head-follow":
             switch = self._head_follow_switch()
@@ -306,7 +316,48 @@ class PanelRoutes:
             return _disposition_error(exc)
         return None
 
+    # -- recovery (#213) ----------------------------------------------------
+
+    def _recovery_get(self, path: str, session_id: str) -> Optional[Response]:
+        if self.recovery is None:
+            return 404, {"error": "No recovery service is installed here.",
+                         "code": "not_installed"}
+        parts = [p for p in path.strip("/").split("/") if p]
+        try:
+            if len(parts) == 1:
+                return 200, self.recovery.get(session_id)
+            if len(parts) == 2:
+                return 200, self.recovery.get_one(session_id, parts[1])
+        except Exception as exc:
+            return _recovery_error(exc)
+        return None
+
+    def _recovery_post(self, path: str, session_id: str, payload: dict) -> Optional[Response]:
+        if self.recovery is None:
+            return 404, {"error": "No recovery service is installed here.",
+                         "code": "not_installed"}
+        action = path.strip("/").split("/")[1] if path.strip("/").count("/") == 1 else ""
+        try:
+            if action == "plan":
+                return self.recovery.plan(session_id, payload)
+            if action == "override":
+                return self.recovery.override(session_id, payload)
+            if action in ("look", "confirm"):
+                rid, pid = str(payload.get("recovery_id", "")), str(payload.get("proposal_id", ""))
+                if not rid or not pid:
+                    return 400, {"error": "Expected a recovery_id and a proposal_id.",
+                                 "code": "bad_body"}
+                fn = self.recovery.look if action == "look" else self.recovery.confirm
+                return fn(session_id, rid, pid)
+            if action == "cancel":
+                return self.recovery.cancel(session_id, str(payload.get("recovery_id", "")))
+        except Exception as exc:
+            return _recovery_error(exc)
+        return None
+
     def shutdown(self) -> None:
+        if self.recovery is not None:
+            self.recovery.shutdown()
         if self.disposition is not None:
             self.disposition.shutdown()
         self.coordinator.shutdown()
@@ -316,6 +367,18 @@ class PanelRoutes:
 
 def _error(exc: TaskError) -> Response:
     return exc.status, {"error": exc.message, "code": exc.code}
+
+
+def _recovery_error(exc: Exception) -> Response:
+    """A RecoveryError carries its own status and code; anything else is a 500
+    that names no internals."""
+    status, code, message = (getattr(exc, "status", None), getattr(exc, "code", None),
+                             getattr(exc, "message", None))
+    if isinstance(status, int) and isinstance(code, str) and isinstance(message, str):
+        return status, {"error": message, "code": code}
+    import logging
+    logging.getLogger("reachy12.panel.routes").exception("a recovery route failed")
+    return 500, {"error": "The recovery action failed.", "code": "internal"}
 
 
 def _disposition_error(exc: Exception) -> Response:

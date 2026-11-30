@@ -39,6 +39,7 @@ from actuator import ActuatorController
 from gripper import GripperModel
 from joint_map import JOINT_TABLE, NUM_JOINTS
 from contact_accumulator import ContactAccumulator
+from contact_monitor import RuntimeContactMonitor
 from contact_model import (
     NOSLIP_ITERATIONS_MAX,
     apply_contact_model,
@@ -68,10 +69,18 @@ from protocol import (
     message_type,
     validate_joint_command,
     ControlAck,
+    ContactWindow,
+    GRADING_SWEPT,
+    MAX_MONITOR_CLIENTS,
+    MAX_MONITOR_OBJECTS,
+    MAX_MONITOR_PAIRS,
     MAX_PENDING_CAPTURES_PER_CONNECTION,
+    MAX_SWEPT_POINTS,
     StereoCapture,
     validate_capture_stereo,
+    validate_monitor_contacts,
 )
+from swept_grading import grade_swept_points, seen_in_both
 from capture_grading import (
     grade_points,
     subtree_body_ids,
@@ -527,6 +536,11 @@ class ReachyMujocoServer:
         # _sim_thread's state-push block below).
         self._record_contacts = bool(record_dir)
         self._contact_acc = ContactAccumulator()
+        # #213: the RUNTIME contact monitor for a recovery flight.  Off until a
+        # connection sends `monitor_contacts start`; arm/support and arm/object
+        # pairs with per-pair normal force, per-connection windows.  Independent
+        # of `--record` and of the accumulator above.
+        self._monitor = RuntimeContactMonitor()
         self._model_path = model_path        # actual path used — not _DEFAULT_MODEL
         self._scene_path = scene_path        # actual scene path (or None)
 
@@ -742,6 +756,10 @@ class ReachyMujocoServer:
                 self._sim.control_step(dt)   # R12-501 actuator/compliance model
                 mujoco.mj_step(self._model, self._sim.data)
                 self._sim.step += 1
+                if self._monitor.active:
+                    self._monitor.mark_step(time.monotonic())
+                    self._monitor.add_step_from_data(
+                        self._model, self._sim.data, self._sim.step)
                 if self._record_contacts:
                     # E1 readiness work item 4: fold this step's contacts
                     # into the window since the last state push. Gated
@@ -759,6 +777,14 @@ class ReachyMujocoServer:
             # State push
             if self._sim.step % state_every == 0 and self._loop:
                 state = self._build_state()
+                if self._monitor.active:
+                    self._monitor.note_state(
+                        state.sim_step, state.sim_time_s, state.paused,
+                        state.scene_revision,
+                        max([float(g.get("grip_force_n", 0.0))
+                             for g in state.grippers
+                             if g.get("side") == "right"] or [0.0]),
+                        state.objects)
                 asyncio.run_coroutine_threadsafe(
                     self._broadcast(self._state_qs, state), self._loop
                 )
@@ -886,8 +912,12 @@ class ReachyMujocoServer:
         try:
             validate_capture_stereo(msg)
             by_name, _ = self._body_tables()
-            own_ids = subtree_body_ids(msg["own_bodies"], by_name,
-                                       self._model.body_parentid)
+            if msg.get("grading") == GRADING_SWEPT:
+                # By line of sight, with NO own-body exemption: nothing to resolve.
+                own_ids = set()
+            else:
+                own_ids = subtree_body_ids(msg["own_bodies"], by_name,
+                                           self._model.body_parentid)
         except KeyError as exc:
             return f"unknown body name {exc.args[0]!r}"
         except ValueError as exc:
@@ -903,8 +933,9 @@ class ReachyMujocoServer:
             "points": [{"name": p["name"],
                         "xyz": [float(v) for v in p["xyz"]]} for p in msg["points"]],
             "own_ids": own_ids,
-            "window_m": float(msg["window_m"]),
+            "window_m": float(msg.get("window_m") or 0.015),
             "depth_tol_m": float(msg["depth_tol_m"]),
+            "grading": str(msg.get("grading") or "tip"),
         }
         try:
             self._capture_requests.put_nowait(request)
@@ -962,6 +993,11 @@ class ReachyMujocoServer:
             "right_camera": self._calibration.right_camera.fov_y_deg,
         }
         for r in live:
+            if r.get("grading") == GRADING_SWEPT:
+                self._deliver(r, self._swept_reply(
+                    r, rendered, step, sim_time, revision, names_by_id,
+                    nominal, distorted))
+                continue
             cameras = {}
             for cam_name, cr in rendered.items():
                 if cr.depth is None or cr.seg is None:
@@ -991,6 +1027,61 @@ class ReachyMujocoServer:
                                     nominal["left_camera"]) if left.distorted
                     else left.fovy_deg), 4),
                 distortion=distorted, cameras=cameras))
+
+    def _swept_reply(self, r: Dict[str, Any], rendered, step: int, sim_time: float,
+                     revision: str, names_by_id, nominal, distorted: bool
+                     ) -> StereoCapture:
+        """The reply to a SWEPT capture (#213): both eyes' JPEGs and each point's
+        line-of-sight grade (`swept_grading.grade_swept_points`, NO own-body
+        exemption), all from this one render, hence one ``sim_step``.  Unseen is
+        not free: a point out of frame, behind the camera or hidden is 0, and
+        with lens distortion active (the buffers cannot be used) every point is
+        0 with the reason.  The depth and segmentation buffers are not sent."""
+        n = len(r["points"])
+        tol = r["depth_tol_m"]
+        cameras: Dict[str, Any] = {}
+        eyes: Dict[str, Any] = {}
+        reason = ""
+        for cam_name, cr in rendered.items():
+            cameras[cam_name] = {"jpeg_b64": jpeg_to_b64(cr.jpeg_bytes),
+                                 "width": cr.width, "height": cr.height,
+                                 "render_us": cr.render_us}
+            if cr.depth is None or cr.seg is None:
+                reason = ("lens distortion is active: depth and segmentation "
+                          "cannot grade, so every point is unseen")
+            else:
+                eyes[cam_name] = grade_swept_points(
+                    cr.depth, cr.seg, r["points"], cr.cam_pos, cr.cam_mat,
+                    cr.fovy_deg, tol, names_by_id)
+        left = rendered["left_camera"]
+        swept: Dict[str, Any] = {"count": n, "depth_tol_m": tol,
+                                 "block_px": 9, "reason": reason}
+        if reason:
+            zeros = [0] * n
+            swept.update(seen=list(zeros), left=list(zeros), right=list(zeros),
+                         in_frame=list(zeros), hidden=list(zeros), occluders={})
+        else:
+            both = seen_in_both(eyes["left_camera"], eyes["right_camera"])
+            swept.update(
+                seen=[1 if b["seen"] else 0 for b in both],
+                left=[1 if b["left"] else 0 for b in both],
+                right=[1 if b["right"] else 0 for b in both],
+                in_frame=[1 if (b["left_in_frame"] and b["right_in_frame"]) else 0
+                          for b in both],
+                hidden=[1 if (b["left_hidden"] or b["right_hidden"]) else 0
+                        for b in both])
+            occluders: Dict[str, int] = {}
+            for eye in eyes.values():
+                for g in eye:
+                    o = g.get("nearest_occluder")
+                    if o is not None:
+                        occluders[str(o)] = occluders.get(str(o), 0) + 1
+            swept["occluders"] = occluders
+        return StereoCapture(
+            request_id=r["request_id"], sim_step=step, sim_time_s=sim_time,
+            scene_revision=revision, zoom_level=self._zoom_level.value,
+            fov_y_deg=round(float(left.fovy_deg), 4), distortion=distorted,
+            cameras=cameras, grading=GRADING_SWEPT, swept=swept)
 
     def _deliver(self, request: Dict[str, Any], reply: StereoCapture) -> None:
         """Hand a capture reply to the requesting connection only, and release
@@ -1055,6 +1146,39 @@ class ReachyMujocoServer:
         queue = self._reset_ack_qs.get(conn_id)
         if queue is not None:
             await queue.put(ack)
+
+    # ── The runtime contact monitor (#213) ───────────────────────────────────
+
+    def _monitor_request(self, conn_id: int, msg: Dict[str, Any]) -> ContactWindow:
+        """Answer one monitor_contacts.  READ-ONLY: it opens, reads or closes
+        THIS connection's window and touches nothing of the simulation.  A read
+        without a start is an error reply, not an empty window."""
+        rid = str(msg.get("request_id") or "")
+        try:
+            validate_monitor_contacts(msg)
+        except ValueError as exc:
+            return ContactWindow(request_id=rid, action=str(msg.get("action") or ""),
+                                 ok=False, error=str(exc))
+        action = msg["action"]
+        if action == "start":
+            ok, why = self._monitor.start(conn_id, self._sim.step)
+            return ContactWindow(request_id=rid, action=action, ok=ok, error=why,
+                                 monitoring=ok, sim_step=self._sim.step,
+                                 sim_time_s=float(self._sim.data.time),
+                                 scene_revision=self._sim.scene_revision,
+                                 paused=self._sim.paused)
+        if action == "stop":
+            self._monitor.stop(conn_id)
+            return ContactWindow(request_id=rid, action=action, monitoring=False,
+                                 sim_step=self._sim.step)
+        snap = self._monitor.read(conn_id)
+        if snap is None:
+            return ContactWindow(
+                request_id=rid, action=action, ok=False, monitoring=False,
+                error=("this connection is not monitoring contacts: send "
+                       "monitor_contacts with action 'start' first"))
+        return ContactWindow(request_id=rid, action=action, ok=True,
+                             monitoring=True, **snap)
 
     def _build_state(self) -> State:
         self._seq += 1
@@ -1326,6 +1450,11 @@ class ReachyMujocoServer:
                             request_id=str(decoded.get("request_id") or ""),
                             error=why).encode())
 
+                elif mtype == "monitor_contacts":
+                    # #213.  Read-only and answered at once, to this
+                    # connection only.
+                    await ws.send(self._monitor_request(conn_id, decoded).encode())
+
                 elif mtype == "heartbeat":
                     last_hb_recv = time.monotonic()
                     await ws.send(HeartbeatAck(
@@ -1388,6 +1517,7 @@ class ReachyMujocoServer:
             self._capture_qs.pop(conn_id, None)
             with self._capture_lock:
                 self._capture_pending.pop(conn_id, None)
+            self._monitor.stop(conn_id)       # a dropped socket closes its window
             self._state_qs.pop(conn_id, None)
             self._frame_qs.pop(conn_id, None)
             log.info("Handler exited for %s", addr)
@@ -1399,6 +1529,15 @@ class ReachyMujocoServer:
             # #215: capture_stereo is understood (one stereo pair from one
             # sim step, graded against sim depth and segmentation).
             "stereo_capture": True,
+            # #213: capture_stereo also takes grading "swept" (line of sight, up
+            # to `max_points` points, no own-body exemption) for the recovery
+            # look.
+            "swept_capture": {"version": 1, "max_points": MAX_SWEPT_POINTS},
+            # #213: monitor_contacts start/read/stop, the runtime arm/support
+            # and arm/object contact monitor with per-pair normal force.
+            "contact_monitor": {"version": 1, "max_pairs": MAX_MONITOR_PAIRS,
+                                "max_clients": MAX_MONITOR_CLIENTS,
+                                "max_objects": MAX_MONITOR_OBJECTS},
             # The EFFECTIVE contact model (ADR-0005): clients and recordings
             # can tell no-slip on from off without guessing.
             "contact_model": dict(self._contact_model),

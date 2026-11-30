@@ -104,6 +104,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 import head_follower as HF  # noqa: E402
+import recovery_jobs as RJ  # noqa: E402
 
 
 def _ensure_paths() -> None:
@@ -799,7 +800,13 @@ def run_pick_place(job: Dict[str, Any], conn: Connection, *,
     return {"status": "moved"}
 
 
-JOBS = {"ability": run_ability, "pick_place": run_pick_place}
+JOBS = {"ability": run_ability, "pick_place": run_pick_place,
+        # #213 (stage B): the recovery jobs.  Each calls the simulator-only guard
+        # first; `recovery_fly` reads the contact monitor through the parent.
+        "recovery_plan": RJ.run_recovery_plan,
+        "recovery_look": RJ.run_recovery_look,
+        "recovery_fly": lambda job, conn, **kw: RJ.run_recovery_fly(
+            job, conn, wait_for_motors=wait_for_motors, **kw)}
 
 
 def run_job(job: Dict[str, Any], conn: Connection, *,
@@ -893,6 +900,9 @@ def _reader(stream, jobs: "queue.Queue", cancel: threading.Event) -> None:
         for message in controls:
             if not isinstance(message, dict):
                 continue
+            if "monitor_reply" in message:
+                RJ.MONITOR.put(message["monitor_reply"])   # #213: not a job
+                continue
             if message.get("cancel"):
                 cancel.set()
             elif "job" in message:
@@ -911,6 +921,7 @@ def main() -> int:
         out.write(json.dumps(message) + "\n")
         out.flush()
 
+    RJ.MONITOR.bind(send)
     jobs: "queue.Queue" = queue.Queue()
     cancel = threading.Event()
     threading.Thread(target=_reader, args=(sys.stdin, jobs, cancel),

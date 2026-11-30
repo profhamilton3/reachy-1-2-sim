@@ -46,16 +46,40 @@ def recorded():
                 os.environ[k] = v
 
 
+#: How far a recorded NUMBER may be from the baseline's, degrees (or the unit
+#: of the field).  The golden was recorded on the host (numpy 2.x, scipy 1.17);
+#: the container runs numpy 1.24 / scipy 1.10, and the pointing run's IK lands
+#: 1e-6 deg apart there (round-off in the solver, at the recorder's sixth
+#: decimal).  Everything else -- the ops, joint names and their order, the
+#: durations' presence, modes, the number of calls, results, details, phases,
+#: postures -- is compared exactly.  1e-4 deg is far below anything a joint
+#: can resolve and far above the round-off.
+NUMERIC_TOL = 1e-4
+
+
+def same(a, b, tol=NUMERIC_TOL):
+    """Equal, except that two numbers (not bools) may differ by ``tol``."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(float(a) - float(b)) <= tol
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k], tol) for k in a)
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return len(a) == len(b) and all(same(x, y, tol) for x, y in zip(a, b))
+    return a == b
+
+
 def first_difference(want, got):
     """A short sentence naming where two recorded abilities first differ."""
     for i, (a, b) in enumerate(zip(want["calls"], got["calls"])):
-        if a != b:
+        if not same(a, b):
             return "call %d: baseline %s, now %s" % (i, a, b)
     if len(want["calls"]) != len(got["calls"]):
         return "%d calls in the baseline, %d now" % (len(want["calls"]),
                                                      len(got["calls"]))
     for key in ("result", "detail", "phases", "final_posture", "final_pose"):
-        if want.get(key) != got.get(key):
+        if not same(want.get(key), got.get(key)):
             return "%s: baseline %r, now %r" % (key, want.get(key), got.get(key))
     return ""
 
@@ -95,8 +119,8 @@ def test_every_ability_is_recorded_and_no_extra_one_appears(golden, recorded):
 ])
 def test_the_commanded_stream_is_the_baselines(name, golden, recorded):
     want, got = golden["abilities"][name], recorded["abilities"][name]
-    assert got["calls"] == want["calls"], first_difference(want, got)
-    assert got == want, first_difference(want, got)
+    assert same(got["calls"], want["calls"]), first_difference(want, got)
+    assert same(got, want), first_difference(want, got)
 
 
 @pytest.mark.parametrize("name", [
@@ -116,6 +140,20 @@ def test_a_difference_is_reported_where_it_first_occurs():
     assert first_difference(a, b).startswith("call 1:")
     c = {"calls": a["calls"][:1]}
     assert "2 calls in the baseline, 1 now" in first_difference(a, c)
+
+
+def test_only_round_off_is_tolerated():
+    """The tolerance absorbs solver round-off and nothing a joint could show:
+    1e-6 deg passes; 1e-3 deg, a changed name, mode or call count fails."""
+    g = {"op": "goto", "goals": [["r_arm_yaw", 21.222519]], "seconds": 0.4,
+         "mode": "MINIMUM_JERK"}
+    assert same(g, dict(g, goals=[["r_arm_yaw", 21.222518]]))
+    assert not same(g, dict(g, goals=[["r_arm_yaw", 21.223519]]))
+    assert not same(g, dict(g, goals=[["r_elbow_pitch", 21.222519]]))
+    assert not same(g, dict(g, mode="LINEAR"))
+    assert not same(g, dict(g, seconds=0.5))
+    assert not same([g], [g, g])
+    assert not same(True, 1) and not same({"a": 1}, {"b": 1})
 
 
 def test_the_recording_leaves_the_real_sdk_and_the_clock_alone(recorded):

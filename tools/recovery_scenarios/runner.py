@@ -1,0 +1,397 @@
+"""One scenario run, end to end, through the panel's own endpoints, and the record
+of it.  The clients are injected (`client.py`), so the whole loop is tested with
+fakes (`tests/unit/test_recovery_scenarios.py`).
+
+PER RUN, in order:
+  1. put the arm at REST (the previous run's end), then at the scenario's start
+     (A1/A2: REST + a joint offset; A3: the hand beside the part), measured;
+  2. the TRIGGER.  A1/A2: a typed instruction through ``/tasks``; the panel
+     refuses it from an arm that is at no named posture (`recovery_needed`).  A3:
+     the constructed state's `plan_way_out` refusal, then ``/recovery/plan`` with
+     the "withdrawal refused" trigger;
+  3. ``/recovery/plan`` (polled), its proposal set and look;
+  4. the top proposal (of a kind not yet tried) is confirmed once its look has
+     proceeded; ``/recovery/confirm`` (polled);
+  5. a stopped flight is re-planned from where the arm is, at most `MAX_PROPOSALS`
+     proposals, then the arm is reported stuck;
+  6. the final posture is read from the simulator, not from the panel.
+
+The operator confirm is the tool's, as the lead's live runs are: it clicks nothing
+the page does not.  Nothing here loosens a check.
+"""
+
+import json
+import os
+import time
+from typing import Any, Callable, Dict, List, Optional
+
+from . import a3 as A3
+from . import starts as S
+from .client import arm_from_state, now_utc, object_from_state
+
+MAX_PROPOSALS = 3
+TERMINAL_RECOVERY = ("done", "stopped", "failed", "cancelled", "refused")
+TASK_ACTIVE = ("planning", "awaiting_confirmation", "executing", "needs_clarification")
+INSTRUCTIONS = {"rest": "rest your forearm on the table", "present": "wave"}
+#: Proposal kinds, for "the first proposal of a kind not yet tried".
+KIND_OF = {"reseat": "reseat", "reseat:lift_lower": "lift_lower"}
+
+
+def kind_group(strategy: str, proposal_id: str = "") -> str:
+    if strategy in KIND_OF:
+        return KIND_OF[strategy]
+    return "retreat"
+
+
+class Timeouts:
+    task = 240.0
+    plan = 600.0
+    look = 180.0
+    flight = 600.0
+
+
+class Runner:
+    def __init__(self, panel, sim, seeder, *, scene_path: str, out_dir: str,
+                 goal: str = "rest", instruction: Optional[str] = None,
+                 object_id: str = "red_cube", cell: str = "r3c2",
+                 clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep,
+                 timeouts: Any = Timeouts, log: Callable[[str], None] = print,
+                 interval_s: float = 1.0) -> None:
+        if goal not in ("rest", "present"):
+            raise ValueError("goal is rest or present")
+        self.panel, self.sim, self.seeder = panel, sim, seeder
+        self.scene_path, self.out_dir = scene_path, out_dir
+        self.goal = goal
+        self.instruction = instruction or INSTRUCTIONS[goal]
+        self.object_id, self.cell = object_id, cell
+        self._clock, self._sleep, self.t, self._log = clock, sleep, timeouts, log
+        self._interval = interval_s
+
+    # -- small helpers -----------------------------------------------------------------
+
+    def _wait(self, fetch, done, timeout_s: float):
+        deadline = self._clock() + timeout_s
+        while True:
+            value = fetch()
+            if done(value) or self._clock() >= deadline:
+                return value
+            self._sleep(self._interval)
+
+    def arm(self) -> Dict[str, float]:
+        return arm_from_state(self.sim.state())
+
+    def posture(self, joints: Dict[str, float]) -> Optional[str]:
+        from reachy_ai.motion import rig_routes as R
+        return R.posture_of(joints)
+
+    # -- putting the arm somewhere -----------------------------------------------------------
+
+    def to_rest(self) -> Dict[str, float]:
+        """Between runs: the arm back at REST by the measured routes' own poses."""
+        from reachy_ai.motion import rig_routes as R
+        now = self.arm()
+        here = self.posture(now)
+        if here == "rest":
+            return now
+        if here == "present":
+            wps = [{"pose": dict(w.pose), "seconds": float(w.seconds)}
+                   for w in R.LOWER_TO_REST]
+        else:
+            wps = [{"pose": dict(R.REST_OUT), "seconds": 4.0},
+                   {"pose": dict(R.REST), "seconds": 4.0}]
+        self.seeder.seed(wps, hold_s=1.0)
+        return self.arm()
+
+    def to_present(self) -> Dict[str, float]:
+        from reachy_ai.motion import rig_routes as R
+        here = self.posture(self.arm())
+        if here == "present":
+            return self.arm()
+        if here != "rest":
+            self.to_rest()
+        wps = [{"pose": dict(w.pose), "seconds": float(w.seconds)}
+               for w in R.LIFT_TO_PRESENT]
+        self.seeder.seed(wps, hold_s=1.0)
+        return self.arm()
+
+    # -- the trigger (A1, A2) ------------------------------------------------------------------
+
+    def trigger_task(self, label: str) -> Dict[str, Any]:
+        """Type the instruction; the panel refuses it from a non-posture arm.
+        Returns what the panel said."""
+        out: Dict[str, Any] = {"instruction": self.instruction, "observed": False}
+        code, task = self.panel.post("/tasks", {"text": self.instruction,
+                                                "client_request_id": label[:60]})
+        out["submit_http"] = code
+        if code >= 400 or "task_id" not in task:
+            out["detail"] = task.get("error", "no task")
+            return out
+        tid = task["task_id"]
+        out["task_id"] = tid
+
+        def fetch():
+            return self.panel.get("/tasks/" + tid)[1]
+        task = self._wait(fetch, lambda t: t.get("state") != "planning", self.t.plan)
+        if task.get("state") == "awaiting_confirmation":
+            p = task.get("proposal") or {}
+            self.panel.post("/tasks/%s/confirm" % tid,
+                            {"plan_id": p.get("plan_id"), "plan_version": p.get("plan_version")})
+            task = self._wait(fetch, lambda t: t.get("state") not in TASK_ACTIVE,
+                              self.t.task)
+        ev = task.get("execution_evidence") or {}
+        out.update({"task_state": task.get("state"), "detail": task.get("detail"),
+                    "recovery_needed": bool(ev.get("recovery_needed")),
+                    "observed": bool(ev.get("recovery_needed")),
+                    "code": "RecoveryNeeded" if ev.get("recovery_needed") else "manual"})
+        return out
+
+    # -- plan / look / confirm / fly ---------------------------------------------------------------
+
+    def plan(self, task_id: str, trigger: Dict[str, str], previous: str = "") -> Dict[str, Any]:
+        t0 = self._clock()
+        body = {"task_id": task_id, "trigger": trigger, "needed_posture": self.goal}
+        if previous:
+            body["previous_recovery_id"] = previous
+        code, card = self.panel.post("/recovery/plan", body)
+        rec: Dict[str, Any] = {"http": code, "requested_utc": now_utc()}
+        if code >= 400 or "recovery_id" not in card:
+            rec["error"] = card.get("error", "refused")
+            return rec
+        rid = card["recovery_id"]
+        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                          lambda c: c.get("state") not in ("planning",), self.t.plan)
+        rec["seconds"] = round(self._clock() - t0, 2)
+        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                          lambda c: c.get("state") not in ("planning", "looking"), self.t.look)
+        rec.update(recovery_id=rid, state=card.get("state"), goal=card.get("goal"),
+                   plan_seconds_server=card.get("plan_seconds"), card=card)
+        rec["proposal_ids"] = [p["id"] for p in card.get("proposals") or []]
+        rec["refused"] = [{"candidate": r.get("candidate"), "reason": r.get("reason"),
+                           "failing": [{"rule": f.get("rule"), "pair": f.get("pair"),
+                                        "detail": f.get("detail")}
+                                       for f in (r.get("failing_checks") or [])[:3]]}
+                          for r in card.get("refused") or []]
+        rec["reseat_refusal"] = reseat_refusal(card)
+        return rec
+
+    def pick(self, rid: str, card: Dict[str, Any], tried: List[str]) -> Optional[Dict[str, Any]]:
+        """The first proposal of a kind not yet tried whose look has proceeded;
+        looks the others over on request (each look is the panel's)."""
+        for p in card.get("proposals") or []:
+            if kind_group(p.get("strategy", ""), p["id"]) in tried:
+                continue
+            if p.get("look_state") == "not taken":
+                self.panel.post("/recovery/look", {"recovery_id": rid, "proposal_id": p["id"]})
+                card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                                  lambda c: c.get("state") not in ("looking",), self.t.look)
+                p = next(q for q in card["proposals"] if q["id"] == p["id"])
+            if p.get("confirm_enabled"):
+                return p
+        return None
+
+    def fly(self, rid: str, p: Dict[str, Any]) -> Dict[str, Any]:
+        t0 = self._clock()
+        code, body = self.panel.post("/recovery/confirm",
+                                     {"recovery_id": rid, "proposal_id": p["id"]})
+        att: Dict[str, Any] = {"proposal_id": p["id"], "strategy": p.get("strategy"),
+                               "kind": p.get("kind"), "confirm_http": code,
+                               "confirmed_utc": now_utc(),
+                               "look": p.get("look_decision")}
+        if code >= 400:
+            att["error"] = body.get("error")
+            return att
+        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                          lambda c: c.get("state") in TERMINAL_RECOVERY, self.t.flight)
+        att["seconds_wall"] = round(self._clock() - t0, 2)
+        att["state"] = card.get("state")
+        fl = (card.get("flights") or [{}])[-1]
+        att["flight"] = {"status": fl.get("status"), "detail": fl.get("detail"),
+                         "stop_reason": fl.get("stop_reason"), "seconds": fl.get("seconds"),
+                         "final_posture": fl.get("final_posture"),
+                         "continued": fl.get("continued")}
+        att["stops"] = stops_of(fl)
+        att["records"] = card.get("records")
+        att["card"] = card
+        return att
+
+    # -- the common recovery loop ----------------------------------------------------------------------
+
+    def recover(self, rec: Dict[str, Any], task_id: str, trigger: Dict[str, str]) -> None:
+        t0 = self._clock()
+        tried: List[str] = []
+        previous = ""
+        rec["plans"], rec["attempts"] = [], []
+        for _ in range(MAX_PROPOSALS):
+            plan = self.plan(task_id, trigger, previous)
+            rec["plans"].append({k: v for k, v in plan.items() if k != "card"})
+            card = plan.get("card") or {}
+            if plan.get("state") != "ready":
+                rec["note"] = plan.get("error") or "no proposal: %s" % (card.get("refusal") or plan.get("state"))
+                break
+            prop = self.pick(plan["recovery_id"], card, tried)
+            if prop is None:
+                rec["note"] = "no proposal of an untried kind passed its look"
+                break
+            tried.append(kind_group(prop.get("strategy", ""), prop["id"]))
+            att = self.fly(plan["recovery_id"], prop)
+            rec["attempts"].append({k: v for k, v in att.items() if k != "card"})
+            previous = plan["recovery_id"]
+            if att.get("state") == "done":
+                break
+            trigger = {"code": "RecoveryNeeded",
+                       "text": "re-plan after a stopped recovery: %s" % (att.get("flight") or {}).get("detail")}
+        rec["total_recovery_seconds"] = round(self._clock() - t0, 2)
+
+    def finish(self, rec: Dict[str, Any]) -> Dict[str, Any]:
+        joints = self.arm()
+        post = self.posture(joints)
+        rec["final_posture"] = post
+        rec["final_joints_deg"] = {k: round(v, 2) for k, v in joints.items()}
+        done = [a for a in rec["attempts"] if a.get("state") == "done"]
+        rec["recovered_by"] = (kind_group(done[-1].get("strategy", ""))
+                               if done else None)
+        rec["stuck"] = post not in ("rest", "present")
+        rec["plan_seconds"] = [p.get("seconds") for p in rec["plans"]]
+        rec["flight_seconds"] = [(a.get("flight") or {}).get("seconds") for a in rec["attempts"]]
+        rec["finished_utc"] = now_utc()
+        return rec
+
+    # -- the scenarios ------------------------------------------------------------------------------------
+
+    def run_joint_start(self, scenario: str, seed: int, all_starts: bool = False) -> Dict[str, Any]:
+        from reachy_ai.motion import rig_routes as R
+        start = S.start_for(scenario, seed, all_starts=all_starts)
+        rec: Dict[str, Any] = {"scenario": scenario, "seed": seed, "start": start,
+                               "goal": self.goal, "started_utc": now_utc(),
+                               "head_follow": self.panel.get("/head-follow")[1]}
+        self.to_rest()
+        target = S.target_pose(R.REST, start)
+        self.seeder.seed([{"pose": target, "seconds": 3.0}], hold_s=2.0)
+        measured = self.arm()
+        rec["start_measured_deg"] = {k: round(v, 2) for k, v in measured.items()}
+        rec["start_posture"] = self.posture(measured)
+        trig = self.trigger_task("%s-s%d" % (scenario, seed))
+        rec["trigger"] = trig
+        trigger = {"code": trig.get("code") or "manual",
+                   "text": str(trig.get("detail") or "seeded %s" % start["start_id"])[:300]}
+        self.recover(rec, trig.get("task_id", ""), trigger)
+        return self.finish(rec)
+
+    def run_a3(self, seed: int) -> Dict[str, Any]:
+        delta = round(0.05 + 0.1 * ((seed - 1) % 5), 2)
+        rec: Dict[str, Any] = {"scenario": "A3", "seed": seed, "goal": self.goal,
+                               "requested_delta_mm": delta, "started_utc": now_utc(),
+                               "head_follow": self.panel.get("/head-follow")[1]}
+        self.to_rest()
+        self.sim.place(self.object_id, self.cell)
+        self._sleep(1.0)
+        live = object_from_state(self.sim.state(), self.object_id)
+        if live is None:
+            rec.update(note="the part is not on the board", stuck=None)
+            return rec
+        pos, quat = live
+        scene_cell = "cell_" + self.cell
+        con = A3.construct_refused(self.scene_path, self.object_id, scene_cell, delta,
+                                   live_pos=pos, live_quat=quat)
+        rec["construction"] = {k: v for k, v in con.items() if k not in ("ladder",)}
+        self.to_present()
+        gm_open = float(con.get("gripper_deg", -65.0))
+        path = [{"pose": _pose(q, -65.0), "seconds": 3.0} for q in reversed(con["ladder"])]
+        path.append({"pose": _pose(con["joints"], gm_open), "seconds": 3.0})
+        measured_gripper = gm_open
+        self.seeder.seed(path, hold_s=1.5)
+        commanded = list(con["joints"])
+        refine: Dict[str, Any] = {}
+        for k in range(6):
+            now = self.arm()
+            joints = [now[n] for n in _ARM7]
+            measured_gripper = now.get("r_gripper", gm_open)
+            live = object_from_state(self.sim.state(), self.object_id) or live
+            refine = A3.refine(self.scene_path, self.object_id, scene_cell, con, joints,
+                               measured_gripper, live[0], live[1], commanded)
+            rec.setdefault("refine", []).append(
+                {"n": k, "clearance_mm": refine["clearance_mm"], "error_mm": refine["error_mm"],
+                 "within": refine["within_tolerance"]})
+            if refine["within_tolerance"]:
+                break
+            commanded = list(refine["next_commanded"])
+            self.seeder.seed([{"pose": _pose(commanded, gm_open), "seconds": 2.0}], hold_s=1.0)
+        rec["measured_construction"] = {
+            "clearance_mm": refine.get("clearance_mm"), "refused": refine.get("refused"),
+            "way_out": refine.get("way_out"), "reports": refine.get("reports"),
+            "within_tolerance": refine.get("within_tolerance")}
+        rec["start_measured_deg"] = {k: round(v, 2) for k, v in self.arm().items()}
+        rec["start_posture"] = self.posture(self.arm())
+        rec["trigger"] = {"code": "withdrawal refused", "observed": bool(refine.get("refused")),
+                          "plan_way_out_refused": bool(refine.get("refused")),
+                          "reports": refine.get("reports")}
+        if not refine.get("refused"):
+            rec.update(note="the measured state's plan_way_out is NOT refused: the trigger "
+                            "was not reproduced; no recovery was planned",
+                       attempts=[], plans=[], stuck=None)
+            return rec
+        text = ("withdrawal refused: no clear way out of the hand beside %s (finger %.3f mm "
+                "from the part, allowance %s mm)" % (self.object_id,
+                                                      refine["clearance_mm"]["finger"],
+                                                      con.get("allowance_mm")))
+        self.recover(rec, "", {"code": "withdrawal refused", "text": text})
+        return self.finish(rec)
+
+    # -- writing --------------------------------------------------------------------------------------------
+
+    def write(self, rec: Dict[str, Any]) -> str:
+        os.makedirs(self.out_dir, exist_ok=True)
+        path = os.path.join(self.out_dir, "%s_seed%s.json" % (rec["scenario"], rec["seed"]))
+        with open(path, "w") as handle:
+            json.dump(rec, handle, indent=1, sort_keys=True, default=str)
+        return path
+
+
+_ARM7 = ("r_shoulder_pitch", "r_shoulder_roll", "r_arm_yaw", "r_elbow_pitch",
+         "r_forearm_yaw", "r_wrist_pitch", "r_wrist_roll")
+
+
+def _pose(joints, gripper_deg: float) -> Dict[str, float]:
+    pose = {n: float(v) for n, v in zip(_ARM7, joints)}
+    pose["r_gripper"] = float(gripper_deg)
+    return pose
+
+
+def reseat_refusal(card: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The direct re-seat's refusal: for each failing check the clearance, the
+    limit and the margin in micrometres (the forearm's is the evidence for #210).
+    None when the direct re-seat was not refused (or was not built)."""
+    for r in card.get("refused") or []:
+        if r.get("candidate") == "reseat:rest" and r.get("failing_checks"):
+            return {"checks": [
+                {"rule": f.get("rule"), "pair": f.get("pair"), "sample": f.get("sample"),
+                 "clearance_um": _um(f.get("value_m")), "limit_um": _um(f.get("allowance_m")),
+                 "margin_um": (None if f.get("value_m") is None or f.get("allowance_m") is None
+                               else round((f["value_m"] - f["allowance_m"]) * 1e6, 1)),
+                 "detail": f.get("detail")} for f in r["failing_checks"]]}
+    return None
+
+
+def _um(v) -> Optional[float]:
+    return None if v is None else round(float(v) * 1e6, 1)
+
+
+def stops_of(flight: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """What stopped a flight, with the forces: the stop reason and detail, and
+    every judged contact that carried a force."""
+    ev = (flight.get("evidence") or {})
+    fl = ev.get("flight") or {}
+    out: List[Dict[str, Any]] = []
+    if fl.get("stopped") or flight.get("stop_reason"):
+        out.append({"stop_reason": flight.get("stop_reason") or fl.get("stop_reason"),
+                    "detail": flight.get("detail") or fl.get("detail"),
+                    "leg": fl.get("legs_flown")})
+    for c in fl.get("contacts") or []:
+        a = c.get("allowance") or {}
+        contact = c.get("contact") or {}
+        out.append({"leg": c.get("leg"), "pair": [contact.get("body1"), contact.get("body2")],
+                    "allowed": c.get("allowed"), "steps": contact.get("samples"),
+                    "depth_m": contact.get("deepest_m"),
+                    "max_force_n": a.get("max_force_n"), "cap_n": a.get("cap_n")})
+    return out

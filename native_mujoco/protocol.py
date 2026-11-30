@@ -29,7 +29,12 @@ Client → Server:
   release_control give the execution lease back
   zoom_command    set the motorised zoom level
   capture_stereo  one stereo pair from ONE sim step, graded against sim truth
-                  (read-only; reply goes to the requester only) (#215)
+                  (read-only; reply goes to the requester only) (#215); with
+                  grading "swept", up to MAX_SWEPT_POINTS points graded by line
+                  of sight, for the recovery look (#213)
+  monitor_contacts  start / read / stop the runtime contact monitor of the
+                  requesting connection (#213): read-only, reply to the
+                  requester only
   heartbeat       liveness check
   heartbeat_ack   reply to server's heartbeat
   disconnect      clean shutdown request
@@ -43,6 +48,7 @@ Server → Client:
   scene_ack       result of scene_load
   reset_ack       result of reset
   stereo_capture  result of capture_stereo (requester only) (#215)
+  contact_window  result of monitor_contacts (requester only) (#213)
   heartbeat       liveness check
   heartbeat_ack   reply to client's heartbeat
   error           non-fatal error report
@@ -278,6 +284,18 @@ MAX_CAPTURE_DEPTH_TOL_M = 1.0
 MAX_PENDING_CAPTURES_PER_CONNECTION = 2
 
 
+#: Grading modes of capture_stereo.  "tip" (the default; #215) grades a few
+#: points as the hand's tip, with an own-body exemption.  "swept" (#213) grades
+#: many points by line of sight, with NO own-body exemption: the arm itself in
+#: front of a point hides it (`swept_grading.grade_swept_points`).
+GRADING_TIP = "tip"
+GRADING_SWEPT = "swept"
+GRADINGS = (GRADING_TIP, GRADING_SWEPT)
+#: Most points a swept capture grades.  A look's swept points are a few hundred
+#: to a couple of thousand; bounded, with the reply a few ints per point.
+MAX_SWEPT_POINTS = 2048
+
+
 @dataclass
 class CaptureStereo:
     """Client -> server: one stereo pair from ONE sim step, with the given
@@ -303,6 +321,9 @@ class CaptureStereo:
     own_bodies: List[str] = field(default_factory=list)
     window_m: float = 0.015
     depth_tol_m: float = 0.04
+    #: "tip" (default) or "swept" (see GRADINGS).  A request that omits it is a
+    #: tip capture, exactly as before.
+    grading: str = GRADING_TIP
 
     def encode(self) -> str:
         return encode(asdict(self))
@@ -316,13 +337,19 @@ def validate_capture_stereo(msg: Mapping[str, Any]) -> None:
     """
     import math
 
+    grading = msg.get("grading", GRADING_TIP)
+    if grading not in GRADINGS:
+        raise ValueError(f"capture_stereo.grading must be one of {GRADINGS}, "
+                         f"not {grading!r}")
+    swept = grading == GRADING_SWEPT
+    limit = MAX_SWEPT_POINTS if swept else MAX_CAPTURE_POINTS
     pts = msg.get("points")
     if not isinstance(pts, list) or not pts:
         raise ValueError("capture_stereo.points must be a non-empty list")
-    if len(pts) > MAX_CAPTURE_POINTS:
+    if len(pts) > limit:
         raise ValueError(
             f"capture_stereo.points has {len(pts)} entries; the most allowed "
-            f"is {MAX_CAPTURE_POINTS}")
+            f"is {limit}")
     seen = set()
     for i, p in enumerate(pts):
         if not isinstance(p, dict):
@@ -344,6 +371,16 @@ def validate_capture_stereo(msg: Mapping[str, Any]) -> None:
                            for v in xyz)):
             raise ValueError(f"capture_stereo.points[{i}].xyz must be three "
                              "finite numbers (world metres)")
+    if swept:
+        # No own-body exemption: the arm in front of a point hides it.  The
+        # window is a tip-grading notion; only the depth tolerance applies.
+        tol = msg.get("depth_tol_m")
+        if (not isinstance(tol, (int, float)) or isinstance(tol, bool)
+                or not math.isfinite(tol)
+                or not 0.0 <= tol <= MAX_CAPTURE_DEPTH_TOL_M):
+            raise ValueError(f"capture_stereo.depth_tol_m must be a finite "
+                             f"number 0..{MAX_CAPTURE_DEPTH_TOL_M}")
+        return
     own = msg.get("own_bodies")
     if (not isinstance(own, list) or not own
             or len(own) > MAX_CAPTURE_OWN_BODIES
@@ -533,6 +570,105 @@ class StereoCapture:
     input_source: str = "sim_truth"
     cameras: Dict[str, Any] = field(default_factory=dict)
     error: str = ""
+    #: "tip" or "swept" (see GRADINGS).
+    grading: str = GRADING_TIP
+    #: For a swept capture: the per-point grades, in the request's order, as
+    #: small integer arrays (``seen``, ``left``, ``right``, ``in_frame``), the
+    #: tolerance used and the block size.  Every grade belongs to this reply's
+    #: ONE ``sim_step``.  Empty for a tip capture.  Unseen is not free: a point
+    #: out of frame or hidden has ``seen`` 0.
+    swept: Dict[str, Any] = field(default_factory=dict)
+
+    def encode(self) -> str:
+        return encode(asdict(self))
+
+
+# ---------------------------------------------------------------------------
+# The runtime contact monitor (#213, design note §2.5)
+# ---------------------------------------------------------------------------
+
+#: Actions of monitor_contacts.
+MONITOR_ACTIONS = ("start", "read", "stop")
+#: Bounds on what one reply carries and how many connections may monitor.
+MAX_MONITOR_PAIRS = 64
+MAX_MONITOR_OBJECTS = 64
+MAX_MONITOR_CLIENTS = 4
+
+
+@dataclass
+class MonitorContacts:
+    """Client -> server: start, read or stop THIS connection's contact monitor.
+
+    A runtime switch for the recovery window (design note §2.5): the monitor
+    does no per-step work unless some connection has started it, and the
+    default sim path (and `--record`'s own accumulator) are unchanged.  ``start``
+    opens this connection's window (empty); ``read`` returns the window since
+    the last ``read`` or ``start`` and opens the next; ``stop`` closes it.  A
+    ``read`` without a ``start`` is an error reply, never an empty window: an
+    unmonitored arm is not a quiet one.
+
+    READ-ONLY.  It moves nothing, edits nothing and never advances the
+    simulation; the reply goes to this connection only.
+    """
+    type: str = field(default="monitor_contacts", init=False)
+    request_id: str = ""
+    action: str = "read"
+
+    def encode(self) -> str:
+        return encode(asdict(self))
+
+
+def validate_monitor_contacts(msg: Mapping[str, Any]) -> None:
+    """Raise ValueError if a decoded monitor_contacts is structurally invalid."""
+    action = msg.get("action")
+    if action not in MONITOR_ACTIONS:
+        raise ValueError(f"monitor_contacts.action must be one of "
+                         f"{MONITOR_ACTIONS}, not {action!r}")
+    rid = msg.get("request_id", "")
+    if not isinstance(rid, str) or len(rid) > 64:
+        raise ValueError("monitor_contacts.request_id must be a string of at "
+                         "most 64 characters")
+
+
+@dataclass
+class ContactWindow:
+    """Server -> client (the requester only): the reply to monitor_contacts.
+
+    ``pairs``: one entry per (arm body, other body) with an active contact
+    (penetration or touch, ``dist <= 0``) in the window, at most
+    MAX_MONITOR_PAIRS (``dropped_pairs`` counts the rest):
+    ``{body1, body2, steps, deepest_m, max_force_n, min_dist_m,
+    first_sim_step, last_sim_step}``.  ``body1`` is the robot body (``r_*``),
+    ``body2`` the other (the support `table_top`/`board`, a rail, an object).
+    ``steps`` is PHYSICS STEPS in which the pair was in contact;
+    ``deepest_m`` the deepest penetration (>= 0); ``max_force_n`` the MAXIMUM
+    over the window of the per-step normal force SUMMED over the pair's
+    contacts (what the flight compares with its cap).  ``window.steps`` is how
+    many physics steps the window covers.  ``pad_force_n`` is the largest right
+    gripper pad force seen at the state pushes of the window; ``objects`` the
+    tracked objects' positions at the latest state push.  ``age_s`` is how long
+    ago the simulation last stepped (a paused or stalled sim reads old, and the
+    flight stops on stale feedback).  ``input_source`` is "sim_truth": it feeds
+    the flight's stop decision as the monitor (§2.5) and nothing else.
+    ``ok`` false with ``error`` set for a refusal.
+    """
+    type: str = field(default="contact_window", init=False)
+    request_id: str = ""
+    action: str = ""
+    ok: bool = True
+    error: str = ""
+    monitoring: bool = False
+    sim_step: int = 0
+    sim_time_s: float = 0.0
+    scene_revision: str = ""
+    age_s: float = 0.0
+    paused: bool = False
+    window: Dict[str, Any] = field(default_factory=dict)
+    pairs: List[Dict[str, Any]] = field(default_factory=list)
+    dropped_pairs: int = 0
+    pad_force_n: float = 0.0
+    objects: Dict[str, Any] = field(default_factory=dict)
+    input_source: str = "sim_truth"
 
     def encode(self) -> str:
         return encode(asdict(self))
@@ -565,11 +701,12 @@ _CLIENT_TYPES = {
     "hello", "joint_command", "scene_load", "place_object",
     "reset", "pause", "heartbeat", "heartbeat_ack", "disconnect",
     "zoom_command", "acquire_control", "release_control", "capture_stereo",
+    "monitor_contacts",
 }
 _SERVER_TYPES = {
     "hello_ack", "state", "camera_frame", "scene_ack", "place_ack",
     "reset_ack", "heartbeat", "heartbeat_ack", "error", "shutdown",
-    "control_ack", "stereo_capture",
+    "control_ack", "stereo_capture", "contact_window",
 }
 
 

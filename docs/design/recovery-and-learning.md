@@ -469,6 +469,18 @@ Results are reported as raw run output plus a summary, with seeds and scene/mode
 - **#222** (the fake head IK) is not a prerequisite, as long as aiming goes through `gaze`.
 - **#224** (the container suite not green) is pre-existing. Each PR reports host and container results separately.
 
+### 9.1 What the #213 panel stage built (stage B)
+
+The surface of PR 2 on top of the stage A core. Normal mode only; the mode is fixed at `normal` until #214a.
+
+- **Server.** `monitor_contacts` / `contact_window` (the runtime contact monitor of §2.5) and `capture_stereo` with `grading: "swept"` (the look of §2.4), both advertised in `hello_ack.capabilities`, read-only, per connection, bounded, `input_source: sim_truth` (`docs/remote_protocol.md`). The monitor does no work while no connection has started it.
+- **Who owns what.** The motion worker has no simulator link (#79), so a flight asks the PARENT for each window over the existing pipe (`{"monitor": {"seq": n}}` out, `{"monitor_reply": {"seq": n, "window": …}}` back, bounded wait). No answer, a refused window, a paused simulation or an old state is STALE FEEDBACK: the flight stops before the next leg. The parent takes the execution lease and starts the monitor for a flight, and always undoes both (`SimulatorExecutor.run_recovery_job`).
+- **Jobs** (motion process, each calls the simulator-only guard first): `recovery_plan` (measures the arm, `plan_recovery`, returns the set, each proposal's path and look points), `recovery_look` (zoom OUT, neck to a look pose through `gaze`, or restore the zoom), `recovery_fly` (re-checks the path against the board as it is at the confirm, requires the arm to still be where the plan was made, then `RecoveryFlight`; `then: ["LOWER_TO_REST"]` is flown as the measured route under that route's own rules, its contacts judged afterwards and reported).
+- **The commanded history.** The crane records every pose it commands (`recovery.history.CommandHistory`); the parent keeps the last eight by plan id, and a recovery for that instruction hands it to the planner, which enables `retreat:reverse` (without it: "no commanded history recorded").
+- **Panel.** `GET /recovery`, `POST /recovery/plan` (the failed task decides the goal: wave and points need PRESENT, the rest and stow abilities REST; the request can override it), `/look`, `/confirm` (per proposal: its own look must have proceeded, a confirm is spent by use), `/cancel`, and `/override`, which always refuses with the §3 reason. The card shows the proposal set in rank order, each proposal's checks, look coverage and confirm button, the refused list with its reasons, and no override control. Every served set passes `assert_normal_set` (N2).
+- **After a flight.** A stop leaves the arm where it is; the card offers a re-plan from there (nothing replans by itself). An arrival at PRESENT with the goal PRESENT resumes a wave or a point through the normal task path; a lift or a placement is NOT resumed blind (its object may have moved). Every attempt is written to the experience store after the lease and the motion lock are released: `mode: normal`, unrated, with the table exemptions and the allowance record.
+- **Scenario tool.** `tools/recovery_scenarios` (A1-A3, 5 seeds each) drives this surface against the running stack.
+
 ## 10. Out of scope
 
 - Anything on the robot.

@@ -366,3 +366,34 @@ def look_decision(planned: LookPlan,
     return LookDecision(REFUSE, len(seen_idx), total, unseen, None,
                         "%d of %d swept points stay unseen after %d neck pose(s)"
                         % (len(unseen), total, flown))
+
+
+def look_decision_from_summary(total: int, n_poses: int, unframeable: int,
+                               unplanned: int,
+                               graded_per_pose: Sequence[Sequence[Mapping[str, Any]]]
+                               ) -> LookDecision:
+    """`look_decision` for a look plan that crossed a process boundary (#213
+    stage B): only its counts travel, not the `LookPlan` (``unplanned`` is kept
+    for the record; such points are never graded and so stay unseen, as in
+    `look_decision`).  Same rule: a point no pose can frame refuses; every point
+    seen proceeds; some unseen with a pose left asks for the next; none left
+    refuses.  A point never graded is unseen, not free."""
+    if unframeable:
+        return LookDecision(
+            REFUSE, 0, total, tuple(range(total)), None,
+            "%d of %d swept points are outside both frames at every neck pose"
+            % (unframeable, total))
+    seen_names = _seen_names(graded_per_pose)
+    seen_idx = {i for i in range(total) if point_name(i) in seen_names}
+    unseen = tuple(i for i in range(total) if i not in seen_idx)
+    if not unseen:
+        return LookDecision(PROCEED, total, total, (), None,
+                            "every swept point is seen in both frames and not hidden")
+    flown = len(graded_per_pose)
+    if flown < n_poses:
+        return LookDecision(NEXT_POSE, len(seen_idx), total, unseen, flown,
+                            "%d of %d swept points are not yet seen"
+                            % (len(unseen), total))
+    return LookDecision(REFUSE, len(seen_idx), total, unseen, None,
+                        "%d of %d swept points stay unseen after %d neck pose(s)"
+                        % (len(unseen), total, flown))
