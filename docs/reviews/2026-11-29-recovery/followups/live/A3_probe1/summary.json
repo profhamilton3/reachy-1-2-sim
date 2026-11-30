@@ -1,0 +1,44 @@
+{
+ "A3": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   null
+  ],
+  "flight_seconds": null,
+  "forearm_refusal_margins_um": [],
+  "look_coverage": {
+   "inside_points": null,
+   "outside_points": null,
+   "shadow_fraction_of_inside": null
+  },
+  "not_reproduced": 1,
+  "plan_seconds": null,
+  "plans_per_run": [
+   0
+  ],
+  "proposals_flown": 0,
+  "recovered_runs": 0,
+  "recoveries_by_kind": {},
+  "retreat_start_exemptions": [],
+  "runs": 1,
+  "seeds": [
+   1
+  ],
+  "setup_not_verified": [
+   {
+    "aborted": "the part moved 13.513 mm from where it was placed (limit 0.200 mm)",
+    "failed": [
+     "finger_inside_allowance_not_touching",
+     "no_arm_part_contact_in_sim",
+     "part_not_moved",
+     "setup_completed"
+    ],
+    "seed": 1
+   }
+  ],
+  "stops_with_forces": [],
+  "stuck_detail": [],
+  "stuck_runs": 0,
+  "total_recovery_seconds": null
+ }
+}

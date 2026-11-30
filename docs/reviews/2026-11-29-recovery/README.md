@@ -18,6 +18,7 @@ labelled `input_source: sim_truth`; truth grades, it never feeds a plan.
 | `workspace_product/` | The 22 starts re-run with the product code of the workspace rule: 14 recovered, 8 stuck, identical to the analysis | `60cef75` |
 | `live2/attempt1/` | Live A1 seeds 1-2: found the scene-name bug (a recovery's LOWER_TO_REST follow-on was refused, "not flown in initial") | `60cef75` |
 | `live2/A1`, `A2`, `A3` | **The live acceptance runs**, 5 seeded runs each, per-run JSON, `summary.json`, `manifest.json` | `f9785a5` |
+| `followups/` | The owner's follow-ups of 2026-11-30: the retreat's strictly separating start exemption, the 25° radius, the verified A3 setup; live A1-A3 and the 22 offline starts re-run, mutations (see its README) | `40db05e`, `231082a` |
 
 ## Live acceptance (code `f9785a5`, 2026-11-30)
 
