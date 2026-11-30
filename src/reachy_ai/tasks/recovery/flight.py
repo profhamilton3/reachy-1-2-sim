@@ -35,6 +35,28 @@ REACHED (the baseline file: LOWER_TO_REST flown in the same world).  (b) applies
 EVERY window, those judged at pose rest included.  Either bound exceeded stops the
 flight.  A retreat gets none of it.
 
+A RETREAT'S START CONTACTS (owner decision 2026-11-30).  For a retreat
+(`Candidate.is_retreat`) flown from within `RESEAT_RADIUS_DEG` of REST, never the
+override, a declared REST support pair (`r_forearm` or `r_gripper_thumb` on the
+support, never another body or object) that is in contact BEFORE the first leg
+may stay in contact only while, window by window, its depth and its normal force
+STRICTLY DECREASE until it clears, and never exceed their start values:
+
+  * the window's end values (`last_depth_m`, `last_force_n`: the pair's deepest
+    penetration and force sum at its last contact step) are each strictly below
+    the previous window's (the first is compared with the window before the
+    flight);
+  * the window's maxima (`deepest_m`, `max_force_n`) are no higher than the
+    window before the flight's.
+
+The pair has cleared at the first window it is absent from; from then on, and
+from the first window that breaks the conditions, it is judged by the contact
+rules like any other contact (a route exception at pose rest still applies, as
+it did).  There is no other in-flight allowance for a retreat.  The pairs, their
+start values and every window are recorded (``retreat_start_exemption``).  A
+server that does not report the end values (contact_monitor version 1) gives no
+exemption.
+
 A STOP halts streaming and HOLDS the commanded pose (``held_pose``; ``hold`` is
 called with it when given).  There is no automatic replan.  Arrival is `posture_of`
 recognising the target after every leg was flown.
@@ -97,6 +119,10 @@ class MonitoredContact:
 
     sample: CR.ContactSample
     max_force_n: Optional[float] = None
+    #: The pair's force sum and deepest penetration at its LAST contact step of
+    #: the window (contact_monitor version 2); None when not reported.
+    last_force_n: Optional[float] = None
+    last_depth_m: Optional[float] = None
 
 
 @dataclass
@@ -169,6 +195,10 @@ class FlightResult:
     #: it was active (and why not), its bounds, the greatest model depth seen
     #: per exempt link and each contact it let stand.
     reseat_allowance: Dict[str, Any] = field(default_factory=dict)
+    #: A retreat's start exemption for the declared REST support pairs: whether
+    #: it was active (and why not), each start pair with its start values and
+    #: every window judged, where it cleared or broke, and which pairs used it.
+    retreat_start_exemption: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         d = dataclasses.asdict(self)
@@ -189,6 +219,22 @@ def _force_of(c: Any) -> Optional[float]:
     if isinstance(c, Mapping) and c.get("max_force_n") is not None:
         return float(c["max_force_n"])
     return None
+
+
+def _end_values_of(c: Any) -> Tuple[Optional[float], Optional[float]]:
+    """(last_depth_m, last_force_n) of a contact entry; None where not reported."""
+    if isinstance(c, MonitoredContact):
+        return c.last_depth_m, c.last_force_n
+    if isinstance(c, Mapping):
+        d, f = c.get("last_depth_m"), c.get("last_force_n")
+        return (None if d is None else float(d)), (None if f is None else float(f))
+    return None, None
+
+
+def _pair_key(s: CR.ContactSample, body: str) -> str:
+    """"arm body|other body" of a contact whose arm body is ``body``."""
+    other = s.body2 if s.body1 == body else s.body1
+    return "%s|%s" % (body, other)
 
 
 def _dist(a: Sequence[float], b: Sequence[float]) -> float:
@@ -217,6 +263,8 @@ class RecoveryFlight:
                  reseat_allowance: Optional[AL.ReseatAllowance] = None) -> None:
         self._allowance = reseat_allowance
         self._allow_on = False
+        self._start_on = False
+        self._start_pairs: Dict[str, Dict[str, Any]] = {}
         self._move = move
         self._read = read_joints
         self._observe = observe
@@ -235,26 +283,32 @@ class RecoveryFlight:
     # -- the entry point ---------------------------------------------------
 
     def fly(self, points: Sequence[PathPoint], *, arrival_posture: str,
-            contact_route: str = "", candidate_id: str = "") -> FlightResult:
+            contact_route: str = "", candidate_id: str = "",
+            retreat: bool = False) -> FlightResult:
         """Fly ``points`` (the path's commanded points, the first being where
-        the arm is) and report.  Refuses, raising `guard.RecoveryRefused`
-        before anything moves, on a non-simulator backend."""
+        the arm is) and report.  ``retreat``: the path is a checked retreat (its
+        start contacts may get the strictly separating exemption).  Refuses,
+        raising `guard.RecoveryRefused` before anything moves, on a
+        non-simulator backend."""
         guard.require_recovery_allowed(self._backend, self._identity, self._env)
         return self._run(points, arrival_posture, contact_route, candidate_id,
-                         override=False, predicted=frozenset())
+                         override=False, predicted=frozenset(), retreat=retreat)
 
     def fly_candidate(self, candidate: Any) -> FlightResult:
         """`fly` for a checked `paths.Candidate`: its points, its arrival
-        posture, the contact route its end is judged under and its id."""
+        posture, the contact route its end is judged under, its id and whether
+        it is a retreat."""
         return self.fly(candidate.points, arrival_posture=candidate.arrival_posture,
                         contact_route=candidate.contact_route,
-                        candidate_id=candidate.id)
+                        candidate_id=candidate.id,
+                        retreat=bool(getattr(candidate, "is_retreat", False)))
 
     # -- the core (also used by the override) -------------------------------
 
     def _run(self, points: Sequence[PathPoint], arrival_posture: str,
              contact_route: str, candidate_id: str, *, override: bool,
-             predicted: FrozenSet[FrozenSet[str]]) -> FlightResult:
+             predicted: FrozenSet[FrozenSet[str]],
+             retreat: bool = False) -> FlightResult:
         legs = split_legs(points)
         res = FlightResult(candidate_id, arrival_posture, legs_total=len(legs),
                            override=override)
@@ -275,6 +329,7 @@ class RecoveryFlight:
             if stop:
                 return self._stop(res, STOP_STALE, stop, last_cmd, t0)
             self._arm_allowance(res, contact_route, override)
+            self._arm_start_exemption(res, base, retreat, override)
             for leg in legs:
                 if self._abort():
                     return self._stop(res, STOP_ABORT, "stopped by the operator "
@@ -396,6 +451,95 @@ class RecoveryFlight:
             "caps_n": {b: a.baseline.cap_n(b) for b in AL.EXEMPT_BODIES},
             "max_model_depth_mm": {}, "contacts": []}
 
+    def _arm_start_exemption(self, res: FlightResult, base: FlightObservation,
+                             retreat: bool, override: bool) -> None:
+        """Decide, once, before the first leg, whether a retreat's start contacts
+        get the strictly separating exemption, and take their start values from
+        the window before the flight."""
+        self._start_on = False
+        self._start_pairs = {}
+        if not retreat:
+            return
+        why = ""
+        if override:
+            why = "the override flies no exemption"
+        elif not AL.within_reseat_radius(self._read()):
+            why = "the start is not within the reseat radius of REST"
+        pairs: Dict[str, Dict[str, Any]] = {}
+        if not why:
+            for raw in base.contacts:
+                s = _sample_of(raw)
+                j = CR.judge(dataclasses.replace(s, phase=CR.Phase.RECOVER))
+                body = None if j is None else self._exempt_body(j)
+                if body is None:
+                    continue
+                depth, force = _end_values_of(raw)
+                key = _pair_key(s, body)
+                pairs[key] = {
+                    "body": body, "start_last_depth_m": depth,
+                    "start_last_force_n": force,
+                    "start_max_depth_m": float(s.deepest_m),
+                    "start_max_force_n": _force_of(raw),
+                    "prev_depth_m": depth, "prev_force_n": force,
+                    "cleared_at_leg": None, "broken": None, "windows": []}
+                if depth is None or force is None:
+                    pairs[key]["broken"] = (
+                        "the monitor reported no end-of-window depth and force "
+                        "(contact_monitor version 2), so the strictly separating "
+                        "condition cannot be judged")
+            if not pairs:
+                why = "no declared REST support pair was in contact at the start"
+        self._start_pairs = pairs
+        self._start_on = not why
+        res.retreat_start_exemption = {
+            "active": self._start_on, "inactive_reason": why,
+            "pairs": pairs, "used": []}
+
+    def _start_pair_problem(self, raw: Any, s: CR.ContactSample, key: str,
+                            leg: int, entry: Dict[str, Any],
+                            res: FlightResult) -> Optional[str]:
+        """Judge one window of a retreat's start contact.  Returns None when the
+        exemption lets it stand (and marks ``entry`` allowed), or the reason it
+        does not (the exemption is then broken for that pair for good)."""
+        st = self._start_pairs[key]
+        depth, force = _end_values_of(raw)
+        win_force = _force_of(raw)
+        win = {"leg": leg, "last_depth_m": depth, "last_force_n": force,
+               "max_depth_m": round(float(s.deepest_m), 6), "max_force_n": win_force}
+        problem = ""
+        if depth is None or force is None or win_force is None:
+            problem = ("the monitor reported no end-of-window depth and force for "
+                       "%s" % key)
+        elif not depth < st["prev_depth_m"]:
+            problem = ("%s is %.3f mm deep at the end of leg %d, not shallower than "
+                       "the %.3f mm before" % (key, depth * 1000.0, leg,
+                                               st["prev_depth_m"] * 1000.0))
+        elif not force < st["prev_force_n"]:
+            problem = ("%s presses with %.3f N at the end of leg %d, not less than "
+                       "the %.3f N before" % (key, force, leg, st["prev_force_n"]))
+        elif float(s.deepest_m) > st["start_max_depth_m"] + 1e-12:
+            problem = ("%s reached %.3f mm deep in leg %d, deeper than its %.3f mm "
+                       "at the start" % (key, float(s.deepest_m) * 1000.0, leg,
+                                         st["start_max_depth_m"] * 1000.0))
+        elif st["start_max_force_n"] is None or win_force > st["start_max_force_n"] + 1e-12:
+            problem = ("%s reached %.3f N in leg %d, more than its %s N at the start"
+                       % (key, win_force, leg, st["start_max_force_n"]))
+        win["ok"] = not problem
+        st["windows"].append(win)
+        if problem:
+            st["broken"] = problem
+            return ("a retreat may start in contact only while the contact's depth "
+                    "and force strictly decrease until it clears: " + problem)
+        st["prev_depth_m"], st["prev_force_n"] = depth, force
+        used = res.retreat_start_exemption["used"]
+        if key not in used:
+            used.append(key)
+        entry["allowed"] = True
+        entry["why"] = ("retreat start contact, depth and force strictly decreasing "
+                        "(judged at pose %s)" % (s.pose or "none"))
+        entry["start_exemption"] = dict(win)
+        return None
+
     def _check(self, res: FlightResult, leg: int, seconds: float, worst: float,
                route: str, baseline: Mapping[str, Sequence[float]],
                predicted: FrozenSet[FrozenSet[str]], override: bool,
@@ -454,6 +598,7 @@ class RecoveryFlight:
         the stop reason, or ""."""
         pose = R.posture_of(joints)
         stop = ""
+        seen_start: set = set()
         for raw in obs.contacts:
             s = dataclasses.replace(_sample_of(raw), phase=CR.Phase.RECOVER,
                                     pose=pose, route=route)
@@ -464,6 +609,21 @@ class RecoveryFlight:
             entry = {"leg": leg, "contact": s.to_dict(), "allowed": j.allowed,
                      "why": j.why, "predicted": was_predicted}
             res.contacts.append(entry)
+            if self._start_on:
+                body = self._exempt_body(j)
+                key = None if body is None else _pair_key(s, body)
+                st = self._start_pairs.get(key) if key else None
+                if st is not None:
+                    seen_start.add(key)
+                if (st is not None and st["cleared_at_leg"] is None
+                        and st["broken"] is None):
+                    problem = self._start_pair_problem(raw, s, key, leg, entry, res)
+                    if problem is None:
+                        continue
+                    entry["allowed"] = j.allowed
+                    if not j.allowed and not stop:
+                        stop = problem
+                    continue
             if self._allow_on:
                 # THE FORCE CAP APPLIES TO EVERY WINDOW of a RESEAT_REST flight,
                 # those judged at pose rest included (owner decision
@@ -484,6 +644,11 @@ class RecoveryFlight:
             if not stop:
                 stop = ("a contact the rules do not allow: " + j.describe()
                         + " (" + j.why + ")")
+        if self._start_on:
+            for key, st in self._start_pairs.items():
+                if (key not in seen_start and st["cleared_at_leg"] is None
+                        and st["broken"] is None):
+                    st["cleared_at_leg"] = leg          # absent: it has cleared
         return stop
 
     @staticmethod

@@ -110,6 +110,12 @@ def sample_path(points: Sequence[PathPoint], offset: Sequence[float],
     return out
 
 
+#: The candidate kinds that are checked retreats (§2.1): `candidates.KIND_JOINT`,
+#: `KIND_LIFT` and `KIND_REVERSE` (a test holds the two lists equal).  The
+#: re-seats (`reseat`, `lift_lower`) are not.
+RETREAT_KINDS = ("joint", "lift_traverse", "reverse")
+
+
 @dataclass
 class Candidate:
     """One way for the arm to get somewhere safe, before it is checked.
@@ -150,6 +156,12 @@ class Candidate:
     @property
     def ends_at_rest(self) -> bool:
         return self.arrival_posture == R.POSTURE_REST
+
+    @property
+    def is_retreat(self) -> bool:
+        """A checked retreat (§2.1), not a re-seat: its start exemption for the
+        REST support pairs is the strictly separating one (rule 4, version 2)."""
+        return self.kind in RETREAT_KINDS
 
     def path_summary(self) -> Dict[str, object]:
         return {

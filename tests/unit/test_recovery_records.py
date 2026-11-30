@@ -339,7 +339,7 @@ class TestProposalSet:
         assert s["override_available"] is False
         assert s["override_reason"] == "learning mode does not exist until #214a"
         assert s["input_source"] == "sim_truth"
-        assert s["values_in_force"]["RETREAT_RULE_VERSION"] == 1
+        assert s["values_in_force"]["RETREAT_RULE_VERSION"] == 2
 
     def test_each_proposal_has_the_fields_of_6(self, retreat_plan):
         props = retreat_plan.proposal_set["proposals"]
@@ -349,7 +349,7 @@ class TestProposalSet:
                               "checks", "look_plan", "rank", "confirm_required"}
             assert p["confirm_required"] is True
             assert p["kind"] in ("reseat", "retreat")
-            assert p["checks"]["verdict"]["retreat_rule_version"] == 1
+            assert p["checks"]["verdict"]["retreat_rule_version"] == 2
             assert p["checks"]["verdict"]["passed"] is True
             assert p["look_plan"]["zoom"] == "out" and not p["look_plan"]["refused"]
         assert [p["rank"] for p in props] == list(range(1, len(props) + 1))
@@ -483,7 +483,7 @@ class TestProposalSet:
         assert set(used) == {"thumb_pad", "palm", "forearm"}
         assert "finger_pad" not in used
         for e in used.values():
-            assert e["reasons"][0] == "start within the reseat radius of REST"
+            assert e["reasons"][0] == "retreat start: strictly separating"    # rule v2
             assert {"start", "min", "max", "end", "samples"} == set(e["profile_mm"])
             assert e["cleared_at_sample"] is not None
         assert first["checks"]["verdict"]["table_exemptions"] == \

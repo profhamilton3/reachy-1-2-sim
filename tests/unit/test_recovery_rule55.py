@@ -44,8 +44,8 @@ def failed(verdict):
 
 def test_the_verdict_records_the_rule_version():
     v = judge({"forearm|a": [0.1, 0.2]})
-    assert v.version == D.RETREAT_RULE_VERSION == 1
-    assert v.to_dict()["retreat_rule_version"] == 1
+    assert v.version == D.RETREAT_RULE_VERSION == 2
+    assert v.to_dict()["retreat_rule_version"] == 2
 
 
 # -- all clear ----------------------------------------------------------------
@@ -351,3 +351,103 @@ def test_a_missing_allowance_or_an_empty_series_raises_rather_than_passing():
 def test_an_empty_input_passes_trivially_and_says_so():
     v = rule55({}, {}, FLOOR)
     assert v.passed and v.min_after_v_m is None
+
+
+# -- rule 4, version 2: a RETREAT's start exemption is strictly separating ----------
+# (owner decision 2026-11-30, #213 follow-up).  Each test below FAILS when the
+# separating mode is switched off (``start_separating=False``: the re-seat's bound,
+# max(start depth, declared REST depth), would pass it, or vice versa).
+
+def rex(arrival_from=None, declared=None):
+    return TableExemption(declared or DECLARED, True, arrival_from, start_separating=True)
+
+
+def test_a_retreat_may_start_on_the_table_if_it_strictly_lifts_off_until_clear():
+    v = judge({"forearm|a": [0.1, 0.1, 0.1]},
+              table={"forearm": [-0.0003, -0.0002, -0.0001, 0.0, 0.002]}, exempt=rex())
+    assert v.passed, v.failures
+    (used,) = v.table_exemptions
+    assert used["link"] == "forearm"
+    assert used["reasons"] == ["retreat start: strictly separating"]
+    assert used["start_exemption"] == "separating" and used["start_depth_mm"] == 0.3
+    assert used["cleared_at_sample"] == 3 and used["separating_samples"] == 3
+    assert "bound_clearance_mm" not in used                # no bound: separating
+
+
+def test_a_retreat_whose_start_depth_holds_is_refused():
+    """Within the re-seat's bound, so the old rule passed it."""
+    table = {"forearm": [-0.0003, -0.0003, -0.0001, 0.001]}
+    assert judge({"forearm|a": [0.1]}, table=table, exempt=ex(from_start=True)).passed
+    v = judge({"forearm|a": [0.1]}, table=table, exempt=rex())
+    assert not v.passed and failed(v) == {4}
+    f = v.failures[0]
+    assert f.pair == "table|forearm" and f.sample == 1
+    assert "strictly decreases" in f.detail
+
+
+def test_a_retreat_that_presses_deeper_than_its_start_is_refused():
+    """Deeper than the start but within the declared REST depth: the old bound
+    (max of the two) passed it; the separating rule never lets it exceed the start."""
+    table = {"thumb_pad": [-0.010, -0.012, -0.005, 0.001]}
+    assert judge({"x|a": [0.1]}, table=table, exempt=ex(from_start=True)).passed
+    v = judge({"x|a": [0.1]}, table=table, exempt=rex())
+    assert not v.passed and v.failures[0].pair == "table|thumb_pad"
+    assert v.failures[0].sample == 1
+
+
+def test_once_clear_a_retreat_is_held_to_the_surface():
+    table = {"palm": [-0.002, -0.001, 0.0005, -0.0004, 0.002]}
+    assert judge({"x|a": [0.1]}, table=table, exempt=ex(from_start=True)).passed
+    v = judge({"x|a": [0.1]}, table=table, exempt=rex())
+    assert not v.passed and v.failures[0].sample == 3
+    assert "cleared the table at sample 2" in v.failures[0].detail
+
+
+def test_a_retreat_pair_that_starts_above_the_table_gets_no_start_exemption():
+    table = {"forearm": [0.001, -0.0002, 0.002]}
+    assert judge({"x|a": [0.1]}, table=table, exempt=ex(from_start=True)).passed
+    v = judge({"x|a": [0.1]}, table=table, exempt=rex())
+    assert not v.passed and "no start exemption" in v.failures[0].detail
+    assert v.table_exemptions == ()
+
+
+def test_a_retreat_pair_that_never_clears_and_does_not_arrive_at_rest_is_refused():
+    v = judge({"x|a": [0.1]}, table={"forearm": [-0.0004, -0.0003, -0.0002]},
+              exempt=rex())
+    assert not v.passed and "still" in v.failures[0].detail
+
+
+def test_a_retreat_that_arrives_at_rest_keeps_the_end_exemption():
+    """Lifted clear, then lowered onto REST: the arrival phase is exempt as
+    before, with the end no deeper than the declared REST depth."""
+    table = {"forearm": [-0.0003, -0.0001, 0.003, 0.002, -0.0002, -0.0004]}
+    v = judge({"x|a": [0.1]}, table=table, exempt=rex(arrival_from=4))
+    assert v.passed, v.failures
+    (used,) = v.table_exemptions
+    assert used["reasons"] == ["retreat start: strictly separating", "end at REST"]
+    deeper = dict(table, forearm=table["forearm"][:-1] + [-0.0005])
+    v = judge({"x|a": [0.1]}, table=deeper, exempt=rex(arrival_from=4))
+    assert not v.passed and "declared REST depth" in v.failures[0].detail
+
+
+def test_the_retreat_exemption_needs_the_start_within_the_radius():
+    """``from_start`` False (outside the radius): nothing below the table."""
+    v = judge({"x|a": [0.1]}, table={"forearm": [-0.0003, -0.0002, 0.001]},
+              exempt=TableExemption(DECLARED, False, None, start_separating=True))
+    assert not v.passed and v.failures[0].sample == 0
+
+
+def test_the_finger_pad_is_never_exempt_for_a_retreat_either():
+    v = judge({"x|a": [0.1]}, table={"finger_pad": [-0.0003, -0.0002, 0.001]},
+              exempt=rex())
+    assert not v.passed and v.failures[0].pair == "table|finger_pad"
+
+
+def test_a_retreat_records_every_pair_that_used_the_start_exemption():
+    table = {"forearm": [-0.0003, -0.0001, 0.001], "thumb_pad": [-0.01, -0.004, 0.0],
+             "palm": [0.002, 0.003, 0.004]}
+    v = judge({"x|a": [0.1]}, table=table, exempt=rex())
+    assert v.passed
+    assert sorted(u["link"] for u in v.table_exemptions) == ["forearm", "thumb_pad"]
+    assert all(u["start_exemption"] == "separating" for u in v.table_exemptions)
+    assert v.to_dict()["table_exemptions"] == [dict(u) for u in v.table_exemptions]

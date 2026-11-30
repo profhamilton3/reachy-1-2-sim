@@ -32,6 +32,15 @@ obstacle) at sample s, ``A_i`` its allowance, and ``V`` the pairs with
      REST.  The exemption used, why, the bound and each pair's depth profile are
      in the verdict.
 
+     A RETREAT's start exemption is narrower (owner decision 2026-11-30, rule
+     version 2; ``TableExemption.start_separating``): a pair may be below the
+     table at a retreat's START only if its depth STRICTLY DECREASES from the
+     first sample until it clears (``c(s+1) > c(s)`` while ``c(s) < 0``), so it
+     never exceeds its start depth; once clear it is held to the surface like
+     any other link.  A pair that starts on or above the table gets no start
+     exemption.  No other allowance is added: the end-at-REST exemption above is
+     unchanged, and a sample it covers passes whichever way the pair began.
+
 The rule is versioned (`RETREAT_RULE_VERSION`) and the version is recorded with
 every verdict.  The allowances are NOT re-derived here: the caller passes the
 existing ones (`WHOLE_ARM_MARGIN_M` for links, `prediction_tolerance` for pads).
@@ -87,12 +96,16 @@ class TableExemption:
     links.  ``from_start``: the start is within `RESEAT_RADIUS_DEG` of REST on
     every gross joint.  ``arrival_from``: the first sample index from which the
     arm stays within the posture tolerance of REST to the end of a path that
-    arrives at REST, else None.
+    arrives at REST, else None.  ``start_separating``: the path is a RETREAT, so
+    the start exemption is the separating one (a pair below the table at the
+    start must get strictly shallower until it clears) instead of the re-seat's
+    bound (owner decision 2026-11-30).
     """
 
     declared_clearance_m: Mapping[str, float]
     from_start: bool = False
     arrival_from: Optional[int] = None
+    start_separating: bool = False
 
     @property
     def links(self) -> Tuple[str, ...]:
@@ -170,6 +183,94 @@ def exempt_bound_m(c0: float, declared: float) -> float:
     REST: no deeper than ``max(start depth, declared REST depth)``, i.e. a
     clearance of at least ``min(start clearance, declared clearance)``."""
     return min(float(c0), float(declared))
+
+
+def _separating_until(c: Sequence[float]) -> Tuple[int, Optional[int]]:
+    """For a pair that STARTS below the table (``c[0] < 0``): the samples the
+    retreat start exemption covers, and where it broke.  Returns ``(end,
+    broke_at)``: samples ``0 .. end - 1`` are covered (each strictly shallower
+    than the one before, all below the table); ``end`` is the first sample at or
+    above the table (or ``len(c)``); ``broke_at`` is the first sample, before
+    the pair cleared, that was NOT strictly shallower than the one before it
+    (None when the depth strictly decreased all the way)."""
+    n = len(c)
+    for t in range(1, n):
+        if c[t] >= 0.0:
+            return t, None
+        if not c[t] > c[t - 1]:
+            return t, t
+    return n, None
+
+
+def _check_separating_link(link: str, c: Sequence[float], ex: TableExemption
+                           ) -> Tuple[Optional[Failure], Optional[Dict[str, Any]]]:
+    """Rule 4 for one exempt link of a RETREAT (``start_separating``).  A sample
+    passes if it is at or above the table, or in the arrival phase, or covered
+    by the start exemption (`_separating_until`).  On arrival the end sample is
+    no deeper than the declared REST depth, as for any path."""
+    pair = "table|%s" % link
+    n = len(c)
+    declared = float(ex.declared_clearance_m[link])
+    in_contact = c[0] < 0.0
+    covered, broke_at = (_separating_until(c) if in_contact else (0, None))
+    for t, v in enumerate(c):
+        if v >= 0.0 or t < covered:
+            continue
+        if ex.arrival_from is not None and t >= ex.arrival_from:
+            continue
+        if broke_at is not None and t == broke_at:
+            return Failure(
+                4, pair, t, v, c[t - 1],
+                "the %s started %.3f mm below the table, and a retreat may start "
+                "in contact only if its depth strictly decreases until it clears: "
+                "at sample %d it is %.3f mm deep, not shallower than the %.3f mm "
+                "before" % (link, -c[0] * 1000.0, t, -v * 1000.0,
+                            -c[t - 1] * 1000.0)), None
+        why = ("it cleared the table at sample %d and is held to the surface "
+               "from there" % covered if in_contact else
+               "it started on or above the table, so a retreat gives it no start "
+               "exemption")
+        return Failure(4, pair, t, v, 0.0,
+                       "the %s would be %.3f mm below the table surface (%s; it "
+                       "is exempt again only at REST)" % (link, -v * 1000.0, why)), None
+    if in_contact and covered >= n and ex.arrival_from is None:
+        return Failure(4, pair, n - 1, c[-1], 0.0,
+                       "the %s started %.3f mm below the table and the path ends "
+                       "with it still %.3f mm below, without arriving at REST"
+                       % (link, -c[0] * 1000.0, -c[-1] * 1000.0)), None
+    used_arrival = False
+    if ex.arrival_from is not None:
+        used_arrival = min(c[int(ex.arrival_from):]) < 0.0
+        if c[-1] < declared - _DEPTH_EPS_M:
+            return Failure(
+                4, pair, n - 1, c[-1], declared,
+                "the %s arrives %.3f mm below the table, deeper than its "
+                "declared REST depth of %.3f mm"
+                % (link, -c[-1] * 1000.0, -declared * 1000.0)), None
+    used_start = in_contact
+    if not (used_start or used_arrival):
+        return None, None
+    reasons = []
+    if used_start:
+        reasons.append("retreat start: strictly separating")
+    if used_arrival:
+        reasons.append("end at REST")
+    mm = lambda v: round(v * 1000.0, 3)
+    cleared = next((t for t, v in enumerate(c) if v >= 0.0), None) if in_contact else None
+    rec: Dict[str, Any] = {
+        "link": link, "reasons": reasons,
+        "declared_rest_clearance_mm": mm(declared),
+        "profile_mm": {"start": mm(c[0]), "min": mm(min(c)), "max": mm(max(c)),
+                       "end": mm(c[-1]), "samples": n},
+        "max_depth_mm": mm(max(0.0, -min(c))),
+        "cleared_at_sample": cleared,
+        "arrived_at_sample": ex.arrival_from if used_arrival else None,
+    }
+    if used_start:
+        rec["start_exemption"] = "separating"
+        rec["start_depth_mm"] = mm(-c[0])
+        rec["separating_samples"] = covered
+    return None, rec
 
 
 def _check_exempt_link(link: str, c: Sequence[float], ex: TableExemption
@@ -325,7 +426,10 @@ def rule55(series: Mapping[str, Sequence[float]],
     for link in sorted(table_series):
         c = table_series[link]
         if exempt is not None and link in exempt.declared_clearance_m:
-            fail, rec = _check_exempt_link(link, c, exempt)
+            if exempt.from_start and exempt.start_separating:
+                fail, rec = _check_separating_link(link, c, exempt)
+            else:
+                fail, rec = _check_exempt_link(link, c, exempt)
             if rec is not None:
                 used.append(rec)
         else:

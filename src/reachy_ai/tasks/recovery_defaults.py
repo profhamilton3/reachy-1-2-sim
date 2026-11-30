@@ -160,8 +160,9 @@ RESEAT_CONTACT_FORCE_FACTOR = 1.5
 
 #: The version of the #55 rule (§2.3) a verdict was made under, recorded with
 #: every verdict.  Bumped in the same change as anything that alters what the
-#: rule accepts.  Not a tunable.
-RETREAT_RULE_VERSION = 1
+#: rule accepts.  Not a tunable.  2 (2026-11-30): a retreat's start exemption
+#: for the REST support pairs is the strictly separating one.
+RETREAT_RULE_VERSION = 2
 
 
 def values_in_force() -> Dict[str, object]:

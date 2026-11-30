@@ -490,3 +490,23 @@ class TestLookDecisionFromSummary:
         b = L.look_decision_from_summary(4, n_poses, 0, 0, graded)
         assert (a.action, a.seen, a.total, a.unseen, a.next_pose) == \
             (b.action, b.seen, b.total, b.unseen, b.next_pose)
+
+
+class TestEndOfWindowValues:
+    """#213 follow-up: the monitor's end-of-window depth and force (contact_monitor
+    version 2) reach the flight; an older server's reply carries none."""
+
+    def test_they_are_mapped_when_the_server_reports_them(self):
+        reply = window([("r_forearm", "table_top", 12, 0.0004, 7.5)])
+        reply["pairs"][0].update(last_force_n=5.25, last_depth_m=0.00031)
+        c = MON.observation_from_window(reply).contacts[0]
+        assert c.last_force_n == 5.25 and c.last_depth_m == 0.00031
+
+    def test_an_older_server_gives_none_and_bad_numbers_give_none(self):
+        c = MON.observation_from_window(window(
+            [("r_forearm", "table_top", 12, 0.0004, 7.5)])).contacts[0]
+        assert c.last_force_n is None and c.last_depth_m is None
+        reply = window([("r_forearm", "table_top", 12, 0.0004, 7.5)])
+        reply["pairs"][0].update(last_force_n="x", last_depth_m=float("nan"))
+        c = MON.observation_from_window(reply).contacts[0]
+        assert c.last_force_n is None and c.last_depth_m is None
