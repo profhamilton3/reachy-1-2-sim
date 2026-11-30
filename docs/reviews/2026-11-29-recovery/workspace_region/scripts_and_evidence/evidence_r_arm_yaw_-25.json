@@ -1,0 +1,305 @@
+{
+ "start": {
+  "measured": {
+   "r_shoulder_pitch": 10.364,
+   "r_shoulder_roll": 15.079,
+   "r_arm_yaw": -79.901,
+   "r_elbow_pitch": -80.488,
+   "r_forearm_yaw": 84.509,
+   "r_wrist_pitch": -4.502,
+   "r_wrist_roll": -17.424,
+   "r_gripper": 20.046
+  },
+  "window_1s": {},
+  "table_clearance_mm": {
+   "upper_arm": 109.075,
+   "forearm": 4.914,
+   "thumb_pad": -8.384,
+   "finger_pad": 10.976,
+   "palm": 1.783
+  },
+  "posture": null
+ },
+ "declared_rest_clearance_mm": {
+  "forearm": -0.357,
+  "thumb_pad": -16.782,
+  "palm": -7.158
+ },
+ "proposals": 0,
+ "refused": [
+  {
+   "candidate": "reseat",
+   "reason": "no named posture is within 20 degrees on every gross joint (the nearest is rest, 24.9 degrees off on its worst joint), so the arm goes to the checked retreat",
+   "failing": []
+  },
+  {
+   "candidate": "retreat:reverse:PRESENT",
+   "reason": "no commanded history recorded",
+   "failing": []
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>REST",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:joint:REST_OUT>PRESENT",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:joint:PRESENT",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@5cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@10cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:PRESENT@15cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:joint:REST",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|forearm",
+     "sample": 32,
+     "clearance_mm": -0.031,
+     "allowance_mm": 0.0,
+     "detail": "the forearm would be 0.031 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    },
+    {
+     "rule": 4,
+     "pair": "table|palm",
+     "sample": 7,
+     "clearance_mm": -0.04,
+     "allowance_mm": 0.0,
+     "detail": "the palm would be 0.040 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    },
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@5cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|finger_pad",
+     "sample": 255,
+     "clearance_mm": -0.027,
+     "allowance_mm": 0.0,
+     "detail": "the finger_pad would be 0.027 mm below the table surface"
+    },
+    {
+     "rule": 4,
+     "pair": "table|palm",
+     "sample": 275,
+     "clearance_mm": -0.182,
+     "allowance_mm": 0.0,
+     "detail": "the palm would be 0.182 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    },
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@10cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|finger_pad",
+     "sample": 377,
+     "clearance_mm": -0.166,
+     "allowance_mm": 0.0,
+     "detail": "the finger_pad would be 0.166 mm below the table surface"
+    },
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  },
+  {
+   "candidate": "retreat:lift_traverse:REST@15cm",
+   "reason": "",
+   "failing": [
+    {
+     "rule": 4,
+     "pair": "table|thumb_pad",
+     "sample": 0,
+     "clearance_mm": -8.384,
+     "allowance_mm": 0.0,
+     "detail": "the thumb_pad would be 8.384 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)"
+    }
+   ]
+  }
+ ]
+}

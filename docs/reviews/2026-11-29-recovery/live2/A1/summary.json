@@ -1,0 +1,153 @@
+{
+ "A1": {
+  "direct_reseat_forearm_margin_um_by_start": {
+   "r_arm_yaw -20": [
+    -94.0
+   ],
+   "r_arm_yaw -9": [
+    -60.0
+   ]
+  },
+  "final_postures": [
+   "rest",
+   "rest",
+   "rest",
+   "rest",
+   null
+  ],
+  "flight_seconds": {
+   "max": 18.78,
+   "median": 18.77,
+   "min": 1.09,
+   "n": 4,
+   "total": 40.4
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -60.0
+    ],
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "margins": [
+     -94.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -20"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 245.0,
+    "median": 237.0,
+    "min": 0.0,
+    "n": 4,
+    "total": 689.0
+   },
+   "outside_points": {
+    "max": 897.0,
+    "median": 862.0,
+    "min": 26.0,
+    "n": 4,
+    "total": 2624.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 4,
+    "total": 0.0
+   }
+  },
+  "not_reproduced": 0,
+  "plan_seconds": {
+   "max": 146.33,
+   "median": 135.5,
+   "min": 106.98,
+   "n": 6,
+   "total": 783.7
+  },
+  "plans_per_run": [
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proposals_flown": 4,
+  "recovered_runs": 3,
+  "recoveries_by_kind": {
+   "reseat": 1,
+   "retreat": 2
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "stops_with_forces": [
+   {
+    "detail": "a contact the rules do not allow: r_forearm (arm_link) on table_top (support) during recover at REST, 96 sample(s), 0.24 mm deep (arm_link on support is allowed only in a declared exception, and this was during recover)",
+    "leg": 1,
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 1,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000243,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_forearm",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 1,
+    "steps": 96
+   }
+  ],
+  "stuck_detail": [
+   {
+    "final_posture": "rest",
+    "last_flight": {
+     "arrived": false,
+     "cap_n": null,
+     "detail": "a contact the rules do not allow: r_forearm (arm_link) on table_top (support) during recover at REST, 96 sample(s), 0.24 mm deep (arm_link on support is allowed only in a declared exception, and this was during recover)",
+     "max_force_n": null,
+     "pair": [
+      "r_forearm",
+      "table_top"
+     ],
+     "proposal": "retreat:joint:PRESENT",
+     "status": "failed",
+     "stop_reason": "contact"
+    },
+    "note": "no proposal of an untried kind passed its look",
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 20 degrees on every gross joint (the nearest is rest, 20.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; the thumb_pad would be 1.213 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 1.213 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 1.213 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); th",
+    "seed": 5,
+    "start": "r_arm_yaw +20"
+   }
+  ],
+  "stuck_runs": 2,
+  "total_recovery_seconds": {
+   "max": 279.15,
+   "median": 162.34,
+   "min": 106.98,
+   "n": 5,
+   "total": 856.27
+  }
+ }
+}

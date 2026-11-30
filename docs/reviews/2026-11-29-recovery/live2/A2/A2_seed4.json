@@ -1,0 +1,461 @@
+{
+ "attempts": [
+  {
+   "arrived": true,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-11-30T17:10:29Z",
+   "exemption": null,
+   "flight": {
+    "continued": null,
+    "detail": "",
+    "final_posture": "rest",
+    "seconds": 18.66,
+    "status": "moved",
+    "stop_reason": null
+   },
+   "kind": "retreat",
+   "look": {
+    "action": "proceed",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 1.0,
+    "exempt": 0,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "every swept point is seen in both frames and not hidden",
+    "refused_by": "",
+    "seen": 207,
+    "shadow_fraction": 0.0,
+    "shadow_max_fraction": 0.02,
+    "total": 207,
+    "unseen": 0
+   },
+   "proposal_id": "retreat:joint:PRESENT",
+   "records": [
+    "b00e4c51236949c392e02782dabea1d8"
+   ],
+   "seconds_wall": 19.2,
+   "state": "done",
+   "stops": [],
+   "strategy": "retreat:joint",
+   "workspace": {
+    "exempt": 0,
+    "inside": 207,
+    "nearest_outside_body": "r_shoulder",
+    "outside": 951,
+    "shadow_fraction": 0.0,
+    "swept_total": 1158
+   }
+  }
+ ],
+ "final_joints_deg": {
+  "r_antenna": 0.0,
+  "r_arm_yaw": -55.1,
+  "r_elbow_pitch": -80.91,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.04,
+  "r_shoulder_pitch": 10.41,
+  "r_shoulder_roll": 14.72,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "final_posture": "rest",
+ "finished_utc": "2026-11-30T17:10:48Z",
+ "flight_seconds": [
+  18.66
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": true,
+  "cap_n": null,
+  "detail": "",
+  "max_force_n": null,
+  "pair": null,
+  "proposal": "retreat:joint:PRESENT",
+  "status": "moved",
+  "stop_reason": null
+ },
+ "plan_seconds": [
+  71.51
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "looks": [
+    {
+     "action": "proceed",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 1.0,
+     "exempt": 0,
+     "look_state": "proceed",
+     "out_of_frame": 0,
+     "proposal": "retreat:joint:PRESENT",
+     "refused_by": "",
+     "shadow_fraction": 0.0,
+     "workspace": {
+      "exempt": 0,
+      "inside": 207,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 951,
+      "shadow_fraction": 0.0,
+      "swept_total": 1158
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 115,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1546,
+      "shadow_fraction": null,
+      "swept_total": 1661
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 244,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2253,
+      "shadow_fraction": null,
+      "swept_total": 2497
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 240,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2441,
+      "shadow_fraction": null,
+      "swept_total": 2681
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 146,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 3756,
+      "shadow_fraction": null,
+      "swept_total": 3902
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 138,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 3942,
+      "shadow_fraction": null,
+      "swept_total": 4080
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>REST",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 121,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 866,
+      "shadow_fraction": null,
+      "swept_total": 987
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 152,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 3076,
+      "shadow_fraction": null,
+      "swept_total": 3228
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 144,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 3262,
+      "shadow_fraction": null,
+      "swept_total": 3406
+     }
+    }
+   ],
+   "plan_seconds_server": 70.88,
+   "proposal_ids": [
+    "retreat:joint:PRESENT",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "f85b48c2be494f77",
+   "refused": [
+    {
+     "candidate": "reseat",
+     "failing": [],
+     "reason": "no named posture is within 20 degrees on every gross joint (the nearest is rest, 34.8 degrees off on its worst joint), so the arm goes to the checked retreat"
+    },
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the thumb_pad would be 0.242 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the thumb_pad would be 0.242 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the thumb_pad would be 0.242 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the palm would be 0.270 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.048 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the finger_pad would be 0.466 mm below the table surface",
+       "pair": "table|finger_pad",
+       "rule": 4
+      },
+      {
+       "detail": "the palm would be 0.388 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.242 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "the finger_pad would be 0.344 mm below the table surface",
+       "pair": "table|finger_pad",
+       "rule": 4
+      },
+      {
+       "detail": "the palm would be 0.032 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.612 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "the finger_pad would be 0.008 mm below the table surface",
+       "pair": "table|finger_pad",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.476 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-11-30T17:09:16Z",
+   "reseat_refusal": null,
+   "seconds": 71.51,
+   "state": "ready"
+  }
+ ],
+ "recovered": true,
+ "recovered_by": "retreat",
+ "scenario": "A2",
+ "seed": 4,
+ "start": {
+  "base_offset_deg": -35.0,
+  "jitter_deg": -0.78,
+  "joint": "r_arm_yaw",
+  "offset_deg": -35.78,
+  "scenario": "A2",
+  "seed": 4,
+  "start_id": "r_arm_yaw -35"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -89.82,
+  "r_elbow_pitch": -80.49,
+  "r_forearm_yaw": 84.51,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.3,
+  "r_shoulder_roll": 15.08,
+  "r_wrist_pitch": -4.51,
+  "r_wrist_roll": -17.43
+ },
+ "start_posture": null,
+ "started_utc": "2026-11-30T17:08:54Z",
+ "stuck": false,
+ "total_recovery_seconds": 91.73,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 35 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "50b697ebf4354edaa9c2b43089cfc271",
+  "task_state": "failed"
+ }
+}

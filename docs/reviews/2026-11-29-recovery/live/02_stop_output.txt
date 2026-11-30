@@ -1,0 +1,7 @@
+(eval):1: no such file or directory: ./scripts/stop_sim.sh
+ Container reachy-1-2-sim Stopping 
+ Container reachy-1-2-sim Stopped 
+ Container reachy-1-2-sim Removing 
+ Container reachy-1-2-sim Removed 
+ Network reachy-1-2-sim_default Removing 
+ Network reachy-1-2-sim_default Removed 

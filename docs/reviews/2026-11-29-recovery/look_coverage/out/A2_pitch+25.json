@@ -1,0 +1,71 @@
+{
+ "label": "A2_pitch+25",
+ "joint": "r_shoulder_pitch",
+ "offset": 25.0,
+ "present": {
+  "r_shoulder_pitch": 33.859,
+  "r_shoulder_roll": 13.812,
+  "r_arm_yaw": -54.5,
+  "r_elbow_pitch": -84.141,
+  "r_forearm_yaw": 83.663,
+  "r_wrist_pitch": -5.347,
+  "r_wrist_roll": -18.822,
+  "r_gripper": 20.04
+ },
+ "posture": null,
+ "plan_refused": [
+  "reseat",
+  "retreat:reverse:PRESENT",
+  "retreat:joint:REST_OUT>REST",
+  "retreat:lift_traverse:REST_OUT>REST@5cm",
+  "retreat:lift_traverse:REST_OUT>REST@10cm",
+  "retreat:lift_traverse:REST_OUT>REST@15cm",
+  "retreat:joint:REST_OUT>PRESENT",
+  "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+  "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+  "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+  "retreat:joint:PRESENT",
+  "retreat:lift_traverse:PRESENT@5cm",
+  "retreat:lift_traverse:PRESENT@10cm",
+  "retreat:lift_traverse:PRESENT@15cm",
+  "retreat:joint:REST",
+  "retreat:lift_traverse:REST@5cm",
+  "retreat:lift_traverse:REST@10cm",
+  "retreat:lift_traverse:REST@15cm"
+ ],
+ "n_union_points": 0,
+ "candidates": [],
+ "table_top_z": 0.74,
+ "union_unseen": {
+  "n": 0,
+  "never_in_view_of_either_eye": 0,
+  "primary_hiding_group": {
+   "torso": 0,
+   "pedestal": 0,
+   "head": 0,
+   "l_arm": 0,
+   "r_arm": 0,
+   "parts": 0,
+   "env": 0
+  },
+  "hidden_only_by": {
+   "static_robot": 0,
+   "right_arm": 0,
+   "robot_any": 0,
+   "involves_env_or_parts": 0
+  },
+  "by_body": {},
+  "location": {
+   "inside_or_within_5mm_of_start_volume": 0,
+   "start_5_to_20mm": 0,
+   "start_20_to_50mm": 0,
+   "start_over_50mm": 0,
+   "below_table_top": 0,
+   "within_2cm_of_torso_or_pedestal": 0,
+   "within_2cm_of_head": 0
+  }
+ },
+ "n_poses_evaluated": 5805,
+ "dense": true,
+ "seconds": 203.3
+}

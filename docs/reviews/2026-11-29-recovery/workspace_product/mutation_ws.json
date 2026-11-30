@@ -1,0 +1,72 @@
+[
+ {
+  "mutant": "keep-out off (columns not applied)",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPartition::test_each_column_edge_is_outside_and_just_beyond_is_inside[torso]"
+ },
+ {
+  "mutant": "keep-out margin ignored (columns not grown)",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestFromTheScene::test_the_columns_are_the_three_fixed_bodies_grown_by_the_margin"
+ },
+ {
+  "mutant": "top off (no height cap)",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPartition::test_the_top_is_inside_and_just_above_it_is_outside"
+ },
+ {
+  "mutant": "top exclusive (edge counted outside)",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPartition::test_the_top_is_inside_and_just_above_it_is_outside"
+ },
+ {
+  "mutant": "floor off",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPartition::test_the_floor_is_outside_and_just_above_it_is_inside"
+ },
+ {
+  "mutant": "floor inclusive",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPartition::test_the_floor_is_outside_and_just_above_it_is_inside"
+ },
+ {
+  "mutant": "footprint ignored",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPartition::test_the_footprint_edges_are_inside_and_just_beyond_is_outside"
+ },
+ {
+  "mutant": "outside points counted inside (partition keeps all)",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPlanLookWorkspace::test_the_plan_is_of_the_inside_points_and_the_rest_are_counted"
+ },
+ {
+  "mutant": "outside points planned and graded (plan on every point)",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPlanLookWorkspace::test_the_plan_is_of_the_inside_points_and_the_rest_are_counted"
+ },
+ {
+  "mutant": "wrong denominator: the job hands the panel every swept point as the total",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestThroughThePlanner::test_the_job_hands_the_panel_the_inside_total_and_the_record"
+ },
+ {
+  "mutant": "wrong denominator: the panel divides by every swept point",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_panel_recovery.py::TestWorkspaceThroughTheService::test_the_card_shows_the_counts_the_constants_and_the_mast_caveat"
+ },
+ {
+  "mutant": "workspace not passed to the look planner",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestThroughThePlanner::test_every_proposal_carries_its_inside_and_outside_counts"
+ },
+ {
+  "mutant": "height constant drifts",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestHeightDerivation::test_the_height_equals_its_derivation"
+ },
+ {
+  "mutant": "card drops the mast caveat",
+  "killed": true,
+  "first_failure": "FAILED tests/unit/test_recovery_workspace.py::TestPlanLookWorkspace::test_the_plan_is_of_the_inside_points_and_the_rest_are_counted"
+ }
+]

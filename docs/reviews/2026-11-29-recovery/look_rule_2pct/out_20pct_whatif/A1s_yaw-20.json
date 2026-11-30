@@ -1,0 +1,2039 @@
+{
+ "label": "A1s_yaw-20",
+ "start": "r_arm_yaw -20",
+ "goal": "rest",
+ "framing_planner": false,
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 10.39,
+    "r_shoulder_roll": 15.07,
+    "r_arm_yaw": -74.92,
+    "r_elbow_pitch": -80.49,
+    "r_forearm_yaw": 84.51,
+    "r_wrist_pitch": -4.5,
+    "r_wrist_roll": -17.42,
+    "r_gripper": 20.05
+   },
+   "posture_before": null,
+   "plan_seconds": 74.3,
+   "refused": [
+    "retreat:reverse:PRESENT",
+    "reseat:rest",
+    "retreat:joint:REST",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm"
+   ],
+   "refused_detail": {
+    "retreat:reverse:PRESENT": "no commanded history recorded",
+    "reseat:rest": "4: the exempt forearm is 0.464 mm below the table, deeper than max(its start depth -2.369 mm,",
+    "retreat:joint:REST": "4: the exempt forearm is 0.367 mm below the table, deeper than max(its start depth -2.369 mm,",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm": "look: 1 of 2789 swept points are not framed by the 4 neck poses allowed"
+   },
+   "refusal": "",
+   "proposals": [
+    {
+     "id": "reseat:lift_lower",
+     "rank": 1,
+     "kind": "lift_lower",
+     "look": {
+      "poses": 4,
+      "total": 961,
+      "seen": 585,
+      "coverage": 0.6087,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 376,
+      "fraction": 0.39126,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "376 of 961 swept points (39.13 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.6087,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 174,
+      "exempt_bodies": {
+       "torso": 376
+      },
+      "exempt_bbox": {
+       "min": [
+        0.147,
+        -0.432,
+        0.797
+       ],
+       "max": [
+        0.241,
+        -0.131,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 109,
+       "exempt_off_board": 267,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 961,
+      "seen": 586,
+      "coverage": 0.6098,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 375,
+      "fraction": 0.39022,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "375 of 961 swept points (39.02 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.6087,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 174,
+      "exempt_bodies": {
+       "torso": 375
+      },
+      "exempt_bbox": {
+       "min": [
+        0.147,
+        -0.432,
+        0.797
+       ],
+       "max": [
+        0.241,
+        -0.131,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 109,
+       "exempt_off_board": 266,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "reseat:lift_lower@5cm",
+     "rank": 2,
+     "kind": "lift_lower",
+     "look": {
+      "poses": 4,
+      "total": 2102,
+      "seen": 888,
+      "coverage": 0.4225,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1214,
+      "fraction": 0.57755,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1214 of 2102 swept points (57.75 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.4191,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 626,
+      "exempt_bodies": {
+       "torso": 1208,
+       "r_upper_arm": 1,
+       "r_forearm": 4,
+       "r_shoulder": 1
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.506,
+        0.718
+       ],
+       "max": [
+        0.241,
+        -0.119,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 309,
+       "exempt_off_board": 905,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 2102,
+      "seen": 891,
+      "coverage": 0.4239,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1211,
+      "fraction": 0.57612,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1211 of 2102 swept points (57.61 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.4191,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 626,
+      "exempt_bodies": {
+       "torso": 1204,
+       "r_upper_arm": 2,
+       "r_forearm": 5
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.503,
+        0.718
+       ],
+       "max": [
+        0.244,
+        -0.119,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 310,
+       "exempt_off_board": 901,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:joint:PRESENT",
+     "rank": 3,
+     "kind": "retreat",
+     "look": {
+      "poses": 3,
+      "total": 1104,
+      "seen": 986,
+      "coverage": 0.8931,
+      "action": "proceed",
+      "refused_by": "",
+      "exempt": 118,
+      "fraction": 0.10688,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "118 of 1104 swept points (10.69 %) are hidden only by the robot's own bodies, within the 20.00 % bound",
+      "predicted_seen_fraction": 0.8922,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 85,
+      "exempt_bodies": {
+       "torso": 118
+      },
+      "exempt_bbox": {
+       "min": [
+        0.174,
+        -0.262,
+        0.801
+       ],
+       "max": [
+        0.255,
+        -0.131,
+        1.019
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 95,
+       "exempt_off_board": 23,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": ""
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 3,
+      "total": 1104,
+      "seen": 986,
+      "coverage": 0.8931,
+      "action": "proceed",
+      "refused_by": "",
+      "exempt": 118,
+      "fraction": 0.10688,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "118 of 1104 swept points (10.69 %) are hidden only by the robot's own bodies, within the 20.00 % bound",
+      "predicted_seen_fraction": 0.8922,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 85,
+      "exempt_bodies": {
+       "torso": 118
+      },
+      "exempt_bbox": {
+       "min": [
+        0.174,
+        -0.262,
+        0.801
+       ],
+       "max": [
+        0.255,
+        -0.131,
+        1.019
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 95,
+       "exempt_off_board": 23,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": ""
+     },
+     "look_seconds": 0.2
+    },
+    {
+     "id": "retreat:joint:REST_OUT>PRESENT",
+     "rank": 4,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 1648,
+      "seen": 1366,
+      "coverage": 0.8289,
+      "action": "proceed",
+      "refused_by": "",
+      "exempt": 282,
+      "fraction": 0.17112,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "282 of 1648 swept points (17.11 %) are hidden only by the robot's own bodies, within the 20.00 % bound",
+      "predicted_seen_fraction": 0.8301,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 116,
+      "exempt_bodies": {
+       "torso": 282
+      },
+      "exempt_bbox": {
+       "min": [
+        0.151,
+        -0.432,
+        0.797
+       ],
+       "max": [
+        0.249,
+        -0.157,
+        1.041
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 83,
+       "exempt_off_board": 199,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": ""
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 1648,
+      "seen": 1368,
+      "coverage": 0.8301,
+      "action": "proceed",
+      "refused_by": "",
+      "exempt": 280,
+      "fraction": 0.1699,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "280 of 1648 swept points (16.99 %) are hidden only by the robot's own bodies, within the 20.00 % bound",
+      "predicted_seen_fraction": 0.8301,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 116,
+      "exempt_bodies": {
+       "torso": 280
+      },
+      "exempt_bbox": {
+       "min": [
+        0.151,
+        -0.432,
+        0.797
+       ],
+       "max": [
+        0.249,
+        -0.157,
+        1.041
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 83,
+       "exempt_off_board": 197,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": ""
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@5cm",
+     "rank": 5,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 1807,
+      "seen": 1108,
+      "coverage": 0.6132,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 699,
+      "fraction": 0.38683,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "699 of 1807 swept points (38.68 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.6087,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 516,
+      "exempt_bodies": {
+       "torso": 684,
+       "r_forearm": 15
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.472,
+        0.718
+       ],
+       "max": [
+        0.254,
+        -0.119,
+        1.026
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 230,
+       "exempt_off_board": 469,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 1807,
+      "seen": 1107,
+      "coverage": 0.6126,
+      "action": "refuse",
+      "refused_by": "coverage",
+      "exempt": 699,
+      "fraction": 0.38683,
+      "blocked_by_environment": 0,
+      "out_of_frame": 1,
+      "reason": "700 of 1807 swept points stay unseen after 4 neck pose(s), and 1 out of frame at every pose are not covered by the robot-shadow exemption",
+      "predicted_seen_fraction": 0.6087,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 516,
+      "exempt_bodies": {
+       "torso": 687,
+       "r_forearm": 12
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.472,
+        0.718
+       ],
+       "max": [
+        0.254,
+        -0.119,
+        1.026
+       ]
+      }
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@10cm",
+     "rank": 6,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 1873,
+      "seen": 1092,
+      "coverage": 0.583,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 781,
+      "fraction": 0.41698,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "781 of 1873 swept points (41.70 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5804,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 612,
+      "exempt_bodies": {
+       "torso": 768,
+       "r_shoulder": 13
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.464,
+        0.729
+       ],
+       "max": [
+        0.255,
+        -0.115,
+        1.032
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 151,
+       "exempt_off_board": 630,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 1873,
+      "seen": 1092,
+      "coverage": 0.583,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 781,
+      "fraction": 0.41698,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "781 of 1873 swept points (41.70 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5804,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 612,
+      "exempt_bodies": {
+       "torso": 771,
+       "r_shoulder": 10
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.464,
+        0.729
+       ],
+       "max": [
+        0.255,
+        -0.115,
+        1.032
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 152,
+       "exempt_off_board": 629,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:PRESENT@15cm",
+     "rank": 7,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 2229,
+      "seen": 1162,
+      "coverage": 0.5213,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1067,
+      "fraction": 0.47869,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1067 of 2229 swept points (47.87 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5209,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 526,
+      "exempt_bodies": {
+       "torso": 1056,
+       "r_shoulder": 11
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.455,
+        0.73
+       ],
+       "max": [
+        0.255,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 87,
+       "exempt_off_board": 980,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 2229,
+      "seen": 1164,
+      "coverage": 0.5222,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1065,
+      "fraction": 0.47779,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1065 of 2229 swept points (47.78 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5209,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 526,
+      "exempt_bodies": {
+       "torso": 1060,
+       "r_shoulder": 5
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.455,
+        0.73
+       ],
+       "max": [
+        0.255,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 87,
+       "exempt_off_board": 978,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "rank": 8,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 3048,
+      "seen": 1779,
+      "coverage": 0.5837,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1269,
+      "fraction": 0.41634,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1269 of 3048 swept points (41.63 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5807,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 687,
+      "exempt_bodies": {
+       "torso": 1234,
+       "r_shoulder": 35
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.495,
+        0.729
+       ],
+       "max": [
+        0.249,
+        -0.115,
+        1.041
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 193,
+       "exempt_off_board": 1076,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 3048,
+      "seen": 1779,
+      "coverage": 0.5837,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1269,
+      "fraction": 0.41634,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1269 of 3048 swept points (41.63 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5807,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 687,
+      "exempt_bodies": {
+       "torso": 1238,
+       "r_shoulder": 31
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.495,
+        0.729
+       ],
+       "max": [
+        0.249,
+        -0.115,
+        1.041
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 193,
+       "exempt_off_board": 1076,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "rank": 9,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 3568,
+      "seen": 1907,
+      "coverage": 0.5345,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1661,
+      "fraction": 0.46553,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1661 of 3568 swept points (46.55 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.5311,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 545,
+      "exempt_bodies": {
+       "torso": 1652,
+       "r_shoulder": 8
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.485,
+        0.73
+       ],
+       "max": [
+        0.249,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 113,
+       "exempt_off_board": 1548,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 3568,
+      "seen": 1904,
+      "coverage": 0.5336,
+      "action": "refuse",
+      "refused_by": "coverage",
+      "exempt": 1663,
+      "fraction": 0.46609,
+      "blocked_by_environment": 0,
+      "out_of_frame": 1,
+      "reason": "1664 of 3568 swept points stay unseen after 4 neck pose(s), and 1 out of frame at every pose are not covered by the robot-shadow exemption",
+      "predicted_seen_fraction": 0.5311,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 545,
+      "exempt_bodies": {
+       "torso": 1654,
+       "r_shoulder": 9
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.485,
+        0.73
+       ],
+       "max": [
+        0.249,
+        -0.116,
+        1.042
+       ]
+      }
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:joint:REST_OUT>REST",
+     "rank": 10,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 961,
+      "seen": 585,
+      "coverage": 0.6087,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 376,
+      "fraction": 0.39126,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "376 of 961 swept points (39.13 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.6087,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 174,
+      "exempt_bodies": {
+       "torso": 376
+      },
+      "exempt_bbox": {
+       "min": [
+        0.147,
+        -0.432,
+        0.797
+       ],
+       "max": [
+        0.241,
+        -0.131,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 109,
+       "exempt_off_board": 267,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 961,
+      "seen": 586,
+      "coverage": 0.6098,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 375,
+      "fraction": 0.39022,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "375 of 961 swept points (39.02 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.6087,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 174,
+      "exempt_bodies": {
+       "torso": 375
+      },
+      "exempt_bbox": {
+       "min": [
+        0.147,
+        -0.432,
+        0.797
+       ],
+       "max": [
+        0.241,
+        -0.131,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 109,
+       "exempt_off_board": 266,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.2
+    },
+    {
+     "id": "retreat:lift_traverse:REST@5cm",
+     "rank": 11,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 1313,
+      "seen": 320,
+      "coverage": 0.2437,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 993,
+      "fraction": 0.75628,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "993 of 1313 swept points (75.63 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.2391,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 819,
+      "exempt_bodies": {
+       "torso": 985,
+       "r_forearm": 5,
+       "r_upper_arm": 1,
+       "r_shoulder": 1
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.468,
+        0.718
+       ],
+       "max": [
+        0.243,
+        -0.119,
+        1.028
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 346,
+       "exempt_off_board": 647,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 1313,
+      "seen": 318,
+      "coverage": 0.2422,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 995,
+      "fraction": 0.75781,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "995 of 1313 swept points (75.78 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.2391,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 819,
+      "exempt_bodies": {
+       "torso": 988,
+       "r_forearm": 6,
+       "r_shoulder": 1
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.468,
+        0.718
+       ],
+       "max": [
+        0.244,
+        -0.119,
+        1.028
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 347,
+       "exempt_off_board": 648,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:REST@10cm",
+     "rank": 12,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 1540,
+      "seen": 427,
+      "coverage": 0.2773,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1113,
+      "fraction": 0.72273,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1113 of 1540 swept points (72.27 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.2695,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 976,
+      "exempt_bodies": {
+       "torso": 1090,
+       "r_shoulder": 23
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.456,
+        0.729
+       ],
+       "max": [
+        0.243,
+        -0.115,
+        1.032
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 223,
+       "exempt_off_board": 890,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 1540,
+      "seen": 429,
+      "coverage": 0.2786,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1111,
+      "fraction": 0.72143,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1111 of 1540 swept points (72.14 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.2695,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 976,
+      "exempt_bodies": {
+       "torso": 1093,
+       "r_shoulder": 18
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.456,
+        0.729
+       ],
+       "max": [
+        0.244,
+        -0.115,
+        1.032
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 224,
+       "exempt_off_board": 887,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.2
+    },
+    {
+     "id": "retreat:lift_traverse:REST@15cm",
+     "rank": 13,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 2056,
+      "seen": 547,
+      "coverage": 0.2661,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1509,
+      "fraction": 0.73395,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1509 of 2056 swept points (73.39 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.2626,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 822,
+      "exempt_bodies": {
+       "torso": 1497,
+       "r_shoulder": 11
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.453,
+        0.73
+       ],
+       "max": [
+        0.243,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 107,
+       "exempt_off_board": 1402,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 2056,
+      "seen": 550,
+      "coverage": 0.2675,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1506,
+      "fraction": 0.73249,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1506 of 2056 swept points (73.25 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.2626,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 822,
+      "exempt_bodies": {
+       "torso": 1499,
+       "r_shoulder": 7
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.453,
+        0.73
+       ],
+       "max": [
+        0.244,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 108,
+       "exempt_off_board": 1398,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.2
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "rank": 14,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 2102,
+      "seen": 888,
+      "coverage": 0.4225,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1214,
+      "fraction": 0.57755,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1214 of 2102 swept points (57.75 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.4191,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 626,
+      "exempt_bodies": {
+       "torso": 1208,
+       "r_upper_arm": 1,
+       "r_forearm": 4,
+       "r_shoulder": 1
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.506,
+        0.718
+       ],
+       "max": [
+        0.241,
+        -0.119,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 309,
+       "exempt_off_board": 905,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 2102,
+      "seen": 891,
+      "coverage": 0.4239,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1211,
+      "fraction": 0.57612,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1211 of 2102 swept points (57.61 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.4191,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 626,
+      "exempt_bodies": {
+       "torso": 1204,
+       "r_upper_arm": 2,
+       "r_forearm": 5
+      },
+      "exempt_bbox": {
+       "min": [
+        0.137,
+        -0.503,
+        0.718
+       ],
+       "max": [
+        0.244,
+        -0.119,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 310,
+       "exempt_off_board": 901,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "rank": 15,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 2361,
+      "seen": 1000,
+      "coverage": 0.4235,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1361,
+      "fraction": 0.57645,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1361 of 2361 swept points (57.65 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.4206,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 745,
+      "exempt_bodies": {
+       "torso": 1359,
+       "r_upper_arm": 1
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.502,
+        0.729
+       ],
+       "max": [
+        0.241,
+        -0.115,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 219,
+       "exempt_off_board": 1142,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 2361,
+      "seen": 1007,
+      "coverage": 0.4265,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1354,
+      "fraction": 0.57349,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1354 of 2361 swept points (57.35 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.4206,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 745,
+      "exempt_bodies": {
+       "torso": 1353,
+       "r_shoulder": 1
+      },
+      "exempt_bbox": {
+       "min": [
+        0.126,
+        -0.499,
+        0.729
+       ],
+       "max": [
+        0.244,
+        -0.115,
+        1.038
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 220,
+       "exempt_off_board": 1134,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    },
+    {
+     "id": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "rank": 16,
+     "kind": "retreat",
+     "look": {
+      "poses": 4,
+      "total": 2881,
+      "seen": 1137,
+      "coverage": 0.3947,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1744,
+      "fraction": 0.60535,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1744 of 2881 swept points (60.53 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.3919,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 603,
+      "exempt_bodies": {
+       "torso": 1726,
+       "r_shoulder": 18
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.488,
+        0.73
+       ],
+       "max": [
+        0.241,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 139,
+       "exempt_off_board": 1605,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_pitch_plus_1p3": {
+      "poses": 4,
+      "total": 2881,
+      "seen": 1145,
+      "coverage": 0.3974,
+      "action": "refuse",
+      "refused_by": "bound_a",
+      "exempt": 1736,
+      "fraction": 0.60257,
+      "blocked_by_environment": 0,
+      "out_of_frame": 0,
+      "reason": "1736 of 2881 swept points (60.26 %) are hidden only by the robot's own bodies, over the 20.00 % bound",
+      "predicted_seen_fraction": 0.3919,
+      "cover": "line_of_sight",
+      "excluded_in_start_volume": 603,
+      "exempt_bodies": {
+       "torso": 1721,
+       "r_shoulder": 15
+      },
+      "exempt_bbox": {
+       "min": [
+        0.099,
+        -0.488,
+        0.73
+       ],
+       "max": [
+        0.244,
+        -0.116,
+        1.042
+       ]
+      },
+      "bound_b": {
+       "ok": true,
+       "reason": "every cell under the exempt points (r1c3) reads empty or a known object",
+       "refused_by": "",
+       "exempt_on_board": 140,
+       "exempt_off_board": 1596,
+       "cells_needed": [
+        "r1c3"
+       ],
+       "cell_verdicts": {
+        "r1c3": "empty"
+       },
+       "failing_cells": [],
+       "board_read_id": "offline-truth",
+       "board_read_source": "sim_truth",
+       "sim_step": 3500,
+       "scene_revision": "",
+       "fresh": true,
+       "age_s": 0.0,
+       "motion_epoch_read": 0,
+       "motion_epoch_now": 0
+      },
+      "bound_b_evaluated_although_refused_by": "bound_a"
+     },
+     "look_seconds": 0.3
+    }
+   ],
+   "runner_takes": "retreat:joint:PRESENT",
+   "flight": {
+    "allowance_built": false,
+    "arrived": true,
+    "stopped": false,
+    "stop_reason": null,
+    "detail": "",
+    "legs_flown": 17,
+    "legs_total": 17,
+    "final_posture": "present",
+    "max_pad_force_n": 0.0,
+    "object_displacement_mm": {},
+    "contact_windows": [],
+    "judged_contacts": [],
+    "reseat_allowance": {},
+    "legs": [
+     {
+      "leg": 0,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.507,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 1,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.537,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 2,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.546,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 3,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.612,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 4,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.723,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 5,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.829,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 6,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 0.928,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 7,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.018,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 8,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.099,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 9,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.171,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 10,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.233,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 11,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.284,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 12,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.326,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 13,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.358,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 14,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.379,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 15,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.392,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     },
+     {
+      "leg": 16,
+      "seconds": 0.497,
+      "final_pass": false,
+      "worst_gross_error_deg": 1.395,
+      "age_s": 0.0,
+      "pad_force_n": 0.0,
+      "contacts": 0
+     }
+    ],
+    "sim_s": 8.47,
+    "wall_s": 6.1
+   },
+   "lower_to_rest": {
+    "flown": [
+     "PRESENT_SHUT",
+     "REST_OUT",
+     "REST"
+    ],
+    "error": null,
+    "final_posture": "rest",
+    "disallowed": [],
+    "sim_s": 9.4
+   }
+  }
+ ],
+ "recovered_by": "retreat:joint:PRESENT + LOWER_TO_REST",
+ "final_posture": "rest",
+ "stuck": false,
+ "plans": 1,
+ "plan_seconds_total": 74.3,
+ "flight_sim_seconds_total": 17.9
+}

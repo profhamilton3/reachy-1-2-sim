@@ -1,0 +1,45 @@
+{
+ "label": "A2_pitch+25",
+ "start": "r_shoulder_pitch +25",
+ "goal": "rest",
+ "variant": "A",
+ "workspace": {
+  "x0": 0.16000000000000003,
+  "x1": 0.7468,
+  "y0": -0.34925,
+  "y1": 0.34925,
+  "z0": 0.74,
+  "z1": 0.99,
+  "height": 0.25,
+  "tallest": 0.122,
+  "crane_reach": 0.302,
+  "point_lift_max": 0.25,
+  "footprint": "table",
+  "keepout": [],
+  "keepout_m": null
+ },
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 33.86,
+    "r_shoulder_roll": 13.81,
+    "r_arm_yaw": -54.5,
+    "r_elbow_pitch": -84.14,
+    "r_forearm_yaw": 83.66,
+    "r_wrist_pitch": -5.35,
+    "r_wrist_roll": -18.82,
+    "r_gripper": 20.04
+   },
+   "plan_seconds": 66.8,
+   "candidates": [],
+   "runner_takes": null
+  }
+ ],
+ "final_posture": null,
+ "stuck": true,
+ "plans": 1,
+ "plan_seconds_total": 66.8,
+ "flight_sim_seconds_total": 0.0,
+ "recovered_by": null
+}
