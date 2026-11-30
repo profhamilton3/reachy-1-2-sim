@@ -181,6 +181,35 @@ class TestA3:
         assert seen[-1]["done"]
         assert abs(seen[-1]["clearance_mm"]["finger"] - ctx["finger_target_mm"]) <= A3.TOLERANCE_MM
 
+    def test_a_fine_step_toward_the_part_closes_only_part_of_the_gap(self, ctx_for, built):
+        """A hand 0.3 mm too far: the next step aims short of the target (it never
+        overshoots into the part); a hand too close backs off all the way."""
+        from reachy_ai.motion import grasp_alignment as G
+        from reachy_ai.tasks import crane_pick_live as C
+        _con, ctx, pos = ctx_for()
+        _s, planner, plan, _o = built
+        gm, box, quat = ctx["gripper_deg"], built[2].obj, (1.0, 0.0, 0.0, 0.0)
+
+        def finger(q):
+            return 1000.0 * float(G.obb_separation(G.hand_frames(list(q), gm).finger, box))
+        n_desc = len(A3.DESCENT_FRACTIONS)
+        for d_mm in (0.3, -0.1):
+            best = None
+            for sign in (1.0, -1.0):
+                q, _m = C._shifted(planner, plan, ctx["wanted"], sign * d_mm / 1000.0 * ctx["closing"])
+                if q is not None and (best is None or abs(finger(q) - ctx["finger_target_mm"] - d_mm)
+                                      < abs(finger(best) - ctx["finger_target_mm"] - d_mm)):
+                    best = list(q)
+            assert finger(best) - ctx["finger_target_mm"] == pytest.approx(d_mm, abs=0.03)
+            st = A3.step(ctx, n_desc, best, best, gm, pos, quat)       # no offset
+            assert not st["done"] and st["next_commanded"]
+            nxt = finger(st["next_commanded"]) - ctx["finger_target_mm"]
+            if d_mm > 0:
+                assert 0.0 < nxt < d_mm            # 70 % of the gap toward the part
+                assert nxt == pytest.approx((1 - A3.APPROACH_GAIN) * d_mm, abs=0.03)
+            else:
+                assert abs(nxt) <= A3.TOLERANCE_MM  # away from it: all of the error
+
     def test_a_pad_or_the_palm_inside_the_part_aborts_the_setup(self, ctx_for, built):
         _con, ctx, pos = ctx_for()
         from reachy_ai.tasks import crane_pick_live as C
