@@ -35,13 +35,25 @@ class TestRecoveryDefaults:
 
     def test_values_in_force_names_every_constant(self):
         v = D.values_in_force()
+        # The #215 rows, then the #213 rows (tests/unit/test_recovery_defaults.py
+        # pins those).  A row added by a later issue extends this set in that
+        # issue's PR; nothing here is loosened.
         assert set(v) == {"HEAD_FOLLOW_SPEED_DEG_S", "HEAD_FOLLOW_RATE_HZ",
                           "HEAD_FOLLOW_DEADBAND_DEG", "CONFIRM_WINDOW_M",
-                          "CONFIRM_DEPTH_TOL_M"}
+                          "CONFIRM_DEPTH_TOL_M",
+                          "RESEAT_RADIUS_DEG", "RESEAT_LANDING_MARGIN_DEG",
+                          "RECOVER_SPEED_DEG_S", "RECOVER_LEG_MAX_DEG",
+                          "RETREAT_LIFT_STEPS_M", "LOOK_MAX_POSES",
+                          "START_CLUSTER_BIN_DEG", "RETREAT_RULE_VERSION",
+                          "RESEAT_CONTACT_FORCE_FACTOR"}
         assert v["HEAD_FOLLOW_RATE_HZ"] == D.HEAD_FOLLOW_RATE_HZ
 
-    def test_no_other_section_constants_yet(self):
-        assert not hasattr(D, "RESEAT_RADIUS_DEG")
+    def test_no_later_issue_constants_yet(self):
+        # #214 and later: the promotion count, orientation classes and seeding.
+        for name in ("PROMOTION_K", "ORIENTATION_UPRIGHT_MAX_DEG",
+                     "ORIENTATION_LYING_MIN_DEG", "SEED_POSE_JITTER_MM",
+                     "SEED_YAW_JITTER_DEG"):
+            assert not hasattr(D, name), name
 
     def test_the_numbers_are_not_restated_in_head_follow(self):
         import inspect

@@ -220,6 +220,54 @@ class PanelRouteTaskSpec(TaskSpec):
         return cls(**{k: v for k, v in d.items() if k in known})
 
 
+@dataclasses.dataclass
+class RecoveryTaskSpec(TaskSpec):
+    """A recovery attempt: the REST re-seat, the checked retreat or, later, an
+    override (#213, docs/design/recovery-and-learning.md §5.1).
+
+    OPTIONAL FIELDS ONLY, so the store's schema version does not change and a
+    row written without them still reads.  Every field is plain JSON.
+
+    Truth and mode are on the record: ``input_source`` says where the numbers
+    that were checked came from (``sim_truth`` until perception exists), and
+    ``mode`` is ``normal`` or ``learning``.  A ``normal`` record has NO rating
+    (``rating`` stays None): an unrated record never counts toward anything.
+    """
+    #: The refusal that started it: its code and the sentence shown.
+    trigger_code: str                       = ""
+    trigger_text: str                       = ""
+    #: The seven arm joints, the gripper and the three neck joints, the nearest
+    #: named posture and its error.
+    start: Dict[str, Any]                   = dataclasses.field(default_factory=dict)
+    target_posture: str                     = ""
+    #: reseat | retreat:joint | retreat:lift_traverse | retreat:reverse | override
+    strategy: str                           = ""
+    parameters: Dict[str, Any]              = dataclasses.field(default_factory=dict)
+    #: Per pair its minimum clearance and whether it was in V, the #55 verdict
+    #: per rule and ``retreat_rule_version``.
+    checks: Dict[str, Any]                  = dataclasses.field(default_factory=dict)
+    #: Neck poses, zoom, coverage, unseen points, stereo artifacts with sim_step.
+    look: Dict[str, Any]                    = dataclasses.field(default_factory=dict)
+    confirms: List[Dict[str, Any]]          = dataclasses.field(default_factory=list)
+    #: Contacts, stops and their reasons.
+    flight: Dict[str, Any]                  = dataclasses.field(default_factory=dict)
+    #: The posture reached and each object's displacement.
+    outcome: Dict[str, Any]                 = dataclasses.field(default_factory=dict)
+    override: bool                          = False
+    rating: Optional[str]                   = None
+    input_source: str                       = "sim_truth"
+    mode: str                               = "normal"
+    context_key: str                        = ""
+    retreat_rule_version: int               = 0
+    #: The provisional constants in force (`recovery_defaults.values_in_force`).
+    values_in_force: Dict[str, Any]         = dataclasses.field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "RecoveryTaskSpec":
+        known = {f.name for f in dataclasses.fields(cls)}
+        return cls(**{k: v for k, v in d.items() if k in known})
+
+
 # ---------------------------------------------------------------------------
 # EpisodeConfig (Section 7.4)
 # ---------------------------------------------------------------------------

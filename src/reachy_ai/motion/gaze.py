@@ -25,7 +25,9 @@ TWO THINGS ABOUT THE NECK THAT ARE NOT GUESSABLE, both measured on the sim:
 from __future__ import annotations
 
 import math
-from typing import Tuple
+from typing import Sequence, Tuple
+
+import numpy as np
 
 from ..scene.awareness import ARM_BASE_IN_WORLD
 
@@ -258,6 +260,43 @@ def project(point: XYZ, pitch_deg: float, yaw_deg: float = 0.0,
     up = sum(d[i] * hz[i] for i in range(3))
     w, h = IMAGE_SIZE
     return w / 2 + fx * right / fwd, h / 2 - fy * up / fwd
+
+
+def point_margins(points: Sequence[XYZ], pitch_deg: float, yaw_deg: float = 0.0,
+                  cameras=CAMERAS) -> np.ndarray:
+    """Per-point distance, in pixels, inside the nearest frame edge of the
+    WORST eye, for an (N, 3) array of world points at neck (pitch, yaw).
+
+    The vectorised form of `frame_margin` for the look planner (#213): element
+    i equals ``frame_margin([points[i]], pitch, yaw, cameras)`` (a test holds
+    them equal), ``-inf`` when the point is behind an eye, and a point is "in
+    both frames" when its margin is >= 0.  `project` is the scalar reference
+    and is unchanged.
+    """
+    pts = np.asarray(points, dtype=float).reshape(-1, 3)
+    b = math.radians(BUILT_IN_PITCH_DEG + pitch_deg)
+    yw = math.radians(yaw_deg)
+    cy_, sy_, cb, sb = math.cos(yw), math.sin(yw), math.cos(b), math.sin(b)
+    hx = np.array((cb * cy_, sy_, -sb * cy_))
+    hy = np.array((-cb * sy_, cy_, sb * sy_))
+    hz = np.array((sb, 0.0, cb))
+    pivot = np.asarray(NECK_PIVOT_IN_WORLD, dtype=float)
+    w, h = IMAGE_SIZE
+    worst = np.full(len(pts), np.inf)
+    for _name, cam_y, fx, fy in cameras:
+        cam = (pivot + CAMERA_IN_HEAD[0] * hx + cam_y * hy
+               + CAMERA_IN_HEAD[2] * hz)
+        d = pts - cam
+        fwd = d @ hx
+        right = -(d @ hy)
+        up = d @ hz
+        behind = fwd <= 1e-9
+        safe = np.where(behind, 1.0, fwd)
+        u = w / 2 + fx * right / safe
+        v = h / 2 - fy * up / safe
+        m = np.minimum(np.minimum(u, w - u), np.minimum(v, h - v))
+        worst = np.minimum(worst, np.where(behind, -np.inf, m))
+    return worst
 
 
 def frame_margin(points, pitch_deg: float, yaw_deg: float = 0.0,

@@ -10,8 +10,9 @@ the acceptance set A1-A10 (§8).  A value changes only in a PR that records the
 A1-A10 evidence for the old and the new value.
 
 This module holds only the constants of the issues that have landed.  #215 (head
-follow) added the head-follow rows and the two grading rows below.  The re-seat,
-retreat, look-poses, orientation and seeding rows (#213 and later) arrive with
+follow) added the head-follow rows and the two grading rows below.  #213 (the
+re-seat, the checked retreat and the look) added the recovery rows.  The
+orientation and seeding rows and `PROMOTION_K` (#214 and later) arrive with
 their issues; they are not added here ahead of them.
 
 Python 3.8 compatible: this file is imported by the container-side panel and
@@ -53,10 +54,68 @@ CONFIRM_WINDOW_M = 0.015
 #: surface).  PROVISIONAL, added by #215.  Checked against A1-A10, as above.
 CONFIRM_DEPTH_TOL_M = 0.04
 
+# -- §1, §2: the re-seat, the checked retreat and the look (#213) ------------
+
+#: How far every gross joint may be from a named posture for the re-seat to
+#: apply, degrees per gross joint.  Beyond it for every posture the arm goes to
+#: the checked retreat.  PROVISIONAL.  Checked against A1 (9-20 deg out must
+#: re-seat) and A2 (beyond 20 deg must go to the retreat).
+RESEAT_RADIUS_DEG = 20.0
+
+#: How far INSIDE the posture tolerance (`rig_routes.POSTURE_TOL_DEG`) the
+#: re-seat aims, degrees: it allows for the final tracking error that
+#: `fly_route`'s re-stream passes leave, so a re-seat that arrives is also
+#: recognised.  PROVISIONAL.  Checked against A1: `posture_of` recognises the
+#: posture after every seeded re-seat.
+RESEAT_LANDING_MARGIN_DEG = 2.0
+
+#: Speed of a recovery flight on the gross joints, degrees per second.  Slower
+#: than the measured routes (REST_OUT is about 25-40 deg in 3.0 s).
+#: PROVISIONAL.  Checked against A1-A3, A9: no spurious tracking stop, and the
+#: time to recover.
+RECOVER_SPEED_DEG_S = 10.0
+
+#: Longest single leg of a recovery flight, degrees on any arm joint, so that
+#: a stop takes effect within one leg.  PROVISIONAL.  Checked against A1-A3,
+#: A9.
+RECOVER_LEG_MAX_DEG = 5.0
+
+#: How far the tip is raised straight up before the traverse, metres, one
+#: `lift_traverse` candidate per value.  0.05 is `rig_routes.POINT_LIFT_STEP`.
+#: PROVISIONAL.  Checked against A2, A3: which `lift_traverse` candidates pass.
+RETREAT_LIFT_STEPS_M = (0.05, 0.10, 0.15)
+
+#: Most neck poses the look may use before the candidate is refused.
+#: PROVISIONAL.  Checked against A1-A3, A9: look coverage reaches full, or the
+#: candidate is refused.
+LOOK_MAX_POSES = 4
+
+#: Width of the bins the start-pose cluster of a context key rounds each
+#: gross-joint error to, degrees.  PROVISIONAL.  Checked against A10, A1, A2:
+#: seeded repeats share a context key, different starts do not.
+START_CLUSTER_BIN_DEG = 5.0
+
+#: How many times its settled-at-REST normal force a declared REST contact
+#: (the forearm, the thumb frame) may press on the support while a REST re-seat
+#: is IN FLIGHT: the cap is this x the pair's baseline force
+#: (`recovery/rest_contact_baseline.json`, measured offline by
+#: `tools/rest_contact_baseline`).  A 0 N baseline gives a cap of 0 N: any force
+#: stops the flight.  Added by #213, OWNER-SET 2026-11-29 (1.5); still
+#: PROVISIONAL, checked against A1.  The re-seat flight only.
+RESEAT_CONTACT_FORCE_FACTOR = 1.5
+
+#: The version of the #55 rule (§2.3) a verdict was made under, recorded with
+#: every verdict.  Bumped in the same change as anything that alters what the
+#: rule accepts.  Not a tunable.
+RETREAT_RULE_VERSION = 1
+
 
 def values_in_force() -> Dict[str, object]:
     """Every constant in this module, name -> value, for run manifests and
     episode records.  Built from the module's own upper-case names, so a
-    constant added above is recorded without a second edit."""
-    return {name: value for name, value in sorted(globals().items())
+    constant added above is recorded without a second edit.  JSON-ready: a
+    tuple (`RETREAT_LIFT_STEPS_M`) is a list, so what is stored reads back equal
+    to what is in force."""
+    return {name: (list(value) if isinstance(value, tuple) else value)
+            for name, value in sorted(globals().items())
             if name.isupper() and not name.startswith("_")}

@@ -80,6 +80,10 @@ class Phase(str, enum.Enum):
     SET_DOWN = "set_down"
     RELEASE = "release"
     WITHDRAW = "withdraw"
+    #: A recovery flight (the REST re-seat and the checked retreat, #213,
+    #: design note §2.5).  No rule in `RULES` allows anything in it: a recovery
+    #: handles no object, so only a route's declared exceptions apply.
+    RECOVER = "recover"
 
 
 ALL_PHASES: FrozenSet[Phase] = frozenset(Phase)
@@ -168,6 +172,17 @@ ROUTE_EXCEPTIONS: Tuple[RouteException, ...] = (
         "LOWER_TO_REST", "r_gripper_thumb", Role.SUPPORT, "rest",
         "REST rests the hand on its palm and back on the margin, outside the "
         "grid (#192)"),
+    # The REST re-seat (#213, design note §1) ends where LOWER_TO_REST ends, so
+    # it declares the same two contacts, at pose rest only.  A re-seat onto
+    # PRESENT declares no exception.
+    RouteException(
+        "RESEAT_REST", "r_forearm", Role.SUPPORT, "rest",
+        "REST lays the forearm along the board's right margin: a re-seat onto "
+        "REST ends with that contact, it is the posture (#192, #213)"),
+    RouteException(
+        "RESEAT_REST", "r_gripper_thumb", Role.SUPPORT, "rest",
+        "REST rests the hand on its palm and back on the margin, outside the "
+        "grid; a re-seat onto REST ends with that contact (#192, #213)"),
     RouteException(
         "LIFT_TO_PRESENT", "r_forearm", Role.SUPPORT, "rest",
         "the lift starts at REST with the forearm on the margin and lifts it "
@@ -375,6 +390,7 @@ MEASURED_ROUTE_PHASES: Dict[str, Phase] = {
     "LOWER_TO_REST": Phase.WITHDRAW,
     "WAVE": Phase.APPROACH,
     "POINT": Phase.APPROACH,
+    "RESEAT_REST": Phase.RECOVER,
 }
 
 
