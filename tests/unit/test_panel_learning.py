@@ -221,6 +221,16 @@ class TestSwitch:
         rid2 = plan_now(s)
         assert s.get_one("s1", rid2)["mode"] == "normal"
 
+    def test_a_recovery_planned_in_normal_mode_never_offers_the_override(self, svc):
+        s, _ex = svc
+        rid = plan_now(s)                                 # planned in normal mode
+        learning(s)                                       # switched afterwards
+        s._items[rid].state = "ready"
+        code, body = s.override("s1", {"recovery_id": rid, "action": "select"})
+        assert code == 409 and body["code"] == "override_unavailable"
+        assert "planned in normal mode" in body["error"]
+        assert s.get_one("s1", rid)["override_available"] is False
+
     def test_the_sessions_kept_are_bounded(self, svc):
         s, _ex = svc
         for k in range(PRC.MODE_SESSIONS + 10):
@@ -347,6 +357,27 @@ class TestOverride:
         assert [c.get("override") for c in done["confirms"]] == [True]
         assert done["rating_needed"] == done["records"]
         return s, rid, done
+
+    def test_the_second_confirm_needs_the_overrides_look(self, svc):
+        s, ex = svc
+        rid, card = self.ready(s, ex)
+        s.override("s1", {"recovery_id": rid, "action": "select"})
+        s.wait_idle(10.0)
+        s._items[rid].looks.pop(card["override"]["id"])  # no look taken
+        with pytest.raises(PRC.RecoveryError) as e:
+            s.override("s1", {"recovery_id": rid, "action": "confirm",
+                              "confirm_text": OV.SECOND_CONFIRM_TEXT})
+        assert e.value.code == "not_seen"
+        assert jobs(ex, "recovery_fly") == []
+
+    def test_no_rating_once_the_session_is_back_in_normal_mode(self, svc):
+        s, rid, done = self.fly(svc)
+        s.set_mode("s1", {"mode": "normal"})
+        with pytest.raises(PRC.RecoveryError) as e:
+            s.rate("s1", {"recovery_id": rid, "record_id": done["records"][0],
+                          "rating": "good"})
+        assert e.value.code == "rating_unavailable"
+        assert "only in learning mode" in e.value.message
 
     def test_a_stale_look_needs_taking_again(self, svc):
         s, ex = svc

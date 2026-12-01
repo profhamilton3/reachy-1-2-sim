@@ -255,6 +255,24 @@ class TestPromotion:
             LR.approve_edge(store, gid, approver="owner", when_utc="t", session_id="s",
                             config=config())
 
+    def test_a_learned_edge_is_handed_on_only_to_its_own_identity(self, store):
+        self.three(store)
+        rid = LR.approve_edge(store, LR.candidates(store)[0]["group_id"], approver="owner",
+                              when_utc="t1", session_id="s", config=config(),
+                              scene_name="FWDCenterLabSivaPool")
+        recs = LR.records(store)
+        mine = LR.edges_for(recs, SIM.to_dict(), "FWDCenterLabSivaPool")
+        assert [e["record_id"] for e in mine] == [rid] and mine[0]["path"]
+        assert LR.edges_for(recs, OTHER.to_dict(), "FWDCenterLabSivaPool") == []
+        assert LR.edges_for(recs, SIM.to_dict(), "AnotherScene") == []
+
+    def test_only_the_named_candidate_is_approved(self, store):
+        self.three(store)
+        with pytest.raises(LR.PromotionError, match="no promotion candidate"):
+            LR.approve_edge(store, "0" * 16, approver="owner", when_utc="t",
+                            session_id="s", config=config())
+        assert LR.records(store) == []
+
     def test_revocation_records_who_when_and_why_and_takes_it_out_of_force(self, store):
         self.three(store)
         rid = LR.approve_edge(store, LR.candidates(store)[0]["group_id"], approver="owner",
@@ -316,8 +334,13 @@ class TestPromotion:
                                 session_id="s", config=config())
         # three clean attempts of the strategy in scope (a fixture: none is built yet)
         p = proposal("grasp:rotated_block", strategy="retreat:joint")
-        ids = [write(store, rating="good", prop=p) for _ in range(3)]
+        ids = [write(store, rating="good", prop=p) for _ in range(2)]
         key = LR.attempts(store)[-1].context_key
+        with pytest.raises(LR.PromotionError, match="not all clean"):   # two of three
+            LR.approve_strategy(store, "grasp:rotated_block", scope={"context_keys": [key]},
+                                acceptance_ref=ref, approver="o", when_utc="t",
+                                session_id="s", config=config())
+        ids.append(write(store, rating="good", prop=p))
         rid = LR.approve_strategy(store, "grasp:rotated_block",
                                   scope={"context_keys": [key]}, acceptance_ref=ref,
                                   approver="owner", when_utc="t", session_id="s",
@@ -550,14 +573,59 @@ class TestLearningSet:
         # judged as a retreat: the strictest start rule
         assert rp.proposals[0].candidate.is_retreat
 
-    def test_assert_learning_set_catches_an_override_beside_proposals(self, scene):
+    def test_assert_learning_set_catches_an_override_beside_proposals(self, scene, stuck):
         present = rest_out_plus(r_shoulder_pitch=25.0)
         s = copy.deepcopy(plan(scene, present, mode="learning",
                                needed_posture="present").proposal_set)
         assert s["proposals"]
+        s["override"] = copy.deepcopy(stuck[1].proposal_set["override"])
+        PL.assert_learning_set(s)                   # listed, not available: fine
         s["override_available"] = True
-        with pytest.raises(AssertionError):
+        with pytest.raises(AssertionError, match="beside proposals"):
             PL.assert_learning_set(s)
+
+    def test_with_proposals_left_the_override_is_listed_but_not_available(self, scene, stuck):
+        present = rest_out_plus(r_shoulder_pitch=25.0)
+        free = plan(scene, present, mode="learning", needed_posture="present")
+        assert free.proposals
+        s = PL.build_proposal_set({"code": "c", "text": ""}, {}, free.proposals, [],
+                                  mode="learning",
+                                  override_choices=stuck[1].override_choices)
+        assert s["proposals"] and s["override"]["choices"]
+        assert s["override_available"] is False
+        assert s["override_reason"] == PL.OVERRIDE_WAIT_REASON
+        PL.assert_learning_set(s)
+        s2 = PL.build_proposal_set({"code": "c", "text": ""}, {}, [], [], mode="learning",
+                                   override_choices=stuck[1].override_choices)
+        assert s2["override_available"] is True and s2["override_reason"] == ""
+
+    def test_the_override_never_offers_a_candidate_to_another_posture(self, scene):
+        import dataclasses
+        from reachy_ai.tasks.recovery.check import check_candidate
+        from reachy_ai.tasks.recovery.workspace import workspace_from_scene
+        present = rest_plus(r_shoulder_pitch=35.0)
+        rp = plan(scene, present, mode="learning")
+        base = rp.override_choices[0].check
+        odd = dataclasses.replace(base.candidate, arrival_posture="rest_out", id="odd")
+        chk = check_candidate(odd, scene)
+        assert not chk.passed
+        assert PL._override_choices([chk], {}, {}, None, True, None,
+                                    workspace_from_scene(scene)) == []
+        assert len(PL._override_choices([base], {}, {}, None, True, None,
+                                        workspace_from_scene(scene))) == 1
+
+    def test_a_learned_edge_is_never_offered_in_normal_mode(self, scene):
+        present = rest_out_plus(r_shoulder_pitch=25.0)
+        base = plan(scene, present, mode="learning", needed_posture="present")
+        top = base.proposals[0].candidate
+        edge = {"record_id": "edge0001", "strategy_id": top.id,
+                "learned_start": {n: present[n] for n in R.GROSS_JOINTS},
+                "start_tolerance_deg": 8.0,
+                "path": [list(p.joints) + [p.gripper_deg] for p in top.points],
+                "target_posture": top.arrival_posture}
+        rp = plan(scene, present, needed_posture="present", edges=[edge])
+        assert all(p["kind"] != "learned" for p in rp.proposal_set["proposals"])
+        assert all(c.candidate.kind != "learned" for c in rp.checks)
 
     def test_assert_normal_set_catches_learning_fields(self, stuck):
         s = copy.deepcopy(stuck[2].proposal_set)
