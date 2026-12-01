@@ -44,7 +44,8 @@ class TestDefaults:
         assert D.RETREAT_LIFT_STEPS_M[0] == R.POINT_LIFT_STEP
 
     def test_later_issues_constants_are_not_here_yet(self):
-        for name in ("PROMOTION_K", "ORIENTATION_UPRIGHT_MAX_DEG",
+        assert D.PROMOTION_K == 3                    # owner-set, #214a
+        for name in ("ORIENTATION_UPRIGHT_MAX_DEG",
                      "ORIENTATION_LYING_MIN_DEG", "SEED_POSE_JITTER_MM",
                      "SEED_YAW_JITTER_DEG"):
             assert not hasattr(D, name)
@@ -259,5 +260,17 @@ class TestSimOnlyGuard:
             guard.require_recovery_allowed("kinematic", SIM, env={})
         assert "simulator backend" in str(exc.value)
 
-    def test_the_mode_is_fixed_at_normal(self):
-        assert guard.RECOVERY_MODE == "normal"
+    def test_the_default_mode_is_normal_and_learning_is_sim_only(self):
+        # #214a: the mode is no module constant; it is given, normal by default
+        assert not hasattr(guard, "RECOVERY_MODE")
+        assert guard.DEFAULT_MODE == "normal" and guard.MODES == ("normal", "learning")
+        assert guard.effective_mode("learning", "mujoco-remote", SIM, env={}) == ("learning", "")
+        mode, why = guard.effective_mode("learning", "kinematic", SIM, env={})
+        assert mode == "normal" and "simulator" in why
+        for asked in (None, "", "LEARNING", "override", "normal"):
+            assert guard.effective_mode(asked, "mujoco-remote", SIM, env={})[0] == "normal"
+        with pytest.raises(guard.RecoveryRefused, match="learning mode"):
+            guard.require_learning("normal", "mujoco-remote", SIM, env={})
+        with pytest.raises(guard.RecoveryRefused, match="simulator"):
+            guard.require_learning("learning", "kinematic", SIM, env={})
+        guard.require_learning("learning", "mujoco-remote", SIM, env={})

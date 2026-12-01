@@ -364,12 +364,13 @@ class TestStops:
         assert arm.holds
 
 
-# -- the override: built, unreachable --------------------------------------------------
+# -- the override (#214a): learning mode and the simulator only ----------------------
 
 class TestOverride:
     def run(self, arm, **kw):
         present, _plan, pts = reseat_points(20.0)
         kw.setdefault("predicted_contacts", [("r_forearm", "red_cube")])
+        kw.setdefault("mode", "learning")
         return F.fly_override(
             pts, arrival_posture="rest", move=arm.move, read_joints=arm.read,
             observe=arm.observe, should_abort=arm.should_abort,
@@ -378,42 +379,40 @@ class TestOverride:
     def test_it_refuses_in_normal_mode_before_anything_moves(self):
         present, _plan, _pts = reseat_points(20.0)
         arm = FakeArm(present)
-        assert guard.RECOVERY_MODE == "normal"
         with pytest.raises(guard.RecoveryRefused, match="learning mode"):
-            self.run(arm)
+            self.run(arm, mode="normal")
         assert arm.moves == [] and arm.observed == 0
 
-    def test_the_mode_cannot_be_passed_in(self):
+    def test_the_mode_must_be_given_and_nothing_else_is_learning(self):
         import inspect
-        assert "mode" not in inspect.signature(F.fly_override).parameters
+        sig = inspect.signature(F.fly_override).parameters
+        assert sig["mode"].default is inspect.Parameter.empty   # no default to fall into
         present, _plan, _pts = reseat_points(20.0)
-        arm = FakeArm(present)
-        with pytest.raises(TypeError):
-            self.run(arm, mode="learning")
-        assert arm.moves == []
+        for mode in (None, "", "Learning", "learning ", "override"):
+            arm = FakeArm(present)
+            with pytest.raises(guard.RecoveryRefused):
+                self.run(arm, mode=mode)
+            assert arm.moves == []
 
-    def test_it_refuses_in_learning_mode_on_a_non_simulator(self, monkeypatch):
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_it_refuses_in_learning_mode_on_a_non_simulator(self):
         present, _plan, pts = reseat_points(20.0)
         arm = FakeArm(present)
         with pytest.raises(guard.RecoveryRefused, match="simulator"):
-            F.fly_override(pts, arrival_posture="rest", predicted_contacts=[],
-                           move=arm.move, read_joints=arm.read, observe=arm.observe,
-                           backend="kinematic", identity=SIM, env=ENV)
+            F.fly_override(pts, mode="learning", arrival_posture="rest",
+                           predicted_contacts=[], move=arm.move, read_joints=arm.read,
+                           observe=arm.observe, backend="kinematic", identity=SIM, env=ENV)
         assert arm.moves == []
 
-    def test_it_goes_to_present_or_rest_only(self, monkeypatch):
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_it_goes_to_present_or_rest_only(self):
         present, _plan, pts = reseat_points(20.0)
         arm = FakeArm(present)
         with pytest.raises(guard.RecoveryRefused, match="PRESENT or REST only"):
-            F.fly_override(pts, arrival_posture="rest_out", predicted_contacts=[],
-                           move=arm.move, read_joints=arm.read, observe=arm.observe,
-                           backend="mujoco-remote", identity=SIM, env=ENV)
+            F.fly_override(pts, mode="learning", arrival_posture="rest_out",
+                           predicted_contacts=[], move=arm.move, read_joints=arm.read,
+                           observe=arm.observe, backend="mujoco-remote", identity=SIM,
+                           env=ENV)
 
-    def test_the_flight_code_exists_and_works_when_the_mode_is_learning(self, monkeypatch):
-        """Built but unreachable: only a patched module constant gets here."""
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_a_predicted_contact_its_force_and_object_move_are_recorded(self):
         present, _plan, _pts = reseat_points(20.0)
         win = F.FlightObservation(contacts=[sample("r_forearm", "red_cube")],
                                   pad_force_n=0.4,
@@ -427,8 +426,7 @@ class TestOverride:
         assert res.max_pad_force_n == 0.4
         assert res.object_displacement_m["red_cube"] == pytest.approx(0.1)
 
-    def test_an_unpredicted_contact_still_stops_it(self, monkeypatch):
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_an_unpredicted_contact_still_stops_it(self):
         present, _plan, _pts = reseat_points(20.0)
         win = F.FlightObservation(contacts=[sample("r_forearm", "blue_cylinder")])
         arm = FakeArm(present, windows={2: win})
@@ -436,8 +434,7 @@ class TestOverride:
         assert res.stop_reason == F.STOP_CONTACT and res.override
         assert res.contacts[0]["predicted"] is False
 
-    def test_a_tracking_departure_and_stale_feedback_still_stop_it(self, monkeypatch):
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_a_tracking_departure_and_stale_feedback_still_stop_it(self):
         present, _plan, _pts = reseat_points(20.0)
         res = self.run(FakeArm(present, stuck=True))
         assert res.stop_reason == F.STOP_NOT_CONVERGED
@@ -662,13 +659,12 @@ class TestReseatAllowance:
         assert res.stop_reason == F.STOP_CONTACT
         assert not res.reseat_allowance["contacts"]
 
-    def test_the_override_never_gets_the_allowance(self, monkeypatch):
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_the_override_never_gets_the_allowance(self):
         present, _plan, pts = reseat_points(20.0)
         arm = FakeArm(present, windows={2: F.FlightObservation(
             contacts=[mc("r_forearm", 0.0)])})
         res = F.fly_override(
-            pts, arrival_posture="rest", predicted_contacts=[], move=arm.move,
+            pts, mode="learning", arrival_posture="rest", predicted_contacts=[], move=arm.move,
             read_joints=arm.read, observe=arm.observe, backend="mujoco-remote",
             identity=SIM, env=ENV, contact_route="RESEAT_REST")
         assert res.stop_reason == F.STOP_CONTACT and res.reseat_allowance == {}
@@ -838,12 +834,12 @@ class TestRetreatStartContacts:
         assert "contact_monitor version 2" in \
             res.retreat_start_exemption["pairs"]["r_forearm|table_top"]["broken"]
 
-    def test_the_override_flies_no_exemption(self, monkeypatch):
-        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+    def test_the_override_flies_no_exemption(self):
         start = dict(R.REST, r_shoulder_pitch=R.REST["r_shoulder_pitch"] - 15.0)
         pts = [P.point_from_pose(start), P.point_from_pose(R.REST)]
         arm = FakeArm(start, windows=self.lifting())
-        res = F.fly_override(pts, arrival_posture="rest", predicted_contacts=[],
+        res = F.fly_override(pts, mode="learning", arrival_posture="rest",
+                             predicted_contacts=[],
                              move=arm.move, read_joints=arm.read, observe=arm.observe,
                              backend="mujoco-remote", identity=SIM, env=ENV)
         assert res.retreat_start_exemption == {}
@@ -853,7 +849,7 @@ class TestRetreatStartContacts:
         target = dict(R.REST, r_shoulder_pitch=R.REST["r_shoulder_pitch"] - 25.0)
         pts = [P.point_from_pose(start), P.point_from_pose(target)]
         for kind, expect in (("joint", True), ("lift_traverse", True), ("reverse", True),
-                             ("reseat", False), ("lift_lower", False)):
+                             ("learned", True), ("reseat", False), ("lift_lower", False)):
             cand = P.Candidate(id="c", kind=kind, strategy="s", target="X",
                                arrival_posture="none", points=pts)
             arm = FakeArm(start, windows=self.lifting())

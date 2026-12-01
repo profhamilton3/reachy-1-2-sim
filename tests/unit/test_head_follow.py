@@ -50,12 +50,15 @@ class TestRecoveryDefaults:
                           "LOOK_ROBOT_SHADOW_MAX_FRACTION", "LOOK_BOARD_READ_MAX_AGE_S",
                           "LOOK_BOARD_CELL_MARGIN_M", "LOOK_NECK_OFFSET_DEG",
                           # the workspace rows (#213, owner decisions 2026-11-30)
-                          "LOOK_WORKSPACE_HEIGHT_M", "LOOK_WORKSPACE_KEEPOUT_M"}
+                          "LOOK_WORKSPACE_HEIGHT_M", "LOOK_WORKSPACE_KEEPOUT_M",
+                          # the owner-set promotion count (#214a)
+                          "PROMOTION_K"}
         assert v["HEAD_FOLLOW_RATE_HZ"] == D.HEAD_FOLLOW_RATE_HZ
 
     def test_no_later_issue_constants_yet(self):
-        # #214 and later: the promotion count, orientation classes and seeding.
-        for name in ("PROMOTION_K", "ORIENTATION_UPRIGHT_MAX_DEG",
+        # #214b/#214c and later: orientation classes and seeding.
+        assert D.PROMOTION_K == 3                    # owner-set (#214a)
+        for name in ("ORIENTATION_UPRIGHT_MAX_DEG",
                      "ORIENTATION_LYING_MIN_DEG", "SEED_POSE_JITTER_MM",
                      "SEED_YAW_JITTER_DEG"):
             assert not hasattr(D, name), name
