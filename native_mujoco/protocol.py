@@ -58,6 +58,7 @@ Server → Client:
 from __future__ import annotations
 
 import json
+import math
 import time
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Tuple
@@ -675,6 +676,150 @@ class ContactWindow:
         return encode(asdict(self))
 
 
+# ---------------------------------------------------------------------------
+# The physics rollout of a recovery candidate's first legs (#248)
+# ---------------------------------------------------------------------------
+
+#: Bounds on one rollout request.
+MAX_ROLLOUT_CANDIDATES = 24
+MAX_ROLLOUT_LEGS = 16
+MAX_ROLLOUT_SIM_S = 30.0
+MAX_ROLLOUT_BUDGET_S = 30.0
+MAX_ROLLOUT_LEG_S = 10.0
+MAX_ROLLOUT_HOLD_S = 1.0
+#: The joints a rollout may command: the right arm's eight.
+ROLLOUT_JOINTS = ("r_shoulder_pitch", "r_shoulder_roll", "r_arm_yaw",
+                  "r_elbow_pitch", "r_forearm_yaw", "r_wrist_pitch",
+                  "r_wrist_roll", "r_gripper")
+
+
+@dataclass
+class Rollout:
+    """Client -> server: roll out the first legs of recovery candidates in a COPY
+    of the simulator's current state (#248, `rollout.py`).
+
+    ``candidates``: ``[{"id": str, "legs": [{"pose": {sdk joint: deg}, "seconds":
+    float}]}]``, every candidate rolled out from the SAME snapshot.  The command
+    profile (``sample_period_s``, ``command_period_s``) and the flight's re-stream
+    rule (``track_tol_deg``, ``gross_joints``, ``retries``, ``settle_pass_s``)
+    come with the request, so the server holds no flight constant of its own.
+    ``hold_s``: the start window, with the goals unchanged.  ``max_sim_s``
+    (simulated) and ``budget_s`` (wall) bound each candidate.
+
+    READ-ONLY.  The live simulation is copied between two steps and never
+    stepped, edited or reset; the reply goes to this connection only.
+    """
+    type: str = field(default="rollout", init=False)
+    request_id: str = ""
+    candidates: List[Dict[str, Any]] = field(default_factory=list)
+    hold_s: float = 0.1
+    sample_period_s: float = 0.01
+    command_period_s: float = 0.02
+    track_tol_deg: float = 6.0
+    gross_joints: List[str] = field(default_factory=list)
+    retries: int = 5
+    settle_pass_s: float = 0.8
+    max_sim_s: float = 8.0
+    budget_s: float = 5.0
+
+    def encode(self) -> str:
+        return encode(asdict(self))
+
+
+def _finite(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _bounded(msg: Mapping[str, Any], key: str, lo: float, hi: float,
+             lo_open: bool = False) -> None:
+    v = msg.get(key)
+    if not _finite(v) or v > hi or v < lo or (lo_open and v <= lo):
+        raise ValueError(f"rollout.{key} must be a number in "
+                         f"{'(' if lo_open else '['}{lo}, {hi}], not {v!r}")
+
+
+def validate_rollout(msg: Mapping[str, Any]) -> None:
+    """Raise ValueError if a decoded rollout is structurally invalid."""
+    rid = msg.get("request_id", "")
+    if not isinstance(rid, str) or len(rid) > 64:
+        raise ValueError("rollout.request_id must be a string of at most 64 "
+                         "characters")
+    cands = msg.get("candidates")
+    if not isinstance(cands, list) or not 1 <= len(cands) <= MAX_ROLLOUT_CANDIDATES:
+        raise ValueError(f"rollout.candidates must be a list of 1..."
+                         f"{MAX_ROLLOUT_CANDIDATES}")
+    for c in cands:
+        if not isinstance(c, Mapping):
+            raise ValueError("a rollout candidate must be an object")
+        cid = c.get("id")
+        if not isinstance(cid, str) or not cid or len(cid) > 128:
+            raise ValueError("a rollout candidate needs an id of 1..128 characters")
+        legs = c.get("legs")
+        if not isinstance(legs, list) or not 1 <= len(legs) <= MAX_ROLLOUT_LEGS:
+            raise ValueError(f"rollout candidate {cid!r}: legs must be a list of "
+                             f"1..{MAX_ROLLOUT_LEGS}")
+        for leg in legs:
+            pose = leg.get("pose") if isinstance(leg, Mapping) else None
+            if not isinstance(pose, Mapping) or not pose:
+                raise ValueError(f"rollout candidate {cid!r}: a leg needs a pose")
+            unknown = sorted(set(pose) - set(ROLLOUT_JOINTS))
+            if unknown:
+                raise ValueError(f"rollout candidate {cid!r}: a rollout commands "
+                                 f"only {ROLLOUT_JOINTS}, not {unknown}")
+            if not all(_finite(v) for v in pose.values()):
+                raise ValueError(f"rollout candidate {cid!r}: a pose value is "
+                                 f"not finite")
+            _bounded(leg, "seconds", 0.0, MAX_ROLLOUT_LEG_S, lo_open=True)
+    _bounded(msg, "hold_s", 0.0, MAX_ROLLOUT_HOLD_S)
+    _bounded(msg, "sample_period_s", 0.0, 0.1, lo_open=True)
+    _bounded(msg, "command_period_s", 0.0, 0.1, lo_open=True)
+    _bounded(msg, "track_tol_deg", 0.0, 90.0, lo_open=True)
+    _bounded(msg, "settle_pass_s", 0.0, 10.0, lo_open=True)
+    _bounded(msg, "max_sim_s", 0.0, MAX_ROLLOUT_SIM_S, lo_open=True)
+    _bounded(msg, "budget_s", 0.0, MAX_ROLLOUT_BUDGET_S, lo_open=True)
+    retries = msg.get("retries")
+    if not isinstance(retries, int) or isinstance(retries, bool) or not 0 <= retries <= 10:
+        raise ValueError("rollout.retries must be an integer in [0, 10]")
+    gross = msg.get("gross_joints")
+    if (not isinstance(gross, list) or not gross
+            or not all(isinstance(g, str) and g in ROLLOUT_JOINTS for g in gross)):
+        raise ValueError(f"rollout.gross_joints must be a non-empty list of "
+                         f"{ROLLOUT_JOINTS}")
+
+
+@dataclass
+class RolloutResult:
+    """Server -> client (the requester only): the reply to rollout.
+
+    ``candidates``: one entry per candidate, in request order: ``start`` (the
+    window of ``hold_s`` before the first leg) and ``legs`` (one window per leg),
+    each window ``{pairs, dropped_pairs, pad_force_n, steps, objects,
+    joints_deg}`` with the pairs in the contact monitor's shape (`ContactWindow`);
+    ``stop`` (null, or ``{reason, leg, detail}``: ``not_converged``, ``sim_bound``,
+    ``timeout``), ``complete``, ``timed_out``, ``stiffened``, ``sim_s``, ``steps``,
+    ``wall_s``.  ``state_sha256`` hashes the snapshot every candidate started
+    from; ``request_sha256`` that and the request.  ``input_source`` is
+    "sim_truth".  ``ok`` false with ``error`` set for a refusal.
+    """
+    type: str = field(default="rollout_result", init=False)
+    request_id: str = ""
+    ok: bool = True
+    error: str = ""
+    sim_step: int = 0
+    sim_time_s: float = 0.0
+    scene_revision: str = ""
+    state_sha256: str = ""
+    request_sha256: str = ""
+    snapshot_ms: float = 0.0
+    queued_s: float = 0.0
+    wall_s: float = 0.0
+    candidates: List[Dict[str, Any]] = field(default_factory=list)
+    input_source: str = "sim_truth"
+
+    def encode(self) -> str:
+        return encode(asdict(self))
+
+
 @dataclass
 class Error:
     type: str = field(default="error", init=False)
@@ -702,12 +847,12 @@ _CLIENT_TYPES = {
     "hello", "joint_command", "scene_load", "place_object",
     "reset", "pause", "heartbeat", "heartbeat_ack", "disconnect",
     "zoom_command", "acquire_control", "release_control", "capture_stereo",
-    "monitor_contacts",
+    "monitor_contacts", "rollout",
 }
 _SERVER_TYPES = {
     "hello_ack", "state", "camera_frame", "scene_ack", "place_ack",
     "reset_ack", "heartbeat", "heartbeat_ack", "error", "shutdown",
-    "control_ack", "stereo_capture", "contact_window",
+    "control_ack", "stereo_capture", "contact_window", "rollout_result",
 }
 
 
