@@ -25,6 +25,17 @@ final posture and the last flight's stop reason, pair and force (design note §8
 
 The operator confirm is the tool's, as the lead's live runs are: it clicks nothing
 the page does not.  Nothing here loosens a check.
+
+LEARNING MODE (#214a, ``mode="learning"``).  The tool sets the panel session's
+switch to learning before each run (the arm is still then), and the loop becomes:
+the first proposal of an untried kind whose look proceeds is flown, as in normal
+mode; when no proposal is left (none passed, or every look refused) the panel's
+OVERRIDE is taken: its first confirm (select, which takes its look), then the
+second with the words "move despite the consequence".  After EVERY flight the tool
+rates the outcome as the operator would, by one fixed rule (`RATING_RULE`, recorded
+in the run): an arrival with no unpredicted contact and the board undisturbed is
+``good`` (``acceptable`` for an override, which never counts toward promotion),
+anything else ``bad``.  At most `MAX_LEARNING_FLIGHTS` flights per run.
 """
 
 import json
@@ -38,6 +49,13 @@ from .client import arm_from_state, now_utc, object_from_state
 from .summary import scrub_paths
 
 MAX_PROPOSALS = 3
+#: Learning mode: at most this many flights per run (three kinds and the override,
+#: and one more override after a stopped one).
+MAX_LEARNING_FLIGHTS = 5
+SECOND_CONFIRM_TEXT = "move despite the consequence"
+RATING_RULE = ("good: the flight arrived at REST or PRESENT with no contact the panel "
+               "did not predict and the board undisturbed (acceptable for an override); "
+               "bad: anything else")
 TERMINAL_RECOVERY = ("done", "stopped", "failed", "cancelled", "refused")
 TASK_ACTIVE = ("planning", "awaiting_confirmation", "executing", "needs_clarification")
 INSTRUCTIONS = {"rest": "rest your forearm on the table", "present": "wave"}
@@ -65,9 +83,12 @@ class Runner:
                  clock: Callable[[], float] = time.monotonic,
                  sleep: Callable[[float], None] = time.sleep,
                  timeouts: Any = Timeouts, log: Callable[[str], None] = print,
-                 interval_s: float = 1.0) -> None:
+                 interval_s: float = 1.0, mode: str = "normal") -> None:
         if goal not in ("rest", "present"):
             raise ValueError("goal is rest or present")
+        if mode not in ("normal", "learning"):
+            raise ValueError("mode is normal or learning")
+        self.mode = mode
         self.panel, self.sim, self.seeder = panel, sim, seeder
         self.scene_path, self.out_dir = scene_path, out_dir
         self.goal = goal
@@ -230,7 +251,18 @@ class Runner:
 
     # -- the common recovery loop ----------------------------------------------------------------------
 
+    def set_mode(self) -> Dict[str, Any]:
+        """Put the panel session in this runner's mode (between runs, the arm still)."""
+        code, body = self.panel.post("/recovery/mode", {"mode": self.mode})
+        out = {"http": code, "mode": body.get("mode"), "error": body.get("error")}
+        if code >= 400 or body.get("mode") != self.mode:
+            raise RuntimeError("could not set the panel to %s mode: %s"
+                               % (self.mode, body.get("error") or body))
+        return out
+
     def recover(self, rec: Dict[str, Any], task_id: str, trigger: Dict[str, str]) -> None:
+        if self.mode == "learning":
+            return self.recover_learning(rec, task_id, trigger)
         t0 = self._clock()
         tried: List[str] = []
         previous = ""
@@ -256,6 +288,113 @@ class Runner:
                        "text": "re-plan after a stopped recovery: %s" % (att.get("flight") or {}).get("detail")}
         rec["total_recovery_seconds"] = round(self._clock() - t0, 2)
 
+    def recover_learning(self, rec: Dict[str, Any], task_id: str,
+                         trigger: Dict[str, str]) -> None:
+        """The learning-mode loop (see the module doc)."""
+        t0 = self._clock()
+        tried: List[str] = []
+        previous = ""
+        rec["plans"], rec["attempts"], rec["ratings"] = [], [], []
+        rec["rating_rule"] = RATING_RULE
+        for _ in range(MAX_LEARNING_FLIGHTS):
+            plan = self.plan(task_id, trigger, previous)
+            rec["plans"].append({k: v for k, v in plan.items() if k != "card"})
+            card = plan.get("card") or {}
+            rec["plans"][-1]["learning"] = learning_of(card)
+            if plan.get("state") != "ready":
+                rec["note"] = plan.get("error") or "no proposal and no override: %s" % (
+                    card.get("refusal") or plan.get("state"))
+                break
+            rid = plan["recovery_id"]
+            prop = self.pick(rid, card, tried) if card.get("proposals") else None
+            if prop is not None:
+                tried.append(kind_group(prop.get("strategy", ""), prop["id"]))
+                att = self.fly(rid, prop)
+            else:
+                card = self.panel.get("/recovery/" + rid)[1]
+                if not card.get("override_available"):
+                    rec["note"] = ("no proposal passed its look and the override is not "
+                                   "offered: %s" % card.get("override_reason"))
+                    break
+                att = self.fly_override(rid, card)
+            att["rating"] = self.rate(rid, att)
+            rec["ratings"].append(att["rating"])
+            rec["attempts"].append({k: v for k, v in att.items() if k != "card"})
+            previous = rid
+            if att.get("state") == "done":
+                break
+            trigger = {"code": "RecoveryNeeded",
+                       "text": "re-plan after a stopped recovery: %s"
+                               % (att.get("flight") or {}).get("detail")}
+        rec["total_recovery_seconds"] = round(self._clock() - t0, 2)
+
+    def fly_override(self, rid: str, card: Dict[str, Any]) -> Dict[str, Any]:
+        """The override: the first confirm (select; the panel takes its look),
+        then the second, with the words."""
+        t0 = self._clock()
+        o = card.get("override") or {}
+        att: Dict[str, Any] = {"proposal_id": o.get("id"), "strategy": "override",
+                               "overridden_strategy": o.get("strategy"),
+                               "kind": "override", "override": True,
+                               "failing_checks": o.get("failing_checks"),
+                               "failed_by": o.get("failed_by"),
+                               "worst_violation_mm": o.get("worst_violation_mm"),
+                               "predicted_contacts": o.get("predicted_contacts"),
+                               "arrival_posture": o.get("arrival_posture")}
+        code, body = self.panel.post("/recovery/override", {
+            "recovery_id": rid, "action": "select", "candidate": o.get("id")})
+        att["select_http"] = code
+        if code >= 400:
+            att["error"] = body.get("error")
+            return att
+        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                          lambda c: (c.get("override") or {}).get("look_state")
+                          in ("proceed", "refuse") and c.get("state") != "looking",
+                          self.t.look)
+        o = card.get("override") or {}
+        att["look"] = o.get("look_decision")
+        att["selected_utc"] = (card.get("override_selected") or {}).get("wall_utc")
+        code, body = self.panel.post("/recovery/override", {
+            "recovery_id": rid, "action": "confirm", "candidate": o.get("id"),
+            "confirm_text": SECOND_CONFIRM_TEXT})
+        att["confirm_http"] = code
+        att["confirmed_utc"] = now_utc()
+        if code >= 400:
+            att["error"] = body.get("error")
+            return att
+        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                          lambda c: c.get("state") in TERMINAL_RECOVERY, self.t.flight)
+        att["seconds_wall"] = round(self._clock() - t0, 2)
+        att["state"] = card.get("state")
+        fl = (card.get("flights") or [{}])[-1]
+        att["flight"] = {"status": fl.get("status"), "detail": fl.get("detail"),
+                         "stop_reason": fl.get("stop_reason"), "seconds": fl.get("seconds"),
+                         "final_posture": fl.get("final_posture"),
+                         "continued": fl.get("continued")}
+        att["consequences"] = fl.get("consequences")
+        att["stops"] = stops_of(fl)
+        att["arrived"] = bool(att.get("state") == "done" and fl.get("status") == "moved")
+        att["records"] = card.get("records")
+        att["card"] = card
+        return att
+
+    def rate(self, rid: str, att: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """The operator's rating of the newest unrated record, by `RATING_RULE`."""
+        card = self.panel.get("/recovery/" + rid)[1]
+        need = list(card.get("rating_needed") or [])
+        if not need:
+            return None
+        cons = att.get("consequences") or {}
+        clean = (att.get("arrived")
+                 and (att.get("flight") or {}).get("final_posture") in ("rest", "present")
+                 and not cons.get("unpredicted_contacts") and not cons.get("board_disturbed"))
+        rating = ("acceptable" if att.get("override") else "good") if clean else "bad"
+        note = "scenario tool: %s" % RATING_RULE[:120]
+        code, body = self.panel.post("/recovery/rate", {
+            "recovery_id": rid, "record_id": need[-1], "rating": rating, "note": note})
+        return {"record_id": need[-1], "rating": rating, "http": code,
+                "error": body.get("error") if code >= 400 else None, "rule": RATING_RULE}
+
     def finish(self, rec: Dict[str, Any]) -> Dict[str, Any]:
         joints = self.arm()
         post = self.posture(joints)
@@ -265,7 +404,12 @@ class Runner:
         arrived = bool(last and last.get("arrived"))
         recovered = arrived and post in ("rest", "present")
         rec["recovered"] = recovered
-        rec["recovered_by"] = kind_group(last.get("strategy", "")) if recovered else None
+        rec["recovered_by"] = ((("override" if last.get("override") else
+                                 kind_group(last.get("strategy", ""))))
+                               if recovered else None)
+        rec["mode"] = self.mode
+        if last and last.get("override"):
+            rec["override_consequences"] = last.get("consequences")
         rec["stuck"] = not recovered
         rec["last_flight"] = last_flight_of(last)
         if rec["stuck"] and post in ("rest", "present"):
@@ -285,6 +429,7 @@ class Runner:
                                "goal": self.goal, "started_utc": now_utc(),
                                "head_follow": self.panel.get("/head-follow")[1]}
         self.to_rest()
+        rec["mode_set"] = self.set_mode()
         target = S.target_pose(R.REST, start)
         self.seeder.seed([{"pose": target, "seconds": 3.0}], hold_s=2.0)
         measured = self.arm()
@@ -307,6 +452,7 @@ class Runner:
                                "requested_delta_mm": delta, "started_utc": now_utc(),
                                "head_follow": self.panel.get("/head-follow")[1]}
         self.to_rest()
+        rec["mode_set"] = self.set_mode()
         self.sim.place(self.object_id, self.cell)
         self._sleep(1.0)
         live = object_from_state(self.sim.state(), self.object_id)
@@ -431,6 +577,27 @@ def _pose(joints, gripper_deg: float) -> Dict[str, float]:
     pose = {n: float(v) for n, v in zip(_ARM7, joints)}
     pose["r_gripper"] = float(gripper_deg)
     return pose
+
+
+def learning_of(card: Dict[str, Any]) -> Dict[str, Any]:
+    """What a learning-mode plan said: the mode, the tried kinds, the experience
+    ranking, and the override (its candidate, failing checks and predicted
+    contacts) with whether it was available and why not."""
+    o = card.get("override") or {}
+    return {"mode": card.get("mode"), "tried": card.get("tried"),
+            "experience": card.get("experience"),
+            "override_available": card.get("override_available"),
+            "override_reason": card.get("override_reason"),
+            "override": ({"candidate": o.get("id"), "arrival_posture": o.get("arrival_posture"),
+                          "failing_count": o.get("failing_count"),
+                          "worst_violation_mm": o.get("worst_violation_mm"),
+                          "failed_by": o.get("failed_by"),
+                          "failing_checks": [{"rule": f.get("rule"), "pair": f.get("pair"),
+                                              "detail": f.get("detail")}
+                                             for f in (o.get("failing_checks") or [])[:6]],
+                          "predicted_contacts": [p.get("bodies") for p in
+                                                 o.get("predicted_contacts") or []]}
+                         if o else None)}
 
 
 def workspace_of(p: Dict[str, Any]) -> Dict[str, Any]:
