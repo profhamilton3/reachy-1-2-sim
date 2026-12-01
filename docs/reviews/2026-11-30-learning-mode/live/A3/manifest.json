@@ -1,0 +1,60 @@
+{
+ "argv": [
+  "<repo>/tools/recovery_scenarios/__main__.py",
+  "run",
+  "--scenario",
+  "A3",
+  "--seeds",
+  "1-5",
+  "--mode",
+  "learning",
+  "--out",
+  "docs/reviews/2026-11-30-learning-mode/live/A3"
+ ],
+ "git_dirty": true,
+ "git_head": "1cffd95bb28da5d737cf2d9b07dee5e65645b692",
+ "input_source": "sim_truth",
+ "load_average": [
+  5.93,
+  6.88,
+  6.23
+ ],
+ "model_sha256": "da3aeed2040a42982f70f7fa5ea27b612cc31578c6ee16590a63e744ea7d97ab",
+ "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+ "promotions_at_end": {
+  "in_force": [],
+  "k": 3,
+  "policy_version": 1,
+  "records": []
+ },
+ "promotions_at_start": {
+  "in_force": [],
+  "k": 3,
+  "policy_version": 1,
+  "records": []
+ },
+ "python": "3.14.0",
+ "rating_rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else",
+ "scene": "FWDCenterLabSivaPool.yaml",
+ "scene_sha256": "8b3d66e90402864ef7da27991b79053e592223281977fa155d7ba98a69deb79f",
+ "settings": {
+  "all_starts": false,
+  "container": "reachy-1-2-sim",
+  "goal": "rest",
+  "mode": "learning",
+  "order_seed": 213,
+  "panel": "http://127.0.0.1:8080",
+  "scenarios": [
+   "A3"
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ws": "ws://127.0.0.1:8765"
+ },
+ "timing_note": "plan and flight durations are those measured in this run; the load average is the host's at the start"
+}

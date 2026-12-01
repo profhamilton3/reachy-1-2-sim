@@ -1,0 +1,811 @@
+[
+ {
+  "rule": "mode",
+  "id": "g1 learning granted off the simulator",
+  "file": "src/reachy_ai/tasks/recovery/guard.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard::test_the_default_mode_is_normal_and_learning_is_sim_only"
+  ],
+  "summary": "1 failed, 24 passed in 18.77s"
+ },
+ {
+  "rule": "mode",
+  "id": "g2 require_learning ignores the mode",
+  "file": "src/reachy_ai/tasks/recovery/guard.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard::test_the_default_mode_is_normal_and_learning_is_sim_only"
+  ],
+  "summary": "1 failed, 24 passed in 18.50s"
+ },
+ {
+  "rule": "mode",
+  "id": "g3 the override flight does not check the mode",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestOverride",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_fly_candidate_says_whether_the_candidate_is_a_retreat"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestOverride::test_it_refuses_in_normal_mode_before_anything_moves",
+   "tests/unit/test_recovery_flight.py::TestOverride::test_the_mode_must_be_given_and_nothing_else_is_learning"
+  ],
+  "summary": "2 failed, 6 passed in 0.17s"
+ },
+ {
+  "rule": "mode",
+  "id": "g4 panel: the session mode is not forced normal off the simulator",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[kinematic]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[fixture]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[physical]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[None]"
+  ],
+  "summary": "5 failed, 20 passed in 18.56s"
+ },
+ {
+  "rule": "mode",
+  "id": "g5 panel: learning may be set off the simulator",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[kinematic]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[fixture]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[physical]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[]",
+   "tests/unit/test_panel_learning.py::TestSwitch::test_off_the_simulator_it_is_forced_normal[None]"
+  ],
+  "summary": "5 failed, 20 passed in 18.43s"
+ },
+ {
+  "rule": "mode",
+  "id": "g6 panel: the mode may change while a motion runs",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_it_cannot_change_while_a_motion_runs"
+  ],
+  "summary": "1 failed, 24 passed in 18.42s"
+ },
+ {
+  "rule": "mode",
+  "id": "g7 panel: the executor busy flag is ignored",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_it_cannot_change_while_a_motion_runs"
+  ],
+  "summary": "1 failed, 24 passed in 18.32s"
+ },
+ {
+  "rule": "mode",
+  "id": "g8 panel: any value is a mode",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py::TestSimOnlyGuard",
+   "tests/unit/test_panel_learning.py::TestSwitch"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_only_normal_or_learning"
+  ],
+  "summary": "1 failed, 24 passed in 18.66s"
+ },
+ {
+  "rule": "jobs",
+  "id": "j1 an override job flies in normal mode",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs::test_an_override_refuses_in_normal_mode_before_anything_moves"
+  ],
+  "summary": "1 failed, 6 passed in 38.18s"
+ },
+ {
+  "rule": "jobs",
+  "id": "j2 a learned edge flies in normal mode",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs::test_a_learned_edge_flies_only_in_learning_mode"
+  ],
+  "summary": "1 failed, 6 passed in 45.02s"
+ },
+ {
+  "rule": "jobs",
+  "id": "j3 the override flies a consequence nobody accepted",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs::test_an_override_refuses_a_consequence_the_operator_did_not_accept"
+  ],
+  "summary": "1 failed, 6 passed in 43.83s"
+ },
+ {
+  "rule": "jobs",
+  "id": "j4 the plan job plans learning without being told",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs::test_without_the_mode_the_plan_job_is_normal",
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs::test_an_override_refuses_in_normal_mode_before_anything_moves",
+   "tests/unit/test_recovery_jobs.py::TestLearningJobs::test_a_learned_edge_flies_only_in_learning_mode"
+  ],
+  "summary": "3 failed, 4 passed in 27.29s"
+ },
+ {
+  "rule": "plan",
+  "id": "p1 tried kinds are offered again",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_a_tried_kind_is_not_offered_again_and_becomes_an_override_choice"
+  ],
+  "summary": "1 failed, 52 passed in 62.14s (0:01:02)"
+ },
+ {
+  "rule": "plan",
+  "id": "p2 learned edges in normal mode",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_a_learned_edge_is_never_offered_in_normal_mode"
+  ],
+  "summary": "1 failed, 52 passed in 61.82s (0:01:01)"
+ },
+ {
+  "rule": "plan",
+  "id": "p3 a learned edge whatever the start",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_a_learned_edge_that_matches_the_start_is_offered_first"
+  ],
+  "summary": "1 failed, 52 passed in 60.46s (0:01:00)"
+ },
+ {
+  "rule": "plan",
+  "id": "p4 the override offered beside proposals",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_with_proposals_left_the_override_is_listed_but_not_available"
+  ],
+  "summary": "1 failed, 52 passed in 59.66s"
+ },
+ {
+  "rule": "plan",
+  "id": "p5 the override to any posture",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_the_override_never_offers_a_candidate_to_another_posture"
+  ],
+  "summary": "1 failed, 52 passed in 61.38s (0:01:01)"
+ },
+ {
+  "rule": "plan",
+  "id": "p6 assert_learning_set lets an override stand beside proposals",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_assert_learning_set_catches_an_override_beside_proposals"
+  ],
+  "summary": "1 failed, 52 passed in 62.56s (0:01:02)"
+ },
+ {
+  "rule": "plan",
+  "id": "p7 assert_normal_set lets learning fields in",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestLearningSet::test_assert_normal_set_catches_learning_fields"
+  ],
+  "summary": "1 failed, 52 passed in 62.30s (0:01:02)"
+ },
+ {
+  "rule": "plan",
+  "id": "p8 a learned edge judged as a re-seat",
+  "file": "src/reachy_ai/tasks/recovery/paths.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestOverride",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_fly_candidate_says_whether_the_candidate_is_a_retreat"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_fly_candidate_says_whether_the_candidate_is_a_retreat"
+  ],
+  "summary": "1 failed, 7 passed in 0.11s"
+ },
+ {
+  "rule": "override",
+  "id": "o1 panel: the override in a normal session",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_a_change_applies_from_the_next_proposal",
+   "tests/unit/test_panel_learning.py::TestNormalUnchanged::test_the_override_and_the_rating_refuse_in_normal_mode"
+  ],
+  "summary": "2 failed, 27 passed in 29.39s"
+ },
+ {
+  "rule": "override",
+  "id": "o2 panel: the override of a normal-mode recovery",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestSwitch::test_a_recovery_planned_in_normal_mode_never_offers_the_override"
+  ],
+  "summary": "1 failed, 28 passed in 29.35s"
+ },
+ {
+  "rule": "override",
+  "id": "o3 panel: the second confirm without the words",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_two_confirms_the_second_with_the_words",
+   "tests/unit/test_panel_learning.py::TestOverride::test_no_rating_once_the_session_is_back_in_normal_mode",
+   "tests/unit/test_panel_learning.py::TestOverride::test_the_override_record_and_its_rating"
+  ],
+  "summary": "3 failed, 26 passed in 29.20s"
+ },
+ {
+  "rule": "override",
+  "id": "o4 panel: the second confirm without the first",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_two_confirms_the_second_with_the_words",
+   "tests/unit/test_panel_learning.py::TestOverride::test_no_rating_once_the_session_is_back_in_normal_mode",
+   "tests/unit/test_panel_learning.py::TestOverride::test_the_override_record_and_its_rating"
+  ],
+  "summary": "3 failed, 26 passed in 29.16s"
+ },
+ {
+  "rule": "override",
+  "id": "o5 panel: the second confirm before the look",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_the_second_confirm_needs_the_overrides_look"
+  ],
+  "summary": "1 failed, 28 passed in 29.06s"
+ },
+ {
+  "rule": "override",
+  "id": "o6 panel: a stale look is accepted",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_a_stale_look_needs_taking_again"
+  ],
+  "summary": "1 failed, 28 passed in 28.43s"
+ },
+ {
+  "rule": "override",
+  "id": "o7 panel: the override while proposals are left",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_proposals_left_mean_no_override_until_every_look_refused"
+  ],
+  "summary": "1 failed, 28 passed in 28.28s"
+ },
+ {
+  "rule": "override",
+  "id": "o8 panel: another candidate than the override's",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_two_confirms_the_second_with_the_words",
+   "tests/unit/test_panel_learning.py::TestOverride::test_no_rating_once_the_session_is_back_in_normal_mode",
+   "tests/unit/test_panel_learning.py::TestOverride::test_the_override_record_and_its_rating"
+  ],
+  "summary": "3 failed, 26 passed in 28.74s"
+ },
+ {
+  "rule": "override",
+  "id": "o9 the page draws the override for a normal card",
+  "file": "web/panel_recovery_page.py",
+  "tests": [
+   "tests/unit/test_panel_recovery.py::TestOverride::test_the_override_and_rating_controls_are_drawn_only_for_a_learning_card"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_recovery.py::TestOverride::test_the_override_and_rating_controls_are_drawn_only_for_a_learning_card"
+  ],
+  "summary": "1 failed in 0.16s"
+ },
+ {
+  "rule": "rating",
+  "id": "r1 panel: a rating in a normal session",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestOverride::test_no_rating_once_the_session_is_back_in_normal_mode"
+  ],
+  "summary": "1 failed, 28 passed in 28.90s"
+ },
+ {
+  "rule": "rating",
+  "id": "r2 a normal record is rated",
+  "file": "src/reachy_ai/tasks/recovery/records.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py::TestPromotion",
+   "tests/unit/test_recovery_learning.py::TestRatings"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestRatings::test_a_normal_record_is_never_rated"
+  ],
+  "summary": "1 failed, 13 passed in 0.22s"
+ },
+ {
+  "rule": "rating",
+  "id": "r3 an override record in normal mode",
+  "file": "src/reachy_ai/tasks/recovery/records.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestRatings::test_an_override_record_needs_learning_mode"
+  ],
+  "summary": "1 failed, 52 passed in 61.61s (0:01:01)"
+ },
+ {
+  "rule": "rating",
+  "id": "r4 any word is a rating",
+  "file": "src/reachy_ai/tasks/recovery/records.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py::TestPromotion",
+   "tests/unit/test_recovery_learning.py::TestRatings"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestRatings::test_only_the_three_ratings"
+  ],
+  "summary": "1 failed, 13 passed in 0.20s"
+ },
+ {
+  "rule": "rating",
+  "id": "r5 a spec patch may add a field",
+  "file": "src/reachy_ai/experience/store.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py::TestPromotion",
+   "tests/unit/test_recovery_learning.py::TestRatings"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestRatings::test_patching_a_spec_adds_no_field"
+  ],
+  "summary": "1 failed, 13 passed in 0.21s"
+ },
+ {
+  "rule": "count",
+  "id": "c1 an override counts",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestClean::test_each_criterion_alone_makes_it_unclean[change0-override]"
+  ],
+  "summary": "1 failed, 52 passed in 61.33s (0:01:01)"
+ },
+ {
+  "rule": "count",
+  "id": "c2 any rating is clean",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestClean::test_each_criterion_alone_makes_it_unclean[change9-rated]",
+   "tests/unit/test_recovery_learning.py::TestCount::test_an_unclean_attempt_resets_the_count",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_approval_needs_an_approver_and_a_current_candidate",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_demotion_names_the_trial_and_counts_from_zero",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_candidate_evidence_is_kept_while_it_waits"
+  ],
+  "summary": "5 failed, 48 passed in 61.69s (0:01:01)"
+ },
+ {
+  "rule": "count",
+  "id": "c3 partial look coverage is clean",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestClean::test_each_criterion_alone_makes_it_unclean[change4-look]"
+  ],
+  "summary": "1 failed, 52 passed in 61.64s (0:01:01)"
+ },
+ {
+  "rule": "count",
+  "id": "c4 the target need not be reached",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestClean::test_each_criterion_alone_makes_it_unclean[change6-target]",
+   "tests/unit/test_recovery_learning.py::TestClean::test_each_criterion_alone_makes_it_unclean[change7-target]"
+  ],
+  "summary": "2 failed, 51 passed in 61.17s (0:01:01)"
+ },
+ {
+  "rule": "count",
+  "id": "c5 an unclean attempt does not reset",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestCount::test_an_unclean_attempt_resets_the_count",
+   "tests/unit/test_recovery_learning.py::TestCount::test_an_unrated_learning_attempt_resets_it",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_approval_needs_an_approver_and_a_current_candidate",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_demotion_names_the_trial_and_counts_from_zero",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_candidate_evidence_is_kept_while_it_waits"
+  ],
+  "summary": "5 failed, 48 passed in 59.22s"
+ },
+ {
+  "rule": "count",
+  "id": "c6 normal records count",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestCount::test_normal_records_neither_add_nor_reset"
+  ],
+  "summary": "1 failed, 52 passed in 60.17s (0:01:00)"
+ },
+ {
+  "rule": "count",
+  "id": "c7 a disallowed contact is clean",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestClean::test_each_criterion_alone_makes_it_unclean[change1-disallow]"
+  ],
+  "summary": "1 failed, 52 passed in 60.98s (0:01:00)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a1 panel: approval in a normal session",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestNormalUnchanged::test_the_override_and_the_rating_refuse_in_normal_mode"
+  ],
+  "summary": "1 failed, 28 passed in 29.25s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a2 panel: approval without approve: true",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestApproval::test_the_owner_approves_in_the_panel_with_who_and_when"
+  ],
+  "summary": "1 failed, 28 passed in 29.23s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a3 panel: approval without an approver",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestApproval::test_the_owner_approves_in_the_panel_with_who_and_when"
+  ],
+  "summary": "1 failed, 28 passed in 28.54s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a4 an approval names nobody",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_approval_needs_an_approver_and_a_current_candidate",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_revocation_records_who_when_and_why_and_takes_it_out_of_force"
+  ],
+  "summary": "2 failed, 51 passed in 59.50s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a5 a stale candidate is approved",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_only_the_named_candidate_is_approved"
+  ],
+  "summary": "1 failed, 52 passed in 61.12s (0:01:01)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a6 a strategy outside the promotable list",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_a_strategy_needs_its_acceptance_runs_its_k_and_a_promotable_id"
+  ],
+  "summary": "1 failed, 52 passed in 61.30s (0:01:01)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a7 a strategy without its acceptance runs",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_a_strategy_needs_its_acceptance_runs_its_k_and_a_promotable_id"
+  ],
+  "summary": "1 failed, 52 passed in 60.08s (0:01:00)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a8 a strategy without K clean runs",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_a_strategy_needs_its_acceptance_runs_its_k_and_a_promotable_id"
+  ],
+  "summary": "1 failed, 52 passed in 61.27s (0:01:01)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a9 a revoked record revoked again (status not checked)",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_revocation_records_who_when_and_why_and_takes_it_out_of_force"
+  ],
+  "summary": "1 failed, 52 passed in 60.84s (0:01:00)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a10 panel: a revocation names nobody",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestApproval::test_the_owner_approves_in_the_panel_with_who_and_when"
+  ],
+  "summary": "1 failed, 28 passed in 29.59s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a11 a revoked record stays in force",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_revocation_records_who_when_and_why_and_takes_it_out_of_force"
+  ],
+  "summary": "1 failed, 52 passed in 61.10s (0:01:01)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a12 a demoting bad rating of a learned edge is ignored",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_panel_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_panel_learning.py::TestApproval::test_a_bad_rating_of_a_learned_edge_flight_demotes_the_edge"
+  ],
+  "summary": "1 failed, 28 passed in 29.19s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a13 evidence is pruned",
+  "file": "src/reachy_ai/experience/store.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py::TestPromotion",
+   "tests/unit/test_recovery_learning.py::TestRatings"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_evidence_and_records_are_never_pruned",
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_candidate_evidence_is_kept_while_it_waits"
+  ],
+  "summary": "2 failed, 12 passed in 0.20s"
+ },
+ {
+  "rule": "promotion",
+  "id": "a14 a learned edge of another identity",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_a_learned_edge_is_handed_on_only_to_its_own_identity"
+  ],
+  "summary": "1 failed, 52 passed in 60.96s (0:01:00)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a15 a promoted strategy outside its scope",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestPromotion::test_a_strategy_needs_its_acceptance_runs_its_k_and_a_promotable_id"
+  ],
+  "summary": "1 failed, 52 passed in 62.07s (0:01:02)"
+ },
+ {
+  "rule": "promotion",
+  "id": "a16 a non-recurring start is approvable",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestCount::test_a_start_that_does_not_recur_is_not_approvable"
+  ],
+  "summary": "1 failed, 52 passed in 61.85s (0:01:01)"
+ },
+ {
+  "rule": "experience",
+  "id": "e1 a bad strategy stays offered",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestExperience::test_bad_leaves_and_stored_comes_first"
+  ],
+  "summary": "1 failed, 52 passed in 60.42s (0:01:00)"
+ },
+ {
+  "rule": "experience",
+  "id": "e2 another identity's ratings count",
+  "file": "src/reachy_ai/tasks/recovery/learning.py",
+  "tests": [
+   "tests/unit/test_recovery_learning.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_learning.py::TestExperience::test_other_contexts_identities_and_normal_records_do_not_count"
+  ],
+  "summary": "1 failed, 52 passed in 61.43s (0:01:01)"
+ }
+]

@@ -1,0 +1,215 @@
+{
+ "A1": {
+  "direct_reseat_forearm_margin_um_by_start": {
+   "r_arm_yaw -20": [
+    -94.0
+   ],
+   "r_arm_yaw -9": [
+    -46.0
+   ]
+  },
+  "final_postures": [
+   "rest",
+   "rest",
+   "rest",
+   "rest",
+   null
+  ],
+  "flight_seconds": {
+   "max": 18.3,
+   "median": 1.44,
+   "min": 0.78,
+   "n": 6,
+   "total": 41.14
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -46.0
+    ],
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "margins": [
+     -94.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -20"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 374.0,
+    "median": 237.0,
+    "min": 0.0,
+    "n": 6,
+    "total": 1083.0
+   },
+   "outside_points": {
+    "max": 897.0,
+    "median": 839.0,
+    "min": 26.0,
+    "n": 6,
+    "total": 3402.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 6,
+    "total": 0.0
+   }
+  },
+  "modes": [
+   "normal"
+  ],
+  "not_reproduced": 0,
+  "overrides": [],
+  "overrides_flown": 0,
+  "plan_seconds": {
+   "max": 98.86,
+   "median": 93.67,
+   "min": 87.84,
+   "n": 8,
+   "total": 742.08
+  },
+  "plans_per_run": [
+   2,
+   1,
+   1,
+   1,
+   3
+  ],
+  "proposals_flown": 6,
+  "ratings": [],
+  "recovered_runs": 3,
+  "recoveries_by_kind": {
+   "reseat": 1,
+   "retreat": 2
+  },
+  "retreat_start_exemptions": [],
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [
+   {
+    "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_forearm|table_top presses with 7.151 N at the end of leg 0, not less than the 4.987 N before",
+    "leg": 1,
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 1,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000252,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_forearm",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 1,
+    "steps": 100
+   },
+   {
+    "detail": "r_gripper_thumb presses on the support with 15.507 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+    "leg": 1,
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": 0.0,
+    "depth_m": 0.001414,
+    "leg": 0,
+    "max_force_n": 15.506982,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "steps": 240
+   },
+   {
+    "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 0.821 mm deep in leg 0, deeper than its 0.308 mm at the start",
+    "leg": 1,
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000821,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 5,
+    "steps": 95
+   }
+  ],
+  "stuck_detail": [
+   {
+    "final_posture": "rest",
+    "last_flight": {
+     "arrived": false,
+     "cap_n": null,
+     "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_forearm|table_top presses with 7.151 N at the end of leg 0, not less than the 4.987 N before",
+     "max_force_n": null,
+     "pair": [
+      "r_forearm",
+      "table_top"
+     ],
+     "proposal": "retreat:joint:PRESENT",
+     "status": "failed",
+     "stop_reason": "contact"
+    },
+    "note": "no proposal of an untried kind passed its look",
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "final_posture": null,
+    "last_flight": {
+     "arrived": false,
+     "cap_n": null,
+     "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 0.821 mm deep in leg 0, deeper than its 0.308 mm at the start",
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "proposal": "retreat:joint:PRESENT",
+     "status": "failed",
+     "stop_reason": "contact"
+    },
+    "note": "no proposal of an untried kind passed its look",
+    "seed": 5,
+    "start": "r_arm_yaw +20"
+   }
+  ],
+  "stuck_runs": 2,
+  "total_recovery_seconds": {
+   "max": 298.45,
+   "median": 118.23,
+   "min": 96.84,
+   "n": 5,
+   "total": 825.52
+  }
+ }
+}
