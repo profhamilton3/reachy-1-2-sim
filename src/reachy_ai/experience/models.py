@@ -268,6 +268,54 @@ class RecoveryTaskSpec(TaskSpec):
         return cls(**{k: v for k, v in d.items() if k in known})
 
 
+@dataclasses.dataclass
+class RecoveryPromotionSpec(TaskSpec):
+    """A promotion approved by the owner (#214a, design note §5.4, §5.5): a
+    LEARNED EDGE (``record_kind`` "learned_edge": a recovery path for a recurring
+    start, learning mode and sim only) or a PROMOTED STRATEGY (``record_kind``
+    "promoted_strategy": a §4 strategy carried into normal mode inside its
+    scope).
+
+    The spec is the record AS APPROVED and is never edited.  What changes later
+    (``status``: promoted, demoted, revoked, with who, when and why) lives in the
+    trial's metadata, with its history in the review metadata.
+
+    OPTIONAL FIELDS ONLY, like `RecoveryTaskSpec`, so the store's schema version
+    does not change.
+    """
+    record_kind: str                        = ""
+    #: The strategy promoted: a recovery proposal id (``retreat:joint:PRESENT``)
+    #: for an edge, a §4 strategy id for a promoted strategy.
+    strategy_id: str                        = ""
+    context_key: str                        = ""
+    #: The context scope: context keys, cells, orientation classes, geometry
+    #: scene, the identity fields and the mount.
+    context_scope: Dict[str, Any]           = dataclasses.field(default_factory=dict)
+    evidence_trial_ids: List[str]           = dataclasses.field(default_factory=list)
+    #: A promoted strategy's acceptance runs: run manifest id, scenario ids,
+    #: seeds, scene and model hashes.  Empty for a learned edge.
+    acceptance_ref: Dict[str, Any]          = dataclasses.field(default_factory=dict)
+    #: A learned edge: the start posture (gross-joint centroid of the evidence
+    #: starts), its recognition tolerance, the path and the target posture.
+    learned_start: Dict[str, float]         = dataclasses.field(default_factory=dict)
+    start_tolerance_deg: float              = 0.0
+    path: List[List[float]]                 = dataclasses.field(default_factory=list)
+    target_posture: str                     = ""
+    approver: str                           = ""
+    approved_at_utc: str                    = ""
+    approved_session: str                   = ""
+    policy_version: int                     = 0
+    #: "learning" for a learned edge, "normal" for a promoted strategy.
+    promoted_mode: str                      = ""
+    mount: str                              = ""
+    geometry_scene: str                     = ""
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "RecoveryPromotionSpec":
+        known = {f.name for f in dataclasses.fields(cls)}
+        return cls(**{k: v for k, v in d.items() if k in known})
+
+
 # ---------------------------------------------------------------------------
 # EpisodeConfig (Section 7.4)
 # ---------------------------------------------------------------------------
