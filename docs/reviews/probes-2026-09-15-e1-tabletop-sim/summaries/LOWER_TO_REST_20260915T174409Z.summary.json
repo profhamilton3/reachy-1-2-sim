@@ -8,7 +8,7 @@
  "identity": {
   "ok": true,
   "reasons": [],
-  "run_dir": "/Users/terrancehamilton/reachy-1-2-sim-e1/docs/reviews/probes-2026-09-15-e1-tabletop-sim/e1_server_runs/run_20260915_173758",
+  "run_dir": "<repo>-e1/docs/reviews/probes-2026-09-15-e1-tabletop-sim/e1_server_runs/run_20260915_173758",
   "joint_agreement_deg_max": 0.0031318841234053707,
   "status": {
    "backend": "mujoco-remote",
@@ -20,7 +20,7 @@
   }
  },
  "manifest_scene_sha256": "818d8e5755b4a8e892bf4b48a73a0321df717c3dcaf3c2313f9ed367056ab083",
- "server_run_dir": "/Users/terrancehamilton/reachy-1-2-sim-e1/docs/reviews/probes-2026-09-15-e1-tabletop-sim/e1_server_runs/run_20260915_173758",
+ "server_run_dir": "<repo>-e1/docs/reviews/probes-2026-09-15-e1-tabletop-sim/e1_server_runs/run_20260915_173758",
  "settled_pose_check": {
   "pool_box_1": {
    "yaml_xyz": [

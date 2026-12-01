@@ -5,7 +5,7 @@
   "rep": 5,
   "session": "s1",
   "scene_rel": "scenes/e1_boards/B1_evidence.yaml",
-  "repo": "/Users/terrancehamilton/reachy-1-2-sim-stage2",
+  "repo": "<repo>-stage2",
   "repo_sha": "e6c30b74e09c38e616dee0819a7e205d12c5853e",
   "required_sha": "3d7fc744f81eae14c39b70f22fab3c95fd02626d",
   "merge_time_iso": "2026-09-16T02:20:18Z",

@@ -4,7 +4,7 @@ after every preceding gate passed) AND the leg's recorder printing 'fly the
 route now'; applies the route's own start check; runs the pilot's tool; no
 retry, no recovery, no reset from the notebook. control/stop disarms all."""
 import json, sys, pathlib
-REPO = "/Users/terrancehamilton/reachy-1-2-sim-stage1"
+REPO = "<repo>-stage1"
 P = f"{REPO}/docs/reviews/probes-2026-09-15-e1-stage1-b4"
 CYCLES = {
     "S1a": [("setup_a", "RAISE_TO_SIDE", "primitives.raise_to_side", "HOME->PRESENT", "PLACE_ROUTE_start"),

@@ -1,4 +1,4 @@
-LEG S2-B1-a-r3-flight ok: /Users/terrancehamilton/reachy-1-2-sim-stage2/runs/route_clearance_LOWER_TO_REST_20260919T094910Z.json
+LEG S2-B1-a-r3-flight ok: <repo>-stage2/runs/route_clearance_LOWER_TO_REST_20260919T094910Z.json
 leg.sh exit=0
 EXPERIMENT_ACCEPTED=yes
 gate exit=0

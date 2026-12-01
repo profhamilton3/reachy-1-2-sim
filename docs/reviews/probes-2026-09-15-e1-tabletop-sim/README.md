@@ -3,7 +3,7 @@
 Simulator only. Executed per `outputs/e1-pilot-execution-scope-2026-09-15.md`
 rev 3 (IITG-Reachy-Project) with the owner's written authorization of
 2026-09-15. Code: `main` `f548fc6` in the worktree
-`/Users/terrancehamilton/reachy-1-2-sim-e1` (tree clean at start). Full
+`<repo>-e1` (tree clean at start). Full
 narrative: `REPORT.md`; what is in Git, environment, defects, reproduction,
 raw-log location and worktree status: `EVIDENCE.md`; hashes: `SHA256SUMS`;
 per-recording extracts: `summaries/`.

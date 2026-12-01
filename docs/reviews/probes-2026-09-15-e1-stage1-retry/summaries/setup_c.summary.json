@@ -3,7 +3,7 @@
  "recorder_log": "route_clearance_PLACE_ROUTE_20260916T054132Z.json",
  "recorder_report": {
   "route": "PLACE_ROUTE",
-  "scene": "/Users/terrancehamilton/reachy-1-2-sim-issue116/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
+  "scene": "<repo>-issue116/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
   "n_samples": 1282,
   "realised": {
    "tube": {
@@ -64,15 +64,15 @@
  "identity": {
   "ok": true,
   "reasons": [],
-  "run_dir": "/Users/terrancehamilton/e1-stage1-retry-2026-09-15/e1_server_runs/run_20260916_052229",
+  "run_dir": "<home>/e1-stage1-retry-2026-09-15/e1_server_runs/run_20260916_052229",
   "manifest": {
    "format_version": 1,
    "started_at": "2026-09-16T05:22:29.862817+00:00",
    "code_sha": "eb34238f6aae6bb9cc14dd901abc31a677e9b0d5",
    "code_sha_dirty": false,
-   "model_path": "/Users/terrancehamilton/reachy-1-2-sim-issue116/native_mujoco/model/reachy_1_2.xml",
+   "model_path": "<repo>-issue116/native_mujoco/model/reachy_1_2.xml",
    "model_sha256": "618ef2499f6207d5e9e72f8b9a4e538b0521008afc1a80f3ecfbab22ab35abb4",
-   "scene_path": "/Users/terrancehamilton/reachy-1-2-sim-issue116/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
+   "scene_path": "<repo>-issue116/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
    "scene_sha256": "818d8e5755b4a8e892bf4b48a73a0321df717c3dcaf3c2313f9ed367056ab083",
    "scene_revision": "initial",
    "mujoco_version": "3.11.0",
@@ -96,10 +96,10 @@
    "command_count": 0
   },
   "scene_chain_sha256": {
-   "/Users/terrancehamilton/reachy-1-2-sim-issue116/scenes/e1_boards/B4_pool_box_1_r2c3.yaml": "818d8e5755b4a8e892bf4b48a73a0321df717c3dcaf3c2313f9ed367056ab083",
-   "/Users/terrancehamilton/reachy-1-2-sim-issue116/scenes/FWDCenterLabSivaPool.yaml": "8666d92b22d9809b26accedd964a9c90714355e34537d413c2fce990fa547c5e",
-   "/Users/terrancehamilton/reachy-1-2-sim-issue116/scenes/FWDCenterLabSiva.yaml": "6c2a758c8c3f6f5aef8a29b68f53f7e5e6ab68a54f62574335af1a0a988c59bd",
-   "/Users/terrancehamilton/reachy-1-2-sim-issue116/scenes/FWDCenterLabMCC.yaml": "0a1a6d6053dda1fdc3154afeaf9115b314d3c2621904d29dabfeaeac679b108a"
+   "<repo>-issue116/scenes/e1_boards/B4_pool_box_1_r2c3.yaml": "818d8e5755b4a8e892bf4b48a73a0321df717c3dcaf3c2313f9ed367056ab083",
+   "<repo>-issue116/scenes/FWDCenterLabSivaPool.yaml": "8666d92b22d9809b26accedd964a9c90714355e34537d413c2fce990fa547c5e",
+   "<repo>-issue116/scenes/FWDCenterLabSiva.yaml": "6c2a758c8c3f6f5aef8a29b68f53f7e5e6ab68a54f62574335af1a0a988c59bd",
+   "<repo>-issue116/scenes/FWDCenterLabMCC.yaml": "0a1a6d6053dda1fdc3154afeaf9115b314d3c2621904d29dabfeaeac679b108a"
   },
   "joint_agreement_deg": {
    "r_shoulder_pitch": 5.300924598503184e-18,
@@ -163,7 +163,7 @@
   "seq_contiguous": true
  },
  "torn_trailing_line": null,
- "linker_stdout": "Wrote /Users/terrancehamilton/reachy-1-2-sim-issue116/runs/route_clearance_PLACE_ROUTE_20260916T054132Z.link.json: contacts=0 (evidence on 3208/3208 states, reset_in_window=False)\nlinker exit=0\n",
+ "linker_stdout": "Wrote <repo>-issue116/runs/route_clearance_PLACE_ROUTE_20260916T054132Z.link.json: contacts=0 (evidence on 3208/3208 states, reset_in_window=False)\nlinker exit=0\n",
  "tailcheck_stdout": "target REST = {\"r_shoulder_pitch\": -40.0, \"r_shoulder_roll\": -10.0, \"r_arm_yaw\": 0.0, \"r_elbow_pitch\": -45.0, \"r_forearm_yaw\": 0.0, \"r_wrist_pitch\": -10.0, \"r_wrist_roll\": 30.0, \"r_gripper\": -45.0}\ntail_samples=61 (last 3.0s)  max_gross_err_deg=0.7  max_spread_deg=0.0  r_gripper=-44.5 (target -45.0)\ngross residuals: r_shoulder_pitch=0.3, r_shoulder_roll=0.2, r_arm_yaw=0.0, r_elbow_pitch=0.7\nwrist residuals (info): r_forearm_yaw=0.0, r_wrist_pitch=0.4, r_wrist_roll=0.0\nsamples_ok=True posture_ok=True still_ok=True gripper_ok=True\nPARKED_AT_REST=yes\ntailcheck exit=0 (mode=end)\n",
  "notebook_leg": {
   "leg": "setup_c",

@@ -7,7 +7,7 @@ no second board, no matrix, no hardware, no guard/margin change.
 
 Artifacts (all preserved): `reachy-1-2-sim-e1/docs/reviews/probes-2026-09-15-e1-tabletop-sim/`
 (README lists every file). Code: `main` `f548fc6`, worktree
-`/Users/terrancehamilton/reachy-1-2-sim-e1`, tree clean at start.
+`<repo>-e1`, tree clean at start.
 
 ## 1. Outcomes
 

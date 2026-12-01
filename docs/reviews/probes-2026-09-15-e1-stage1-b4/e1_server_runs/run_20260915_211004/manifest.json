@@ -1,9 +1,9 @@
 {
   "format_version": 1,
   "started_at": "2026-09-15T21:10:04.862240+00:00",
-  "model_path": "/Users/terrancehamilton/reachy-1-2-sim-stage1/native_mujoco/model/reachy_1_2.xml",
+  "model_path": "<repo>-stage1/native_mujoco/model/reachy_1_2.xml",
   "model_sha256": "618ef2499f6207d5e9e72f8b9a4e538b0521008afc1a80f3ecfbab22ab35abb4",
-  "scene_path": "/Users/terrancehamilton/reachy-1-2-sim-stage1/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
+  "scene_path": "<repo>-stage1/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
   "scene_sha256": "818d8e5755b4a8e892bf4b48a73a0321df717c3dcaf3c2313f9ed367056ab083",
   "scene_revision": "initial",
   "mujoco_version": "3.11.0",

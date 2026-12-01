@@ -9,5 +9,5 @@ Traceback (most recent call last):
     raise JSONDecodeError("Extra data", s, end)
 json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 5862)
 reset gen=18 ack=18 resets_recorded 17->18 sim_step 282740->
-/Users/terrancehamilton/e1-stage2-B1-s1-2026-09-19/control/tools/reset.sh: line 24: [: : integer expression expected
+<home>/e1-stage2-B1-s1-2026-09-19/control/tools/reset.sh: line 24: [: : integer expression expected
 STOP: reset 18 not verified
