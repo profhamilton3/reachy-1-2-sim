@@ -180,6 +180,37 @@ RETREAT_RULE_VERSION = 2
 PROMOTION_K = 3
 
 
+# -- #248: the physics rollout of a candidate's first legs ------------------------
+
+#: How many of a candidate's first legs (`flight.split_legs`: at most
+#: `RECOVER_LEG_MAX_DEG` each at `RECOVER_SPEED_DEG_S`) are rolled out in a copy
+#: of the simulator before the candidate is offered, and again before it flies.
+#: Six legs are 3 s of commanded motion and up to 30 deg on the widest joint:
+#: every #247 failure of a REST support pair came in leg 0, and the A3 override's
+#: hand stayed on the cube from leg 0 to leg 7 (#253's live check), so the first
+#: six legs see the separation and most of an early push.  PROVISIONAL (#248),
+#: checked against A1-A3.  Not a threshold: it only decides how far the rollout
+#: looks.
+ROLLOUT_LEGS = 6
+
+#: The rollout's start window: this long with the goals unchanged before the
+#: first leg, seconds.  Its maxima are each start contact's START VALUES (the
+#: contact's depth and force before anything moves).  PROVISIONAL (#248).
+ROLLOUT_HOLD_S = 0.1
+
+#: The most SIMULATED time one candidate's rollout may take, seconds (the hold,
+#: the legs and the flight's re-stream passes).  Deterministic: a rollout cut
+#: here is incomplete, and an incomplete rollout refuses its candidate.  Six
+#: legs need 3.1 s; one re-stream pass adds 0.8 s.  PROVISIONAL (#248).
+ROLLOUT_MAX_SIM_S = 8.0
+
+#: The most WALL time one candidate's rollout may take, seconds: a guard against
+#: a loaded host, not a measurement (a six-leg rollout of the pool scene takes
+#: about 1.1 s on the target Mac).  A rollout cut here is incomplete and refuses
+#: its candidate.  PROVISIONAL (#248).
+ROLLOUT_BUDGET_S = 5.0
+
+
 def values_in_force() -> Dict[str, object]:
     """Every constant in this module, name -> value, for run manifests and
     episode records.  Built from the module's own upper-case names, so a

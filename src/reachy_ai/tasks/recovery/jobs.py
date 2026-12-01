@@ -48,6 +48,7 @@ from reachy_ai.tasks.recovery import flight as FL
 from reachy_ai.tasks.recovery import guard, wire
 from reachy_ai.tasks.recovery import override as OV
 from reachy_ai.tasks.recovery import monitor as MON
+from reachy_ai.tasks.recovery import rollout as RO
 from reachy_ai.tasks.recovery.check import (check_candidate, live_scene,
                                             reseat_allowance)
 from reachy_ai.tasks.recovery.plan import FOLLOW_ON_TO_REST, plan_recovery
@@ -96,9 +97,12 @@ def _fail(detail: str, **evidence: Any) -> Result:
 def run_plan(job: Mapping[str, Any], *, present: Mapping[str, float],
              neck: Optional[Mapping[str, float]], scene, solve=None, planner=None,
              env: Optional[Mapping[str, str]] = None,
-             clock: Callable[[], float] = time.monotonic) -> Result:
+             clock: Callable[[], float] = time.monotonic,
+             rollout: Optional[RO.Rollout] = None) -> Result:
     """Plan every recovery that applies from the measured pose.  ``scene`` is the
-    loaded `SceneModel`; ``planner`` (or ``solve``) is the SDK's IK."""
+    loaded `SceneModel`; ``planner`` (or ``solve``) is the SDK's IK; ``rollout``
+    (#248) the simulator's physics rollout through the parent's link (the worker
+    always passes one)."""
     refused = guard_job(job, env)
     if refused is not None:
         return refused
@@ -123,7 +127,7 @@ def run_plan(job: Mapping[str, Any], *, present: Mapping[str, float],
         identity=identity_from_job(job), env=env,
         live_poses={k: list(v) for k, v in (job.get("live") or {}).items()},
         live_quats={k: list(v) for k, v in (job.get("live_quats") or {}).items()} or None,
-        needed_posture=job.get("needed_posture"), neck=neck, **kw)
+        needed_posture=job.get("needed_posture"), neck=neck, rollout=rollout, **kw)
     seconds = clock() - t0
     wires = {p.id: wire.candidate_to_wire(p.candidate) for p in rp.proposals}
     looks = {p.id: _look_points(p) for p in rp.proposals}
@@ -197,9 +201,16 @@ def run_fly(job: Mapping[str, Any], io: FlyIO, *, scene,
             baseline=None, env: Optional[Mapping[str, str]] = None,
             clock: Callable[[], float] = time.monotonic,
             footprint: Optional[Callable[[Any], Optional[float]]] = None,
-            route_check: Optional[Callable[[str, str], Tuple[bool, str]]] = None
-            ) -> Result:
-    """Fly one confirmed proposal.  See the module doc."""
+            route_check: Optional[Callable[[str, str], Tuple[bool, str]]] = None,
+            rollout: Optional[RO.Rollout] = None) -> Result:
+    """Fly one confirmed proposal.  See the module doc.
+
+    ``rollout`` (#248): the simulator's physics rollout through the parent's link.
+    A proposal (not the override) has its first legs rolled out AGAIN from the
+    state it is about to fly from, after the board re-check and before the motors
+    come on, and is refused, before anything moves, if that rollout refuses it or
+    cannot run.  None (tests that do not exercise it) skips it; the worker always
+    passes one."""
     refused = guard_job(job, env)
     if refused is not None:
         return refused
@@ -249,10 +260,22 @@ def run_fly(job: Mapping[str, Any], io: FlyIO, *, scene,
         allow = reseat_allowance(chk, scene, baseline=baseline, live_poses=live,
                                  live_quats=quats)
 
+    ident = identity_from_job(job)
+    roll = None
+    if rollout is not None:
+        phase("rolling out the first legs in a copy of the simulator")
+        verdicts, meta = RO.run([cand], rollout, allowances={cand.id: allow},
+                                backend=job.get("backend"), identity=ident, env=env)
+        v = verdicts.get(cand.id) or RO.unavailable(cand.id, "no verdict")
+        roll = dict(v.summary(), run=meta)
+        if v.refused:
+            return _fail("the physics rollout refuses it now, so nothing moved: %s"
+                         % "; ".join(r["detail"] for r in v.reasons[:2]),
+                         recovery_refused=True, rollout_refused=True, rollout=roll,
+                         check=chk.to_dict(), start_posture=R.posture_of(present))
     if not io.turn_on():
         return _fail("the arm's motors did not come on, so I will not command "
                      "a move it cannot make", motors_off=True)
-    ident = identity_from_job(job)
     flight = FL.RecoveryFlight(
         move=io.move, read_joints=io.present,
         observe=lambda: MON.observation_from_window(io.monitor_read()),
@@ -269,6 +292,7 @@ def run_fly(job: Mapping[str, Any], io: FlyIO, *, scene,
                                    {"depth_bounds_mm": {k: round(v * 1000.0, 3)
                                                         for k, v in allow.depth_bounds_m.items()}}),
                      "start_posture": R.posture_of(present),
+                     "rollout": roll,
                      "input_source": "sim_truth"}}
     if res.stop_reason == FL.STOP_ABORT:
         return {"status": "cancelled", "detail": "Stopped, and the arm holds where it is.",

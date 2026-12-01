@@ -897,7 +897,11 @@ class RecoveryService:
                   "start_posture": out.get("start_posture"),
                   "stop_reason": out.get("stop_reason") or
                   (evidence.get("flight") or {}).get("stop_reason"),
-                  "evidence": evidence}
+                  "evidence": evidence,
+                  # #248: the rollout from the state it was about to fly from
+                  # (in the evidence when it flew, beside it when it refused)
+                  "rollout": (evidence.get("rollout")
+                              or (out.get("evidence") or {}).get("rollout"))}
         if entry.get("override"):
             after = self._link.snapshot() if self._link is not None else None
             from reachy_ai.tasks.recovery import override as OV
@@ -1065,10 +1069,13 @@ class RecoveryService:
 
         Available when the set has no proposal (none passed), or once every
         proposal's look has refused; the candidate is then the best of the plan's
-        failing choices and the look-refused proposals (`override.rank_key`'s
-        order: fewest failing checks, smallest worst violation, the goal's posture,
-        the shortest path)."""
+        failing choices and the look-refused proposals: FIRST by the physics
+        rollout's movable objects touched and their displacement (#248, the owner's
+        decision on #253; no rollout ranks last), then `override.rank_key`'s order
+        (fewest failing checks, smallest worst violation, the goal's posture, the
+        shortest path)."""
         from reachy_ai.tasks.recovery import override as OV
+        from reachy_ai.tasks.recovery import rollout as RO
         pset = rec.proposal_set or {}
         ov = pset.get("override") or {}
         choices = list(ov.get("choices") or [])
@@ -1098,7 +1105,8 @@ class RecoveryService:
         goal = rec.goal
 
         def key(c):
-            return (int(c.get("failing_count") or 0),
+            return RO.object_key_of(c.get("rollout")) + (
+                    int(c.get("failing_count") or 0),
                     float(c.get("worst_violation_mm") or 0.0),
                     0 if goal and c.get("arrival_posture") == goal else 1,
                     float((c.get("path_summary") or {}).get("swept_joint_deg") or 0.0),
@@ -1389,7 +1397,9 @@ class RecoveryService:
                                "second_confirm_text": (rec.override_confirmed or {}).get("text"),
                                "overridden_strategy": (entry.get("checks") or {}).get("candidate")}
                               if entry.get("override") else None),
-                path=_wire_path(rec.wires.get(entry.get("id") or "")))
+                path=_wire_path(rec.wires.get(entry.get("id") or "")),
+                rollout={"plan": entry.get("rollout"),
+                         "before_flight": flight.get("rollout")})
             config = self._config()
             if config is None:
                 return None
@@ -1480,6 +1490,7 @@ class RecoveryService:
             "looks": {k: _look_card(v) for k, v in rec.looks.items()},
             "confirms": list(rec.confirms), "flights": list(rec.flights),
             "records": list(rec.record_ids), "input_source": "sim_truth",
+            "rollout": pset.get("rollout"),
         }
         if rec.mode != "learning":
             return card

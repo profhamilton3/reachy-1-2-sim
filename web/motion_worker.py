@@ -903,6 +903,9 @@ def _reader(stream, jobs: "queue.Queue", cancel: threading.Event) -> None:
             if "monitor_reply" in message:
                 RJ.MONITOR.put(message["monitor_reply"])   # #213: not a job
                 continue
+            if "rollout_reply" in message:
+                RJ.ROLLOUT.put(message["rollout_reply"])   # #248: not a job
+                continue
             if message.get("cancel"):
                 cancel.set()
             elif "job" in message:
@@ -922,6 +925,7 @@ def main() -> int:
         out.flush()
 
     RJ.MONITOR.bind(send)
+    RJ.ROLLOUT.bind(send)
     jobs: "queue.Queue" = queue.Queue()
     cancel = threading.Event()
     threading.Thread(target=_reader, args=(sys.stdin, jobs, cancel),
