@@ -721,6 +721,73 @@ class RecoveryFlight:
         return res
 
 
+def judge_recorded(windows: Sequence[Mapping[str, Any]], *, start: Mapping[str, Any],
+                   seconds: Sequence[float], contact_route: str = "",
+                   retreat: bool = False, candidate_id: str = "",
+                   arrival_posture: str = "",
+                   reseat_allowance: Optional[AL.ReseatAllowance] = None,
+                   backend: Optional[str] = None, identity: Any = None,
+                   env: Optional[Mapping[str, str]] = None,
+                   limits: Optional[C.CraneLimits] = None) -> FlightResult:
+    """Judge RECORDED windows exactly as a flight judges its monitor's (#248).
+
+    ``start``: the window before the first leg; ``windows``: one per leg, in
+    order.  Each window is a dict with ``pairs`` (the contact monitor's pair
+    entries), ``pad_force_n``, ``objects`` (id -> position) and ``joints_deg``
+    (the arm's eight joints at the end of the window).  The flight's own pieces
+    run on them: the in-flight allowance and the retreat's start exemption are
+    armed from ``start`` as before a first leg, and each window goes through the
+    flight's per-leg check (the allowance's model depth bound, the contact rules,
+    the start exemption, the pad force cap, the object-moved limit).  Nothing is
+    commanded: ``move`` is never called.
+
+    Unlike a flight it does not stop at the first stop: every window is judged
+    (so every contact is recorded on ``contacts``), and the FIRST stop is the
+    result's ``stop_reason``, ``detail`` and ``legs_flown`` (the leg it came in,
+    plus one).  ``arrived`` is always False (a rollout covers the first legs
+    only).  Refuses, like `fly`, off the simulator."""
+    guard.require_recovery_allowed(backend, identity, env)
+    from reachy_ai.tasks.recovery import monitor as MON   # monitor imports this module
+    cur: Dict[str, Any] = {"obs": None, "joints": {}}
+
+    def as_obs(w: Mapping[str, Any]) -> FlightObservation:
+        # The same conversion a flight applies to its monitor's reply; a recorded
+        # window is not stale (it was read from the copy at the step it covers).
+        return MON.observation_from_window(
+            {"ok": True, "monitoring": True, "age_s": 0.0, "paused": False,
+             "pairs": list(w.get("pairs") or ()),
+             "pad_force_n": w.get("pad_force_n") or 0.0,
+             "objects": dict(w.get("objects") or {})})
+
+    flight = RecoveryFlight(move=lambda _p, _s: None,
+                            read_joints=lambda: dict(cur["joints"]),
+                            observe=lambda: cur["obs"], backend=backend,
+                            identity=identity, env=env, limits=limits,
+                            reseat_allowance=reseat_allowance)
+    res = FlightResult(candidate_id, arrival_posture, legs_total=len(windows))
+    base = as_obs(start)
+    cur["obs"], cur["joints"] = base, dict(start.get("joints_deg") or {})
+    baseline = {k: tuple(float(x) for x in v) for k, v in base.object_positions.items()}
+    res.start_contacts = [_sample_of(x).to_dict() for x in base.contacts]
+    flight._arm_allowance(res, contact_route, False)
+    flight._arm_start_exemption(res, base, retreat, False)
+    for k, w in enumerate(windows):
+        cur["obs"], cur["joints"] = as_obs(w), dict(w.get("joints_deg") or {})
+        secs = float(seconds[k]) if k < len(seconds) else 0.0
+        stop = flight._check(res, k, secs, float(w.get("worst_gross_error_deg") or 0.0),
+                             contact_route, baseline, frozenset(), False)
+        if stop and not res.stopped:
+            res.stopped, res.stop_reason, res.detail = True, stop[0], stop[1]
+            res.legs_flown = k + 1
+    if not res.stopped:
+        res.legs_flown = len(windows)
+    if windows:
+        res.final_joints = {k: float(v) for k, v in
+                            (windows[-1].get("joints_deg") or {}).items()}
+        res.final_posture = R.posture_of(res.final_joints) if res.final_joints else None
+    return res
+
+
 def fly_override(points: Sequence[PathPoint], *, mode: str, arrival_posture: str,
                  predicted_contacts: Iterable[Tuple[str, str]],
                  move: Callable[[Pose, float], None],

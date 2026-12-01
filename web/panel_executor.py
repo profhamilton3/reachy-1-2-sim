@@ -102,6 +102,11 @@ SDK_PORT = int(os.environ.get("REACHY_SIM_SDK_PORT", "50051"))
 #: this leaves room for a slow one without letting a wedge freeze the scene.
 LEASE_TTL_S = 240.0
 
+#: The longest the panel waits for one physics-rollout reply (#248): 24
+#: candidates at their 5 s wall budget each, plus the copy and the link.  The
+#: worker's own wait is the request's timeout; this caps what a request may ask.
+ROLLOUT_TIMEOUT_MAX_S = 150.0
+
 #: How long to wait, after the lease is granted, for a snapshot captured after
 #: it.  State arrives at the simulator's push rate, so this is many frames; a
 #: link that cannot produce one in that time cannot be planned against, and
@@ -288,7 +293,8 @@ class MotionWorker:
             feed: Optional[Callable[[], Optional[Dict[str, Any]]]] = None,
             deadline_s: Optional[float] = None,
             on_confirm: Optional[Callable[[Dict[str, Any]], Any]] = None,
-            on_monitor: Optional[Callable[[Dict[str, Any]], Any]] = None
+            on_monitor: Optional[Callable[[Dict[str, Any]], Any]] = None,
+            on_rollout: Optional[Callable[[Dict[str, Any]], Any]] = None
             ) -> Dict[str, Any]:
         """Send one job, forward its phases, and always return a result.
 
@@ -314,6 +320,13 @@ class MotionWorker:
         back as ``{"monitor_reply": {"seq": n, "window": ...}}``.  The worker waits
         a bounded time for the answer and treats silence as stale feedback, which
         stops its flight.  Without one, a worker that asks gets silence.
+
+        ``on_rollout`` (#248) answers the physics-rollout requests of a recovery
+        plan or flight the same way: each ``{"rollout": {"seq": n, "request": ...,
+        "timeout_s": t}}`` line is handed to it and what it returns (a
+        `rollout_result`, or an ``{"ok": False, "error"}``) is written back as
+        ``{"rollout_reply": {"seq": n, "result": ...}}``.  Without one the
+        worker is told the rollout is unavailable, which refuses its candidates.
         """
         if self._proc is None or self._proc.poll() is not None:
             self.close()
@@ -336,7 +349,7 @@ class MotionWorker:
         try:
             return self._wait_for_result(on_phase, should_cancel, forwarding,
                                          self._deadline if deadline_s is None else deadline_s,
-                                         on_confirm, on_monitor)
+                                         on_confirm, on_monitor, on_rollout)
         finally:
             if forwarding is not None:
                 forwarding.stop()
@@ -347,7 +360,7 @@ class MotionWorker:
 
     def _wait_for_result(self, on_phase, should_cancel, forwarding,
                          limit_s: float, on_confirm=None,
-                         on_monitor=None) -> Dict[str, Any]:
+                         on_monitor=None, on_rollout=None) -> Dict[str, Any]:
         deadline = time.monotonic() + limit_s
         cancelled = False
         while True:
@@ -392,6 +405,8 @@ class MotionWorker:
                     log.exception("could not hand over a confirmation")
             if "monitor" in message:
                 self._answer_monitor(message["monitor"], on_monitor)
+            if "rollout" in message:
+                self._answer_rollout(message["rollout"], on_rollout)
             if "result" in message:
                 return message["result"]
 
@@ -411,6 +426,27 @@ class MotionWorker:
                 if self._proc is not None:
                     self._proc.stdin.write(json.dumps(
                         {"monitor_reply": {"seq": seq, "window": window}}) + "\n")
+                    self._proc.stdin.flush()
+        except Exception:                             # noqa: BLE001 - dead pipe
+            pass
+
+    def _answer_rollout(self, request, on_rollout) -> None:
+        """Answer one physics-rollout request (#248).  Runs on the result loop,
+        which the worker's plan or flight is blocked on anyway; the callback has
+        its own bounded timeout.  Never raises."""
+        seq = request.get("seq") if isinstance(request, dict) else None
+        result: Any = {"ok": False, "error": "this panel does not run rollouts"}
+        if on_rollout is not None:
+            try:
+                result = on_rollout(request)
+            except Exception as exc:                  # noqa: BLE001 - said in the reply
+                log.exception("the rollout request failed")
+                result = {"ok": False, "error": "%s: %s" % (exc.__class__.__name__, exc)}
+        try:
+            with self._write_lock:
+                if self._proc is not None:
+                    self._proc.stdin.write(json.dumps(
+                        {"rollout_reply": {"seq": seq, "result": result}}) + "\n")
                     self._proc.stdin.flush()
         except Exception:                             # noqa: BLE001 - dead pipe
             pass
@@ -659,6 +695,9 @@ class SimulatorExecutor:
             extra: Dict[str, Any] = {}
             if flight and _accepts(self._worker.run, "on_monitor"):
                 extra["on_monitor"] = lambda _req: self._link.monitor_read()
+            if (kind in ("recovery_plan", "recovery_fly")
+                    and _accepts(self._worker.run, "on_rollout")):
+                extra["on_rollout"] = self._rollout_answer
             return self._worker.run(msg, on_phase=on_phase,
                                     should_cancel=should_cancel,
                                     deadline_s=deadline_s, **extra)
@@ -681,6 +720,19 @@ class SimulatorExecutor:
             if flight:
                 self._bump_motion_epoch()
             self._motion_lock.release()
+
+    def _rollout_answer(self, request: Dict[str, Any]) -> Dict[str, Any]:
+        """A worker's rollout request, sent to the simulator on the panel's link
+        (#248).  Never raises."""
+        link = self._link
+        if link is None or not getattr(link, "supports_rollout", False):
+            return {"ok": False, "error": ("this simulator does not advertise the "
+                                           "physics rollout")}
+        req = request.get("request") if isinstance(request, dict) else None
+        if not isinstance(req, dict):
+            return {"ok": False, "error": "the rollout request is not an object"}
+        timeout = float(request.get("timeout_s") or 30.0)
+        return link.rollout(req, timeout_s=min(timeout, ROLLOUT_TIMEOUT_MAX_S))
 
     def motion_busy(self) -> bool:
         """Is a job holding the motion lock now (a task, a look or a flight)?

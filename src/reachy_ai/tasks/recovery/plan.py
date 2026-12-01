@@ -67,6 +67,7 @@ Pure: no SDK, no sockets.  Python 3.8 compatible.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -76,6 +77,7 @@ from reachy_ai.tasks import recovery_defaults as D
 from reachy_ai.tasks.recovery import candidates as CA
 from reachy_ai.tasks.recovery import guard
 from reachy_ai.tasks.recovery import override as OV
+from reachy_ai.tasks.recovery import rollout as RO
 from reachy_ai.tasks.recovery.check import (CandidateCheck, check_candidate,
                                             rank_candidates)
 from reachy_ai.tasks.recovery.look import LookPlan, plan_look, swept_points
@@ -123,12 +125,17 @@ class Proposal:
     #: predicted_contacts`), shown so the override can be chosen from a
     #: proposal whose look refused.  None in normal mode (not in the JSON).
     predicted: Optional[List[Dict[str, Any]]] = None
+    #: #248: the physics rollout of its first legs (`rollout.RolloutVerdict`),
+    #: when the plan rolled out (every live plan does); not in the JSON otherwise.
+    rollout: Optional[RO.RolloutVerdict] = None
 
     def to_dict(self) -> Dict[str, Any]:
         c = self.candidate
         out = self._dict()
         if self.predicted is not None:
             out["predicted_contacts"] = list(self.predicted)
+        if self.rollout is not None:
+            out["rollout"] = self.rollout.summary()
         return out
 
     def _dict(self) -> Dict[str, Any]:
@@ -158,6 +165,8 @@ class OverrideChoice:
     predicted: List[Dict[str, Any]]
     look: Optional[LookPlan]
     then: Tuple[str, ...] = ()
+    #: #248: its physics rollout (the object terms rank the choices first).
+    rollout: Optional[RO.RolloutVerdict] = None
 
     @property
     def n_failing(self) -> int:
@@ -181,6 +190,7 @@ class OverrideChoice:
             "look_plan": None if self.look is None else self.look.to_dict(),
             "confirm_required": True,
             "second_confirm_text": OV.SECOND_CONFIRM_TEXT,
+            "rollout": None if self.rollout is None else self.rollout.summary(),
         }
 
 
@@ -214,7 +224,8 @@ def build_proposal_set(trigger: Mapping[str, str], start: Mapping[str, Any],
                        goal: Optional[str] = None,
                        mode: str = guard.DEFAULT_MODE,
                        override_choices: Sequence[OverrideChoice] = (),
-                       tried: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
+                       tried: Sequence[Mapping[str, Any]] = (),
+                       rollout_meta: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
     """The proposal set, in the one JSON shape of §6.  In `normal` mode (the
     default) it is exactly the set of #213; in `learning` mode it adds the
     override entry, the tried kinds and the rating prompt."""
@@ -242,6 +253,8 @@ def build_proposal_set(trigger: Mapping[str, str], start: Mapping[str, Any],
         "input_source": "sim_truth",
         "values_in_force": D.values_in_force(),
     }
+    if rollout_meta is not None:                   # #248: every live plan
+        out["rollout"] = dict(rollout_meta, rule_version=RO.ROLLOUT_RULE_VERSION)
     if mode != guard.MODE_LEARNING or backend_reason:
         return out
     choices = [c.to_dict() for c in override_choices]
@@ -304,7 +317,8 @@ def plan_recovery(
         line_of_sight: bool = True,
         mode: str = guard.DEFAULT_MODE,
         tried: Sequence[Mapping[str, Any]] = (),
-        edges: Sequence[Mapping[str, Any]] = ()) -> RecoveryPlan:
+        edges: Sequence[Mapping[str, Any]] = (),
+        rollout: Optional[RO.Rollout] = None) -> RecoveryPlan:
     """Plan every recovery that applies from the MEASURED pose ``present``.
 
     ``present``: the eight SDK joints (degrees).  ``scene``: the scene model
@@ -342,6 +356,16 @@ def plan_recovery(
     its flight check, and keeps the best failing candidates to PRESENT or REST as
     the override's choices.  A `learning` request off the simulator is planned
     as `normal` (`guard.effective_mode`).
+
+    ``rollout`` (#248): ``rollout(request, timeout_s) -> rollout_result`` (the
+    simulator's read-only rollout, through the caller's link).  When given,
+    every candidate that passed the model check, and in learning mode every
+    candidate to PRESENT or REST, has its first legs rolled out before the look
+    (`rollout.run`): a refused one is listed under ``refused`` with the rollout's
+    checks (and stays a choice for the override), the survivors are ranked by
+    the rollout first, and the override's choices by its object terms first.  A
+    rollout that cannot run refuses every candidate it was for.  None (offline
+    tools and tests) plans without it; every live plan passes one.
 
     Not a motion, but a planning call whose only use is to fly: on a
     non-simulator backend it returns a set with NO proposals and the guard's
@@ -427,6 +451,15 @@ def plan_recovery(
         ordered = ([c for c in ordered if c.candidate.kind == CA.KIND_LEARNED]
                    + [c for c in ordered if c.candidate.kind != CA.KIND_LEARNED])
 
+    # #248: the physics rollout of the first legs, before the look.
+    rollouts: Dict[str, RO.RolloutVerdict] = {}
+    rollout_meta: Optional[Dict[str, Any]] = None
+    rollout_refused: Dict[str, RO.RolloutVerdict] = {}
+    if rollout is not None:
+        ordered, rollouts, rollout_meta, rollout_refused = _roll_out(
+            ordered, checks, rollout, learning, refused, scene, live_poses,
+            live_quats, backend, identity, env)
+
     # §2.4: the look, for each that passed.  A candidate whose swept points no
     # neck pose can frame is refused here, before any motion.
     rest_goal = needed_posture in (None, R.POSTURE_REST)
@@ -462,18 +495,64 @@ def plan_recovery(
                   "learned" if cand.kind == CA.KIND_LEARNED else "retreat"),
             candidate=cand, check=chk, look=look, rank=len(proposals) + 1,
             then=then,
-            predicted=(OV.predicted_contacts(chk) if learning else None)))
+            predicted=(OV.predicted_contacts(chk) if learning else None),
+            rollout=rollouts.get(cand.id)))
         if stop_after_first:
             break
     choices: List[OverrideChoice] = []
     if learning:
         choices = _override_choices(checks, flight_failed, look_refused,
-                                    needed_posture, rest_goal, vis, region)
+                                    needed_posture, rest_goal, vis, region,
+                                    rollouts=rollouts, rollout_refused=rollout_refused)
     return RecoveryPlan(build_proposal_set(trigger, start, proposals, refused,
                                            goal=needed_posture, mode=mode,
                                            override_choices=choices,
-                                           tried=[dict(t) for t in tried] if learning else ()),
+                                           tried=[dict(t) for t in tried] if learning else (),
+                                           rollout_meta=rollout_meta),
                         proposals, checks, choices)
+
+
+def _roll_out(ordered: List[CandidateCheck], checks: Sequence[CandidateCheck],
+              rollout: RO.Rollout, learning: bool, refused: List[Dict[str, Any]],
+              scene: SceneModel, live_poses, live_quats, backend, identity, env):
+    """Roll out the passing candidates (and, in learning mode, every candidate to
+    PRESENT or REST, for the override's ranking); refuse the passing ones their
+    rollout refuses; rank the survivors by the rollout, then by their order.
+    Returns ``(ordered, verdicts, meta, refused_by_rollout)``."""
+    from reachy_ai.tasks.recovery.check import reseat_allowance
+    passing_ids = {c.candidate.id for c in ordered}
+    to_roll = [c for c in ordered]
+    if learning:
+        to_roll += [c for c in checks if c.candidate.id not in passing_ids
+                    and c.candidate.arrival_posture in OV.TARGETS]
+    allowances: Dict[str, Any] = {}
+    for chk in to_roll:
+        if chk.candidate.contact_route == "RESEAT_REST" and chk.passed:
+            try:
+                a = reseat_allowance(chk, scene, live_poses=live_poses,
+                                     live_quats=live_quats)
+            except Exception:                         # noqa: BLE001 - no baseline, no allowance
+                a = None
+            if a is not None:
+                allowances[chk.candidate.id] = a
+    verdicts, meta = RO.run([c.candidate for c in to_roll], rollout,
+                            allowances=allowances, backend=backend,
+                            identity=identity, env=env)
+    for c in to_roll:                                 # a candidate with no leg
+        verdicts.setdefault(c.candidate.id, RO.unavailable(
+            c.candidate.id, "its path has no leg to roll out"))
+    keep: List[CandidateCheck] = []
+    out_refused: Dict[str, RO.RolloutVerdict] = {}
+    for chk in ordered:
+        v = verdicts[chk.candidate.id]
+        if v.refused:
+            refused.append(_refused_entry(chk.candidate.id, v.failing_checks()))
+            out_refused[chk.candidate.id] = v
+        else:
+            keep.append(chk)
+    ranked = [c for _i, c in sorted(enumerate(keep), key=lambda ic: (
+        verdicts[ic[1].candidate.id].rank_key(), ic[0]))]
+    return ranked, verdicts, meta, out_refused
 
 
 def _flight_failure(t: Mapping[str, Any]) -> Dict[str, Any]:
@@ -492,11 +571,21 @@ def _flight_failure(t: Mapping[str, Any]) -> Dict[str, Any]:
 def _override_choices(checks: Sequence[CandidateCheck],
                       flight_failed: Mapping[str, Mapping[str, Any]],
                       look_refused: Mapping[str, Tuple[CandidateCheck, LookPlan]],
-                      needed_posture: Optional[str], rest_goal: bool, vis, region
+                      needed_posture: Optional[str], rest_goal: bool, vis, region,
+                      rollouts: Optional[Mapping[str, RO.RolloutVerdict]] = None,
+                      rollout_refused: Optional[Mapping[str, RO.RolloutVerdict]] = None
                       ) -> List[OverrideChoice]:
     """The override's choices (§3): every FAILING candidate to PRESENT or REST
-    (model check, look plan or flight check), best first by `OV.rank_key`, at most
-    `OV.KEEP`, each with its predicted contacts and a look plan."""
+    (model check, look plan, flight check or, #248, physics rollout), best first,
+    at most `OV.KEEP`, each with its predicted contacts and a look plan.
+
+    The order (owner decision on #253, 2026-12-01): FIRST by the rollout's
+    predicted contact with, and displacement of, movable objects (fewest objects
+    touched, then the least displacement: `RolloutVerdict.object_key`; a choice
+    with no rollout after every choice with one), then by `OV.rank_key` (fewest
+    failing checks, smallest worst violation, §2.3's order)."""
+    rollouts = rollouts or {}
+    rollout_refused = rollout_refused or {}
     scored = []
     for chk in checks:
         cand = chk.candidate
@@ -514,6 +603,9 @@ def _override_choices(checks: Sequence[CandidateCheck],
             failing.append({"rule": "look", "rule_name": "the look", "pair": "",
                             "sample": None, "value_m": None, "allowance_m": None,
                             "detail": look_refused[cand.id][1].refusal_reason})
+        if cand.id in rollout_refused:
+            failed_by.append("rollout")
+            failing.extend(rollout_refused[cand.id].failing_checks())
         if cand.id in flight_failed:
             t = flight_failed[cand.id]
             failed_by.append("flight")
@@ -524,7 +616,9 @@ def _override_choices(checks: Sequence[CandidateCheck],
             stop_pair = t.get("stop_pair")
         if not failed_by:
             continue
-        scored.append((OV.rank_key(len(failing), worst, cand, needed_posture),
+        v = rollouts.get(cand.id)
+        obj = v.object_key() if v is not None else (math.inf, math.inf)
+        scored.append((obj + OV.rank_key(len(failing), worst, cand, needed_posture),
                        chk, failing, worst, tuple(failed_by), stop_pair))
     scored.sort(key=lambda x: x[0])
     out: List[OverrideChoice] = []
@@ -536,7 +630,7 @@ def _override_choices(checks: Sequence[CandidateCheck],
                 if rest_goal and cand.arrival_posture == R.POSTURE_PRESENT else ())
         out.append(OverrideChoice(cand, chk, failing, worst, failed_by,
                                   OV.predicted_contacts(chk, stop_pair=stop_pair),
-                                  look, then))
+                                  look, then, rollout=rollouts.get(cand.id)))
     return out
 
 

@@ -18,8 +18,8 @@ takes nothing away from the browser panel's own socket.
 WHAT IT IS ALLOWED TO SEND
 --------------------------
 `hello`, `heartbeat_ack`, the two execution-lease messages, `capture_stereo`
-(#215, also with grading "swept" for the recovery look, #213) and
-`monitor_contacts` (#213) — nothing else.
+(#215, also with grading "swept" for the recovery look, #213),
+`monitor_contacts` (#213) and `rollout` (#248) — nothing else.
 
 Never `place_object`: that teleports scene state, it is scene setup rather than
 a grasp, and using it to report task success is the specific false claim the
@@ -43,6 +43,12 @@ connection's contact window (arm/support and arm/object pairs with per-pair
 normal force), the runtime monitor of a recovery flight.  It moves nothing and
 never advances the simulation; the reply is `input_source: sim_truth` and feeds
 the flight's stop decision as its monitor (§2.5) and nothing else.
+
+`rollout` (#248) is read-only too: the server copies its state between two steps
+and steps the COPY on a worker thread, flying a recovery candidate's first legs
+there; the live simulation is not stepped.  The reply (contact windows in the
+monitor's shape) is `input_source: sim_truth` and feeds the recovery's refusal
+and ranking.
 
 HEARTBEATS ARE NOT OPTIONAL
 ---------------------------
@@ -291,7 +297,8 @@ class SimLink:
             raw = await asyncio.wait_for(ws.recv(), timeout=30.0)
             msg = json.loads(raw)
             mtype = msg.get("type")
-            if mtype in ("control_ack", "stereo_capture", "contact_window"):
+            if mtype in ("control_ack", "stereo_capture", "contact_window",
+                         "rollout_result"):
                 waiter = self._pending.pop(str(msg.get("request_id") or ""), None)
                 if waiter is not None:
                     waiter.put(msg)
@@ -466,6 +473,32 @@ class SimLink:
 
     def monitor_stop(self, timeout_s: float = 2.0) -> Dict[str, Any]:
         return self._monitor("stop", timeout_s)
+
+    # -- the physics rollout (#248) ---------------------------------------------
+
+    @property
+    def supports_rollout(self) -> bool:
+        return bool(self._server_capabilities.get("rollout"))
+
+    def rollout(self, request: Dict[str, Any], *, timeout_s: float = 60.0
+                ) -> Dict[str, Any]:
+        """Roll out recovery candidates' first legs in a copy of the simulator
+        (`reachy_ai.tasks.recovery.rollout.request_for` builds ``request``).
+        Returns the server's ``rollout_result``, or ``{"ok": False, "error":
+        why}``.  Never raises; one deadline for sending and waiting."""
+        if not self.supports_rollout:
+            return {"ok": False, "error": ("this simulator does not advertise the "
+                                           "physics rollout")}
+        if not isinstance(request, dict):
+            return {"ok": False, "error": "the rollout request is not an object"}
+        msg = {k: v for k, v in request.items() if k not in ("type", "request_id")}
+        ok, reply = self._request_until(dict(msg, type="rollout"), timeout_s)
+        if not ok:
+            return {"ok": False, "error": str(reply)}
+        if not isinstance(reply, dict) or reply.get("type") != "rollout_result":
+            err = reply.get("error") if isinstance(reply, dict) else None
+            return {"ok": False, "error": str(err or "unexpected reply")}
+        return dict(reply)
 
     def _request_until(self, message: dict, timeout_s: float) -> Tuple[bool, Any]:
         """`_request` with ONE deadline for sending and waiting together."""

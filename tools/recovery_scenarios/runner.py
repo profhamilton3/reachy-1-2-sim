@@ -203,6 +203,7 @@ class Runner:
                           for r in card.get("refused") or []]
         rec["reseat_refusal"] = reseat_refusal(card)
         rec["looks"] = looks_of(card)
+        rec["rollout"] = rollouts_of(card)
         return rec
 
     def pick(self, rid: str, card: Dict[str, Any], tried: List[str]) -> Optional[Dict[str, Any]]:
@@ -245,6 +246,8 @@ class Runner:
         att["retreat_start_exemption"] = retreat_start_of(fl)
         att["arrived"] = bool(att.get("state") == "done" and fl.get("status") == "moved")
         att["workspace"] = workspace_of(p)
+        att["rollout_plan"] = rollout_brief(p.get("rollout"))
+        att["rollout_before_flight"] = rollout_brief(fl.get("rollout"))
         att["records"] = card.get("records")
         att["card"] = card
         return att
@@ -340,7 +343,8 @@ class Runner:
                                "failed_by": o.get("failed_by"),
                                "worst_violation_mm": o.get("worst_violation_mm"),
                                "predicted_contacts": o.get("predicted_contacts"),
-                               "arrival_posture": o.get("arrival_posture")}
+                               "arrival_posture": o.get("arrival_posture"),
+                               "rollout": rollout_brief(o.get("rollout"))}
         code, body = self.panel.post("/recovery/override", {
             "recovery_id": rid, "action": "select", "candidate": o.get("id")})
         att["select_http"] = code
@@ -588,6 +592,7 @@ def learning_of(card: Dict[str, Any]) -> Dict[str, Any]:
     o = card.get("override") or {}
     return {"mode": card.get("mode"), "tried": card.get("tried"),
             "experience": card.get("experience"),
+            "override_ranking": card.get("override_ranking"),
             "override_available": card.get("override_available"),
             "override_reason": card.get("override_reason"),
             "override": ({"candidate": o.get("id"), "arrival_posture": o.get("arrival_posture"),
@@ -598,8 +603,58 @@ def learning_of(card: Dict[str, Any]) -> Dict[str, Any]:
                                               "detail": f.get("detail")}
                                              for f in (o.get("failing_checks") or [])[:6]],
                           "predicted_contacts": [p.get("bodies") for p in
-                                                 o.get("predicted_contacts") or []]}
+                                                 o.get("predicted_contacts") or []],
+                          "rollout": rollout_brief(o.get("rollout"))}
                          if o else None)}
+
+
+def rollout_brief(r: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """One rollout verdict (#248), compact: refused and why, the start contacts
+    (start force, the leg it cleared or got worse), the new contacts, the objects
+    touched and moved, the flight's predicted stop, the times and the state hash."""
+    if not isinstance(r, dict):
+        return None
+    return {"available": r.get("available"), "refused": r.get("refused"),
+            "reasons": [{"rule": x.get("rule"), "pair": x.get("pair"), "leg": x.get("leg"),
+                         "detail": (x.get("detail") or "")[:240]}
+                        for x in (r.get("reasons") or [])[:6]],
+            "legs_rolled": r.get("legs_rolled"), "legs_requested": r.get("legs_requested"),
+            "complete": r.get("complete"),
+            "start_contacts": [{"pair": c.get("pair"),
+                                "start_force_n": c.get("start_force_n"),
+                                "start_depth_mm": round(1000.0 * float(c.get("start_depth_m") or 0.0), 4),
+                                "max_force_n": c.get("max_force_n"),
+                                "max_depth_mm": round(1000.0 * float(c.get("max_depth_m") or 0.0), 4),
+                                "cleared_at_leg": c.get("cleared_at_leg"),
+                                "increased_at_leg": c.get("increased_at_leg")}
+                               for c in r.get("start_contacts") or []],
+            "new_contacts": [c.get("pair") for c in r.get("new_contacts") or []],
+            "object_contacts": r.get("object_contacts"),
+            "max_displacement_mm": r.get("max_displacement_mm"),
+            "start_force_relief_n": r.get("start_force_relief_n"),
+            "predicted_flight_stop": r.get("predicted_flight_stop"),
+            "rank_key": r.get("rank_key"),
+            "sim_s": r.get("sim_s"), "wall_s": r.get("wall_s"),
+            "state_sha256": r.get("state_sha256"), "sim_step": r.get("sim_step")}
+
+
+def rollouts_of(card: Dict[str, Any]) -> Dict[str, Any]:
+    """A plan's rollouts (#248): the run (timing, hashes), each proposal's and each
+    refused candidate's verdict, and the override choice's."""
+    by_id: Dict[str, Any] = {}
+    for p in card.get("proposals") or []:
+        by_id[p["id"]] = rollout_brief(p.get("rollout"))
+    refused = []
+    for r in card.get("refused") or []:
+        rules = [f.get("rule") for f in r.get("failing_checks") or []]
+        if any(str(x).startswith("rollout") for x in rules):
+            refused.append({"candidate": r.get("candidate"), "rules": rules,
+                            "details": [(f.get("detail") or "")[:240]
+                                        for f in (r.get("failing_checks") or [])[:3]]})
+    o = card.get("override") or {}
+    return {"run": card.get("rollout"), "proposals": by_id, "refused_by_rollout": refused,
+            "override_choice": ({"candidate": o.get("id"),
+                                 "rollout": rollout_brief(o.get("rollout"))} if o else None)}
 
 
 def workspace_of(p: Dict[str, Any]) -> Dict[str, Any]:

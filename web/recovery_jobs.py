@@ -112,6 +112,70 @@ class MonitorChannel:
 MONITOR = MonitorChannel()
 
 
+class RolloutChannel:
+    """The worker's side of the physics rollout (#248), which the PARENT owns
+    (it holds the simulator link, #79).
+
+    ``request(req, timeout_s)`` writes ``{"rollout": {"seq": n, "request": req,
+    "timeout_s": t}}`` on stdout and waits, bounded, for the matching
+    ``{"rollout_reply": {"seq": n, "result": ...}}`` on stdin.  Returns the
+    simulator's ``rollout_result`` (or the parent's ``{"ok": False, "error"}``),
+    or None when nothing answered in time: the caller treats both as a rollout
+    that could not run, which refuses.  The reply queue is bounded and an answer
+    to an earlier request is dropped.
+    """
+
+    def __init__(self) -> None:
+        self._replies: "queue.Queue" = queue.Queue(maxsize=2)
+        self._send: Optional[Callable[..., None]] = None
+        self._seq = 0
+        self._lock = threading.Lock()
+
+    def bind(self, send: Callable[..., None]) -> None:
+        self._send = send
+
+    def put(self, reply: Dict[str, Any]) -> None:
+        try:
+            self._replies.put_nowait(reply)
+        except queue.Full:
+            try:
+                self._replies.get_nowait()
+                self._replies.put_nowait(reply)
+            except (queue.Empty, queue.Full):
+                pass
+
+    def request(self, req: Dict[str, Any], timeout_s: float) -> Optional[Dict[str, Any]]:
+        if self._send is None:
+            return {"ok": False, "error": "this process has no channel to the "
+                                          "simulator's rollout"}
+        with self._lock:
+            self._seq += 1
+            seq = self._seq
+            while True:
+                try:
+                    self._replies.get_nowait()
+                except queue.Empty:
+                    break
+            # The parent waits timeout_s on the simulator; this side a little
+            # longer, so the parent's own answer (an error) is what arrives.
+            self._send(rollout={"seq": seq, "request": req,
+                                "timeout_s": float(timeout_s)})
+            deadline = time.monotonic() + float(timeout_s) + 5.0
+            while True:
+                left = deadline - time.monotonic()
+                if left <= 0:
+                    return None
+                try:
+                    reply = self._replies.get(timeout=left)
+                except queue.Empty:
+                    return None
+                if int(reply.get("seq", -1)) == seq:
+                    return reply.get("result")
+
+
+ROLLOUT = RolloutChannel()
+
+
 # -- the SDK's side ----------------------------------------------------------------
 
 def _fail(detail: str, **evidence) -> Dict[str, Any]:
@@ -148,7 +212,8 @@ def run_recovery_plan(job, conn, *, emit=None, should_abort=None,
     live = {k: tuple(v) for k, v in (job.get("live") or {}).items()}
     planner = CartesianPlanner(arm, scene=live_scene(scene, live))
     phase("planning the recovery")
-    return RJ.run_plan(job, present=present, neck=neck, scene=scene, planner=planner)
+    return RJ.run_plan(job, present=present, neck=neck, scene=scene, planner=planner,
+                       rollout=ROLLOUT.request)
 
 
 def run_recovery_look(job, conn, *, emit=None, should_abort=None,
@@ -286,4 +351,5 @@ def run_recovery_fly(job, conn, *, emit=None, should_abort=None,
 
     io = _FlyIO(robot, robot.r_arm, scene, monitor or MONITOR, wait_for_motors)
     return RJ.run_fly(job, io, scene=scene, should_abort=should_abort, emit=phase,
-                      footprint=footprint, route_check=R.check_route)
+                      footprint=footprint, route_check=R.check_route,
+                      rollout=ROLLOUT.request)

@@ -79,7 +79,13 @@ from protocol import (
     StereoCapture,
     validate_capture_stereo,
     validate_monitor_contacts,
+    MAX_ROLLOUT_CANDIDATES,
+    MAX_ROLLOUT_LEGS,
+    MAX_ROLLOUT_SIM_S,
+    RolloutResult,
+    validate_rollout,
 )
+import rollout as rollout_mod
 from swept_grading import grade_swept_points, seen_in_both
 from capture_grading import (
     grade_points,
@@ -716,6 +722,18 @@ class ReachyMujocoServer:
 
         self._renderer: Optional[StereoRenderer] = None
 
+        # The physics rollout of recovery candidates (#248).  A request waits in
+        # `_rollout_requests` for the sim thread to copy the state between two
+        # steps (one copy serves every request waiting at that tick), then in
+        # `_rollout_jobs` for the rollout worker, which steps the COPY and
+        # answers this connection only.  Both queues are bounded, and a
+        # connection may have one rollout outstanding.
+        self._rollout_requests: "stdqueue.Queue" = stdqueue.Queue(maxsize=2)
+        self._rollout_jobs: "stdqueue.Queue" = stdqueue.Queue(maxsize=2)
+        self._rollout_pending: Dict[int, int] = {}
+        self._rollout_lock = threading.Lock()
+        self._rollout_qs: dict = {}
+
     # ── Sim thread (physics + periodic render) ───────────────────────────────
 
     def _sim_thread(self) -> None:
@@ -759,6 +777,11 @@ class ReachyMujocoServer:
             next_step += step_period
 
             reset_info = self._sim.apply_pending()
+
+            # #248: copy the state for any rollout waiting, between two steps.
+            # Reads the live state, writes nothing; the worker steps the copy.
+            if not self._rollout_requests.empty():
+                self._snapshot_for_rollouts()
 
             if not self._sim.paused:
                 self._sim.control_step(dt)   # R12-501 actuator/compliance model
@@ -876,6 +899,102 @@ class ReachyMujocoServer:
 
         renderer.close()
         log.info("Sim thread stopped")
+
+    # ── The physics rollout (#248) ───────────────────────────────────────────
+
+    def _submit_rollout(self, conn_id: int, msg: Dict[str, Any]) -> str:
+        """Validate a rollout and queue it for the sim thread's copy.  Returns an
+        error string, or "" when accepted.  Never blocks, never touches the
+        simulation."""
+        try:
+            validate_rollout(msg)
+        except ValueError as exc:
+            return str(exc)
+        with self._rollout_lock:
+            if self._rollout_pending.get(conn_id, 0) >= 1:
+                return "a rollout is already pending on this connection"
+            self._rollout_pending[conn_id] = 1
+        request = dict(msg, _conn_id=conn_id, _queued=time.monotonic())
+        try:
+            self._rollout_requests.put_nowait(request)
+        except stdqueue.Full:
+            self._rollout_done(conn_id)
+            return "the rollout queue is full; try again"
+        return ""
+
+    def _rollout_done(self, conn_id: int) -> None:
+        with self._rollout_lock:
+            self._rollout_pending.pop(conn_id, None)
+
+    def _snapshot_for_rollouts(self) -> None:
+        """SIM THREAD: one copy of the live state for every rollout waiting."""
+        waiting = []
+        while True:
+            try:
+                waiting.append(self._rollout_requests.get_nowait())
+            except stdqueue.Empty:
+                break
+        if not waiting:
+            return
+        try:
+            snap = rollout_mod.take_snapshot(self._sim)
+        except Exception as exc:                      # noqa: BLE001 - reply, do not die
+            log.exception("rollout snapshot failed")
+            for r in waiting:
+                self._deliver_rollout(r, RolloutResult(
+                    request_id=str(r.get("request_id") or ""), ok=False,
+                    error=f"snapshot failed: {exc.__class__.__name__}: {exc}"))
+            return
+        for r in waiting:
+            try:
+                self._rollout_jobs.put_nowait((r, snap))
+            except stdqueue.Full:
+                self._deliver_rollout(r, RolloutResult(
+                    request_id=str(r.get("request_id") or ""), ok=False,
+                    error="the rollout worker is busy; try again"))
+
+    def _rollout_thread(self) -> None:
+        """The rollout worker: steps COPIES only, answers the requester."""
+        log.info("Rollout worker started")
+        while not self._shutdown.is_set():
+            try:
+                r, snap = self._rollout_jobs.get(timeout=0.2)
+            except stdqueue.Empty:
+                continue
+            self._serve_rollout(r, snap)
+        log.info("Rollout worker stopped")
+
+    def _serve_rollout(self, r: Dict[str, Any], snap: Any) -> None:
+        """One rollout job (worker thread): step the copy, answer the requester."""
+        rid = str(r.get("request_id") or "")
+        if r["_conn_id"] not in self._rollout_qs:
+            self._rollout_done(r["_conn_id"])         # the client went away
+            return
+        queued = round(time.monotonic() - float(r["_queued"]), 4)
+        try:
+            out = rollout_mod.run_request(snap, r)
+            reply = RolloutResult(request_id=rid, queued_s=queued, **out)
+        except Exception as exc:                      # noqa: BLE001 - reply, do not die
+            log.exception("rollout failed")
+            reply = RolloutResult(request_id=rid, ok=False, queued_s=queued,
+                                  error=f"rollout failed: "
+                                        f"{exc.__class__.__name__}: {exc}")
+        self._deliver_rollout(r, reply)
+
+    def _deliver_rollout(self, request: Dict[str, Any], reply: RolloutResult) -> None:
+        self._rollout_done(request["_conn_id"])
+        if self._loop is not None:
+            asyncio.run_coroutine_threadsafe(
+                self._put_rollout(request["_conn_id"], reply), self._loop)
+
+    async def _put_rollout(self, conn_id, reply: RolloutResult) -> None:
+        q = self._rollout_qs.get(conn_id)
+        if q is None:
+            return
+        try:
+            q.put_nowait(reply)
+        except asyncio.QueueFull:
+            log.warning("rollout reply dropped: connection %s is not reading", conn_id)
 
     def _apply_pending_zoom(self, renderer: StereoRenderer) -> None:
         """Apply a pending zoom.  Render thread only: cam_fovy and the
@@ -1346,6 +1465,7 @@ class ReachyMujocoServer:
         self._place_ack_qs[conn_id] = asyncio.Queue(maxsize=32)
         self._reset_ack_qs[conn_id] = asyncio.Queue(maxsize=4)
         self._capture_qs[conn_id] = asyncio.Queue(maxsize=8)
+        self._rollout_qs[conn_id] = asyncio.Queue(maxsize=2)
         self._state_qs[conn_id] = asyncio.Queue(maxsize=10)
         self._frame_qs[conn_id] = asyncio.Queue(maxsize=4)
         log.info("Handshake complete with %s", addr)
@@ -1382,6 +1502,12 @@ class ReachyMujocoServer:
                 try:
                     cap = self._capture_qs[conn_id].get_nowait()
                     await ws.send(cap.encode())
+                except (asyncio.QueueEmpty, KeyError):
+                    pass
+                # Drain THIS connection's rollout results (#248)
+                try:
+                    rol = self._rollout_qs[conn_id].get_nowait()
+                    await ws.send(rol.encode())
                 except (asyncio.QueueEmpty, KeyError):
                     pass
                 await asyncio.sleep(0.002)
@@ -1479,6 +1605,17 @@ class ReachyMujocoServer:
                             request_id=str(decoded.get("request_id") or ""),
                             error=why).encode())
 
+                elif mtype == "rollout":
+                    # #248.  Read-only: the sim thread copies the state at its
+                    # next tick and the rollout worker steps the copy; the reply
+                    # comes back on this connection's rollout queue.  A refusal
+                    # is answered here, at once.
+                    why = self._submit_rollout(conn_id, decoded)
+                    if why:
+                        await ws.send(RolloutResult(
+                            request_id=str(decoded.get("request_id") or ""),
+                            ok=False, error=why).encode())
+
                 elif mtype == "monitor_contacts":
                     # #213.  Read-only and answered at once, to this
                     # connection only.
@@ -1544,6 +1681,7 @@ class ReachyMujocoServer:
             self._place_ack_qs.pop(conn_id, None)
             self._reset_ack_qs.pop(conn_id, None)
             self._capture_qs.pop(conn_id, None)
+            self._rollout_qs.pop(conn_id, None)
             with self._capture_lock:
                 self._capture_pending.pop(conn_id, None)
             self._monitor.stop(conn_id)       # a dropped socket closes its window
@@ -1570,6 +1708,11 @@ class ReachyMujocoServer:
             "contact_monitor": {"version": 2, "max_pairs": MAX_MONITOR_PAIRS,
                                 "max_clients": MAX_MONITOR_CLIENTS,
                                 "max_objects": MAX_MONITOR_OBJECTS},
+            # #248: rollout, the physics rollout of recovery candidates' first
+            # legs in a copy of the state (read-only).
+            "rollout": {"version": 1, "max_candidates": MAX_ROLLOUT_CANDIDATES,
+                        "max_legs": MAX_ROLLOUT_LEGS,
+                        "max_sim_s": MAX_ROLLOUT_SIM_S},
             # The EFFECTIVE contact model (ADR-0005): clients and recordings
             # can tell no-slip on from off without guessing.
             "contact_model": dict(self._contact_model),
@@ -1648,6 +1791,9 @@ class ReachyMujocoServer:
             target=self._sim_thread, daemon=True, name="sim-loop"
         )
         sim_thread.start()
+        rollout_thread = threading.Thread(
+            target=self._rollout_thread, daemon=True, name="rollout-worker")
+        rollout_thread.start()
 
         log.info("WebSocket server listening on ws://%s:%d", self._host, self._port)
         async with websockets.serve(self._handle_connection, self._host, self._port):
@@ -1659,6 +1805,7 @@ class ReachyMujocoServer:
         log.info("Stopping simulation…")
         self._shutdown.set()
         sim_thread.join(timeout=3.0)
+        rollout_thread.join(timeout=3.0)
         log.info("Server stopped")
 
 

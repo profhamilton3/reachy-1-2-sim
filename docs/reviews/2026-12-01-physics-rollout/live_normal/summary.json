@@ -1,0 +1,458 @@
+{
+ "A1": {
+  "direct_reseat_forearm_margin_um_by_start": {
+   "r_arm_yaw -20": [
+    -94.0
+   ],
+   "r_arm_yaw -9": [
+    -60.0
+   ]
+  },
+  "final_postures": [
+   null,
+   "rest",
+   "rest",
+   "rest",
+   null
+  ],
+  "flight_seconds": {
+   "max": 21.96,
+   "median": 21.9,
+   "min": 1.39,
+   "n": 4,
+   "total": 48.03
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -60.0
+    ],
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "margins": [
+     -94.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -20"
+   },
+   {
+    "margins": [],
+    "seed": 5,
+    "start": "r_arm_yaw +20"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 618.0,
+    "median": 245.0,
+    "min": 0.0,
+    "n": 4,
+    "total": 1070.0
+   },
+   "outside_points": {
+    "max": 964.0,
+    "median": 897.0,
+    "min": 26.0,
+    "n": 4,
+    "total": 2726.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 4,
+    "total": 0.0
+   }
+  },
+  "modes": [
+   "normal"
+  ],
+  "not_reproduced": 0,
+  "overrides": [],
+  "overrides_flown": 0,
+  "plan_seconds": {
+   "max": 174.65,
+   "median": 169.03,
+   "min": 98.71,
+   "n": 6,
+   "total": 928.36
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "proposals_flown": 4,
+  "ratings": [],
+  "recovered_by_override": 0,
+  "recovered_by_proposal": 3,
+  "recovered_runs": 3,
+  "recoveries_by_kind": {
+   "reseat": 1,
+   "retreat": 2
+  },
+  "retreat_start_exemptions": [],
+  "rollout": {
+   "before_flight_refusals": 0,
+   "before_flight_rollouts": 4,
+   "before_flight_wall_s": {
+    "max": 2.973,
+    "median": 2.911,
+    "min": 0.353,
+    "n": 4,
+    "total": 7.552
+   },
+   "candidate_rollout_wall_s": {
+    "max": 2.941,
+    "median": 2.471,
+    "min": 0.327,
+    "n": 104,
+    "total": 215.527
+   },
+   "candidates_refused": 26,
+   "plan_rollout_wall_s": {
+    "max": 47.181,
+    "median": 40.418,
+    "min": 21.507,
+    "n": 6,
+    "total": 215.562
+   },
+   "proposals_offered": 78,
+   "proposals_offered_with_a_predicted_flight_stop": 8,
+   "refused_by_rule": {
+    "rollout_new_contact": 1,
+    "rollout_start_contact": 25
+   }
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [
+   {
+    "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:PRESENT@10cm",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001364,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:lift_traverse:PRESENT@10cm",
+    "seed": 5,
+    "steps": 237
+   }
+  ],
+  "stuck_detail": [
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no commanded history recorded; the exempt forearm is 0.417 mm below the table, deeper than max(its start depth 0.101 mm, its declared REST depth 0.357 mm); the exempt thumb_pad is 16.898 mm below the table, deeper than max(its start depth 16.237 mm, its declared REST depth 16.782 mm); the forearm started 0.101 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.153 mm deep, not shallower than the 0.101 mm before; the palm started 6.044 mm below the table, and a retreat may start in contact only if its depth strictly d",
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "final_posture": null,
+    "last_flight": {
+     "arrived": false,
+     "cap_n": null,
+     "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start",
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "status": "failed",
+     "stop_reason": "contact"
+    },
+    "note": "no proposal of an untried kind passed its look",
+    "seed": 5,
+    "start": "r_arm_yaw +20"
+   }
+  ],
+  "stuck_runs": 2,
+  "total_recovery_seconds": {
+   "max": 250.57,
+   "median": 197.5,
+   "min": 169.04,
+   "n": 5,
+   "total": 1001.81
+  }
+ },
+ "A2": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   "rest",
+   null,
+   "rest",
+   "rest",
+   null
+  ],
+  "flight_seconds": {
+   "max": 20.09,
+   "median": 19.75,
+   "min": 19.61,
+   "n": 3,
+   "total": 59.45
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -104.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -25"
+   },
+   {
+    "margins": [],
+    "seed": 5,
+    "start": "r_arm_yaw +30"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 207.0,
+    "median": 203.0,
+    "min": 140.0,
+    "n": 3,
+    "total": 550.0
+   },
+   "outside_points": {
+    "max": 951.0,
+    "median": 944.0,
+    "min": 900.0,
+    "n": 3,
+    "total": 2795.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 3,
+    "total": 0.0
+   }
+  },
+  "modes": [
+   "normal"
+  ],
+  "not_reproduced": 0,
+  "overrides": [],
+  "overrides_flown": 0,
+  "plan_seconds": {
+   "max": 129.13,
+   "median": 102.77,
+   "min": 92.24,
+   "n": 5,
+   "total": 521.96
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proposals_flown": 3,
+  "ratings": [],
+  "recovered_by_override": 0,
+  "recovered_by_proposal": 3,
+  "recovered_runs": 3,
+  "recoveries_by_kind": {
+   "retreat": 3
+  },
+  "retreat_start_exemptions": [],
+  "rollout": {
+   "before_flight_refusals": 0,
+   "before_flight_rollouts": 3,
+   "before_flight_wall_s": {
+    "max": 1.354,
+    "median": 1.343,
+    "min": 1.259,
+    "n": 3,
+    "total": 3.957
+   },
+   "candidate_rollout_wall_s": {
+    "max": 1.709,
+    "median": 1.274,
+    "min": 0.418,
+    "n": 48,
+    "total": 60.678
+   },
+   "candidates_refused": 14,
+   "plan_rollout_wall_s": {
+    "max": 21.499,
+    "median": 16.884,
+    "min": 10.869,
+    "n": 4,
+    "total": 60.69
+   },
+   "proposals_offered": 34,
+   "proposals_offered_with_a_predicted_flight_stop": 0,
+   "refused_by_rule": {
+    "rollout_start_contact": 14
+   }
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [],
+  "stuck_detail": [
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is rest, 34.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; the finger_pad would be 18.058 mm below the table surface; the palm would be 13.944 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 35.591 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the finger_pad would be 18.076 mm below the table surface; the palm would be 13.94",
+    "seed": 2,
+    "start": "r_shoulder_pitch +35"
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no commanded history recorded; the palm started 1.108 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 1.358 mm deep, not shallower than the 1.108 mm before; the thumb_pad started 10.712 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.901 mm deep, not shallower than the 10.712 mm before; the palm started 1.108 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 1",
+    "seed": 5,
+    "start": "r_arm_yaw +30"
+   }
+  ],
+  "stuck_runs": 2,
+  "total_recovery_seconds": {
+   "max": 150.34,
+   "median": 115.93,
+   "min": 92.24,
+   "n": 5,
+   "total": 592.89
+  }
+ },
+ "A3": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "flight_seconds": null,
+  "forearm_refusal_margins_um": [],
+  "look_coverage": {
+   "inside_points": null,
+   "outside_points": null,
+   "shadow_fraction_of_inside": null
+  },
+  "modes": [
+   "normal"
+  ],
+  "not_reproduced": 0,
+  "overrides": [],
+  "overrides_flown": 0,
+  "plan_seconds": {
+   "max": 75.57,
+   "median": 74.53,
+   "min": 73.52,
+   "n": 5,
+   "total": 372.75
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proposals_flown": 0,
+  "ratings": [],
+  "recovered_by_override": 0,
+  "recovered_by_proposal": 0,
+  "recovered_runs": 0,
+  "recoveries_by_kind": {},
+  "retreat_start_exemptions": [],
+  "rollout": {
+   "before_flight_refusals": 0,
+   "before_flight_rollouts": 0,
+   "before_flight_wall_s": null,
+   "candidate_rollout_wall_s": null,
+   "candidates_refused": 0,
+   "plan_rollout_wall_s": null,
+   "proposals_offered": 0,
+   "proposals_offered_with_a_predicted_flight_stop": 0,
+   "refused_by_rule": {}
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [],
+  "stuck_detail": [
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.002 mm under its allowance; the clearance does not increase (0.000484 -> 0.000462) while the pair is under its allowance; the clearance does not increase (0.000484 -> 0.000267) while the pair is under its allowance; the clearance does not increase (0.000484 -> 0.000142) while the pair is under its allowance; a pair that started clear is 0.002 mm under its allowance; the cle",
+    "seed": 1,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.432 mm under its allowance; the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance; the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance; the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance; a pair that started clear is 0.432 mm under its allowance; the cle",
+    "seed": 2,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.342 mm under its allowance; the clearance does not increase (0.000286 -> 0.000265) while the pair is under its allowance; the clearance does not increase (0.000286 -> 0.000069) while the pair is under its allowance; the clearance does not increase (0.000286 -> -0.000055) while the pair is under its allowance; a pair that started clear is 0.342 mm under its allowance; the cl",
+    "seed": 3,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.227 mm under its allowance; the clearance does not increase (0.000165 -> 0.000143) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000052) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000177) while the pair is under its allowance; a pair that started clear is 0.227 mm under its allowance; the c",
+    "seed": 4,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.227 mm under its allowance; the clearance does not increase (0.000165 -> 0.000143) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000052) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000177) while the pair is under its allowance; a pair that started clear is 0.227 mm under its allowance; the c",
+    "seed": 5,
+    "start": null
+   }
+  ],
+  "stuck_runs": 5,
+  "total_recovery_seconds": {
+   "max": 75.57,
+   "median": 74.53,
+   "min": 73.52,
+   "n": 5,
+   "total": 372.76
+  }
+ }
+}

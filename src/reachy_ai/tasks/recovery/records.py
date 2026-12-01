@@ -145,7 +145,8 @@ def build_recovery_spec(*, trigger_code: str, trigger_text: str,
                         override: bool = False,
                         mode: str = guard.DEFAULT_MODE,
                         consequences: Optional[Mapping[str, Any]] = None,
-                        path: Optional[Sequence[Sequence[float]]] = None
+                        path: Optional[Sequence[Sequence[float]]] = None,
+                        rollout: Optional[Mapping[str, Any]] = None
                         ) -> RecoveryTaskSpec:
     """The `RecoveryTaskSpec` of one attempt.
 
@@ -156,6 +157,9 @@ def build_recovery_spec(*, trigger_code: str, trigger_text: str,
     flown in.  ``consequences``: an override's failing checks, predicted and
     measured consequences (`override_record`).  ``path``: the commanded points
     (eight joints each), kept so that a promotion can name the path it promotes.
+    ``rollout`` (#248): the physics rollout of the proposal's first legs, as the
+    plan ran it (``plan``) and as it ran again before the flight
+    (``before_flight``), each `RolloutVerdict.summary()`; kept in ``parameters``.
     """
     if mode not in guard.MODES:
         raise ValueError("unknown recovery mode %r" % (mode,))
@@ -188,7 +192,8 @@ def build_recovery_spec(*, trigger_code: str, trigger_text: str,
                     "proposal_id": str(proposal.get("id") or ""),
                     "kind": str(proposal.get("kind") or ""),
                     "path": [[round(float(v), 4) for v in q] for q in (path or [])],
-                    "consequences": dict(consequences or {})},
+                    "consequences": dict(consequences or {}),
+                    "rollout": dict(rollout or {})},
         checks=checks,
         look=dict(look or proposal.get("look_plan") or {}),
         confirms=[dict(c) for c in confirms],

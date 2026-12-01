@@ -116,6 +116,32 @@ SCRIPT = r"""
       startEl.appendChild(b);
     }
 
+    function rolloutLine(r, label) {
+      // #248: the physics rollout of the first legs (in a copy of the simulator)
+      if (!r) { return null; }
+      var line = (label || 'rollout') + ': ';
+      if (!r.available) { line += 'could not run'; }
+      else {
+        line += (r.refused ? 'REFUSED' : 'passed') + ' (' + r.legs_rolled + '/' +
+          r.legs_requested + ' legs, ' + r.sim_s + ' s simulated, ' + r.wall_s + ' s)';
+        var sc = (r.start_contacts || []).map(function (c) {
+          return c.pair + ' ' + c.start_force_n.toFixed(2) + ' N at the start, ' +
+            (c.cleared_at_leg !== null ? 'clear at leg ' + c.cleared_at_leg
+                                       : 'still ' + (c.last_force_n || 0).toFixed(2) + ' N'); });
+        if (sc.length) { line += ' · start contacts: ' + sc.join('; '); }
+        if ((r.object_contacts || []).length) {
+          line += ' · touches ' + r.object_contacts.join(', ') + ', moves it up to ' +
+            r.max_displacement_mm + ' mm';
+        }
+        if (r.predicted_flight_stop) {
+          line += ' · the flight would stop at leg ' + r.predicted_flight_stop.leg + ' (' +
+            r.predicted_flight_stop.reason + ')';
+        }
+      }
+      (r.reasons || []).slice(0, 3).forEach(function (x) { line += ' — ' + x.detail; });
+      return el('div', r.refused ? 'fail' : 'pass', line);
+    }
+
     function renderProposal(rec, p) {
       var box = el('div', 'prop' + (p.look_decision && p.look_decision.action === 'refuse'
                                     ? ' refusedlook' : ''));
@@ -127,6 +153,8 @@ SCRIPT = r"""
       box.appendChild(el('div', v.passed ? 'pass' : 'fail',
         'checks: ' + (v.passed ? 'every rule passed' : 'failed') +
         ' (rule version ' + v.retreat_rule_version + ')'));
+      var rl = rolloutLine(p.rollout);
+      if (rl) { box.appendChild(rl); }
       var ex = (v.table_exemptions || []);
       if (ex.length) {
         box.appendChild(el('div', 'why', 'relies on the declared REST contacts: ' +
@@ -205,6 +233,8 @@ SCRIPT = r"""
         (o.then && o.then.length ? ', then ' + o.then.join(' ') : '') +
         ' (' + o.failing_count + ' failing check(s), worst ' + o.worst_violation_mm + ' mm; failed by ' +
         (o.failed_by || []).join(', ') + ')'));
+      var orl = rolloutLine(o.rollout, 'rollout (ranks the choices by objects touched and moved)');
+      if (orl) { box.appendChild(orl); }
       (o.failing_checks || []).slice(0, 8).forEach(function (f) {
         var nums = (f.value_m !== null && f.value_m !== undefined && f.allowance_m !== null &&
                     f.allowance_m !== undefined) ? ' (' + (1000 * f.value_m).toFixed(3) +
@@ -351,6 +381,8 @@ SCRIPT = r"""
           (f.override ? 'OVERRIDE ' : '') + 'flight of ' + f.proposal_id + ': ' + f.status +
           (f.stop_reason ? ' (' + f.stop_reason + ')' : '') +
           ' — ' + (f.detail || '') + ' [' + f.seconds + ' s]'));
+        var frl = rolloutLine(f.rollout, 'rollout before the flight');
+        if (frl) { box.appendChild(frl); }
         var c = f.consequences;
         if (c) {
           box.appendChild(el('div', c.board_disturbed ? 'fail' : 'why', 'measured consequences: ' +

@@ -1,0 +1,626 @@
+[
+ {
+  "rule": "copy",
+  "id": "s1 the snapshot shares the live model",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_copy_is_its_own_the_live_loop_cannot_reach_it"
+  ],
+  "summary": "1 failed, 46 passed in 10.47s"
+ },
+ {
+  "rule": "copy",
+  "id": "s2 the snapshot shares the live data",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_copy_is_its_own_the_live_loop_cannot_reach_it",
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_lift_whose_first_leg_presses_the_forearm_harder_is_refused"
+  ],
+  "summary": "2 failed, 45 passed in 10.63s"
+ },
+ {
+  "rule": "copy",
+  "id": "s3 the snapshot shares the live controller",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_copy_is_its_own_the_live_loop_cannot_reach_it",
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_lift_whose_first_leg_presses_the_forearm_harder_is_refused"
+  ],
+  "summary": "2 failed, 45 passed in 10.86s"
+ },
+ {
+  "rule": "copy",
+  "id": "s4 every candidate steps the same copy",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_it_is_deterministic_from_one_snapshot",
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_lift_whose_first_leg_presses_the_forearm_harder_is_refused"
+  ],
+  "summary": "2 failed, 45 passed in 10.78s"
+ },
+ {
+  "rule": "profile",
+  "id": "s5 no start window",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_monitor_shape_and_what_each_window_carries",
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_lift_whose_first_leg_presses_the_forearm_harder_is_refused",
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_flights_re_stream_passes_are_flown_before_it_gives_up"
+  ],
+  "summary": "3 failed, 44 passed in 10.33s"
+ },
+ {
+  "rule": "profile",
+  "id": "s6 the goto starts from the present position, not the goal",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestProfile::test_the_sdk_starts_a_goto_from_the_goal_and_so_does_the_rollout"
+  ],
+  "summary": "1 failed, 46 passed in 10.71s"
+ },
+ {
+  "rule": "profile",
+  "id": "s7 a compliant arm is not stiffened",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_compliant_arm_is_stiffened_in_the_copy_only"
+  ],
+  "summary": "1 failed, 46 passed in 13.32s"
+ },
+ {
+  "rule": "profile",
+  "id": "s8 the re-stream passes are not flown",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_flights_re_stream_passes_are_flown_before_it_gives_up"
+  ],
+  "summary": "1 failed, 46 passed in 7.56s"
+ },
+ {
+  "rule": "bounds",
+  "id": "s9 no simulated bound",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_simulated_bound_cuts_it_and_says_so"
+  ],
+  "summary": "1 failed, 46 passed in 17.04s"
+ },
+ {
+  "rule": "bounds",
+  "id": "s10 no wall budget",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_wall_budget_cuts_it_and_says_so"
+  ],
+  "summary": "1 failed, 46 passed in 12.99s"
+ },
+ {
+  "rule": "bounds",
+  "id": "s11 a leg that does not converge is not a stop",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_leg_that_does_not_converge_stops_it_complete",
+   "tests/unit/test_rollout_server.py::TestRollout::test_the_flights_re_stream_passes_are_flown_before_it_gives_up"
+  ],
+  "summary": "2 failed, 45 passed in 10.29s"
+ },
+ {
+  "rule": "server",
+  "id": "v1 the server does not validate",
+  "file": "native_mujoco/server.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestServer::test_a_bad_request_is_refused_at_once",
+   "tests/unit/test_rollout_server.py::TestServer::test_one_outstanding_per_connection_and_a_bounded_queue",
+   "tests/unit/test_rollout_server.py::TestServer::test_the_sim_thread_copies_once_for_every_request_and_steps_nothing",
+   "tests/unit/test_rollout_server.py::TestServer::test_the_worker_answers_the_requester_only"
+  ],
+  "summary": "4 failed, 43 passed in 9.76s"
+ },
+ {
+  "rule": "server",
+  "id": "v2 several rollouts outstanding per connection",
+  "file": "native_mujoco/server.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestServer::test_one_outstanding_per_connection_and_a_bounded_queue",
+   "tests/unit/test_rollout_server.py::TestServer::test_the_sim_thread_copies_once_for_every_request_and_steps_nothing",
+   "tests/unit/test_rollout_server.py::TestServer::test_the_worker_answers_the_requester_only"
+  ],
+  "summary": "3 failed, 44 passed in 9.76s"
+ },
+ {
+  "rule": "server",
+  "id": "v3 a full queue is not refused",
+  "file": "native_mujoco/server.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestServer::test_one_outstanding_per_connection_and_a_bounded_queue"
+  ],
+  "summary": "1 failed, 46 passed in 10.22s"
+ },
+ {
+  "rule": "server",
+  "id": "v4 a pose may command other joints",
+  "file": "native_mujoco/protocol.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestWire::test_bad_requests_are_refused[change3]",
+   "tests/unit/test_rollout_server.py::TestWire::test_bad_requests_are_refused[change4]"
+  ],
+  "summary": "2 failed, 45 passed in 10.24s"
+ },
+ {
+  "rule": "server",
+  "id": "v5 a failed job kills the reply",
+  "file": "native_mujoco/server.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestServer::test_a_failure_is_a_reply_not_a_dead_worker"
+  ],
+  "summary": "1 failed, 46 passed in 10.20s"
+ },
+ {
+  "rule": "rules",
+  "id": "r1 a start contact pressed harder passes",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestStartContacts::test_a_start_contact_pressed_harder_is_refused",
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_a_refused_rollout_moves_the_candidate_to_refused_before_its_look",
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_a_passing_candidate_refused_by_its_rollout_becomes_a_choice",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_refusing_rollout_stops_the_flight_before_anything_moves"
+  ],
+  "summary": "4 failed, 50 passed in 62.48s (0:01:02)"
+ },
+ {
+  "rule": "rules",
+  "id": "r2 a start contact pushed deeper passes",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestStartContacts::test_a_start_contact_pushed_deeper_is_refused"
+  ],
+  "summary": "1 failed, 53 passed in 61.43s (0:01:01)"
+ },
+ {
+  "rule": "rules",
+  "id": "r3 a start contact never clears",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestStartContacts::test_a_start_contact_that_eases_and_clears_passes",
+   "tests/unit/test_recovery_rollout.py::TestStartContacts::test_a_start_contact_that_comes_back_after_clearing_is_a_new_contact"
+  ],
+  "summary": "2 failed, 52 passed in 60.86s (0:01:00)"
+ },
+ {
+  "rule": "rules",
+  "id": "r4 no new-contact rule",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestStartContacts::test_a_start_contact_that_comes_back_after_clearing_is_a_new_contact",
+   "tests/unit/test_recovery_rollout.py::TestNewContacts::test_a_new_contact_with_an_object_is_refused",
+   "tests/unit/test_recovery_rollout.py::TestNewContacts::test_the_same_contact_mid_path_with_no_exception_is_refused",
+   "tests/unit/test_recovery_rollout.py::TestNewContacts::test_one_reason_per_pair"
+  ],
+  "summary": "4 failed, 50 passed in 61.15s (0:01:01)"
+ },
+ {
+  "rule": "rules",
+  "id": "r5 a new contact is refused whatever the rules say",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestNewContacts::test_a_new_contact_a_route_exception_allows_passes"
+  ],
+  "summary": "1 failed, 53 passed in 60.70s (0:01:00)"
+ },
+ {
+  "rule": "rules",
+  "id": "r6 no object rule",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestObjects::test_an_object_moved_beyond_the_tolerance_is_refused"
+  ],
+  "summary": "1 failed, 53 passed in 60.82s (0:01:00)"
+ },
+ {
+  "rule": "rules",
+  "id": "r7 an incomplete rollout passes",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_a_rollout_cut_by_its_bound_is_refused"
+  ],
+  "summary": "1 failed, 53 passed in 60.97s (0:01:00)"
+ },
+ {
+  "rule": "rules",
+  "id": "r8 a rollout that could not run passes",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_no_reply_a_failed_reply_and_a_missing_entry_refuse",
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_run_without_a_link_refuses_and_a_raising_link_refuses",
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_more_candidates_than_a_request_carries_are_refused_not_dropped",
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_without_a_link_answering_every_candidate_is_refused",
+   "tests/unit/test_recovery_rollout.py::TestAllowance::test_the_flight_job_hands_it_over_too",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_rollout_that_cannot_run_stops_it_too"
+  ],
+  "summary": "6 failed, 48 passed in 64.21s (0:01:04)"
+ },
+ {
+  "rule": "rules",
+  "id": "r9 a candidate missing from the reply is skipped",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_no_reply_a_failed_reply_and_a_missing_entry_refuse"
+  ],
+  "summary": "1 failed, 53 passed in 64.46s (0:01:04)"
+ },
+ {
+  "rule": "rules",
+  "id": "r10 no link is no refusal",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_run_without_a_link_refuses_and_a_raising_link_refuses"
+  ],
+  "summary": "1 failed, 53 passed in 62.18s (0:01:02)"
+ },
+ {
+  "rule": "rules",
+  "id": "r11 candidates past the request bound are dropped",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_more_candidates_than_a_request_carries_are_refused_not_dropped"
+  ],
+  "summary": "1 failed, 53 passed in 61.97s (0:01:01)"
+ },
+ {
+  "rule": "rules",
+  "id": "r12 a leg that does not converge is not predicted",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestIncomplete::test_a_leg_that_does_not_converge_is_the_flights_stop_not_a_refusal"
+  ],
+  "summary": "1 failed, 53 passed in 63.92s (0:01:03)"
+ },
+ {
+  "rule": "rules",
+  "id": "r13 the flight judge runs off the simulator",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestJudgeRecorded::test_it_refuses_off_the_simulator"
+  ],
+  "summary": "1 failed, 53 passed in 61.81s (0:01:01)"
+ },
+ {
+  "rule": "rules",
+  "id": "r14 the flight judge stops at its first stop",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestJudgeRecorded::test_it_is_the_flights_verdict_and_judges_every_window"
+  ],
+  "summary": "1 failed, 53 passed in 62.09s (0:01:02)"
+ },
+ {
+  "rule": "plan",
+  "id": "p1 a refused rollout is still offered",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_a_refused_rollout_moves_the_candidate_to_refused_before_its_look",
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_without_a_link_answering_every_candidate_is_refused",
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_a_passing_candidate_refused_by_its_rollout_becomes_a_choice"
+  ],
+  "summary": "3 failed, 51 passed in 64.84s (0:01:04)"
+ },
+ {
+  "rule": "plan",
+  "id": "p2 the survivors are not ranked by the rollout",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_survivors_are_ranked_by_the_rollout_first"
+  ],
+  "summary": "1 failed, 53 passed in 60.36s (0:01:00)"
+ },
+ {
+  "rule": "plan",
+  "id": "p3 the plan does not roll out",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_every_passing_candidate_is_rolled_out_and_carries_its_verdict",
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_a_refused_rollout_moves_the_candidate_to_refused_before_its_look",
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_without_a_link_answering_every_candidate_is_refused",
+   "tests/unit/test_recovery_rollout.py::TestPlan::test_survivors_are_ranked_by_the_rollout_first",
+   "tests/unit/test_recovery_rollout.py::TestAllowance::test_the_plan_hands_the_reseat_its_allowance",
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_learning_mode_rolls_out_the_failing_candidates_too",
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_the_choices_rank_first_by_objects_touched_and_moved",
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_a_passing_candidate_refused_by_its_rollout_becomes_a_choice"
+  ],
+  "summary": "8 failed, 46 passed in 65.64s (0:01:05)"
+ },
+ {
+  "rule": "plan",
+  "id": "p4 the failing candidates are not rolled out in learning mode",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_learning_mode_rolls_out_the_failing_candidates_too",
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_the_choices_rank_first_by_objects_touched_and_moved"
+  ],
+  "summary": "2 failed, 52 passed in 61.22s (0:01:01)"
+ },
+ {
+  "rule": "plan",
+  "id": "p5 the override choices are not ranked by objects first",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_the_choices_rank_first_by_objects_touched_and_moved"
+  ],
+  "summary": "1 failed, 53 passed in 61.58s (0:01:01)"
+ },
+ {
+  "rule": "plan",
+  "id": "p6 a proposal refused by its rollout is not an override choice",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestOverrideRanking::test_a_passing_candidate_refused_by_its_rollout_becomes_a_choice"
+  ],
+  "summary": "1 failed, 53 passed in 61.31s (0:01:01)"
+ },
+ {
+  "rule": "plan",
+  "id": "p7 the plan judges a re-seat without its allowance",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestAllowance::test_the_plan_hands_the_reseat_its_allowance"
+  ],
+  "summary": "1 failed, 53 passed in 62.56s (0:01:02)"
+ },
+ {
+  "rule": "fly",
+  "id": "f1 the flight is not rolled out again",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestAllowance::test_the_flight_job_hands_it_over_too",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_refusing_rollout_stops_the_flight_before_anything_moves",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_rollout_that_cannot_run_stops_it_too",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_passing_rollout_flies_and_is_kept_in_the_evidence"
+  ],
+  "summary": "4 failed, 50 passed in 61.39s (0:01:01)"
+ },
+ {
+  "rule": "fly",
+  "id": "f2 a refused second rollout flies",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestAllowance::test_the_flight_job_hands_it_over_too",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_refusing_rollout_stops_the_flight_before_anything_moves",
+   "tests/unit/test_recovery_rollout.py::TestRunFly::test_a_rollout_that_cannot_run_stops_it_too"
+  ],
+  "summary": "3 failed, 51 passed in 61.76s (0:01:01)"
+ },
+ {
+  "rule": "fly",
+  "id": "f3 the second rollout without the allowance",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestAllowance::test_the_flight_job_hands_it_over_too"
+  ],
+  "summary": "1 failed, 53 passed in 61.19s (0:01:01)"
+ },
+ {
+  "rule": "panel",
+  "id": "n1 the panel ranks the override choice without the rollout",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPanel::test_the_override_choice_is_the_one_touching_the_fewest_objects"
+  ],
+  "summary": "1 failed, 53 passed in 61.32s (0:01:01)"
+ },
+ {
+  "rule": "panel",
+  "id": "n2 the record drops the rollout",
+  "file": "src/reachy_ai/tasks/recovery/records.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestRecord::test_the_spec_keeps_both_rollouts"
+  ],
+  "summary": "1 failed, 53 passed in 61.46s (0:01:01)"
+ },
+ {
+  "rule": "plumbing",
+  "id": "w1 the executor asks a link without the capability",
+  "file": "web/panel_executor.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPlumbing::test_the_executor_asks_the_link_and_refuses_without_the_capability"
+  ],
+  "summary": "1 failed, 53 passed in 61.99s (0:01:01)"
+ },
+ {
+  "rule": "plumbing",
+  "id": "w2 the link sends to a server without the capability",
+  "file": "web/panel_sim_link.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPlumbing::test_the_link_sends_a_rollout_and_routes_its_reply"
+  ],
+  "summary": "1 failed, 53 passed in 62.16s (0:01:02)"
+ },
+ {
+  "rule": "plumbing",
+  "id": "w3 the worker takes any reply as its own",
+  "file": "web/recovery_jobs.py",
+  "tests": [
+   "tests/unit/test_recovery_rollout.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rollout.py::TestPlumbing::test_the_worker_channel_matches_its_reply_and_times_out"
+  ],
+  "summary": "1 failed, 53 passed in 56.62s"
+ }
+]

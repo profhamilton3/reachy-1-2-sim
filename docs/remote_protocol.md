@@ -216,3 +216,38 @@ Additive (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"contac
 - A pair is an arm body (`r_*`) and any body that is not part of the robot (`r_`/`l_`/torso/head). A contact counts when its distance is <= 0. Per physics step the monitor sums the normal force (`mj_contactForce`, component 0) over a pair's active contacts; `max_force_n` is the MAXIMUM of those per-step sums over the window, `steps` the number of steps the pair was in contact, `deepest_m` the deepest penetration, `min_dist_m` the smallest signed distance. Version 2 (#213 follow-up): `last_force_n` and `last_depth_m` are the pair's force sum and deepest penetration at its LAST contact step in the window (`last_sim_step`); a retreat that starts on a REST support needs them to fall strictly from window to window.
 - A `read` returns the window since the previous `read` (or `start`) and starts a new one. `age_s` is how old the state behind `sim_step` is; `paused` says the simulation is paused. A client treats a missing, refused, `monitoring: false`, paused or stale reply as STALE FEEDBACK (the recovery flight stops on it).
 - Bounds: at most 64 pairs per window (the rest counted in `dropped_pairs`, the deepest kept), 64 objects, 4 monitoring connections at once. A fifth `start` is refused (`ok: false`, `error`).
+
+## Physics rollout (`rollout` / `rollout_result`, #248)
+
+Additive (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"rollout": {"version": 1, "max_candidates": 24, "max_legs": 16, "max_sim_s": 30.0}`. A client must not send it to a server that does not advertise it.
+
+**Purpose.** Before a recovery candidate is offered, and again before it flies, its first legs are flown in a COPY of the simulator's current state, with the same physics and the same command profile as the flight, and measured with the contact monitor's measures (design note §2.6). SIMULATOR TRUTH, labelled `"input_source": "sim_truth"`: it feeds the recovery's refusal and ranking, never a plan or an aim.
+
+**Read-only.** The sim thread copies the model, the data and the actuator controller's state between two steps (one copy serves every request waiting at that tick); a worker thread steps the COPY. The live simulation is never stepped, edited or reset. The reply goes to the requesting connection ONLY, and the execution lease does not refuse it. A connection may have one rollout outstanding; the server holds at most two waiting for the copy and two waiting for the worker (a further one is refused at once, `ok: false`).
+
+```json
+{"type": "rollout", "request_id": "…",
+ "candidates": [{"id": "retreat:joint:PRESENT",
+                 "legs": [{"pose": {"r_shoulder_pitch": 10.0, "…": 0.0}, "seconds": 0.5}]}],
+ "hold_s": 0.1, "sample_period_s": 0.01, "command_period_s": 0.02,
+ "track_tol_deg": 6.0, "gross_joints": ["r_shoulder_pitch", "r_shoulder_roll", "r_arm_yaw", "r_elbow_pitch"],
+ "retries": 5, "settle_pass_s": 0.8, "max_sim_s": 8.0, "budget_s": 5.0}
+```
+
+```json
+{"type": "rollout_result", "request_id": "…", "ok": true, "error": "",
+ "sim_step": 0, "sim_time_s": 0.0, "scene_revision": "…",
+ "state_sha256": "…", "request_sha256": "…", "snapshot_ms": 2.1, "queued_s": 0.0, "wall_s": 1.1,
+ "candidates": [{"id": "…", "complete": true, "timed_out": false, "stop": null,
+                 "stiffened": [], "legs_requested": 6, "sim_s": 3.12, "steps": 1560, "wall_s": 1.1,
+                 "start": {"pairs": [], "dropped_pairs": 0, "pad_force_n": 0.0, "steps": 50,
+                           "objects": {"red_cube": [x, y, z]}, "joints_deg": {"r_shoulder_pitch": 0.0}},
+                 "legs": [{"leg": 0, "seconds": 0.5, "restreams": 0, "worst_gross_error_deg": 0.5,
+                           "pairs": [], "pad_force_n": 0.0, "steps": 260, "objects": {}, "joints_deg": {}}]}],
+ "input_source": "sim_truth"}
+```
+
+- **The command profile is the flight's.** A leg is the SDK's `goto` with minimum jerk from the joint's last commanded GOAL to the leg's pose over `seconds`, sampled every `sample_period_s` (the SDK's 100 Hz) and applied every `command_period_s` (the bridge's 20 ms), plus one command period so the last sample lands. Then the flight's re-stream passes: while a gross joint is more than `track_tol_deg` off, the same pose again over `settle_pass_s × (1 + k)`, at most `retries` times. Still off is `stop: {"reason": "not_converged"}` and the candidate ends there (`complete` stays true). A compliant arm joint is stiffened in the copy first, holding where it is (`stiffened`). Not modelled: the jitter of the SDK and bridge loops, and the pause between legs while the flight reads its monitor.
+- **Windows.** `start` is `hold_s` with the goals unchanged (its maxima are the start values); each entry of `legs` is the window of one leg and its re-streams. The pairs are the contact monitor's (`contact_window`), the pad force is the right gripper's at the 50 Hz state ticks, the objects are the tracked objects' positions at the end of the window, `joints_deg` the arm's eight joints (SDK degrees).
+- **Bounds.** Each candidate is cut at `max_sim_s` of simulated time (`stop.reason: "sim_bound"`, deterministic) or `budget_s` of wall time (`"timeout"`, `timed_out: true`); either leaves `complete: false`. Every candidate of a request starts from the same copy.
+- **Deterministic.** The same copy and request give the same windows. `state_sha256` hashes the copy's integration state (`mj_getState`, `mjSTATE_INTEGRATION`) and the controller's state; `request_sha256` that and the request.

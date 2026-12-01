@@ -1,0 +1,207 @@
+== A1 s1  recovered=False by=None final=None plans=[169.03] total=169.04s
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no commanded history recorded; the exempt forearm is 0.417 mm below the table, deeper than max(its start depth 0.101 m
+   plan a3cb3a686a214ba6: 0 proposals []; rollout 16 candidates in 40.4176s (copy 1.449ms, per candidate [2.4041, 2.4457, 2.8163, 2.3462, 2.5012, 2.5905, 2.5405, 2.5668, 2.5889, 2.4917, 2.2903, 2.5581, 2.6135, 2.6794, 2.472, 2.5061])
+     REFUSED BY ROLLOUT reseat:lift_lower: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT reseat:lift_lower@5cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:joint:PRESENT: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.134 mm and 12.394 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:joint:REST_OUT>PRESENT: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:PRESENT@5cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:PRESENT@10cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:PRESENT@15cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>PRESENT@5cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>PRESENT@10cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>PRESENT@15cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:joint:REST_OUT>REST: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST@10cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST@15cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>REST@5cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>REST@10cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>REST@15cm: the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start
+== A1 s2  recovered=True by=retreat final=rest plans=[174.65] total=208.86s
+   plan b7ea1c26561e4645: 19 proposals ['reseat:rest', 'reseat:lift_lower', 'reseat:lift_lower@5cm', 'retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@5cm', 'retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@5cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:joint:REST', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST@5cm', 'retreat:lift_traverse:REST@10cm', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@5cm', 'retreat:lift_traverse:REST_OUT>REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 19 candidates in 47.181s (copy 1.688ms, per candidate [1.2255, 2.3935, 2.6851, 2.7734, 2.4533, 2.5904, 2.5248, 2.6673, 2.5859, 2.6336, 2.4993, 1.661, 2.5188, 2.8058, 2.6284, 2.4535, 2.6791, 2.8059, 2.5898])
+     offered reseat:lift_lower: passed 6/6 legs 2.39s wall
+     offered reseat:lift_lower@5cm: passed 6/6 legs 2.69s wall
+     offered reseat:rest: passed 3/3 legs 1.23s wall
+     offered retreat:joint:PRESENT: passed 6/6 legs 2.77s wall
+     offered retreat:joint:REST: passed 4/4 legs 1.66s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 2.45s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 2.52s wall
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 2.52s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 2.67s wall
+     offered retreat:lift_traverse:PRESENT@5cm: passed 6/6 legs 2.59s wall
+     offered retreat:lift_traverse:REST@10cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 2.45s wall
+     offered retreat:lift_traverse:REST@5cm: passed 6/6 legs 2.81s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 2.50s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@5cm: passed 6/6 legs 2.59s wall
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 2.81s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 2.59s wall
+     offered retreat:lift_traverse:REST_OUT>REST@5cm: passed 6/6 legs 2.68s wall
+   flew retreat:joint:PRESENT: done rest stop=None 21.9s rating=None
+     rollout before flight: passed 6/6 legs 2.97s wall
+== A1 s3  recovered=True by=retreat final=rest plans=[168.52] total=197.5s
+   plan 45f4aa1ed2ea4e26: 15 proposals ['reseat:lift_lower', 'reseat:lift_lower@5cm', 'retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@5cm', 'retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@5cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@5cm', 'retreat:lift_traverse:REST_OUT>REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 15 candidates in 39.3476s (copy 1.893ms, per candidate [2.432, 2.5887, 2.9414, 2.4882, 2.5719, 2.6459, 2.7751, 2.6833, 2.5704, 2.6353, 2.4713, 2.6306, 2.6063, 2.6359, 2.6654])
+     offered reseat:lift_lower: passed 6/6 legs 2.43s wall
+     offered reseat:lift_lower@5cm: passed 6/6 legs 2.59s wall
+     offered retreat:joint:PRESENT: passed 6/6 legs 2.94s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 2.49s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 2.47s wall
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 2.65s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 2.78s wall
+     offered retreat:lift_traverse:PRESENT@5cm: passed 6/6 legs 2.57s wall
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 2.57s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 2.64s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@5cm: passed 6/6 legs 2.68s wall
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 2.64s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 2.67s wall
+     offered retreat:lift_traverse:REST_OUT>REST@5cm: passed 6/6 legs 2.61s wall
+   flew retreat:joint:PRESENT: done rest stop=None 21.96s rating=None
+     rollout before flight: passed 6/6 legs 2.91s wall
+== A1 s4  recovered=True by=reseat final=rest plans=[173.72] total=175.84s
+   plan 8ea5b02f9e9d4dc2: 19 proposals ['reseat:rest', 'reseat:lift_lower', 'reseat:lift_lower@5cm', 'retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@5cm', 'retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@5cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:joint:REST', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST@5cm', 'retreat:lift_traverse:REST@10cm', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@5cm', 'retreat:lift_traverse:REST_OUT>REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 19 candidates in 44.8459s (copy 1.702ms, per candidate [0.3272, 2.3749, 2.6318, 2.7382, 2.4669, 2.5677, 2.6269, 2.5896, 2.6368, 2.635, 2.6321, 0.8723, 2.3823, 2.5606, 2.4534, 2.6283, 2.5364, 2.709, 2.4689])
+     offered reseat:lift_lower: passed 6/6 legs 2.37s wall
+     offered reseat:lift_lower@5cm: passed 6/6 legs 2.63s wall
+     offered reseat:rest: passed 1/1 legs 0.33s wall
+     offered retreat:joint:PRESENT: passed 6/6 legs 2.74s wall
+     offered retreat:joint:REST: passed 2/2 legs 0.87s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 2.47s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 2.38s wall
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 2.59s wall
+     offered retreat:lift_traverse:PRESENT@5cm: passed 6/6 legs 2.57s wall
+     offered retreat:lift_traverse:REST@10cm: passed 6/6 legs 2.45s wall
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:REST@5cm: passed 6/6 legs 2.56s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 2.63s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@5cm: passed 6/6 legs 2.64s wall
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 2.71s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 2.47s wall
+     offered retreat:lift_traverse:REST_OUT>REST@5cm: passed 6/6 legs 2.54s wall
+   flew reseat:rest: done rest stop=None 1.39s rating=None
+     rollout before flight: passed 1/1 legs 0.35s wall
+== A1 s5  recovered=False by=None final=None plans=[143.73, 98.71] total=250.57s
+   note: no proposal of an untried kind passed its look
+   plan fd0130fabb424eb9: 8 proposals ['retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:lift_traverse:REST@10cm', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 17 candidates in 21.5073s (copy 0.807ms, per candidate [0.6582, 1.337, 1.2907, 1.3439, 1.3367, 1.2917, 1.3026, 1.2871, 1.2855, 1.3044, 1.2885, 1.3252, 1.2901, 1.2904, 1.2865, 1.2873, 1.2977])
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:REST@10cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 1.29s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 1.30s wall start[r_gripper_thumb|table_top 14.55N->clear@1] predicted-stop leg0 force
+     REFUSED BY ROLLOUT reseat:rest: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.102 mm and 14.550 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT reseat:lift_lower: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT reseat:lift_lower@5cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT retreat:joint:PRESENT: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.381 mm and 15.477 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT retreat:joint:REST_OUT>PRESENT: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:PRESENT@5cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>PRESENT@5cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT retreat:joint:REST_OUT>REST: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>REST@5cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start
+   plan 69353b403d504560: 17 proposals ['reseat:lift_lower', 'reseat:lift_lower@5cm', 'retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:PRESENT@5cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@5cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST@10cm', 'retreat:lift_traverse:REST@5cm', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@5cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 18 candidates in 22.2631s (copy 1.309ms, per candidate [0.6773, 1.1827, 1.281, 1.265, 1.1859, 1.2852, 1.2931, 1.3018, 1.3098, 1.2733, 1.267, 1.2324, 1.3087, 1.2889, 1.2691, 1.2766, 1.2751, 1.2853])
+     offered reseat:lift_lower: passed 6/6 legs 1.18s wall
+     offered reseat:lift_lower@5cm: passed 6/6 legs 1.28s wall
+     offered retreat:joint:PRESENT: passed 6/6 legs 1.26s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 1.19s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 1.23s wall
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 1.29s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 1.30s wall
+     offered retreat:lift_traverse:PRESENT@5cm: passed 6/6 legs 1.29s wall
+     offered retreat:lift_traverse:REST@10cm: passed 6/6 legs 1.31s wall
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 1.27s wall
+     offered retreat:lift_traverse:REST@5cm: passed 6/6 legs 1.29s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 1.31s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 1.27s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@5cm: passed 6/6 legs 1.27s wall
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 1.28s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 1.29s wall
+     offered retreat:lift_traverse:REST_OUT>REST@5cm: passed 6/6 legs 1.28s wall
+     REFUSED BY ROLLOUT reseat:rest: the rollout makes a new contact r_gripper_thumb|table_top in leg 0 that the rules do not allow (no rule allows pad on support in any phase)
+   flew retreat:lift_traverse:PRESENT@10cm: stopped None stop=contact 2.78s rating=None
+     rollout before flight: passed 6/6 legs 1.32s wall start[r_gripper_thumb|table_top 14.43N->clear@1] predicted-stop leg0 force
+     detail: a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start
+== A2 s1  recovered=True by=retreat final=rest plans=[93.69] total=115.93s
+   plan 2440b15f128e46f7: 16 proposals ['retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@5cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@5cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:joint:REST', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST@5cm', 'retreat:lift_traverse:REST_OUT>REST@5cm', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@10cm']; rollout 16 candidates in 21.4994s (copy 0.908ms, per candidate [1.3226, 1.1483, 1.2859, 1.3166, 1.2556, 1.3027, 1.3053, 1.3084, 1.3892, 1.2264, 1.3846, 1.3323, 1.3782, 1.7086, 1.5672, 1.2633])
+     offered retreat:joint:PRESENT: passed 6/6 legs 1.32s wall
+     offered retreat:joint:REST: passed 6/6 legs 1.39s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 1.15s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 1.23s wall
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 1.26s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 1.32s wall
+     offered retreat:lift_traverse:PRESENT@5cm: passed 6/6 legs 1.29s wall
+     offered retreat:lift_traverse:REST@10cm: passed 6/6 legs 1.71s wall
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 1.38s wall
+     offered retreat:lift_traverse:REST@5cm: passed 6/6 legs 1.38s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 1.31s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 1.31s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@5cm: passed 6/6 legs 1.30s wall
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 1.26s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 1.57s wall
+     offered retreat:lift_traverse:REST_OUT>REST@5cm: passed 6/6 legs 1.33s wall
+   flew retreat:joint:PRESENT: done rest stop=None 19.61s rating=None
+     rollout before flight: passed 6/6 legs 1.34s wall
+== A2 s2  recovered=False by=None final=None plans=[92.24] total=92.24s
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is rest, 34.4 degrees off on its worst joint),
+   plan 7af6acdc987f435a: 0 proposals []; rollout 0 candidates in Nones (copy Nonems, per candidate None)
+== A2 s3  recovered=True by=retreat final=rest plans=[104.13] total=131.61s
+   plan d35d8414d5ea44c6: 9 proposals ['reseat:lift_lower', 'reseat:lift_lower@5cm', 'retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST@15cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 9 candidates in 10.8686s (copy 1.09ms, per candidate [1.154, 1.2053, 1.249, 1.1279, 1.2483, 1.2511, 1.1284, 1.2627, 1.2395])
+     offered reseat:lift_lower: passed 6/6 legs 1.15s wall
+     offered reseat:lift_lower@5cm: passed 6/6 legs 1.21s wall
+     offered retreat:joint:PRESENT: passed 6/6 legs 1.25s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 1.13s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 1.13s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 1.25s wall
+     offered retreat:lift_traverse:REST@15cm: passed 6/6 legs 1.26s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 1.25s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 1.24s wall
+   flew retreat:joint:PRESENT: done rest stop=None 19.75s rating=None
+     rollout before flight: passed 6/6 legs 1.26s wall
+== A2 s4  recovered=True by=retreat final=rest plans=[129.13] total=150.34s
+   plan f9744de8038d4f16: 9 proposals ['retreat:joint:PRESENT', 'retreat:joint:REST_OUT>PRESENT', 'retreat:lift_traverse:PRESENT@10cm', 'retreat:lift_traverse:PRESENT@15cm', 'retreat:lift_traverse:REST_OUT>PRESENT@10cm', 'retreat:lift_traverse:REST_OUT>PRESENT@15cm', 'retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST_OUT>REST@10cm', 'retreat:lift_traverse:REST_OUT>REST@15cm']; rollout 9 candidates in 11.4375s (copy 1.139ms, per candidate [1.3121, 1.1797, 1.311, 1.2871, 1.3182, 1.276, 1.2, 1.2825, 1.269])
+     offered retreat:joint:PRESENT: passed 6/6 legs 1.31s wall
+     offered retreat:joint:REST_OUT>PRESENT: passed 6/6 legs 1.18s wall
+     offered retreat:joint:REST_OUT>REST: passed 6/6 legs 1.20s wall
+     offered retreat:lift_traverse:PRESENT@10cm: passed 6/6 legs 1.31s wall
+     offered retreat:lift_traverse:PRESENT@15cm: passed 6/6 legs 1.29s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@10cm: passed 6/6 legs 1.32s wall
+     offered retreat:lift_traverse:REST_OUT>PRESENT@15cm: passed 6/6 legs 1.28s wall
+     offered retreat:lift_traverse:REST_OUT>REST@10cm: passed 6/6 legs 1.28s wall
+     offered retreat:lift_traverse:REST_OUT>REST@15cm: passed 6/6 legs 1.27s wall
+   flew retreat:joint:PRESENT: done rest stop=None 20.09s rating=None
+     rollout before flight: passed 6/6 legs 1.35s wall
+== A2 s5  recovered=False by=None final=None plans=[102.77] total=102.77s
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no commanded history recorded; the palm started 1.108 mm below the table, and a retreat may start in contact only if i
+   plan 13dbf049d00148a7: 0 proposals []; rollout 14 candidates in 16.8843s (copy 1.206ms, per candidate [0.418, 1.2602, 1.2178, 1.2903, 1.3261, 1.2593, 1.3146, 1.2132, 1.2737, 1.2678, 1.2338, 1.2963, 1.2273, 1.2824])
+     REFUSED BY ROLLOUT reseat:rest: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.800 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT reseat:lift_lower: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.216 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT reseat:lift_lower@5cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.880 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:joint:PRESENT: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.203 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:joint:REST_OUT>PRESENT: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.216 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:PRESENT@10cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.794 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:PRESENT@15cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.927 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>PRESENT@10cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.794 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>PRESENT@15cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.927 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:joint:REST_OUT>REST: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.216 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST@10cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.794 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST@15cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.927 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>REST@10cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.794 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+     REFUSED BY ROLLOUT retreat:lift_traverse:REST_OUT>REST@15cm: the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.927 mm and 90.009 N, from 0.794 mm and 90.009 N at the start
+== A3 s1  recovered=False by=None final=None plans=[74.62] total=74.62s  A3 setup verified=True
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst join
+   plan bb1d61b01d1542b0: 0 proposals []; rollout 0 candidates in Nones (copy Nonems, per candidate None)
+== A3 s2  recovered=False by=None final=None plans=[74.53] total=74.53s  A3 setup verified=True
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst join
+   plan f8f60bca4435478b: 0 proposals []; rollout 0 candidates in Nones (copy Nonems, per candidate None)
+== A3 s3  recovered=False by=None final=None plans=[73.52] total=73.52s  A3 setup verified=True
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst join
+   plan 7c93ee31ea3a4f44: 0 proposals []; rollout 0 candidates in Nones (copy Nonems, per candidate None)
+== A3 s4  recovered=False by=None final=None plans=[74.51] total=74.52s  A3 setup verified=True
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst join
+   plan 15ab387ce1c84a41: 0 proposals []; rollout 0 candidates in Nones (copy Nonems, per candidate None)
+== A3 s5  recovered=False by=None final=None plans=[75.57] total=75.57s  A3 setup verified=True
+   note: no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst join
+   plan 3a059d1fed674eaa: 0 proposals []; rollout 0 candidates in Nones (copy Nonems, per candidate None)

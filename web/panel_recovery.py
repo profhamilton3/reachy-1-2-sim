@@ -897,7 +897,11 @@ class RecoveryService:
                   "start_posture": out.get("start_posture"),
                   "stop_reason": out.get("stop_reason") or
                   (evidence.get("flight") or {}).get("stop_reason"),
-                  "evidence": evidence}
+                  "evidence": evidence,
+                  # #248: the rollout from the state it was about to fly from
+                  # (in the evidence when it flew, beside it when it refused)
+                  "rollout": (evidence.get("rollout")
+                              or (out.get("evidence") or {}).get("rollout"))}
         if entry.get("override"):
             after = self._link.snapshot() if self._link is not None else None
             from reachy_ai.tasks.recovery import override as OV
@@ -1061,14 +1065,24 @@ class RecoveryService:
         return 202, self.get_one(session_id, rid)
 
     def _override_choice(self, rec: _Recovery) -> Tuple[Optional[Dict[str, Any]], str]:
-        """The override's candidate now, or None and why.  Under the lock.
+        """The override's candidate now (the first of `_override_ranked`), or None
+        and why.  Under the lock."""
+        ranked, why = self._override_ranked(rec)
+        return (ranked[0] if ranked else None), why
+
+    def _override_ranked(self, rec: _Recovery) -> Tuple[List[Dict[str, Any]], str]:
+        """Every override choice in rank order (empty, and why, when none is
+        available).  Under the lock.
 
         Available when the set has no proposal (none passed), or once every
         proposal's look has refused; the candidate is then the best of the plan's
-        failing choices and the look-refused proposals (`override.rank_key`'s
-        order: fewest failing checks, smallest worst violation, the goal's posture,
-        the shortest path)."""
+        failing choices and the look-refused proposals: FIRST by the physics
+        rollout's movable objects touched and their displacement (#248, the owner's
+        decision on #253; no rollout ranks last), then `override.rank_key`'s order
+        (fewest failing checks, smallest worst violation, the goal's posture, the
+        shortest path)."""
         from reachy_ai.tasks.recovery import override as OV
+        from reachy_ai.tasks.recovery import rollout as RO
         pset = rec.proposal_set or {}
         ov = pset.get("override") or {}
         choices = list(ov.get("choices") or [])
@@ -1078,8 +1092,8 @@ class RecoveryService:
                        if ((rec.looks.get(p["id"]) or {}).get("decision") or {}).get("action")
                        != "refuse"]
             if pending:
-                return None, ("the override is offered only when no proposal passes: "
-                              "%d proposal(s) are left (%s)" % (len(pending), pending[0]))
+                return [], ("the override is offered only when no proposal passes: "
+                            "%d proposal(s) are left (%s)" % (len(pending), pending[0]))
             for p in props:                    # every look refused: they fail the look
                 look = rec.looks.get(p["id"]) or {}
                 choices.append(dict(
@@ -1093,17 +1107,18 @@ class RecoveryService:
         choices = [c for c in choices if c.get("arrival_posture") in OV.TARGETS
                    and c["id"] in rec.wires]
         if not choices:
-            return None, ("no failing candidate goes to PRESENT or REST, so there is "
-                          "nothing to override")
+            return [], ("no failing candidate goes to PRESENT or REST, so there is "
+                        "nothing to override")
         goal = rec.goal
 
         def key(c):
-            return (int(c.get("failing_count") or 0),
+            return RO.object_key_of(c.get("rollout")) + (
+                    int(c.get("failing_count") or 0),
                     float(c.get("worst_violation_mm") or 0.0),
                     0 if goal and c.get("arrival_posture") == goal else 1,
                     float((c.get("path_summary") or {}).get("swept_joint_deg") or 0.0),
                     c["id"])
-        return sorted(choices, key=key)[0], ""
+        return sorted(choices, key=key), ""
 
     # -- ratings (#214a, design note §5.3) ------------------------------------------------
 
@@ -1389,7 +1404,9 @@ class RecoveryService:
                                "second_confirm_text": (rec.override_confirmed or {}).get("text"),
                                "overridden_strategy": (entry.get("checks") or {}).get("candidate")}
                               if entry.get("override") else None),
-                path=_wire_path(rec.wires.get(entry.get("id") or "")))
+                path=_wire_path(rec.wires.get(entry.get("id") or "")),
+                rollout={"plan": entry.get("rollout"),
+                         "before_flight": flight.get("rollout")})
             config = self._config()
             if config is None:
                 return None
@@ -1480,11 +1497,13 @@ class RecoveryService:
             "looks": {k: _look_card(v) for k, v in rec.looks.items()},
             "confirms": list(rec.confirms), "flights": list(rec.flights),
             "records": list(rec.record_ids), "input_source": "sim_truth",
+            "rollout": pset.get("rollout"),
         }
         if rec.mode != "learning":
             return card
-        choice, why = (self._override_choice(rec) if rec.state == "ready"
-                       else (None, "the recovery is %s" % rec.state))
+        ranked, why = (self._override_ranked(rec) if rec.state == "ready"
+                       else ([], "the recovery is %s" % rec.state))
+        choice = ranked[0] if ranked else None
         look = rec.looks.get(choice["id"]) if choice else None
         card.update({
             "override_available": choice is not None,
@@ -1499,6 +1518,14 @@ class RecoveryService:
                     and rec.override_selected.get("candidate") == choice["id"]
                     and ((look or {}).get("decision") or {}).get("action")
                     in ("proceed", "refuse"))),
+            # #248: why this choice: every choice in rank order with its keys
+            "override_ranking": [{
+                "id": c["id"], "rollout_rank_key": (c.get("rollout") or {}).get("rank_key"),
+                "rollout_refused": (c.get("rollout") or {}).get("refused"),
+                "objects_touched": (c.get("rollout") or {}).get("object_contacts"),
+                "max_displacement_mm": (c.get("rollout") or {}).get("max_displacement_mm"),
+                "failing_count": c.get("failing_count"),
+                "worst_violation_mm": c.get("worst_violation_mm")} for c in ranked],
             "override_selected": rec.override_selected,
             "override_confirmed": rec.override_confirmed,
             "tried": list(rec.tried),

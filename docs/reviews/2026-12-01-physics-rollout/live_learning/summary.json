@@ -1,0 +1,2983 @@
+{
+ "A1": {
+  "direct_reseat_forearm_margin_um_by_start": {
+   "r_arm_yaw -20": [
+    -94.0
+   ],
+   "r_arm_yaw -9": [
+    -59.0
+   ]
+  },
+  "final_postures": [
+   "rest",
+   "rest",
+   "rest",
+   "rest",
+   "rest"
+  ],
+  "flight_seconds": {
+   "max": 19.28,
+   "median": 8.86,
+   "min": 0.9,
+   "n": 6,
+   "total": 52.89
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -59.0
+    ],
+    "seed": 1,
+    "start": "r_arm_yaw -9"
+   },
+   {
+    "margins": [
+     -94.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -20"
+   },
+   {
+    "margins": [],
+    "seed": 5,
+    "start": "r_arm_yaw +20"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 618.0,
+    "median": 245.0,
+    "min": 0.0,
+    "n": 4,
+    "total": 1070.0
+   },
+   "outside_points": {
+    "max": 964.0,
+    "median": 897.0,
+    "min": 26.0,
+    "n": 4,
+    "total": 2726.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 4,
+    "total": 0.0
+   }
+  },
+  "modes": [
+   "learning"
+  ],
+  "not_reproduced": 0,
+  "overrides": [
+   {
+    "arrived": true,
+    "candidate": "reseat:lift_lower",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        0,
+        16
+       ],
+       "max_force_n": 18.4467,
+       "min_distance_m": -0.000209,
+       "predicted": true,
+       "steps": 134
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 0.0,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.0,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 1,
+    "state": "done"
+   },
+   {
+    "arrived": true,
+    "candidate": "reseat:rest",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "legs": [
+        0,
+        1,
+        2
+       ],
+       "max_force_n": 7.297,
+       "min_distance_m": -0.000602,
+       "predicted": true,
+       "steps": 610
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 6.542185,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.0,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 5,
+    "state": "done"
+   }
+  ],
+  "overrides_flown": 2,
+  "plan_seconds": {
+   "max": 96.7,
+   "median": 90.7,
+   "min": 86.74,
+   "n": 6,
+   "total": 544.93
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "proposals_flown": 6,
+  "ratings": [
+   {
+    "rating": "acceptable",
+    "seed": 1
+   },
+   {
+    "rating": "good",
+    "seed": 2
+   },
+   {
+    "rating": "good",
+    "seed": 3
+   },
+   {
+    "rating": "good",
+    "seed": 4
+   },
+   {
+    "rating": "bad",
+    "seed": 5
+   },
+   {
+    "rating": "acceptable",
+    "seed": 5
+   }
+  ],
+  "recovered_by_override": 2,
+  "recovered_by_proposal": 3,
+  "recovered_runs": 5,
+  "recoveries_by_kind": {
+   "override": 2,
+   "reseat": 1,
+   "retreat": 2
+  },
+  "retreat_start_exemptions": [],
+  "rollout": {
+   "before_flight_refusals": 0,
+   "before_flight_rollouts": 4,
+   "before_flight_wall_s": {
+    "max": 1.265,
+    "median": 1.262,
+    "min": 0.172,
+    "n": 4,
+    "total": 3.943
+   },
+   "candidate_rollout_wall_s": {
+    "max": 1.785,
+    "median": 1.22,
+    "min": 0.165,
+    "n": 114,
+    "total": 132.168
+   },
+   "candidates_refused": 26,
+   "plan_rollout_wall_s": {
+    "max": 23.552,
+    "median": 22.266,
+    "min": 20.957,
+    "n": 6,
+    "total": 132.194
+   },
+   "proposals_offered": 63,
+   "proposals_offered_with_a_predicted_flight_stop": 8,
+   "refused_by_rule": {
+    "rollout_new_contact": 1,
+    "rollout_start_contact": 25
+   }
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [
+   {
+    "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.498 mm deep in leg 0, deeper than its 1.094 mm at the start",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:PRESENT@10cm",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001498,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:lift_traverse:PRESENT@10cm",
+    "seed": 5,
+    "steps": 164
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000437,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "steps": 195
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000602,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "steps": 239
+   }
+  ],
+  "stuck_detail": [],
+  "stuck_runs": 0,
+  "total_recovery_seconds": {
+   "max": 200.41,
+   "median": 118.09,
+   "min": 91.68,
+   "n": 5,
+   "total": 627.14
+  }
+ },
+ "A2": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   "rest",
+   "rest",
+   "rest",
+   "rest",
+   "rest"
+  ],
+  "flight_seconds": {
+   "max": 19.8,
+   "median": 19.24,
+   "min": 1.36,
+   "n": 5,
+   "total": 69.04
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -104.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -25"
+   },
+   {
+    "margins": [],
+    "seed": 5,
+    "start": "r_arm_yaw +30"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 207.0,
+    "median": 203.0,
+    "min": 140.0,
+    "n": 3,
+    "total": 550.0
+   },
+   "outside_points": {
+    "max": 951.0,
+    "median": 944.0,
+    "min": 900.0,
+    "n": 3,
+    "total": 2795.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 3,
+    "total": 0.0
+   }
+  },
+  "modes": [
+   "learning"
+  ],
+  "not_reproduced": 0,
+  "overrides": [
+   {
+    "arrived": true,
+    "candidate": "retreat:joint:REST_OUT>REST",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        16
+       ],
+       "max_force_n": 5.0506,
+       "min_distance_m": -0.000151,
+       "predicted": true,
+       "steps": 35
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 0.0,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.0,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 2,
+    "state": "done"
+   },
+   {
+    "arrived": true,
+    "candidate": "reseat:rest",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 90.034,
+       "min_distance_m": -0.000765,
+       "predicted": true,
+       "steps": 166
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 90.033966,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.0,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 5,
+    "state": "done"
+   }
+  ],
+  "overrides_flown": 2,
+  "plan_seconds": {
+   "max": 89.69,
+   "median": 85.54,
+   "min": 80.57,
+   "n": 5,
+   "total": 426.75
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proposals_flown": 5,
+  "ratings": [
+   {
+    "rating": "good",
+    "seed": 1
+   },
+   {
+    "rating": "acceptable",
+    "seed": 2
+   },
+   {
+    "rating": "good",
+    "seed": 3
+   },
+   {
+    "rating": "good",
+    "seed": 4
+   },
+   {
+    "rating": "acceptable",
+    "seed": 5
+   }
+  ],
+  "recovered_by_override": 2,
+  "recovered_by_proposal": 3,
+  "recovered_runs": 5,
+  "recoveries_by_kind": {
+   "override": 2,
+   "retreat": 3
+  },
+  "retreat_start_exemptions": [],
+  "rollout": {
+   "before_flight_refusals": 0,
+   "before_flight_rollouts": 3,
+   "before_flight_wall_s": {
+    "max": 1.304,
+    "median": 1.284,
+    "min": 1.278,
+    "n": 3,
+    "total": 3.866
+   },
+   "candidate_rollout_wall_s": {
+    "max": 3.217,
+    "median": 1.238,
+    "min": 0.416,
+    "n": 86,
+    "total": 107.664
+   },
+   "candidates_refused": 14,
+   "plan_rollout_wall_s": {
+    "max": 23.931,
+    "median": 21.94,
+    "min": 19.649,
+    "n": 5,
+    "total": 107.684
+   },
+   "proposals_offered": 34,
+   "proposals_offered_with_a_predicted_flight_stop": 0,
+   "refused_by_rule": {
+    "rollout_start_contact": 14
+   }
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000765,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "steps": 166
+   }
+  ],
+  "stuck_detail": [],
+  "stuck_runs": 0,
+  "total_recovery_seconds": {
+   "max": 116.77,
+   "median": 102.83,
+   "min": 91.77,
+   "n": 5,
+   "total": 511.7
+  }
+ },
+ "A3": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   "rest",
+   "rest",
+   "rest",
+   "rest",
+   "rest"
+  ],
+  "flight_seconds": {
+   "max": 23.16,
+   "median": 2.34,
+   "min": 1.09,
+   "n": 15,
+   "total": 128.18
+  },
+  "forearm_refusal_margins_um": [],
+  "look_coverage": {
+   "inside_points": null,
+   "outside_points": null,
+   "shadow_fraction_of_inside": null
+  },
+  "modes": [
+   "learning"
+  ],
+  "not_reproduced": 0,
+  "overrides": [
+   {
+    "arrived": false,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 3.5763,
+       "min_distance_m": -0.001044,
+       "predicted": true,
+       "steps": 170
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 12.0892,
+       "min_distance_m": -0.001532,
+       "predicted": false,
+       "steps": 232
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 3.352487,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.01131,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 1,
+    "state": "stopped"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:joint:REST",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": null,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 1e-06,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 1,
+    "state": "stopped"
+   },
+   {
+    "arrived": true,
+    "candidate": "retreat:joint:REST",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": true,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1
+       ],
+       "max_force_n": 2.8731,
+       "min_distance_m": -0.000496,
+       "predicted": true,
+       "steps": 162
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "max_force_n": 10.1317,
+       "min_distance_m": -0.001193,
+       "predicted": true,
+       "steps": 1211
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "table_top"
+       ],
+       "legs": [
+        24,
+        25,
+        26,
+        27,
+        28
+       ],
+       "max_force_n": 7.4653,
+       "min_distance_m": -0.000453,
+       "predicted": true,
+       "steps": 939
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 6.734228,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.026959,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {
+      "red_cube": 0.026959
+     },
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 1,
+    "state": "done"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 3.2578,
+       "min_distance_m": -0.00103,
+       "predicted": true,
+       "steps": 166
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 13.0093,
+       "min_distance_m": -0.001763,
+       "predicted": false,
+       "steps": 227
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 3.235459,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.010759,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 2,
+    "state": "stopped"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:joint:REST",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 1.9801,
+       "min_distance_m": -0.000226,
+       "predicted": false,
+       "steps": 81
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 10.3601,
+       "min_distance_m": -0.001301,
+       "predicted": true,
+       "steps": 236
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 0.746577,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.003957,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 2,
+    "state": "stopped"
+   },
+   {
+    "arrived": true,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        42
+       ],
+       "max_force_n": 5.2229,
+       "min_distance_m": -0.000154,
+       "predicted": true,
+       "steps": 33
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "max_force_n": 3.6357,
+       "min_distance_m": -0.001005,
+       "predicted": true,
+       "steps": 545
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2
+       ],
+       "max_force_n": 12.6475,
+       "min_distance_m": -0.001485,
+       "predicted": true,
+       "steps": 667
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 4.720897,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.015713,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 2,
+    "state": "done"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 3.2689,
+       "min_distance_m": -0.000944,
+       "predicted": true,
+       "steps": 181
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 12.939,
+       "min_distance_m": -0.001753,
+       "predicted": false,
+       "steps": 222
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 3.045888,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.010279,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 3,
+    "state": "stopped"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:joint:REST",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 1.5682,
+       "min_distance_m": -0.000392,
+       "predicted": false,
+       "steps": 117
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 10.137,
+       "min_distance_m": -0.001253,
+       "predicted": true,
+       "steps": 247
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 1.002494,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.004033,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 3,
+    "state": "stopped"
+   },
+   {
+    "arrived": true,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        42
+       ],
+       "max_force_n": 4.8009,
+       "min_distance_m": -0.000155,
+       "predicted": true,
+       "steps": 39
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "max_force_n": 4.2679,
+       "min_distance_m": -0.001101,
+       "predicted": true,
+       "steps": 553
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2
+       ],
+       "max_force_n": 15.3467,
+       "min_distance_m": -0.001532,
+       "predicted": true,
+       "steps": 645
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 5.119095,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.016729,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 3,
+    "state": "done"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 3.0755,
+       "min_distance_m": -0.0011,
+       "predicted": true,
+       "steps": 191
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 13.4502,
+       "min_distance_m": -0.00175,
+       "predicted": false,
+       "steps": 232
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 2.96508,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.011566,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 4,
+    "state": "stopped"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:joint:REST",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 2.9693,
+       "min_distance_m": -0.000332,
+       "predicted": false,
+       "steps": 171
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 9.8878,
+       "min_distance_m": -0.001211,
+       "predicted": true,
+       "steps": 246
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 2.969262,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.003884,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 4,
+    "state": "stopped"
+   },
+   {
+    "arrived": true,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        42
+       ],
+       "max_force_n": 5.0248,
+       "min_distance_m": -0.000129,
+       "predicted": true,
+       "steps": 37
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "max_force_n": 5.6098,
+       "min_distance_m": -0.001027,
+       "predicted": true,
+       "steps": 521
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2
+       ],
+       "max_force_n": 17.3037,
+       "min_distance_m": -0.001628,
+       "predicted": true,
+       "steps": 661
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 4.589356,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.016271,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 4,
+    "state": "done"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 3.0958,
+       "min_distance_m": -0.000846,
+       "predicted": true,
+       "steps": 181
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 12.4341,
+       "min_distance_m": -0.001571,
+       "predicted": false,
+       "steps": 209
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 3.047946,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.008013,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 5,
+    "state": "stopped"
+   },
+   {
+    "arrived": false,
+    "candidate": "retreat:joint:REST",
+    "consequences": {
+     "arrived": false,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 2.3146,
+       "min_distance_m": -0.000295,
+       "predicted": false,
+       "steps": 139
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0
+       ],
+       "max_force_n": 10.0313,
+       "min_distance_m": -0.001221,
+       "predicted": true,
+       "steps": 244
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": null,
+     "input_source": "sim_truth",
+     "max_pad_force_n": 1.953498,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.004009,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": "contact",
+     "unpredicted_contacts": [
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ]
+     ]
+    },
+    "seed": 5,
+    "state": "stopped"
+   },
+   {
+    "arrived": true,
+    "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        42
+       ],
+       "max_force_n": 5.0689,
+       "min_distance_m": -0.000166,
+       "predicted": true,
+       "steps": 32
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_finger",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "max_force_n": 4.5889,
+       "min_distance_m": -0.000944,
+       "predicted": true,
+       "steps": 507
+      },
+      {
+       "allowed_by_rules": false,
+       "bodies": [
+        "r_gripper_thumb",
+        "red_cube"
+       ],
+       "legs": [
+        0,
+        1,
+        2
+       ],
+       "max_force_n": 16.0372,
+       "min_distance_m": -0.001422,
+       "predicted": true,
+       "steps": 641
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 4.490516,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.015909,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 5,
+    "state": "done"
+   }
+  ],
+  "overrides_flown": 15,
+  "plan_seconds": {
+   "max": 96.81,
+   "median": 85.64,
+   "min": 79.43,
+   "n": 15,
+   "total": 1293.75
+  },
+  "plans_per_run": [
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "proposals_flown": 15,
+  "ratings": [
+   {
+    "rating": "bad",
+    "seed": 1
+   },
+   {
+    "rating": "bad",
+    "seed": 1
+   },
+   {
+    "rating": "bad",
+    "seed": 1
+   },
+   {
+    "rating": "bad",
+    "seed": 2
+   },
+   {
+    "rating": "bad",
+    "seed": 2
+   },
+   {
+    "rating": "acceptable",
+    "seed": 2
+   },
+   {
+    "rating": "bad",
+    "seed": 3
+   },
+   {
+    "rating": "bad",
+    "seed": 3
+   },
+   {
+    "rating": "acceptable",
+    "seed": 3
+   },
+   {
+    "rating": "bad",
+    "seed": 4
+   },
+   {
+    "rating": "bad",
+    "seed": 4
+   },
+   {
+    "rating": "acceptable",
+    "seed": 4
+   },
+   {
+    "rating": "bad",
+    "seed": 5
+   },
+   {
+    "rating": "bad",
+    "seed": 5
+   },
+   {
+    "rating": "acceptable",
+    "seed": 5
+   }
+  ],
+  "recovered_by_override": 5,
+  "recovered_by_proposal": 0,
+  "recovered_runs": 5,
+  "recoveries_by_kind": {
+   "override": 5
+  },
+  "retreat_start_exemptions": [],
+  "rollout": {
+   "before_flight_refusals": 0,
+   "before_flight_rollouts": 0,
+   "before_flight_wall_s": null,
+   "candidate_rollout_wall_s": {
+    "max": 2.107,
+    "median": 1.28,
+    "min": 1.212,
+    "n": 240,
+    "total": 313.806
+   },
+   "candidates_refused": 0,
+   "plan_rollout_wall_s": {
+    "max": 22.943,
+    "median": 20.806,
+    "min": 19.99,
+    "n": 15,
+    "total": 313.866
+   },
+   "proposals_offered": 0,
+   "proposals_offered_with_a_predicted_flight_stop": 0,
+   "refused_by_rule": {}
+  },
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [
+   {
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 232 sample(s), 1.53 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 1,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001044,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 1,
+    "steps": 170
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001532,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 1,
+    "steps": 232
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000496,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 154
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001193,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 240
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 2e-05,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 8
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000618,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 148
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000938,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 200
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000799,
+    "leg": 3,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 228
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001132,
+    "leg": 4,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 216
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001101,
+    "leg": 5,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 179
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000185,
+    "leg": 24,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 72
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000453,
+    "leg": 25,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 227
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000439,
+    "leg": 26,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 1,
+    "steps": 223
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 227 sample(s), 1.76 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 2,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00103,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 2,
+    "steps": 166
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001763,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 2,
+    "steps": 227
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 81 sample(s), 0.23 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:joint:REST",
+    "seed": 2,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000226,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 2,
+    "steps": 81
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001301,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 2,
+    "steps": 236
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001005,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 215
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001485,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 243
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00041,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 98
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.0011,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 249
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000429,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 131
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00052,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 175
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000146,
+    "leg": 3,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 2,
+    "steps": 101
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 222 sample(s), 1.75 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 3,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000944,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 3,
+    "steps": 181
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001753,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 3,
+    "steps": 222
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 117 sample(s), 0.39 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:joint:REST",
+    "seed": 3,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000392,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 3,
+    "steps": 117
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001253,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 3,
+    "steps": 247
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001101,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 224
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001532,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 243
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000671,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 85
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001251,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 246
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000306,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 142
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000547,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 156
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00014,
+    "leg": 3,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 3,
+    "steps": 102
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 232 sample(s), 1.75 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 4,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.0011,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 4,
+    "steps": 191
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00175,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 4,
+    "steps": 232
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 171 sample(s), 0.33 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:joint:REST",
+    "seed": 4,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000332,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 4,
+    "steps": 171
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001211,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 4,
+    "steps": 246
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001027,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 217
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001628,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 242
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00065,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 62
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001305,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 234
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00037,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 131
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.00051,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 185
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000175,
+    "leg": 3,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 4,
+    "steps": 111
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 209 sample(s), 1.57 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000846,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 5,
+    "steps": 181
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001571,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "seed": 5,
+    "steps": 209
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 139 sample(s), 0.30 mm deep (no rule allows pad on other_object in any phase)",
+    "leg": 1,
+    "proposal": "retreat:joint:REST",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000295,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 5,
+    "steps": 139
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001221,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:joint:REST",
+    "seed": 5,
+    "steps": 244
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000944,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 219
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001422,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 235
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000349,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 80
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.001069,
+    "leg": 1,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 243
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000295,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 98
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000434,
+    "leg": 2,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 163
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000258,
+    "leg": 3,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "seed": 5,
+    "steps": 110
+   }
+  ],
+  "stuck_detail": [],
+  "stuck_runs": 0,
+  "total_recovery_seconds": {
+   "max": 308.38,
+   "median": 290.17,
+   "min": 269.27,
+   "n": 5,
+   "total": 1452.92
+  }
+ }
+}

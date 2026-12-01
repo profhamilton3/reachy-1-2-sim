@@ -35,6 +35,43 @@ def _forearm_margins(run: Dict[str, Any]) -> List[Optional[float]]:
             if "forearm" in str(c.get("pair"))]
 
 
+def _rollout_summary(runs: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """#248: per scenario, the candidates the plans' rollouts refused (by rule),
+    the proposals offered with a predicted flight stop, the before-flight rollouts
+    (and the flights they refused before anything moved), and the times: each
+    plan's whole rollout and each candidate's."""
+    by_rule: Dict[str, int] = {}
+    refused = 0
+    offered = 0
+    predicted_stop_offered = 0
+    plan_walls: List[Optional[float]] = []
+    cand_walls: List[Optional[float]] = []
+    for r in runs:
+        for p in r.get("plans") or []:
+            ro = p.get("rollout") or {}
+            run = ro.get("run") or {}
+            plan_walls.append(run.get("wall_s"))
+            cand_walls.extend(run.get("candidate_wall_s") or [])
+            for x in ro.get("refused_by_rollout") or []:
+                refused += 1
+                for rule in set(x.get("rules") or []):
+                    by_rule[rule] = by_rule.get(rule, 0) + 1
+            for v in (ro.get("proposals") or {}).values():
+                offered += 1
+                if v and v.get("predicted_flight_stop"):
+                    predicted_stop_offered += 1
+    before = [a.get("rollout_before_flight") for r in runs for a in (r.get("attempts") or [])
+              if a.get("rollout_before_flight")]
+    return {"candidates_refused": refused, "refused_by_rule": by_rule,
+            "proposals_offered": offered,
+            "proposals_offered_with_a_predicted_flight_stop": predicted_stop_offered,
+            "before_flight_rollouts": len(before),
+            "before_flight_refusals": sum(1 for b in before if b.get("refused")),
+            "plan_rollout_wall_s": _stats(plan_walls, 3),
+            "candidate_rollout_wall_s": _stats(cand_walls, 3),
+            "before_flight_wall_s": _stats([b.get("wall_s") for b in before], 3)}
+
+
 def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
     out: Dict[str, Any] = {}
     for scen in sorted({r["scenario"] for r in records}):
@@ -85,6 +122,11 @@ def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
                           if a.get("override")],
             "ratings": [{"seed": r["seed"], "rating": (x or {}).get("rating")}
                         for r in runs for x in (r.get("ratings") or [])],
+            # #248: how each recovered run got out, and what the rollout did
+            "recovered_by_proposal": sum(1 for r in runs if r.get("recovered")
+                                         and r.get("recovered_by") != "override"),
+            "recovered_by_override": sum(1 for r in runs if r.get("recovered_by") == "override"),
+            "rollout": _rollout_summary(runs),
             "modes": sorted({str(r.get("mode")) for r in runs}),
             "final_postures": [r.get("final_posture") for r in runs],
             "plans_per_run": [len(r.get("plans") or []) for r in runs],
