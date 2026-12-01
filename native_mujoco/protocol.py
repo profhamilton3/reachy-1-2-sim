@@ -637,8 +637,9 @@ class ContactWindow:
     ``pairs``: one entry per (arm body, other body) with an active contact
     (penetration or touch, ``dist <= 0``) in the window, at most
     MAX_MONITOR_PAIRS (``dropped_pairs`` counts the rest):
-    ``{body1, body2, steps, deepest_m, max_force_n, min_dist_m,
-    first_sim_step, last_sim_step}``.  ``body1`` is the robot body (``r_*``),
+    ``{body1, body2, steps, deepest_m, max_force_n, min_dist_m, last_force_n,
+    last_depth_m, first_sim_step, last_sim_step}`` (``last_*``: the force sum and
+    deepest penetration at the pair's last contact step, capability version 2).  ``body1`` is the robot body (``r_*``),
     ``body2`` the other (the support `table_top`/`board`, a rail, an object).
     ``steps`` is PHYSICS STEPS in which the pair was in contact;
     ``deepest_m`` the deepest penetration (>= 0); ``max_force_n`` the MAXIMUM

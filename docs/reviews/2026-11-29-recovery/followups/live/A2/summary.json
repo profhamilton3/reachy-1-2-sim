@@ -1,0 +1,161 @@
+{
+ "A2": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   "rest",
+   null,
+   "rest",
+   "rest",
+   null
+  ],
+  "flight_seconds": {
+   "max": 19.98,
+   "median": 18.24,
+   "min": 1.29,
+   "n": 5,
+   "total": 59.71
+  },
+  "forearm_refusal_margins_um": [
+   {
+    "margins": [
+     -104.0
+    ],
+    "seed": 3,
+    "start": "r_arm_yaw -25"
+   }
+  ],
+  "look_coverage": {
+   "inside_points": {
+    "max": 291.0,
+    "median": 203.0,
+    "min": 0.0,
+    "n": 5,
+    "total": 841.0
+   },
+   "outside_points": {
+    "max": 951.0,
+    "median": 900.0,
+    "min": 46.0,
+    "n": 5,
+    "total": 3614.0
+   },
+   "shadow_fraction_of_inside": {
+    "max": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 5,
+    "total": 0.0
+   }
+  },
+  "not_reproduced": 0,
+  "plan_seconds": {
+   "max": 177.59,
+   "median": 148.65,
+   "min": 81.48,
+   "n": 7,
+   "total": 933.05
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   3
+  ],
+  "proposals_flown": 5,
+  "recovered_runs": 3,
+  "recoveries_by_kind": {
+   "retreat": 3
+  },
+  "retreat_start_exemptions": [],
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [
+   {
+    "detail": "r_gripper_thumb presses on the support with 115.270 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+    "leg": 1,
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": 0.0,
+    "depth_m": 0.000818,
+    "leg": 0,
+    "max_force_n": 115.269904,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "reseat:rest",
+    "seed": 5,
+    "steps": 137
+   },
+   {
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 56 sample(s), 0.56 mm deep (no rule allows pad on support in any phase)",
+    "leg": 1,
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 5,
+    "stop_reason": "contact"
+   },
+   {
+    "allowed": false,
+    "cap_n": null,
+    "depth_m": 0.000559,
+    "leg": 0,
+    "max_force_n": null,
+    "pair": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "proposal": "retreat:joint:PRESENT",
+    "seed": 5,
+    "steps": 56
+   }
+  ],
+  "stuck_detail": [
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is rest, 34.4 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; the finger_pad would be 18.058 mm below the table surface; the palm would be 13.944 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the thumb_pad would be 35.591 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST); the finger_pad would be 18.076 mm below the table surface; the palm would be 13.94",
+    "seed": 2,
+    "start": "r_shoulder_pitch +35"
+   },
+   {
+    "final_posture": null,
+    "last_flight": {
+     "arrived": false,
+     "cap_n": null,
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 56 sample(s), 0.56 mm deep (no rule allows pad on support in any phase)",
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "proposal": "retreat:joint:PRESENT",
+     "status": "failed",
+     "stop_reason": "contact"
+    },
+    "note": "no proposal of an untried kind passed its look",
+    "seed": 5,
+    "start": "r_arm_yaw +30"
+   }
+  ],
+  "stuck_runs": 2,
+  "total_recovery_seconds": {
+   "max": 539.78,
+   "median": 117.79,
+   "min": 89.56,
+   "n": 5,
+   "total": 1019.92
+  }
+ }
+}

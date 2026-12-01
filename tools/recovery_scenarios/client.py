@@ -96,6 +96,46 @@ class SimWs:
         return asyncio.run(self._session(go))
 
 
+    def contacts(self, seconds: float = 1.0) -> Dict[str, Any]:
+        """The simulator's contact monitor over ``seconds`` (start, wait, read,
+        stop on one connection): the arm's contacts with the support and with
+        objects in that window, sim truth.  Read-only.  ``{"ok": False, ...}``
+        if the monitor refused or did not answer."""
+        ids = {a: "rs-%s-%s" % (a, uuid.uuid4().hex[:6]) for a in ("start", "read", "stop")}
+
+        async def ask(ws, action):
+            await ws.send(json.dumps({"type": "monitor_contacts", "action": action,
+                                      "request_id": ids[action]}))
+            while True:
+                m = json.loads(await asyncio.wait_for(ws.recv(), 10))
+                if m["type"] == "heartbeat":
+                    await ws.send(json.dumps({"type": "heartbeat_ack",
+                                              "echo_ns": m.get("sent_ns", 0)}))
+                elif m.get("request_id") == ids[action]:
+                    return m
+
+        async def go(ws):
+            got = await ask(ws, "start")
+            if got.get("ok") is False:
+                return got
+            end = time.monotonic() + float(seconds)
+            while time.monotonic() < end:
+                try:
+                    m = json.loads(await asyncio.wait_for(ws.recv(), max(0.01, end - time.monotonic())))
+                except asyncio.TimeoutError:
+                    break
+                if m.get("type") == "heartbeat":
+                    await ws.send(json.dumps({"type": "heartbeat_ack",
+                                              "echo_ns": m.get("sent_ns", 0)}))
+            out = await ask(ws, "read")
+            await ask(ws, "stop")
+            return out
+        try:
+            return asyncio.run(self._session(go))
+        except Exception as exc:                         # noqa: BLE001 - recorded
+            return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
+
+
 def arm_from_state(state: Dict[str, Any]) -> Dict[str, float]:
     """The right arm's joints in SDK degrees, from a `state` message."""
     from joint_map import by_name

@@ -1,0 +1,93 @@
+{
+ "A3": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "flight_seconds": null,
+  "forearm_refusal_margins_um": [],
+  "look_coverage": {
+   "inside_points": null,
+   "outside_points": null,
+   "shadow_fraction_of_inside": null
+  },
+  "not_reproduced": 0,
+  "plan_seconds": {
+   "max": 99.92,
+   "median": 98.81,
+   "min": 92.76,
+   "n": 5,
+   "total": 483.36
+  },
+  "plans_per_run": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "proposals_flown": 0,
+  "recovered_runs": 0,
+  "recoveries_by_kind": {},
+  "retreat_start_exemptions": [],
+  "runs": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [],
+  "stuck_detail": [
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.002 mm under its allowance; the clearance does not increase (0.000484 -> 0.000462) while the pair is under its allowance; the clearance does not increase (0.000484 -> 0.000267) while the pair is under its allowance; the clearance does not increase (0.000484 -> 0.000142) while the pair is under its allowance; a pair that started clear is 0.002 mm under its allowance; the cle",
+    "seed": 1,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.432 mm under its allowance; the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance; the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance; the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance; a pair that started clear is 0.432 mm under its allowance; the cle",
+    "seed": 2,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.342 mm under its allowance; the clearance does not increase (0.000286 -> 0.000265) while the pair is under its allowance; the clearance does not increase (0.000286 -> 0.000069) while the pair is under its allowance; the clearance does not increase (0.000286 -> -0.000055) while the pair is under its allowance; a pair that started clear is 0.342 mm under its allowance; the cl",
+    "seed": 3,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.227 mm under its allowance; the clearance does not increase (0.000165 -> 0.000143) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000052) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000177) while the pair is under its allowance; a pair that started clear is 0.227 mm under its allowance; the c",
+    "seed": 4,
+    "start": null
+   },
+   {
+    "final_posture": null,
+    "last_flight": null,
+    "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat; no commanded history recorded; a pair that started clear is 0.227 mm under its allowance; the clearance does not increase (0.000165 -> 0.000143) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000052) while the pair is under its allowance; the clearance does not increase (0.000165 -> -0.000177) while the pair is under its allowance; a pair that started clear is 0.227 mm under its allowance; the c",
+    "seed": 5,
+    "start": null
+   }
+  ],
+  "stuck_runs": 5,
+  "total_recovery_seconds": {
+   "max": 99.93,
+   "median": 98.82,
+   "min": 92.76,
+   "n": 5,
+   "total": 483.38
+  }
+ }
+}

@@ -3,9 +3,9 @@
 # reset_watcher). Verified from the SERVER's own record, not the ack file:
 # commands.jsonl gains a {"type":"reset"} entry and sim_step restarts.
 set -u
-GEN=$1; RUN=$2; P=/Users/terrancehamilton/reachy-1-2-sim-stage1/docs/reviews/probes-2026-09-15-e1-stage1-b4
+GEN=$1; RUN=$2; P=<repo>-stage1/docs/reviews/probes-2026-09-15-e1-stage1-b4
 [ -f $P/control/stop ] && { echo "STOP marker present; reset refused"; exit 9; }
-cd /Users/terrancehamilton/reachy-1-2-sim-stage1
+cd <repo>-stage1
 before=$(grep -c '"type":"reset"' $RUN/commands.jsonl)
 last_step_before=$(tail -1 $RUN/states.jsonl | python3 -c "import json,sys; print(json.loads(sys.stdin.read())['sim_step'])")
 docker compose exec -T reachy-sim sh -c "echo $GEN > /tmp/reachy_reset_request"

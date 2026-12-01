@@ -1567,7 +1567,7 @@ class ReachyMujocoServer:
                               "hider": True},
             # #213: monitor_contacts start/read/stop, the runtime arm/support
             # and arm/object contact monitor with per-pair normal force.
-            "contact_monitor": {"version": 1, "max_pairs": MAX_MONITOR_PAIRS,
+            "contact_monitor": {"version": 2, "max_pairs": MAX_MONITOR_PAIRS,
                                 "max_clients": MAX_MONITOR_CLIENTS,
                                 "max_objects": MAX_MONITOR_OBJECTS},
             # The EFFECTIVE contact model (ADR-0005): clients and recordings

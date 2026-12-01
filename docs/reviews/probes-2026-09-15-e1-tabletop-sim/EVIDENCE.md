@@ -207,8 +207,8 @@ updated with the asset URL.
 `~/reachy-1-2-sim-e1` is a **Git worktree** of `~/reachy-1-2-sim`
 (`git worktree list`):
 
-    /Users/terrancehamilton/reachy-1-2-sim     0d09ce8 [chore/deployment-panel-features]   (primary; owner's notebook WIP, untouched)
-    /Users/terrancehamilton/reachy-1-2-sim-e1  f548fc6 [main] -> evidence/e1-pilot-2026-09-15 (this PR's branch)
+    <repo>     0d09ce8 [chore/deployment-panel-features]   (primary; owner's notebook WIP, untouched)
+    <repo>-e1  f548fc6 [main] -> evidence/e1-pilot-2026-09-15 (this PR's branch)
 
 Before the pilot it was on `feat/sim-e1-readiness` at `4395a9f` (same tree
 as `f548fc6`); it was moved to `main`, fast-forwarded to `f548fc6`, and the

@@ -641,7 +641,7 @@ class TestReseatAllowance:
     def test_it_needs_the_start_within_the_reseat_radius(self):
         present, _plan, _pts = reseat_points(12.0)
         far = dict(R.REST)
-        far["r_shoulder_pitch"] += 25.0                    # beyond 20 deg
+        far["r_shoulder_pitch"] += 26.0                    # beyond 25 deg
         pts = [P.point_from_pose(far), P.point_from_pose(R.REST)]
         arm = FakeArm(far, windows={2: F.FlightObservation(
             contacts=[mc("r_forearm", 1.0)])})
@@ -726,3 +726,150 @@ class TestAllowanceFromACheck:
         plan, _ = RS.reseat_plan(present)
         chk = CK.check_candidate(CA.reseat_candidate(plan), scene)
         assert CK.reseat_allowance(chk, scene) is None
+
+
+# -- #213 follow-up: a retreat's start contacts (owner decision 2026-11-30) -----------
+
+def mcl(body, last_depth, last_force, deepest=None, max_force=None,
+        other="table_top", pose=None):
+    """A monitored contact with its end-of-window values (contact_monitor v2)."""
+    s = CR.ContactSample(body, other, CR.Phase.RECOVER, pose, 9,
+                         last_depth if deepest is None else deepest, "")
+    return F.MonitoredContact(s, last_force if max_force is None else max_force,
+                              last_force_n=last_force, last_depth_m=last_depth)
+
+
+#: The window before the flight: the forearm resting on the table.
+START = F.FlightObservation(contacts=[mcl("r_forearm", 0.0003, 5.0, max_force=5.2)])
+
+
+class TestRetreatStartContacts:
+    def fly(self, windows, retreat=True, delta=-15.0, joint="r_shoulder_pitch",
+            target=None, **kw):
+        start = dict(R.REST)
+        start[joint] += delta
+        target = target or dict(R.REST, r_shoulder_pitch=R.REST["r_shoulder_pitch"] - 25.0)
+        pts = [P.point_from_pose(start, "start"), P.point_from_pose(target, "end")]
+        arm = FakeArm(start, windows=windows)
+        res = arm.flight(**kw).fly(pts, arrival_posture=R.posture_of(target) or "none",
+                                   retreat=retreat)
+        return arm, res
+
+    def lifting(self, body="r_forearm"):
+        return {1: F.FlightObservation(contacts=[mcl(body, 0.0003, 5.0, max_force=5.2)]),
+                2: F.FlightObservation(contacts=[mcl(body, 0.0002, 3.0, 0.0003, 5.0)]),
+                3: F.FlightObservation(contacts=[mcl(body, 0.0001, 1.0, 0.0002, 3.0)])}
+
+    def test_a_start_contact_that_lifts_off_strictly_is_flown_through(self):
+        _arm, res = self.fly(self.lifting())
+        assert not res.stopped, res.detail
+        ex = res.retreat_start_exemption
+        assert ex["active"] and ex["used"] == ["r_forearm|table_top"]
+        st = ex["pairs"]["r_forearm|table_top"]
+        assert st["cleared_at_leg"] == 1 and st["broken"] is None      # 2 legs, then gone
+        assert [w["ok"] for w in st["windows"]] == [True, True]
+        assert res.contacts[0]["allowed"] and "strictly decreasing" in res.contacts[0]["why"]
+
+    def test_switched_off_the_same_flight_stops_on_the_first_leg(self):
+        """The exemption is what lets it through: not a retreat, no exemption."""
+        _arm, res = self.fly(self.lifting(), retreat=False)
+        assert res.stop_reason == F.STOP_CONTACT and res.legs_flown == 1
+        assert res.retreat_start_exemption == {}
+
+    def test_the_thumb_frame_is_a_declared_rest_pair_too(self):
+        _arm, res = self.fly(self.lifting("r_gripper_thumb"))
+        assert not res.stopped, res.detail
+        assert res.retreat_start_exemption["used"] == ["r_gripper_thumb|table_top"]
+
+    @pytest.mark.parametrize("window2, what", [
+        (mcl("r_forearm", 0.0003, 3.0, 0.0003, 5.0), "not shallower"),       # depth holds
+        (mcl("r_forearm", 0.0002, 5.0, 0.0003, 5.0), "not less than"),        # force holds
+        (mcl("r_forearm", 0.0002, 3.0, 0.0004, 5.0), "deeper than its"),      # max depth up
+        (mcl("r_forearm", 0.0002, 3.0, 0.0003, 5.5), "more than its"),        # max force up
+    ])
+    def test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start(
+            self, window2, what):
+        arm, res = self.fly({1: START, 2: F.FlightObservation(contacts=[window2])})
+        assert res.stop_reason == F.STOP_CONTACT and res.legs_flown == 1
+        assert "strictly decrease" in res.detail and what in res.detail
+        st = res.retreat_start_exemption["pairs"]["r_forearm|table_top"]
+        assert st["broken"] and st["windows"][-1]["ok"] is False
+        assert arm.holds
+
+    def test_once_cleared_a_new_contact_of_the_pair_stops_the_flight(self):
+        w = self.lifting()
+        w[3] = F.FlightObservation()                                  # cleared at leg 1
+        w[4] = F.FlightObservation(contacts=[mcl("r_forearm", 0.00005, 0.5)])
+        _arm, res = self.fly(w)
+        assert res.stop_reason == F.STOP_CONTACT
+        assert res.retreat_start_exemption["pairs"]["r_forearm|table_top"]["cleared_at_leg"] == 1
+        assert "do not allow" in res.detail
+
+    def test_a_pair_not_in_contact_at_the_start_gets_nothing(self):
+        _arm, res = self.fly({1: F.FlightObservation(),
+                              2: F.FlightObservation(contacts=[mcl("r_forearm", 0.0001, 1.0)])})
+        assert res.stop_reason == F.STOP_CONTACT
+        assert res.retreat_start_exemption["active"] is False
+        assert "no declared REST support pair" in res.retreat_start_exemption["inactive_reason"]
+
+    @pytest.mark.parametrize("pair", [("r_gripper_finger", "table_top"),
+                                      ("r_upper_arm", "table_top"),
+                                      ("r_forearm", "red_cube")])
+    def test_no_other_body_and_no_object_is_exempt(self, pair):
+        b, o = pair
+        w = {1: F.FlightObservation(contacts=[mcl(b, 0.0003, 5.0, other=o)]),
+             2: F.FlightObservation(contacts=[mcl(b, 0.0002, 3.0, 0.0003, 5.0, other=o)])}
+        _arm, res = self.fly(w)
+        assert res.stop_reason == F.STOP_CONTACT
+        assert res.retreat_start_exemption["used"] == []
+
+    def test_it_needs_the_start_within_the_reseat_radius(self):
+        _arm, res = self.fly(self.lifting(), delta=-26.0)
+        assert res.stop_reason == F.STOP_CONTACT
+        assert "not within the reseat radius" in res.retreat_start_exemption["inactive_reason"]
+
+    def test_an_older_monitor_without_end_values_gives_no_exemption(self):
+        old = F.MonitoredContact(sample("r_forearm", "table_top", deepest=0.0003), 5.0)
+        w = {1: F.FlightObservation(contacts=[old]),
+             2: F.FlightObservation(contacts=[
+                 F.MonitoredContact(sample("r_forearm", "table_top", deepest=0.0002), 3.0)])}
+        _arm, res = self.fly(w)
+        assert res.stop_reason == F.STOP_CONTACT
+        assert "contact_monitor version 2" in \
+            res.retreat_start_exemption["pairs"]["r_forearm|table_top"]["broken"]
+
+    def test_the_override_flies_no_exemption(self, monkeypatch):
+        monkeypatch.setattr(guard, "RECOVERY_MODE", "learning")
+        start = dict(R.REST, r_shoulder_pitch=R.REST["r_shoulder_pitch"] - 15.0)
+        pts = [P.point_from_pose(start), P.point_from_pose(R.REST)]
+        arm = FakeArm(start, windows=self.lifting())
+        res = F.fly_override(pts, arrival_posture="rest", predicted_contacts=[],
+                             move=arm.move, read_joints=arm.read, observe=arm.observe,
+                             backend="mujoco-remote", identity=SIM, env=ENV)
+        assert res.retreat_start_exemption == {}
+
+    def test_fly_candidate_says_whether_the_candidate_is_a_retreat(self):
+        start = dict(R.REST, r_shoulder_pitch=R.REST["r_shoulder_pitch"] - 15.0)
+        target = dict(R.REST, r_shoulder_pitch=R.REST["r_shoulder_pitch"] - 25.0)
+        pts = [P.point_from_pose(start), P.point_from_pose(target)]
+        for kind, expect in (("joint", True), ("lift_traverse", True), ("reverse", True),
+                             ("reseat", False), ("lift_lower", False)):
+            cand = P.Candidate(id="c", kind=kind, strategy="s", target="X",
+                               arrival_posture="none", points=pts)
+            arm = FakeArm(start, windows=self.lifting())
+            res = arm.flight().fly_candidate(cand)
+            assert bool(res.retreat_start_exemption) is expect, kind
+
+    def test_every_other_stop_still_applies(self):
+        w = self.lifting()
+        w[2] = F.FlightObservation(contacts=w[2].contacts, pad_force_n=0.5)
+        _arm, res = self.fly(w)
+        assert res.stop_reason == F.STOP_FORCE
+
+    def test_the_record_carries_the_pairs_and_serialises(self):
+        import json
+        _arm, res = self.fly(self.lifting())
+        d = json.loads(json.dumps(res.to_dict()))
+        st = d["retreat_start_exemption"]["pairs"]["r_forearm|table_top"]
+        assert st["start_last_depth_m"] == 0.0003 and st["start_max_force_n"] == 5.2
+        assert len(st["windows"]) == 2

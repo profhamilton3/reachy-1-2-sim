@@ -1,0 +1,334 @@
+{
+ "attempts": [],
+ "construction": {
+  "allowance_mm": 0.494,
+  "cell": "cell_r3c2",
+  "clearance_mm": {
+   "finger": 0.444,
+   "palm": 1.9805,
+   "thumb": 3.1087
+  },
+  "construct_seconds": 2.87,
+  "delta_mm": 0.05,
+  "deltas_tried": [
+   {
+    "delta_mm": 0.05,
+    "refused": true,
+    "way_out": null
+   }
+  ],
+  "gripper_deg": -57.0,
+  "input_source": "sim_truth",
+  "joints": [
+   -52.5627,
+   -10.1431,
+   89.2263,
+   -64.8457,
+   -23.6928,
+   42.4069,
+   44.4172
+  ],
+  "object_id": "red_cube",
+  "plan_present": [
+   -70.0,
+   -25.0,
+   0.0,
+   -80.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.11,
+     0.44
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.11,
+     0.44
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.11,
+     0.44
+    ]
+   }
+  ],
+  "requested_delta_mm": 0.05,
+  "target_finger_mm": 0.444,
+  "way_out": null
+ },
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "note": "A3 setup not verified (finger_inside_allowance_not_touching, no_arm_part_contact_in_sim, part_not_moved, setup_completed, thumb_not_in_part): no recovery was planned",
+ "part_placed": {
+  "pos_xyz": [
+   0.5842000000742625,
+   3.628417249154852e-10,
+   0.7699550413207608
+  ],
+  "quat_wxyz": [
+   1.0,
+   4.241069402300308e-17,
+   1.463277860919503e-17,
+   7.795980035551836e-10
+  ]
+ },
+ "plans": [],
+ "requested_delta_mm": 0.05,
+ "scenario": "A3",
+ "seed": 1,
+ "setup_failed": true,
+ "setup_retargets": [],
+ "setup_steps": [
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 14.2732,
+    "palm": 32.8824,
+    "thumb": 14.0415
+   },
+   "done": false,
+   "k": 0,
+   "offset_deg": [
+    0.9878,
+    -0.0359,
+    0.4056,
+    0.2551,
+    -0.0393,
+    0.0177,
+    0.0407
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 29.6 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 15.9763,
+    "palm": 29.8126,
+    "thumb": 7.1885
+   },
+   "done": false,
+   "k": 1,
+   "offset_deg": [
+    0.9934,
+    -0.0475,
+    0.5235,
+    0.2559,
+    -0.0423,
+    0.03,
+    0.0431
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 19.0 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 9.2279,
+    "palm": 20.8024,
+    "thumb": 5.2191
+   },
+   "done": false,
+   "k": 2,
+   "offset_deg": [
+    0.986,
+    -0.0589,
+    0.5571,
+    0.2655,
+    -0.0441,
+    0.0375,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 10.6 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 3.1762,
+    "palm": 12.7162,
+    "thumb": 3.6962
+   },
+   "done": false,
+   "k": 3,
+   "offset_deg": [
+    0.9802,
+    -0.0651,
+    0.5425,
+    0.2708,
+    -0.0434,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0025,
+   "phase": "descend to 5.1 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": "the part moved 2.829 mm from where it was placed (limit 0.200 mm)",
+   "clearance_mm": {
+    "finger": 4.5374,
+    "palm": 7.0437,
+    "thumb": -0.0367
+   },
+   "done": false,
+   "k": 4,
+   "part_moved_mm": 2.8292
+  }
+ ],
+ "setup_target": {
+  "allowance_mm": 0.494,
+  "finger_target_mm": 0.444,
+  "ladder_rungs_flown": 14,
+  "palm_target_mm": 1.9807,
+  "standoff_m": 0.04227477658590217
+ },
+ "setup_verification": {
+  "aborted": "the part moved 2.829 mm from where it was placed (limit 0.200 mm)",
+  "allowance_mm": 0.494,
+  "checks": {
+   "finger_inside_allowance_not_touching": false,
+   "no_arm_part_contact_in_sim": false,
+   "palm_not_in_part": true,
+   "part_not_moved": false,
+   "setup_completed": false,
+   "thumb_not_in_part": false,
+   "withdrawal_refused": true
+  },
+  "clearance_mm": {
+   "finger": 4.5374,
+   "palm": 7.0438,
+   "thumb": -0.0367
+  },
+  "failed": [
+   "finger_inside_allowance_not_touching",
+   "no_arm_part_contact_in_sim",
+   "part_not_moved",
+   "setup_completed",
+   "thumb_not_in_part"
+  ],
+  "finger_target_mm": 0.444,
+  "input_source": "sim_truth",
+  "palm_target_mm": 1.9807,
+  "part_limit_mm": 0.2,
+  "part_moved_mm": 2.8292,
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     -0.04,
+     4.54
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     -0.04,
+     4.54
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     -0.04,
+     4.54
+    ]
+   }
+  ],
+  "sim_contacts_checked": true,
+  "sim_contacts_with_part": [
+   {
+    "body1": "r_gripper_thumb",
+    "body2": "red_cube",
+    "deepest_m": 3.7e-05,
+    "first_sim_step": 1630293,
+    "last_depth_m": 3.6e-05,
+    "last_force_n": 0.171596,
+    "last_sim_step": 1630794,
+    "max_force_n": 0.172378,
+    "min_dist_m": -3.7e-05,
+    "steps": 502
+   }
+  ],
+  "verified": false,
+  "way_out": null
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": 89.06,
+  "r_elbow_pitch": -65.71,
+  "r_forearm_yaw": -23.89,
+  "r_gripper": -56.96,
+  "r_shoulder_pitch": -53.08,
+  "r_shoulder_roll": -10.44,
+  "r_wrist_pitch": 43.13,
+  "r_wrist_roll": 44.69
+ },
+ "start_posture": null,
+ "started_utc": "2026-11-30T20:27:43Z",
+ "stuck": null,
+ "trigger": {
+  "code": "withdrawal refused",
+  "observed": true,
+  "plan_way_out_refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     -0.04,
+     4.54
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     -0.04,
+     4.54
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     -0.04,
+     4.54
+    ]
+   }
+  ]
+ }
+}

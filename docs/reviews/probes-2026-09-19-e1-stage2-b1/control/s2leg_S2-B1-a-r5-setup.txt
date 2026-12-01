@@ -1,4 +1,4 @@
-LEG S2-B1-a-r5-setup ok: /Users/terrancehamilton/reachy-1-2-sim-stage2/runs/route_clearance_RAISE_TO_SIDE_20260919T102902Z.json
+LEG S2-B1-a-r5-setup ok: <repo>-stage2/runs/route_clearance_RAISE_TO_SIDE_20260919T102902Z.json
 leg.sh exit=0
 EXPERIMENT_ACCEPTED=yes
 gate exit=0

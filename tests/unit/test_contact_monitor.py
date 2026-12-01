@@ -152,7 +152,33 @@ class TestMonitor:
             assert p["steps"] == 200
             assert 0.0 <= p["deepest_m"] < 0.001
             assert p["first_sim_step"] == 501 and p["last_sim_step"] == 700
+            # #213 follow-up (version 2): the values at the pair's LAST contact step
+            assert p["last_force_n"] == pytest.approx(9.81, rel=0.05)
+            assert p["last_force_n"] <= p["max_force_n"] + 1e-9
+            assert 0.0 <= p["last_depth_m"] <= p["deepest_m"] + 1e-12
         assert w["window"]["steps"] == 200 and w["dropped_pairs"] == 0
+
+    def test_the_end_values_are_the_last_contact_steps_not_the_maxima(self, world):
+        """A box lifted off the table: the window's maximum is the resting force,
+        its end value the force at the last step it still touched (smaller)."""
+        from contact_monitor import RuntimeContactMonitor
+        mujoco, model, data = world
+        mon = RuntimeContactMonitor()
+        run(mujoco, model, data, mon, 500)
+        mon.start(1, 500)
+        run(mujoco, model, data, mon, 50, 500)
+        bid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "r_forearm")
+        for i in range(200):                       # push it up, gently, until it leaves
+            data.xfrc_applied[bid, 2] = 9.81 * min(1.0, (i + 1) / 100.0) * 1.2
+            mujoco.mj_step(model, data)
+            mon.mark_step(time.monotonic())
+            mon.add_step_from_data(model, data, 551 + i)
+        mon.note_state(750, 1.5, False, "rev", 0.0, [])
+        w = mon.read(1)
+        p = {(q["body1"], q["body2"]): q for q in w["pairs"]}[("r_forearm", "table_top")]
+        assert p["max_force_n"] == pytest.approx(9.81, rel=0.05)
+        assert p["last_force_n"] < 0.5 * p["max_force_n"]
+        assert p["last_sim_step"] < 750
 
     def test_a_read_opens_the_next_window(self, world):
         from contact_monitor import RuntimeContactMonitor
@@ -290,7 +316,7 @@ def srv():
 class TestServerMonitor:
     def test_hello_advertises_the_monitor_and_the_swept_capture(self, srv):
         caps = srv._hello_capabilities()
-        assert caps["contact_monitor"]["version"] == 1
+        assert caps["contact_monitor"]["version"] == 2
         assert caps["contact_monitor"]["max_pairs"] == P.MAX_MONITOR_PAIRS
         assert caps["swept_capture"]["max_points"] == P.MAX_SWEPT_POINTS
         # version 2 names the hiding body per point (#213, 2026-11-30)

@@ -29,10 +29,13 @@ Then `rule55` judges the series.  The only table exemption is the DECLARED REST
 SUPPORT PAIRS (owner decision 2026-11-29): the forearm and the thumb frame's
 boxes (thumb pad, palm), never the finger pad and never another object.  They
 are exempt from the START when it is within `RESEAT_RADIUS_DEG` of REST on every
-gross joint (their depth may not increase until they clear), and at the END of
-a path that arrives at REST, from the first sample from which the arm stays
-within the posture tolerance of REST (they may be no deeper there than the
-model's own clearance at `rig_routes.REST`, `declared_rest_clearances`).
+gross joint, and at the END of a path that arrives at REST, from the first
+sample from which the arm stays within the posture tolerance of REST (they may be
+no deeper there than the model's own clearance at `rig_routes.REST`,
+`declared_rest_clearances`).  The start exemption of a RE-SEAT bounds each pair
+by max(its start depth, its declared REST depth); that of a RETREAT
+(`Candidate.is_retreat`) lets a pair below the table at the start only get
+strictly shallower until it clears (owner decision 2026-11-30, rule version 2).
 
 Re-applying the unchanged clearance rule to the start state is NOT a check: it
 rejects the start again, which is the deadlock the #55 rule fixes.
@@ -114,6 +117,8 @@ class CandidateCheck:
     rest_exempt_from: Optional[int]
     #: Start within `RESEAT_RADIUS_DEG` of REST on every gross joint.
     start_exempt: bool = False
+    #: The start exemption is a retreat's: strictly separating, no bound.
+    start_separating: bool = False
     declared_rest_clearance_m: Dict[str, float] = field(default_factory=dict)
     #: link -> the least table clearance an exempt pair may have at any sample
     #: (`rule55.exempt_bound_m`); empty without a start exemption.
@@ -150,6 +155,9 @@ class CandidateCheck:
             "pad_allowance_mm": round(self.pad_allowance_m * 1000.0, 4),
             "rest_exemption_from_sample": self.rest_exempt_from,
             "rest_exemption_from_start": self.start_exempt,
+            "start_exemption_kind": (None if not self.start_exempt else
+                                     "separating" if self.start_separating
+                                     else "bound"),
             "exempt_bounds_mm": {k: round(v * 1000.0, 3)
                                  for k, v in sorted(self.exempt_bounds_m.items())},
             "declared_rest_clearance_mm": {
@@ -316,11 +324,12 @@ def check_candidate(
     first_exempt = _rest_exemption(cand, tsamples)
     start_exempt = bool(tsamples) and _start_within_reseat_radius(tsamples[0])
     declared = declared_rest_clearances(sc)
+    separating = bool(cand.is_retreat)
     exempt = TableExemption(declared, from_start=start_exempt,
-                            arrival_from=first_exempt)
+                            arrival_from=first_exempt, start_separating=separating)
     bounds = ({l: exempt_bound_m(table_series[l][0], declared[l])
                for l in REST_CONTACT_LINKS if l in table_series}
-              if start_exempt else {})
+              if start_exempt and not separating else {})
 
     verdict = rule55(series, allowances, limits.separation_start_floor_m,
                      table_series, exempt, version=D.RETREAT_RULE_VERSION)
@@ -334,7 +343,8 @@ def check_candidate(
         steps_deg={"links": LINK_STEP_DEG, "pads": pad_steps,
                    "table": TABLE_STEP_DEG},
         pad_allowance_m=pad_allow, rest_exempt_from=first_exempt,
-        start_exempt=start_exempt, declared_rest_clearance_m=declared,
+        start_exempt=start_exempt, start_separating=start_exempt and separating,
+        declared_rest_clearance_m=declared,
         exempt_bounds_m=bounds,
         live_object_ids=tuple(sorted((live_poses or {}).keys())))
 

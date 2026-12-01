@@ -6,9 +6,9 @@
     depth        : off
     segmentation : off
     effects      : off
-    recording    : /Users/terrancehamilton/e1-stage2-B4-s1-2026-09-18/e1_server_runs
+    recording    : <home>/e1-stage2-B4-s1-2026-09-18/e1_server_runs
 ▶ Waiting for ws://0.0.0.0:8765 …
-  server up (log: /Users/terrancehamilton/e1-stage2-B4-s1-2026-09-18/native_server.log)
+  server up (log: <home>/e1-stage2-B4-s1-2026-09-18/native_server.log)
 ▶ Bringing up the Docker container (physics backend, noVNC scene: /opt/scenes/e1_boards/B4_pool_box_1_r2c3.yaml) …
  Network reachy-1-2-sim-stage2_default Creating 
  Network reachy-1-2-sim-stage2_default Created 

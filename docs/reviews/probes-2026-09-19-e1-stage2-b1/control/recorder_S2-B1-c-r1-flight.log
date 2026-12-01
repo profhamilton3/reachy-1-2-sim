@@ -1,10 +1,10 @@
-Simulator identity verified: run_dir=/Users/terrancehamilton/e1-stage2-B1-s1-2026-09-19/e1_server_runs/run_20260919_090342
+Simulator identity verified: run_dir=<home>/e1-stage2-B1-s1-2026-09-19/e1_server_runs/run_20260919_090342
 Recording LIFT_TO_PRESENT for 34.1s at 20 Hz -- fly the route now. This only reads present_position.
-Saved 682 samples to /Users/terrancehamilton/reachy-1-2-sim-stage2/runs/route_clearance_LIFT_TO_PRESENT_20260919T092711Z.json
-Saved link sidecar to /Users/terrancehamilton/reachy-1-2-sim-stage2/runs/route_clearance_LIFT_TO_PRESENT_20260919T092711Z.link.json
+Saved 682 samples to <repo>-stage2/runs/route_clearance_LIFT_TO_PRESENT_20260919T092711Z.json
+Saved link sidecar to <repo>-stage2/runs/route_clearance_LIFT_TO_PRESENT_20260919T092711Z.link.json
 {
   "route": "LIFT_TO_PRESENT",
-  "scene": "/Users/terrancehamilton/reachy-1-2-sim-stage2/scenes/e1_boards/B1_evidence.yaml",
+  "scene": "<repo>-stage2/scenes/e1_boards/B1_evidence.yaml",
   "n_samples": 682,
   "realised": {
     "tube": {

@@ -267,7 +267,7 @@ class TestCheck:
             for link in ("upper_arm", "forearm", "hand"):
                 assert CK.pair_key(link, oid) in chk.pairs
         assert chk.beside_parts == ()
-        assert chk.verdict.version == 1
+        assert chk.verdict.version == D.RETREAT_RULE_VERSION == 2
 
     def test_the_caller_scene_is_not_mutated_by_live_poses(self, scene):
         before = scene.get("red_cube").center
@@ -372,7 +372,7 @@ class TestCheck:
         used = {e["link"]: e for e in chk.verdict.table_exemptions}
         assert set(used) == {"thumb_pad", "palm", "forearm"}
         t = used["thumb_pad"]
-        assert t["reasons"] == ["start within the reseat radius of REST"]
+        assert t["reasons"] == ["retreat start: strictly separating"]     # rule v2
         assert t["profile_mm"]["start"] == pytest.approx(-16.782, abs=0.01)
         assert t["profile_mm"]["end"] > 0 and t["cleared_at_sample"] is not None
         assert t["declared_rest_clearance_mm"] == pytest.approx(-16.782, abs=0.01)
@@ -384,16 +384,17 @@ class TestCheck:
         chk = CK.check_candidate(lift, scene)
         assert not chk.start_exempt and not chk.passed
         assert any(f.rule == 4 and f.sample == 0 for f in chk.verdict.failures)
-        # a start 21 deg out on one gross joint is outside the radius too
-        far = pose_at(R.REST, r_shoulder_pitch=-21.0)
+        # a start 26 deg out on one gross joint is outside the radius (25) too
+        far = pose_at(R.REST, r_shoulder_pitch=-26.0)
         cands, _ = CA.build_candidates(far)
         c = by_id(cands)["retreat:joint:REST_OUT>PRESENT"]
         monkeypatch.undo()
         assert not CK.check_candidate(c, scene).start_exempt
 
     def test_a_deepening_exempt_pair_is_refused_in_the_model(self, scene):
-        """From a start within the radius and under the table, a path that takes
-        the palm or the thumb deeper before clearing is refused."""
+        """From a start within the radius and under the table, a RETREAT that takes
+        the palm or the thumb deeper before clearing is refused: its depth must
+        strictly decrease until it clears (rule v2)."""
         start = pose_at(R.REST, r_elbow_pitch=1.0)
         end = pose_at(R.REST, r_elbow_pitch=7.0)          # further into the board
         c = P.Candidate(
@@ -402,7 +403,7 @@ class TestCheck:
             points=[P.point_from_pose(start), P.point_from_pose(end),
                     P.point_from_pose(R.PRESENT)])
         chk = CK.check_candidate(c, scene)
-        deeper = [f for f in chk.verdict.failures if f.rule == 4 and "deeper than max(" in f.detail]
+        deeper = [f for f in chk.verdict.failures if f.rule == 4 and "strictly decreases" in f.detail]
         assert {f.pair for f in deeper} <= {"table|thumb_pad", "table|palm",
                                             "table|forearm"} and deeper
 
@@ -438,7 +439,7 @@ class TestCheck:
         assert d["declared_rest_clearance_mm"]["thumb_pad"] == pytest.approx(-16.782, abs=0.01)
         used = {e["link"]: e for e in d["table_exemptions"]}
         assert used["thumb_pad"]["reasons"] == [
-            "start within the reseat radius of REST", "end at REST"]
+            "retreat start: strictly separating", "end at REST"]
         assert set(used["thumb_pad"]["profile_mm"]) == {"start", "min", "max", "end", "samples"}
         assert used["thumb_pad"]["arrived_at_sample"] == chk.rest_exempt_from
         assert d["verdict"]["table_exemptions"] == d["table_exemptions"]
@@ -480,7 +481,7 @@ class TestCheck:
         json.dumps(d)
         assert d["steps_deg"]["links"] == 2.0 and d["steps_deg"]["table"] == 0.5
         assert d["input_source"] == "sim_truth"
-        assert d["verdict"]["retreat_rule_version"] == 1
+        assert d["verdict"]["retreat_rule_version"] == 2
 
 
 # -- a start beside a part: the case the #55 rule exists for ---------------------
@@ -743,8 +744,8 @@ class TestLiftLower:
         dict(R.REST),                                         # at a posture: nothing to re-seat
         dict(R.PRESENT),
         pose_at(R.PRESENT, r_shoulder_pitch=12.0),            # a re-seat, but onto PRESENT
-        pose_at(R.REST_OUT, r_shoulder_pitch=25.0),           # beyond the radius: a retreat
-        pose_at(R.REST, r_shoulder_pitch=25.0),               # 25 deg out: a retreat
+        pose_at(R.REST_OUT, r_shoulder_pitch=26.0),           # beyond the radius: a retreat
+        pose_at(R.REST, r_shoulder_pitch=26.0),               # 26 deg out: a retreat
     ])
     def test_it_is_never_offered_outside_a_rest_reseat_context(self, present):
         assert not CA.lift_lower_context(present)
@@ -762,7 +763,7 @@ class TestLiftLower:
             chk = CK.check_candidate(c, scene)
             assert chk.passed, [f.to_dict() for f in chk.verdict.failures]
             assert chk.start_exempt and chk.rest_exempt_from is not None
-            assert chk.verdict.version == 1
+            assert chk.verdict.version == D.RETREAT_RULE_VERSION == 2
             a = CK.reseat_allowance(chk, scene)
             assert a is not None and set(a.depth_bounds_m) == {"forearm", "thumb_pad", "palm"}
 
@@ -835,3 +836,34 @@ class TestOrder:
                                          passed=False, kind="lift_lower")]
         ids = [c.candidate.id for c in PL._order(CK.rank_candidates(cs, "rest"), "rest")]
         assert "reseat:lift_lower@9cm" not in ids
+
+
+# -- #213 follow-up: which candidates are retreats, and their start exemption ----------
+
+class TestRetreatStartExemption:
+    def test_the_retreat_kinds_are_the_candidate_modules_own(self):
+        assert P.RETREAT_KINDS == (CA.KIND_JOINT, CA.KIND_LIFT, CA.KIND_REVERSE)
+        assert CA.KIND_RESEAT not in P.RETREAT_KINDS
+        assert CA.KIND_LIFT_LOWER not in P.RETREAT_KINDS
+
+    def test_a_retreat_is_checked_with_the_separating_start_exemption(self, scene):
+        """From the A1 yaw -9 start (inside the radius, the forearm and thumb on the
+        table): a retreat's check says 'separating', a re-seat's 'bound'.  Fails if
+        `check_candidate` stops telling the rule which kind it judges."""
+        start = pose_at(R.REST, r_arm_yaw=-9.0)
+        cands, _ = CA.build_candidates(start)
+        retreat = [c for c in cands if c.is_retreat][0]
+        chk = CK.check_candidate(retreat, scene)
+        assert chk.start_exempt and chk.start_separating
+        assert chk.to_dict()["start_exemption_kind"] == "separating"
+        assert chk.exempt_bounds_m == {}                   # no bound for a retreat
+        plan, _ = RS.reseat_plan(start)
+        seat = CA.reseat_candidate(plan)
+        assert not seat.is_retreat
+        chk2 = CK.check_candidate(seat, scene)
+        assert chk2.start_exempt and not chk2.start_separating
+        assert chk2.to_dict()["start_exemption_kind"] == "bound"
+        assert set(chk2.exempt_bounds_m) == {"forearm", "thumb_pad", "palm"}
+        for u in chk.verdict.table_exemptions:
+            if "retreat start: strictly separating" in u["reasons"]:
+                assert u["start_exemption"] == "separating"

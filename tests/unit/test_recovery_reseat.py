@@ -30,14 +30,14 @@ def out(base, **delta):
 
 class TestDefaults:
     def test_the_provisional_values_are_the_design_note_values(self):
-        assert D.RESEAT_RADIUS_DEG == 20
+        assert D.RESEAT_RADIUS_DEG == 25           # 20 -> 25, owner 2026-11-30
         assert D.RESEAT_LANDING_MARGIN_DEG == 2
         assert D.RECOVER_SPEED_DEG_S == 10
         assert D.RECOVER_LEG_MAX_DEG == 5
         assert D.RETREAT_LIFT_STEPS_M == (0.05, 0.10, 0.15)
         assert D.LOOK_MAX_POSES == 4
         assert D.START_CLUSTER_BIN_DEG == 5
-        assert D.RETREAT_RULE_VERSION == 1
+        assert D.RETREAT_RULE_VERSION == 2         # retreat start: separating
         assert D.RESEAT_CONTACT_FORCE_FACTOR == 1.5
 
     def test_the_first_lift_step_is_the_existing_point_lift_step(self):
@@ -110,10 +110,21 @@ class TestWhen:
         assert plan.posture == posture
 
     @pytest.mark.parametrize("joint", list(R.GROSS_JOINTS))
-    def test_beyond_20_degrees_goes_to_the_retreat(self, joint):
-        plan, why = RS.reseat_plan(out(R.REST, **{joint: 20.5}))
+    def test_beyond_the_radius_goes_to_the_retreat(self, joint):
+        plan, why = RS.reseat_plan(out(R.REST, **{joint: 25.5}))
         assert plan is None
         assert "checked retreat" in why
+
+    @pytest.mark.parametrize("joint", list(R.GROSS_JOINTS))
+    @pytest.mark.parametrize("delta", [20.2, -20.2, 24.9, -25.0])
+    def test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated(
+            self, joint, delta):
+        """#213 follow-up (owner 2026-11-30): the radius is 25 deg because the
+        physics overshoots a seeded A1 start (A1 seed 5 settled 20.2 deg from
+        REST and got no re-seat).  Fails if the radius goes back to 20."""
+        plan, why = RS.reseat_plan(out(R.REST, **{joint: delta}))
+        assert plan is not None, why
+        assert plan.posture == "rest" and plan.radius_deg == 25.0
 
     def test_the_nearest_posture_by_the_largest_gross_error_wins(self):
         # halfway between REST and PRESENT is outside the radius of both

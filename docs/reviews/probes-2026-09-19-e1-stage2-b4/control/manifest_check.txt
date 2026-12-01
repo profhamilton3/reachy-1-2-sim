@@ -1,5 +1,5 @@
 date_utc=2026-09-19T04:40:08Z
-run_dir=/Users/terrancehamilton/e1-stage2-B4-s1-2026-09-18/e1_server_runs/run_20260919_043924
+run_dir=<home>/e1-stage2-B4-s1-2026-09-18/e1_server_runs/run_20260919_043924
 format_version = 1
 started_at = 2026-09-19T04:39:24.641690+00:00
 code_sha = e6c30b74e09c38e616dee0819a7e205d12c5853e

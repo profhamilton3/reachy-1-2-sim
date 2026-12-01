@@ -27,7 +27,10 @@ force (`mj_contactForce`, component 0) over that pair's active contacts IN ONE
 STEP, then keeps the MAXIMUM of those per-step sums over the window
 (`max_force_n`), the number of steps the pair was in contact (`steps`) and the
 deepest penetration (`deepest_m`): the numbers `RecoveryFlight` compares with the
-force cap and the depth bound.
+force cap and the depth bound.  It also keeps the pair's force sum and deepest
+penetration at its LAST contact step of the window (`last_force_n`,
+`last_depth_m`, capability version 2): a retreat that starts on a REST support
+must show them strictly falling from window to window (#213 follow-up).
 
 ARM BODIES are the right arm's: every body whose name starts with `r_`.  OTHER
 bodies are everything that is not a robot body (`r_`, `l_`, `torso`, `head`):
@@ -60,7 +63,8 @@ ARM_PREFIX = "r_"
 
 
 class _Pair:
-    __slots__ = ("steps", "max_force", "deepest", "min_dist", "first", "last")
+    __slots__ = ("steps", "max_force", "deepest", "min_dist", "first", "last",
+                 "last_force", "last_depth")
 
     def __init__(self) -> None:
         self.steps = 0
@@ -69,6 +73,8 @@ class _Pair:
         self.min_dist = float("inf")
         self.first = -1
         self.last = -1
+        self.last_force = 0.0
+        self.last_depth = 0.0
 
 
 class _Window:
@@ -144,6 +150,8 @@ class RuntimeContactMonitor:
                           "deepest_m": round(p.deepest, 6),
                           "max_force_n": round(p.max_force, 6),
                           "min_dist_m": round(p.min_dist, 6),
+                          "last_force_n": round(p.last_force, 6),
+                          "last_depth_m": round(p.last_depth, 6),
                           "first_sim_step": p.first, "last_sim_step": p.last})
         snap.update(
             pairs=pairs, dropped_pairs=w.dropped, pad_force_n=round(w.max_grip, 6),
@@ -221,6 +229,8 @@ class RuntimeContactMonitor:
                     if p.first < 0:
                         p.first = sim_step
                     p.last = sim_step
+                    p.last_force = force
+                    p.last_depth = step_depth[key]
 
     def note_state(self, sim_step: int, sim_time_s: float, paused: bool,
                    scene_revision: str, grip_force_n: float,

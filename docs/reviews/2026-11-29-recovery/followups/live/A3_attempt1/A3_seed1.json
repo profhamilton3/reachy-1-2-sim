@@ -1,0 +1,217 @@
+{
+ "attempts": [],
+ "construction": {
+  "allowance_mm": 0.494,
+  "cell": "cell_r3c2",
+  "clearance_mm": {
+   "finger": 0.444,
+   "palm": 1.9805,
+   "thumb": 3.1087
+  },
+  "construct_seconds": 4.17,
+  "delta_mm": 0.05,
+  "deltas_tried": [
+   {
+    "delta_mm": 0.05,
+    "refused": true,
+    "way_out": null
+   }
+  ],
+  "gripper_deg": -57.0,
+  "input_source": "sim_truth",
+  "joints": [
+   -52.5627,
+   -10.1431,
+   89.2263,
+   -64.8457,
+   -23.6928,
+   42.4069,
+   44.4172
+  ],
+  "object_id": "red_cube",
+  "plan_present": [
+   -70.0,
+   -25.0,
+   0.0,
+   -80.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.11,
+     0.44
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.11,
+     0.44
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.11,
+     0.44
+    ]
+   }
+  ],
+  "requested_delta_mm": 0.05,
+  "target_finger_mm": 0.444,
+  "way_out": null
+ },
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "note": "A3 setup not verified (finger_inside_allowance_not_touching, part_not_moved, setup_completed, withdrawal_refused): no recovery was planned",
+ "part_placed": {
+  "pos_xyz": [
+   0.5842000000742625,
+   3.6284172583268223e-10,
+   0.7699550413208358
+  ],
+  "quat_wxyz": [
+   1.0,
+   7.77811722232441e-18,
+   1.7771636159405175e-18,
+   7.795980057335869e-10
+  ]
+ },
+ "plans": [],
+ "requested_delta_mm": 0.05,
+ "scenario": "A3",
+ "seed": 1,
+ "setup_failed": true,
+ "setup_retargets": [],
+ "setup_steps": [
+  {
+   "abort": "the part moved 4.728 mm from where it was placed (limit 0.200 mm)",
+   "clearance_mm": {
+    "finger": 3.3041,
+    "palm": 13.2759,
+    "thumb": 2.2035
+   },
+   "done": false,
+   "k": 0,
+   "part_moved_mm": 4.728
+  }
+ ],
+ "setup_target": {
+  "allowance_mm": 0.494,
+  "finger_target_mm": 0.444,
+  "palm_target_mm": 1.9807,
+  "standoff_m": 0.02
+ },
+ "setup_verification": {
+  "aborted": "the part moved 4.728 mm from where it was placed (limit 0.200 mm)",
+  "allowance_mm": 0.494,
+  "checks": {
+   "finger_inside_allowance_not_touching": false,
+   "no_arm_part_contact_in_sim": true,
+   "palm_not_in_part": true,
+   "part_not_moved": false,
+   "setup_completed": false,
+   "thumb_not_in_part": true,
+   "withdrawal_refused": false
+  },
+  "clearance_mm": {
+   "finger": 3.3041,
+   "palm": 13.2759,
+   "thumb": 2.2035
+  },
+  "failed": [
+   "finger_inside_allowance_not_touching",
+   "part_not_moved",
+   "setup_completed",
+   "withdrawal_refused"
+  ],
+  "finger_target_mm": 0.444,
+  "input_source": "sim_truth",
+  "palm_target_mm": 1.9807,
+  "part_limit_mm": 0.2,
+  "part_moved_mm": 4.728,
+  "refused": false,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     2.2,
+     3.3
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": true,
+    "reason": null,
+    "start_mm": [
+     2.2,
+     3.3
+    ]
+   }
+  ],
+  "sim_contacts_checked": true,
+  "sim_contacts_with_part": [],
+  "verified": false,
+  "way_out": "sideways"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": 90.21,
+  "r_elbow_pitch": -68.59,
+  "r_forearm_yaw": -25.94,
+  "r_gripper": -56.97,
+  "r_shoulder_pitch": -54.19,
+  "r_shoulder_roll": -12.52,
+  "r_wrist_pitch": 44.42,
+  "r_wrist_roll": 44.7
+ },
+ "start_posture": null,
+ "started_utc": "2026-11-30T20:13:19Z",
+ "stuck": null,
+ "trigger": {
+  "code": "withdrawal refused",
+  "observed": false,
+  "plan_way_out_refused": false,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     2.2,
+     3.3
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": true,
+    "reason": null,
+    "start_mm": [
+     2.2,
+     3.3
+    ]
+   }
+  ]
+ }
+}

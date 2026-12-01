@@ -58,9 +58,15 @@ CONFIRM_DEPTH_TOL_M = 0.04
 
 #: How far every gross joint may be from a named posture for the re-seat to
 #: apply, degrees per gross joint.  Beyond it for every posture the arm goes to
-#: the checked retreat.  PROVISIONAL.  Checked against A1 (9-20 deg out must
-#: re-seat) and A2 (beyond 20 deg must go to the retreat).
-RESEAT_RADIUS_DEG = 20.0
+#: the checked retreat.  It also gates rule 4's start exemption (within it of
+#: REST).  PROVISIONAL.  Checked against A1 (9-20 deg out must re-seat) and A2
+#: (beyond the radius must go to the retreat).
+#: 20 -> 25 (owner decision 2026-11-30, #213 follow-up, still PROVISIONAL): the
+#: physics overshoots the seeded start, so an A1 start seeded at 20 deg settles
+#: just past 20 (A1 seed 5 on 2026-11-30 settled 20.2 deg from REST and got no
+#: re-seat and no start exemption).  Evidence for the old and the new value:
+#: docs/reviews/2026-11-29-recovery/ (live2 at 20, followups at 25).
+RESEAT_RADIUS_DEG = 25.0
 
 #: How far INSIDE the posture tolerance (`rig_routes.POSTURE_TOL_DEG`) the
 #: re-seat aims, degrees: it allows for the final tracking error that
@@ -160,8 +166,9 @@ RESEAT_CONTACT_FORCE_FACTOR = 1.5
 
 #: The version of the #55 rule (§2.3) a verdict was made under, recorded with
 #: every verdict.  Bumped in the same change as anything that alters what the
-#: rule accepts.  Not a tunable.
-RETREAT_RULE_VERSION = 1
+#: rule accepts.  Not a tunable.  2 (2026-11-30): a retreat's start exemption
+#: for the REST support pairs is the strictly separating one.
+RETREAT_RULE_VERSION = 2
 
 
 def values_in_force() -> Dict[str, object]:

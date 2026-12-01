@@ -1,0 +1,386 @@
+[
+ {
+  "rule": "2a model",
+  "id": "m1 retreat uses the re-seat bound (separating mode off)",
+  "file": "src/reachy_ai/tasks/recovery/rule55.py",
+  "tests": [
+   "tests/unit/test_recovery_rule55.py",
+   "tests/unit/test_recovery_candidates.py::TestRetreatStartExemption"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_may_start_on_the_table_if_it_strictly_lifts_off_until_clear",
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_whose_start_depth_holds_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_that_presses_deeper_than_its_start_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_once_clear_a_retreat_is_held_to_the_surface",
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_pair_that_starts_above_the_table_gets_no_start_exemption",
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_pair_that_never_clears_and_does_not_arrive_at_rest_is_refused",
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_that_arrives_at_rest_keeps_the_end_exemption",
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_records_every_pair_that_used_the_start_exemption"
+  ],
+  "summary": "8 failed, 41 passed in 1.11s"
+ },
+ {
+  "rule": "2a model",
+  "id": "m2 depth may hold (non-strict decrease)",
+  "file": "src/reachy_ai/tasks/recovery/rule55.py",
+  "tests": [
+   "tests/unit/test_recovery_rule55.py",
+   "tests/unit/test_recovery_candidates.py::TestRetreatStartExemption"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_a_retreat_whose_start_depth_holds_is_refused"
+  ],
+  "summary": "1 failed, 48 passed in 0.84s"
+ },
+ {
+  "rule": "2a model",
+  "id": "m3 no surface hold once clear",
+  "file": "src/reachy_ai/tasks/recovery/rule55.py",
+  "tests": [
+   "tests/unit/test_recovery_rule55.py",
+   "tests/unit/test_recovery_candidates.py::TestRetreatStartExemption"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_rule55.py::test_once_clear_a_retreat_is_held_to_the_surface"
+  ],
+  "summary": "1 failed, 48 passed in 0.83s"
+ },
+ {
+  "rule": "2a model",
+  "id": "m4 check never marks a retreat",
+  "file": "src/reachy_ai/tasks/recovery/check.py",
+  "tests": [
+   "tests/unit/test_recovery_rule55.py",
+   "tests/unit/test_recovery_candidates.py::TestRetreatStartExemption"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_candidates.py::TestRetreatStartExemption::test_a_retreat_is_checked_with_the_separating_start_exemption"
+  ],
+  "summary": "1 failed, 48 passed in 0.85s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m5 no start exemption in flight",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_a_start_contact_that_lifts_off_strictly_is_flown_through",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_the_thumb_frame_is_a_declared_rest_pair_too",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window20-not",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window21-not",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window22-deeper",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window23-more",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_once_cleared_a_new_contact_of_the_pair_stops_the_flight",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_every_other_stop_still_applies",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_the_record_carries_the_pairs_and_serialises"
+  ],
+  "summary": "9 failed, 9 passed in 0.27s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m6 depth may hold window to window",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window20-not"
+  ],
+  "summary": "1 failed, 17 passed in 0.15s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m7 force may hold window to window",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window20-not"
+  ],
+  "summary": "1 failed, 17 passed in 0.15s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m8 window max depth unchecked",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window22-deeper"
+  ],
+  "summary": "1 failed, 17 passed in 0.19s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m9 window max force unchecked",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_depth_and_force_must_strictly_decrease_and_never_exceed_the_start[window23-more"
+  ],
+  "summary": "1 failed, 17 passed in 0.17s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m10 never cleared (exemption lasts the whole flight)",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_a_start_contact_that_lifts_off_strictly_is_flown_through",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_once_cleared_a_new_contact_of_the_pair_stops_the_flight"
+  ],
+  "summary": "2 failed, 16 passed in 0.15s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m11 any arm body on the support is a declared REST pair",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_no_other_body_and_no_object_is_exempt[pair0]",
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_no_other_body_and_no_object_is_exempt[pair1]"
+  ],
+  "summary": "2 failed, 16 passed in 0.19s"
+ },
+ {
+  "rule": "2a flight",
+  "id": "m12 the radius gate dropped",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_flight.py::TestRetreatStartContacts::test_it_needs_the_start_within_the_reseat_radius"
+  ],
+  "summary": "1 failed, 17 passed in 0.16s"
+ },
+ {
+  "rule": "2a monitor",
+  "id": "m13 server end values are the maxima",
+  "file": "native_mujoco/contact_monitor.py",
+  "tests": [
+   "tests/unit/test_contact_monitor.py",
+   "tests/unit/test_recovery_jobs.py::TestEndOfWindowValues"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_contact_monitor.py::TestMonitor::test_the_end_values_are_the_last_contact_steps_not_the_maxima"
+  ],
+  "summary": "1 failed, 36 passed in 3.55s"
+ },
+ {
+  "rule": "2a monitor",
+  "id": "m14 client drops the end values",
+  "file": "src/reachy_ai/tasks/recovery/monitor.py",
+  "tests": [
+   "tests/unit/test_contact_monitor.py",
+   "tests/unit/test_recovery_jobs.py::TestEndOfWindowValues"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_jobs.py::TestEndOfWindowValues::test_they_are_mapped_when_the_server_reports_them"
+  ],
+  "summary": "1 failed, 36 passed in 3.30s"
+ },
+ {
+  "rule": "2b",
+  "id": "m15 radius back to 20",
+  "file": "src/reachy_ai/tasks/recovery_defaults.py",
+  "tests": [
+   "tests/unit/test_recovery_reseat.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_reseat.py::TestDefaults::test_the_provisional_values_are_the_design_note_values",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[20.2-r_shoulder_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[20.2-r_shoulder_roll]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[20.2-r_arm_yaw]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[20.2-r_elbow_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-20.2-r_shoulder_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-20.2-r_shoulder_roll]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-20.2-r_arm_yaw]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-20.2-r_elbow_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[24.9-r_shoulder_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[24.9-r_shoulder_roll]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[24.9-r_arm_yaw]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[24.9-r_elbow_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-25.0-r_shoulder_pitch]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-25.0-r_shoulder_roll]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-25.0-r_arm_yaw]",
+   "tests/unit/test_recovery_reseat.py::TestWhen::test_a_start_the_physics_carried_just_past_20_degrees_is_re_seated[-25.0-r_elbow_pitch]"
+  ],
+  "summary": "17 failed, 99 passed in 0.12s"
+ },
+ {
+  "rule": "2c",
+  "id": "m16 setup ignores the palm",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_a_pad_or_the_palm_inside_the_part_aborts_the_setup"
+  ],
+  "summary": "1 failed, 24 passed in 208.51s (0:03:28)"
+ },
+ {
+  "rule": "2c",
+  "id": "m17 setup ignores the part moving",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_part_moving_aborts_the_setup"
+  ],
+  "summary": "1 failed, 24 passed in 197.78s (0:03:17)"
+ },
+ {
+  "rule": "2c",
+  "id": "m18 standoff beside the part, not above it",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_standoff_and_the_ladder_keep_the_pads_above_the_part",
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_setup_reaches_the_construction_through_a_tracking_offset[offset1]"
+  ],
+  "summary": "2 failed, 23 passed in 188.33s (0:03:08)"
+ },
+ {
+  "rule": "2c",
+  "id": "m23 the whole ladder is flown (open loop, down to the grasp rung)",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_standoff_and_the_ladder_keep_the_pads_above_the_part"
+  ],
+  "summary": "1 failed, 24 passed in 194.96s (0:03:14)"
+ },
+ {
+  "rule": "2c",
+  "id": "m24 the part is not stowed while the hand moves",
+  "file": "tools/recovery_scenarios/runner.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_an_a3_run_is_verified_before_it_is_recovered",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_the_hand_moves_only_while_the_part_is_stowed"
+  ],
+  "summary": "2 failed, 23 passed in 190.11s (0:03:10)"
+ },
+ {
+  "rule": "2c",
+  "id": "m25 the descent is not one column (sideways seek above the top)",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_descent_is_one_vertical_column_set_beside_the_part"
+  ],
+  "summary": "1 failed, 24 passed in 271.37s (0:04:31)"
+ },
+ {
+  "rule": "2c",
+  "id": "m19 verify ignores the sim contact read",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_verify_states_every_condition_and_needs_all_of_them"
+  ],
+  "summary": "1 failed, 24 passed in 177.41s (0:02:57)"
+ },
+ {
+  "rule": "2c",
+  "id": "m20 verify ignores the palm",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_verify_states_every_condition_and_needs_all_of_them"
+  ],
+  "summary": "1 failed, 24 passed in 198.13s (0:03:18)"
+ },
+ {
+  "rule": "2c",
+  "id": "m21 recovery planned even when the setup is not verified",
+  "file": "tools/recovery_scenarios/runner.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_an_unverified_setup_plans_nothing_and_is_not_counted[failed0]",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_an_unverified_setup_plans_nothing_and_is_not_counted[failed1]",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_an_unverified_setup_plans_nothing_and_is_not_counted[failed2]",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_an_unverified_setup_plans_nothing_and_is_not_counted[failed3]",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_an_unverified_setup_plans_nothing_and_is_not_counted[failed4]",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3::test_the_retarget_stops_at_the_end_of_the_range"
+  ],
+  "summary": "6 failed, 19 passed in 158.39s (0:02:38)"
+ },
+ {
+  "rule": "2c",
+  "id": "m22 no approach gain (full step toward the part)",
+  "file": "tools/recovery_scenarios/a3.py",
+  "tests": [
+   "tests/unit/test_recovery_scenarios.py::TestA3",
+   "tests/unit/test_recovery_scenarios.py::TestRunA3"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_setup_reaches_the_construction_through_a_tracking_offset[offset0]",
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_setup_reaches_the_construction_through_a_tracking_offset[offset1]",
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_the_setup_reaches_the_construction_through_a_tracking_offset[offset2]",
+   "tests/unit/test_recovery_scenarios.py::TestA3::test_a_fine_step_toward_the_part_closes_only_part_of_the_gap"
+  ],
+  "summary": "4 failed, 21 passed in 176.38s (0:02:56)"
+ }
+]

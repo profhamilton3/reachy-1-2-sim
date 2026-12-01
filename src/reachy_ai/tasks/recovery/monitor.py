@@ -14,6 +14,12 @@ Mapping, one pair of the reply to one `MonitoredContact`:
   ``deepest_m``           `ContactSample.deepest_m`
   ``max_force_n``         `MonitoredContact.max_force_n` (the window's maximum of
                           the per-step force summed over the pair)
+  ``last_force_n``        `MonitoredContact.last_force_n`, and ``last_depth_m``
+                          `MonitoredContact.last_depth_m`: the pair's force sum
+                          and deepest penetration at its LAST contact step of the
+                          window (contact_monitor version 2; None from an older
+                          server, and then a retreat's start exemption cannot be
+                          judged, so it does not apply)
 
 Python 3.8 compatible.
 """
@@ -38,6 +44,14 @@ def _num(v: Any, default: float = 0.0) -> float:
     return f if math.isfinite(f) else default
 
 
+def _opt(v: Any) -> Optional[float]:
+    """A finite non-negative number, or None (missing or unreadable)."""
+    if v is None:
+        return None
+    f = _num(v, float("nan"))
+    return max(0.0, f) if math.isfinite(f) else None
+
+
 def contacts_from_window(reply: Mapping[str, Any]) -> List[MonitoredContact]:
     out: List[MonitoredContact] = []
     for p in reply.get("pairs") or []:
@@ -48,7 +62,10 @@ def contacts_from_window(reply: Mapping[str, Any]) -> List[MonitoredContact]:
             phase=CR.Phase.RECOVER, pose=None,
             samples=max(1, int(_num(p.get("steps"), 1))),
             deepest_m=max(0.0, _num(p.get("deepest_m"))), route="")
-        out.append(MonitoredContact(sample, _num(p.get("max_force_n"))))
+        out.append(MonitoredContact(
+            sample, _num(p.get("max_force_n")),
+            last_force_n=_opt(p.get("last_force_n")),
+            last_depth_m=_opt(p.get("last_depth_m"))))
     return out
 
 

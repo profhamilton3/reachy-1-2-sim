@@ -191,7 +191,7 @@ Additive again (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"
 
 ## Contact monitor (`monitor_contacts` / `contact_window`, #213)
 
-Additive (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"contact_monitor": {"version": 1, "max_pairs": 64, "max_clients": 4, "max_objects": 64}`. A client must not send it to a server that does not advertise it.
+Additive (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"contact_monitor": {"version": 2, "max_pairs": 64, "max_clients": 4, "max_objects": 64}` (version 2 adds the end-of-window values below; a version 1 server omits them). A client must not send it to a server that does not advertise it.
 
 **Purpose.** The runtime stop signal of a recovery flight (design note section 2.5): the arm's contacts with the support and with objects, windowed since the last read, plus the pad force and the object positions. SIMULATOR TRUTH, labelled `"input_source": "sim_truth"`: it is the flight's monitor and nothing else, never planning data.
 
@@ -207,11 +207,12 @@ Additive (`PROTOCOL_VERSION` stays 1); `hello_ack.capabilities` carries `"contac
  "age_s": 0.0, "paused": false,
  "window": {"first_sim_step": 0, "last_sim_step": 0, "steps": 0},
  "pairs": [{"body1": "r_forearm", "body2": "table_top", "steps": 0, "deepest_m": 0.0,
-            "max_force_n": 0.0, "min_dist_m": 0.0, "first_sim_step": 0, "last_sim_step": 0}],
+            "max_force_n": 0.0, "min_dist_m": 0.0, "last_force_n": 0.0, "last_depth_m": 0.0,
+            "first_sim_step": 0, "last_sim_step": 0}],
  "dropped_pairs": 0, "pad_force_n": 0.0, "objects": {"red_cube": [x, y, z]},
  "input_source": "sim_truth"}
 ```
 
-- A pair is an arm body (`r_*`) and any body that is not part of the robot (`r_`/`l_`/torso/head). A contact counts when its distance is <= 0. Per physics step the monitor sums the normal force (`mj_contactForce`, component 0) over a pair's active contacts; `max_force_n` is the MAXIMUM of those per-step sums over the window, `steps` the number of steps the pair was in contact, `deepest_m` the deepest penetration, `min_dist_m` the smallest signed distance.
+- A pair is an arm body (`r_*`) and any body that is not part of the robot (`r_`/`l_`/torso/head). A contact counts when its distance is <= 0. Per physics step the monitor sums the normal force (`mj_contactForce`, component 0) over a pair's active contacts; `max_force_n` is the MAXIMUM of those per-step sums over the window, `steps` the number of steps the pair was in contact, `deepest_m` the deepest penetration, `min_dist_m` the smallest signed distance. Version 2 (#213 follow-up): `last_force_n` and `last_depth_m` are the pair's force sum and deepest penetration at its LAST contact step in the window (`last_sim_step`); a retreat that starts on a REST support needs them to fall strictly from window to window.
 - A `read` returns the window since the previous `read` (or `start`) and starts a new one. `age_s` is how old the state behind `sim_step` is; `paused` says the simulation is paused. A client treats a missing, refused, `monitoring: false`, paused or stale reply as STALE FEEDBACK (the recovery flight stops on it).
 - Bounds: at most 64 pairs per window (the rest counted in `dropped_pairs`, the deepest kept), 64 objects, 4 monitoring connections at once. A fifth `start` is refused (`ok: false`, `error`).

@@ -1,8 +1,8 @@
 date_utc=2026-09-19T04:38:59Z
-repo=/Users/terrancehamilton/reachy-1-2-sim-stage2
+repo=<repo>-stage2
 head=e6c30b74e09c38e616dee0819a7e205d12c5853e
 porcelain=[]
-E1_PYTHON=/Users/terrancehamilton/e1venv/bin/python
+E1_PYTHON=<home>/e1venv/bin/python
 python 3.12.14
 mjpython=/Library/Frameworks/Python.framework/Versions/3.14/bin/mjpython Python 3.14.0
 uv=uv 0.12.5 (210d1f678 2026-08-14 aarch64-apple-darwin)

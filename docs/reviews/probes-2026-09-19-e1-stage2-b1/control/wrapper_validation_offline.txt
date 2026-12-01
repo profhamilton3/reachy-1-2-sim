@@ -11,7 +11,7 @@ board/scene refs in notebooks (uniq -c):
    4 B1_evidence.yaml\
    1 stage0-B1-s1
    6 stage0-B1-s1-armon
-B4/pool_box literals in B1 wrappers: /Users/terrancehamilton/e1-stage2-B1-s1-2026-09-19/control/tools/s2_ledger.py:1 /Users/terrancehamilton/e1-stage2-B1-s1-2026-09-19/control/tools/s2_leg.sh:1 /Users/terrancehamilton/e1-stage2-B1-s1-2026-09-19/control/tools/s2_cycle_pre.sh:1  (only the comment line naming the B4 origin)
+B4/pool_box literals in B1 wrappers: <home>/e1-stage2-B1-s1-2026-09-19/control/tools/s2_ledger.py:1 <home>/e1-stage2-B1-s1-2026-09-19/control/tools/s2_leg.sh:1 <home>/e1-stage2-B1-s1-2026-09-19/control/tools/s2_cycle_pre.sh:1  (only the comment line naming the B4 origin)
 s2_cycle_pre.sh refuses cycle id not naming the board: rc=9 (tested S2-B4-a-r1 with board B1)
 s2_leg.sh refuses on control/stop (rc=9) and on missing binding_ok (rc=9)
 ledger.csv header: cycle,shape,rep,session,role,leg,route,board,board_sha256,code,run_dir,log,samples,tool,identity_ok,settled_pose_ok,contacts,contacts_recorded,evidence_N_N,covered,seq_contiguous,reset_in_window,displacement_soda_can_m,displacement_foam_block_m,displacement_max_m,object_disturbance_gt_1mm,gate_accepted,tail_target,tail_mode,tail_line,tail_verdict,start_variant,droop_class,notebook_outcome,elapsed_s,compliance_waited_s,outcome

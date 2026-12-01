@@ -1,10 +1,10 @@
-Simulator identity verified: run_dir=/Users/terrancehamilton/e1-stage2-B4-s1-2026-09-18/e1_server_runs/run_20260919_043924
+Simulator identity verified: run_dir=<home>/e1-stage2-B4-s1-2026-09-18/e1_server_runs/run_20260919_043924
 Recording LOWER_TO_REST for 37.4s at 20 Hz -- fly the route now. This only reads present_position.
-Saved 748 samples to /Users/terrancehamilton/reachy-1-2-sim-stage2/runs/route_clearance_LOWER_TO_REST_20260919T054831Z.json
-Saved link sidecar to /Users/terrancehamilton/reachy-1-2-sim-stage2/runs/route_clearance_LOWER_TO_REST_20260919T054831Z.link.json
+Saved 748 samples to <repo>-stage2/runs/route_clearance_LOWER_TO_REST_20260919T054831Z.json
+Saved link sidecar to <repo>-stage2/runs/route_clearance_LOWER_TO_REST_20260919T054831Z.link.json
 {
   "route": "LOWER_TO_REST",
-  "scene": "/Users/terrancehamilton/reachy-1-2-sim-stage2/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
+  "scene": "<repo>-stage2/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
   "n_samples": 748,
   "realised": {
     "tube": {

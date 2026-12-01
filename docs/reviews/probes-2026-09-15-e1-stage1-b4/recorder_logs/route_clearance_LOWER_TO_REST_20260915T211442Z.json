@@ -1,6 +1,6 @@
 {
  "route": "LOWER_TO_REST",
- "scene": "/Users/terrancehamilton/reachy-1-2-sim-stage1/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
+ "scene": "<repo>-stage1/scenes/e1_boards/B4_pool_box_1_r2c3.yaml",
  "sample_hz": 20.0,
  "schema_version": 3,
  "t0_wall_ns": 157222530999250,

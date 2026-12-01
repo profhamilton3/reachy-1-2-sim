@@ -7,7 +7,7 @@
 # (scope rev 2 §5); the PARKED_AT verdict itself is informational then.
 set -u
 NAME=$1; ROUTE=$2; DUR=$3; TGT=$4; MODE=${5:-end}
-REPO=/Users/terrancehamilton/reachy-1-2-sim-stage1
+REPO=<repo>-stage1
 P=$REPO/docs/reviews/probes-2026-09-15-e1-stage1-b4
 VENV=/private/tmp/claude-501/-Users-terrancehamilton-IITG-Reachy-Project/2ab0d1ac-fe72-429c-a2d9-192d80cab2b5/scratchpad/e1venv
 SCENE=$REPO/scenes/e1_boards/B4_pool_box_1_r2c3.yaml

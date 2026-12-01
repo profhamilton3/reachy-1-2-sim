@@ -1,0 +1,7 @@
+40db05e67b0814306166fe505185f0a4874e52b0
+ M docs/design/recovery-and-learning.md
+?? docs/research/
+?? docs/reviews/2026-11-29-recovery/followups/
+?? docs/roadmap/tlh_tmp_notes.txt
+?? outputs/RELOCATED-TO-REACHY-LAB.md
+sha256:85dd8d542614d6fb62ebe2fc9c17df8f7c4852951a877bf11d185de97b9dfde6 2026-11-30T19:07:08.869509253Z arm64
