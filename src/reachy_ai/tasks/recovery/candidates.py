@@ -32,7 +32,7 @@ second list with its reason, never silently dropped.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -344,3 +344,45 @@ def build_lift_lower(
         offset=offset, contact_route=ROUTE_RESEAT_REST,
         parameters=dict(final, lift_m=float(h)), tail_start=3))
     return out, unavailable
+
+
+# -- a learned edge (#214a, design note §5.4) ---------------------------------------
+
+KIND_LEARNED = "learned"
+STRATEGY_LEARNED = "learned_edge"
+
+
+def learned_candidate(edge: Mapping[str, Any], present: Dict[str, float]
+                      ) -> Optional[Candidate]:
+    """The candidate of a learned edge in force (`learning.edges_for`), from the
+    MEASURED pose: the measured point, then the edge's recorded path after its
+    first point (the evidence start, within the 8 deg recognition tolerance of
+    this one).  None when the edge's path is malformed or its target is not REST
+    or PRESENT.  Judged as a retreat (`Candidate.is_retreat`): the strictly
+    separating start rule and no in-flight allowance; it ends with the contacts
+    a path to its target declares."""
+    target = str(edge.get("target_posture") or "")
+    if target not in (R.POSTURE_REST, R.POSTURE_PRESENT):
+        return None
+    path = edge.get("path") or []
+    pts = [point_from_joints([float(present[n]) for n in R.ARM7],
+                             float(present["r_gripper"]), "start")]
+    try:
+        for q in list(path)[1:]:
+            q = [float(v) for v in q]
+            if len(q) != 8:
+                return None
+            pts.append(point_from_joints(q[:7], q[7], ""))
+    except (TypeError, ValueError):
+        return None
+    if len(pts) < 2:
+        return None
+    rid = str(edge.get("record_id") or "")[:16]
+    return Candidate(
+        id="learned:%s:%s" % (rid, target.upper()), kind=KIND_LEARNED,
+        strategy=STRATEGY_LEARNED, target=target, arrival_posture=target,
+        points=pts, offset=(0.0,) * 7, contact_route=_route_for(target),
+        parameters={"edge_id": str(edge.get("record_id") or ""),
+                    "learned_from": str(edge.get("strategy_id") or ""),
+                    "approver": str(edge.get("approver") or ""),
+                    "approved_at_utc": str(edge.get("approved_at_utc") or "")})

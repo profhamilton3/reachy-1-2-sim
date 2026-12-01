@@ -167,14 +167,18 @@ class TestSpec:
         assert s.mode == "normal" and s.rating is None and s.override is False
         assert s.input_source == "sim_truth"
 
-    def test_there_is_no_way_to_ask_for_a_rating_or_a_mode(self):
+    def test_there_is_no_way_to_write_a_rating_and_the_mode_defaults_to_normal(self):
         import inspect
         params = inspect.signature(RC.build_recovery_spec).parameters
-        assert "rating" not in params and "mode" not in params
+        assert "rating" not in params                       # rated afterwards, if ever
+        assert params["mode"].default == "normal"           # #214a: the mode is given
         with pytest.raises(TypeError):
             spec(rating="good")
-        with pytest.raises(TypeError):
-            spec(mode="learning")
+        assert spec().mode == "normal" and spec().rating is None
+        assert spec(mode="learning").mode == "learning"
+        assert spec(mode="learning").rating is None
+        with pytest.raises(ValueError):
+            spec(mode="Learning")
 
     def test_an_override_record_cannot_be_written_in_normal_mode(self):
         with pytest.raises(guard.RecoveryRefused):
@@ -337,7 +341,8 @@ class TestProposalSet:
                                 "text": "I will not guess a path from here."}
         assert s["start"]["arm_joints"]["r_shoulder_pitch"] == 25.0
         assert s["override_available"] is False
-        assert s["override_reason"] == "learning mode does not exist until #214a"
+        assert s["override_reason"] == PL.OVERRIDE_REASON
+        assert "learning mode" in s["override_reason"]
         assert s["input_source"] == "sim_truth"
         assert s["values_in_force"]["RETREAT_RULE_VERSION"] == 2
 
