@@ -1,16 +1,38 @@
-"""The recovery service of the command panel (#213 stage B, design note §2.4-§2.5,
-§3, §5, §6, §8).  NORMAL MODE: re-seat, lift-and-lower and the checked retreat,
-each with its own operator confirm, every check passing.
+"""The recovery service of the command panel (#213 stage B, #214a; design note
+§2.4-§2.5, §3, §5, §6, §8).
+
+THE MODE (#214a, §6).  Each session has a learning-mode switch kept HERE, in the
+panel server's state, never in browser storage: `normal` (the default) or
+`learning`.  It is forced to `normal` and cannot be set off the simulator; it
+cannot change while a motion runs (a task, a look or a flight holds the arm); and
+a change applies from the NEXT proposal: each recovery carries the mode it was
+planned in, and an override or a rating also needs the session to be in
+`learning` now.  `GET /recovery/mode`, `POST /recovery/mode`.
+
+NORMAL MODE: re-seat, lift-and-lower and the checked retreat, each with its own
+operator confirm, every check passing.  There is NO override control and no
+rating prompt: `POST /recovery/override` refuses with `OVERRIDE_REASON`, and every
+normal set served is checked by `plan.assert_normal_set` first (N2).  Normal-mode
+records are written unrated.
+
+LEARNING MODE adds, on the simulator only: the learned edges in force; the
+proposal set ranked by the store (`learning.apply_experience`: a strategy rated
+bad here is not offered, a stored one is ranked first); after a stop, a re-plan
+that treats the kinds already flown in the chain as failed; and the OPERATOR
+OVERRIDE as the last entry (§3), available when no proposal is left (none passed,
+or every proposal's look refused).  The override needs TWO confirms: the first
+selects the candidate and takes its look (the views are shown with the unseen
+points), the second carries the words "move despite the consequence".  Every
+learning-mode outcome asks for a rating (`POST /recovery/rate`), and the owner
+approves or revokes promotions in the panel (`/recovery/learning/...`), recorded
+with who and when.  Every learning set served passes `plan.assert_learning_set`.
 
 WHAT THE PANEL OFFERS.  After a refusal that leaves the arm stuck (the arm is at no
 posture it has a measured route out of, or a withdrawal was refused beside a
 part), `POST /recovery/plan` plans every recovery that applies
 (`recovery.plan.plan_recovery`, in the motion process: it needs the SDK's IK).  The
 card shows the proposal set, the refused list with the reason of each, and for each
-proposal the look and a confirm button.  There is NO override control and no rating
-prompt: `POST /recovery/override` always refuses with `OVERRIDE_REASON` (the
-learning mode does not exist until #214a), and every set served is checked by
-`plan.assert_normal_set` first (N2).
+proposal the look and a confirm button.
 
 THE LOOK COMES BEFORE THE CONFIRM (§2.4).  For a proposal, the service flies the
 neck through the look plan's poses (zoom OUT, through `gaze`'s own angles), takes
@@ -36,15 +58,15 @@ CONTINUES from there (a wave or a point; a lift or a placement is not resumed
 blind: its object may have moved).  Goal REST: it ends at REST, with LOWER_TO_REST
 flown after a proposal that ends at PRESENT.
 
-RECORDS.  Every attempt that flew, and every refusal that stopped before a flight,
-is written to the experience store AFTER the lease and the motion lock are released
-(`recovery.records`): mode normal, unrated, with the table exemptions and the
-allowance record.  Unrated records never count toward promotion.
+RECORDS.  Every attempt that flew is written to the experience store AFTER the
+lease and the motion lock are released (`recovery.records`), with its mode: normal
+records unrated, learning records rated afterwards.  Unrated records never count
+toward promotion.
 
 SIMULATOR ONLY (N4): every entry point calls `guard.recovery_allowed` first.
 
-Bounded: one worker thread, a bounded number of recoveries kept, bodies and
-strings limited.  Python 3.8 compatible.
+Bounded: one worker thread, a bounded number of recoveries and sessions kept,
+bodies and strings limited.  Python 3.8 compatible.
 """
 
 from __future__ import annotations
@@ -58,6 +80,7 @@ import os
 import threading
 import time
 import uuid
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
@@ -90,6 +113,12 @@ CONTINUABLE = ("wave", "point_cell", "point_object")
 
 STATES = ("planning", "ready", "refused", "looking", "flying", "done", "stopped",
           "failed", "cancelled")
+#: How many sessions' mode switches are kept.
+MODE_SESSIONS = 64
+#: Most kinds a re-plan is told were tried (the chain's stopped flights).
+MAX_TRIED = 8
+#: How far back a chain of re-plans is followed.
+MAX_CHAIN = 8
 
 
 class RecoveryError(Exception):
@@ -130,6 +159,16 @@ class _Recovery:
         self.neck: Optional[Dict[str, float]] = None
         self.previous: str = ""
         self.record_ids: List[str] = []
+        #: The mode this recovery was planned in (#214a); a change of the
+        #: session's switch applies from the next recovery.
+        self.mode = "normal"
+        #: Learning mode: the override's first confirm (selection), its second
+        #: confirm, the record ids still to be rated and the ratings given.
+        self.override_selected: Optional[Dict[str, Any]] = None
+        self.override_confirmed: Optional[Dict[str, Any]] = None
+        self.ratings: Dict[str, Dict[str, Any]] = {}
+        self.tried: List[Dict[str, Any]] = []
+        self.demotions: List[Dict[str, Any]] = []
         self.cancel = False
         self.created = time.monotonic()
         self.updated = time.monotonic()
@@ -164,6 +203,9 @@ class RecoveryService:
         self._wall = wall
         self._lock = threading.Lock()
         self._items: Dict[str, _Recovery] = {}
+        # the learning-mode switch, per session (#214a): session -> (mode, utc)
+        self._modes: "OrderedDict[str, Tuple[str, str]]" = OrderedDict()
+        self._mode_log: List[Dict[str, Any]] = []
         self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="recovery")
         self._pending = 0
         self._closed = False
@@ -236,16 +278,98 @@ class RecoveryService:
     # -- GET -----------------------------------------------------------------------
 
     def get(self, session_id: str) -> Dict[str, Any]:
-        from reachy_ai.tasks.recovery import guard
         from reachy_ai.tasks.recovery.plan import OVERRIDE_REASON
         ok, why = self.available()
+        mode = self.mode_of(session_id)
         with self._lock:
             mine = sorted((r for r in self._items.values() if r.session_id == session_id),
                           key=lambda r: r.created)
             cards = [self._card(r) for r in mine]
-        return {"mode": guard.RECOVERY_MODE, "available": ok, "why": why,
-                "override_available": False, "override_reason": OVERRIDE_REASON,
-                "recoveries": cards}
+        out = {"mode": mode, "available": ok, "why": why,
+               "override_available": any(c.get("override_available") for c in cards),
+               "override_reason": OVERRIDE_REASON if mode == "normal" else "",
+               "recoveries": cards}
+        out.update(self._mode_info(session_id))
+        return out
+
+    # -- the learning-mode switch (#214a, design note §6) -------------------------------
+
+    def _sim_ok(self) -> Tuple[bool, str]:
+        try:
+            self._guard()
+        except RecoveryError as exc:
+            return False, exc.message
+        return True, ""
+
+    def mode_of(self, session_id: str) -> str:
+        """The mode in force for the session: `normal` unless the session set
+        `learning` AND this is the simulator (`guard.effective_mode`)."""
+        with self._lock:
+            want = (self._modes.get(session_id) or ("normal", ""))[0]
+        if want != "learning":
+            return "normal"
+        ok, _why = self._sim_ok()
+        return "learning" if ok else "normal"
+
+    def _motion_running(self) -> Tuple[bool, str]:
+        """Is a motion running (a task, a look or a flight holds the arm)?"""
+        with self._lock:
+            busy = [r for r in self._items.values() if r.state in ("looking", "flying")]
+        if busy:
+            return True, "a recovery is %s" % busy[0].state
+        fn = getattr(self._executor, "motion_busy", None)
+        try:
+            if fn is not None and fn():
+                return True, "the arm is moving"
+        except Exception:                               # noqa: BLE001 - assume busy
+            return True, "could not tell whether the arm is moving"
+        return False, ""
+
+    def _mode_info(self, session_id: str) -> Dict[str, Any]:
+        ok, why = self._sim_ok()
+        running, what = self._motion_running()
+        with self._lock:
+            changed = (self._modes.get(session_id) or ("normal", ""))[1]
+        return {"learning_available": ok,
+                "learning_unavailable_reason": "" if ok else
+                ("learning mode runs only on the simulator: " + why),
+                "mode_locked": running, "mode_locked_reason": what,
+                "mode_changed_utc": changed,
+                "mode_applies": "from the next proposal"}
+
+    def get_mode(self, session_id: str) -> Dict[str, Any]:
+        out = {"mode": self.mode_of(session_id)}
+        out.update(self._mode_info(session_id))
+        return out
+
+    def set_mode(self, session_id: str, payload: Mapping[str, Any]
+                 ) -> Tuple[int, Dict[str, Any]]:
+        """Set the session's mode.  Refused off the simulator (forced `normal`),
+        while a motion runs, and for any value but `normal` or `learning`."""
+        mode = payload.get("mode")
+        if mode not in ("normal", "learning"):
+            raise RecoveryError("mode is normal or learning", 400, "bad_body")
+        if mode == "learning":
+            ok, why = self._sim_ok()
+            if not ok:
+                raise RecoveryError("learning mode runs only on the simulator: " + why,
+                                    409, "not_simulator")
+        running, what = self._motion_running()
+        if running:
+            raise RecoveryError("the mode cannot change while a motion runs (%s)" % what,
+                                409, "motion_running")
+        now = _utc(self._wall())
+        with self._lock:
+            before = (self._modes.get(session_id) or ("normal", ""))[0]
+            self._modes[session_id] = (mode, now)
+            self._modes.move_to_end(session_id)
+            while len(self._modes) > MODE_SESSIONS:
+                self._modes.popitem(last=False)
+            self._mode_log.append({"session": session_id[:16], "from": before,
+                                   "to": mode, "utc": now})
+            del self._mode_log[:-64]
+        log.info("recovery mode %s -> %s (session %s)", before, mode, session_id[:8])
+        return 200, self.get_mode(session_id)
 
     def get_one(self, session_id: str, recovery_id: str) -> Dict[str, Any]:
         with self._lock:
@@ -290,6 +414,7 @@ class RecoveryService:
         rec.trigger = {"code": code, "text": text}
         rec.goal = needed
         rec.previous = str(payload.get("previous_recovery_id") or "")[:32]
+        rec.mode = self.mode_of(session_id)
         rec.original = {"task_type": task_type,
                         "text": str(getattr(proposal, "summary", "") or "")[:200],
                         "plan_id": str(getattr(proposal, "plan_id", "") or "")}
@@ -302,6 +427,10 @@ class RecoveryService:
                "live_quats": {k: list(v) for k, v in snap.quats.items()},
                "history": history, "scene": self._scene_name_for_jobs(),
                "scene_revision": str(getattr(snap, "scene_revision", "") or "")}
+        if rec.mode == "learning":
+            with self._lock:
+                rec.tried = self._tried_in_chain(session_id, rec.previous)
+            job.update(mode="learning", tried=list(rec.tried), edges=self._edges())
         with self._lock:
             self._remember(rec)
         self._spawn(lambda: self._run_plan(rec, job))
@@ -324,7 +453,7 @@ class RecoveryService:
             rec.updated = self._clock()
 
     def _run_plan(self, rec: _Recovery, job: Dict[str, Any]) -> None:
-        from reachy_ai.tasks.recovery.plan import assert_normal_set
+        from reachy_ai.tasks.recovery.plan import assert_learning_set, assert_normal_set
         t0 = self._clock()
         out = self._executor.run_recovery_job(
             "recovery_plan", job, on_phase=lambda n: self._set(rec, phase=n),
@@ -337,11 +466,20 @@ class RecoveryService:
             return
         pset = data["proposal_set"]
         try:
-            assert_normal_set(pset)                    # N2, on every set served
+            if pset.get("mode") != rec.mode:
+                raise AssertionError("the set is %s mode, the recovery %s"
+                                     % (pset.get("mode"), rec.mode))
+            if rec.mode == "learning":
+                assert_learning_set(pset)
+                self._rank_with_experience(rec, pset)
+                assert_learning_set(pset)
+            else:
+                assert_normal_set(pset)                # N2, on every set served
         except AssertionError as exc:
-            log.error("a recovery set failed the normal-mode check: %s", exc)
+            log.error("a recovery set failed the %s-mode check: %s", rec.mode, exc)
             self._set(rec, state="failed", plan_seconds=seconds,
-                      detail="the proposal set failed the normal-mode check: %s" % exc)
+                      detail="the proposal set failed the %s-mode check: %s"
+                             % (rec.mode, exc))
             return
         with self._lock:
             rec.proposal_set = pset
@@ -349,14 +487,24 @@ class RecoveryService:
             rec.look_points = dict(data.get("look_points") or {})
             rec.plan_seconds = seconds
             rec.present = dict(pset.get("start", {}).get("arm_joints") or {})
-            rec.state = "ready" if pset.get("proposals") else "refused"
+            offered = bool(pset.get("proposals")) or bool(pset.get("override_available"))
+            rec.state = "ready" if offered else "refused"
             rec.detail = ("" if pset.get("proposals") else
                           str(pset.get("refusal") or "no recovery passed its checks"))
             rec.updated = self._clock()
         if rec.state == "refused":
             return                                     # today's refusal stands; nothing flew
-        # the top proposal's look is taken at once; the others on request
-        first = pset["proposals"][0]["id"]
+        # the top proposal's look is taken at once; the others on request.  In
+        # learning mode with no proposal, the override's look (its views are
+        # what the operator confirms against).
+        if pset.get("proposals"):
+            first = pset["proposals"][0]["id"]
+        else:
+            with self._lock:
+                choice, _why = self._override_choice(rec)
+            first = choice["id"] if choice else None
+        if not first:
+            return
         try:
             self._look(rec, first)
         except Exception:                               # noqa: BLE001
@@ -387,7 +535,7 @@ class RecoveryService:
         self._guard()
         with self._lock:
             rec = self._owned(session_id, recovery_id)
-            self._proposal_entry(rec, proposal_id)
+            self._entry_any(rec, proposal_id)
             if rec.state not in ("ready", "stopped"):
                 raise RecoveryError("this recovery is %s" % rec.state, 409, "busy")
         self._spawn(lambda: self._look(rec, proposal_id))
@@ -628,7 +776,9 @@ class RecoveryService:
                     log.exception("could not restore the zoom")
             with self._lock:
                 if rec.state == "looking":
-                    rec.state = "ready" if rec.proposal_set.get("proposals") else rec.state
+                    pset = rec.proposal_set
+                    rec.state = ("ready" if pset.get("proposals") or pset.get("override")
+                                 else rec.state)
 
     def _save_images(self, rec: _Recovery, proposal_id: str, k: int,
                      cap: Mapping[str, Any]) -> Dict[str, Any]:
@@ -709,7 +859,8 @@ class RecoveryService:
             raise
         return 202, self.get_one(session_id, recovery_id)
 
-    def _fly(self, rec: _Recovery, proposal_id: str, entry: Dict[str, Any]) -> None:
+    def _fly(self, rec: _Recovery, proposal_id: str, entry: Dict[str, Any],
+             override: Optional[Mapping[str, Any]] = None) -> None:
         snap = self._link.snapshot() if self._link is not None else None
         started = self._clock()
         if snap is None:
@@ -723,6 +874,13 @@ class RecoveryService:
                "scene_revision": str(getattr(snap, "scene_revision", "") or ""),
                "live": {k: list(v) for k, v in snap.objects.items()},
                "live_quats": {k: list(v) for k, v in snap.quats.items()}}
+        if rec.mode == "learning":
+            job["mode"] = "learning"
+            if override is not None:
+                job["override"] = {
+                    "signature": list(override.get("signature") or []),
+                    "predicted_contacts": [list(p.get("bodies") or [])
+                                           for p in override.get("predicted_contacts") or []]}
         out = self._executor.run_recovery_job(
             "recovery_fly", job, on_phase=lambda n: self._set(rec, phase=n),
             should_cancel=lambda: rec.cancel, deadline_s=FLIGHT_DEADLINE_S, flight=True)
@@ -740,6 +898,18 @@ class RecoveryService:
                   "stop_reason": out.get("stop_reason") or
                   (evidence.get("flight") or {}).get("stop_reason"),
                   "evidence": evidence}
+        if entry.get("override"):
+            after = self._link.snapshot() if self._link is not None else None
+            from reachy_ai.tasks.recovery import override as OV
+            flight["override"] = True
+            flight["consequences"] = OV.consequences(
+                evidence.get("flight") or {},
+                before=dict(getattr(before, "objects", None) or {}),
+                after=dict(getattr(after, "objects", None) or {}))
+            flight["consequences"]["final_posture"] = out.get("final_posture")
+            flight["predicted"] = {"failing_checks": entry.get("failing_checks"),
+                                   "predicted_contacts": entry.get("predicted_contacts"),
+                                   "signature": entry.get("signature")}
         arrived = status == "moved"
         # the instruction resumes from PRESENT (goal PRESENT), never a blind lift
         continued: Optional[Dict[str, Any]] = None
@@ -762,7 +932,26 @@ class RecoveryService:
             rec.updated = self._clock()
         # AFTER the lease and the motion lock are released (they were, in the
         # executor's `finally`): the durable record.
-        self._write_record(rec, entry, flight)
+        tid = self._write_record(rec, entry, flight)
+        if tid and (rec.mode == "learning" or entry.get("kind") == "promoted_strategy"):
+            self._after_record(rec, tid)
+
+    def _after_record(self, rec: _Recovery, trial_id: str) -> None:
+        """After a record: demote what an unclean flight flew (a learned edge in
+        learning mode; a promoted strategy in normal mode), and keep the
+        candidates' evidence from pruning.  Never raises."""
+        try:
+            from reachy_ai.experience.store import ExperienceStore
+            from reachy_ai.tasks.recovery import learning as LR
+            with ExperienceStore.open(self._db()) as store:
+                demoted = self._demote_after(store, rec, trial_id)
+                if rec.mode == "learning":
+                    LR.mark_candidates(store)
+            if demoted:
+                with self._lock:
+                    rec.demotions.append(demoted)
+        except Exception:                               # noqa: BLE001
+            log.exception("could not update promotions after %s", trial_id)
 
     def _continue(self, rec: _Recovery) -> Dict[str, Any]:
         """Resume the original instruction from PRESENT, when it is one that can
@@ -778,17 +967,372 @@ class RecoveryService:
             return {"continued": False, "detail": "could not resume: %s" % exc}
         return {"continued": bool(ok), "detail": detail}
 
-    # -- override: never, in normal mode ----------------------------------------------
+    # -- the operator override (#214a, design note §3) --------------------------------
 
     def override(self, session_id: str, payload: Mapping[str, Any]
                  ) -> Tuple[int, Dict[str, Any]]:
-        """ALWAYS REFUSES.  The operator override exists only in learning mode
-        (§3), and the mode is fixed at normal until #214a: there is nothing behind
-        this endpoint to reach."""
-        from reachy_ai.tasks.recovery import guard
+        """The operator override: LEARNING MODE AND THE SIMULATOR ONLY.
+
+        ``action`` "select" is the FIRST confirm: it selects the override's
+        candidate (the best failing one) and takes its look, whose views and
+        unseen points the card shows.  ``action`` "confirm" is the SECOND,
+        explicit confirm: it must carry ``confirm_text`` equal to "move despite the
+        consequence", come after the selection and the look, with the arm where
+        the look saw it; it flies.  In normal mode, or with the session switched
+        to normal since the plan, it refuses with `OVERRIDE_REASON`."""
+        from reachy_ai.tasks.recovery import override as OV
         from reachy_ai.tasks.recovery.plan import OVERRIDE_REASON
-        return 409, {"error": OVERRIDE_REASON, "code": "override_unavailable",
-                     "mode": guard.RECOVERY_MODE, "override_available": False}
+        mode = self.mode_of(session_id)
+        if mode != "learning":
+            return 409, {"error": OVERRIDE_REASON, "code": "override_unavailable",
+                         "mode": mode, "override_available": False}
+        self._guard()
+        action = str(payload.get("action") or "")
+        if action not in ("select", "confirm"):
+            raise RecoveryError("action is select or confirm", 400, "bad_body")
+        rid = str(payload.get("recovery_id") or "")
+        with self._lock:
+            rec = self._owned(session_id, rid)
+            if rec.mode != "learning":
+                return 409, {"error": OVERRIDE_REASON + " (this recovery was planned in "
+                             "normal mode; plan again)", "code": "override_unavailable",
+                             "mode": rec.mode, "override_available": False}
+            if rec.state not in ("ready",):
+                raise RecoveryError("this recovery is %s" % rec.state, 409, "not_ready")
+            choice, why = self._override_choice(rec)
+            if choice is None:
+                raise RecoveryError(why, 409, "override_unavailable")
+            asked = str(payload.get("candidate") or choice["id"])
+            if asked != choice["id"]:
+                raise RecoveryError("the override's candidate is %s, not %s"
+                                    % (choice["id"], asked), 409, "wrong_candidate")
+            if action == "select":
+                rec.override_selected = {"candidate": choice["id"],
+                                         "wall_utc": _utc(self._wall()),
+                                         "mono": self._clock(), "confirm": "first"}
+                rec.updated = self._clock()
+                need_look = choice["id"] not in rec.looks
+            else:
+                sel = rec.override_selected
+                if not sel or sel.get("candidate") != choice["id"]:
+                    raise RecoveryError("select the override's candidate first (the first "
+                                        "confirm)", 409, "not_selected")
+                if str(payload.get("confirm_text") or "") != OV.SECOND_CONFIRM_TEXT:
+                    raise RecoveryError('the second confirm must say "%s"'
+                                        % OV.SECOND_CONFIRM_TEXT, 409, "not_confirmed")
+                look = rec.looks.get(choice["id"]) or {}
+                if (look.get("decision") or {}).get("action") not in ("proceed", "refuse"):
+                    raise RecoveryError("the override's look has not been taken: its "
+                                        "views are part of what you confirm", 409,
+                                        "not_seen")
+                epoch = self._motion_epoch()
+                if look.get("motion_epoch") is not None and look["motion_epoch"] != epoch:
+                    raise RecoveryError("the arm moved after the override's look was "
+                                        "taken: take the look again", 409, "stale_look")
+                rec.override_confirmed = {"candidate": choice["id"],
+                                          "wall_utc": _utc(self._wall()),
+                                          "mono": self._clock(), "confirm": "second",
+                                          "text": OV.SECOND_CONFIRM_TEXT}
+                rec.confirms.append({"proposal_id": choice["id"], "override": True,
+                                     "first_utc": sel.get("wall_utc"),
+                                     "wall_utc": rec.override_confirmed["wall_utc"],
+                                     "mono": self._clock(),
+                                     "text": OV.SECOND_CONFIRM_TEXT})
+                rec.state = "flying"
+                rec.cancel = False
+                rec.updated = self._clock()
+                need_look = False
+        if action == "select":
+            if need_look:
+                self._spawn(lambda: self._look(rec, choice["id"]))
+            return 202, self.get_one(session_id, rid)
+        entry = dict(choice, strategy="override", override=True)
+        try:
+            self._spawn(lambda: self._fly(rec, choice["id"], entry, override=choice))
+        except RecoveryError:
+            with self._lock:
+                rec.state = "ready"
+                rec.override_confirmed = None
+                rec.confirms = [c for c in rec.confirms if not c.get("override")]
+            raise
+        return 202, self.get_one(session_id, rid)
+
+    def _override_choice(self, rec: _Recovery) -> Tuple[Optional[Dict[str, Any]], str]:
+        """The override's candidate now, or None and why.  Under the lock.
+
+        Available when the set has no proposal (none passed), or once every
+        proposal's look has refused; the candidate is then the best of the plan's
+        failing choices and the look-refused proposals (`override.rank_key`'s
+        order: fewest failing checks, smallest worst violation, the goal's posture,
+        the shortest path)."""
+        from reachy_ai.tasks.recovery import override as OV
+        pset = rec.proposal_set or {}
+        ov = pset.get("override") or {}
+        choices = list(ov.get("choices") or [])
+        props = list(pset.get("proposals") or [])
+        if props:
+            pending = [p["id"] for p in props
+                       if ((rec.looks.get(p["id"]) or {}).get("decision") or {}).get("action")
+                       != "refuse"]
+            if pending:
+                return None, ("the override is offered only when no proposal passes: "
+                              "%d proposal(s) are left (%s)" % (len(pending), pending[0]))
+            for p in props:                    # every look refused: they fail the look
+                look = rec.looks.get(p["id"]) or {}
+                choices.append(dict(
+                    p, failing_checks=[{"rule": "look", "rule_name": "the look",
+                                        "pair": "", "detail": (look.get("decision") or {})
+                                        .get("reason", "")}],
+                    failing_count=1, worst_violation_mm=0.0, failed_by=["look"],
+                    signature=OV.signature([{"rule": "look", "pair": ""}]),
+                    predicted_contacts=list(p.get("predicted_contacts") or []),
+                    second_confirm_text=OV.SECOND_CONFIRM_TEXT))
+        choices = [c for c in choices if c.get("arrival_posture") in OV.TARGETS
+                   and c["id"] in rec.wires]
+        if not choices:
+            return None, ("no failing candidate goes to PRESENT or REST, so there is "
+                          "nothing to override")
+        goal = rec.goal
+
+        def key(c):
+            return (int(c.get("failing_count") or 0),
+                    float(c.get("worst_violation_mm") or 0.0),
+                    0 if goal and c.get("arrival_posture") == goal else 1,
+                    float((c.get("path_summary") or {}).get("swept_joint_deg") or 0.0),
+                    c["id"])
+        return sorted(choices, key=key)[0], ""
+
+    # -- ratings (#214a, design note §5.3) ------------------------------------------------
+
+    def rate(self, session_id: str, payload: Mapping[str, Any]) -> Tuple[int, Dict[str, Any]]:
+        """The operator's rating of one learning-mode attempt: ``recovery_id``,
+        ``record_id`` (one of the recovery's records), ``rating`` (good,
+        acceptable, bad) and an optional ``note``.  Learning mode only: a normal
+        record is never rated, and no rating is taken while the session is in
+        normal mode."""
+        from reachy_ai.tasks.recovery import records as RC
+        if self.mode_of(session_id) != "learning":
+            raise RecoveryError("ratings exist only in learning mode", 409,
+                                "rating_unavailable")
+        rid = str(payload.get("recovery_id") or "")
+        tid = str(payload.get("record_id") or "")
+        rating = str(payload.get("rating") or "")
+        if rating not in RC.RATINGS:
+            raise RecoveryError("rating is one of %s" % ", ".join(RC.RATINGS), 400, "bad_body")
+        with self._lock:
+            rec = self._owned(session_id, rid)
+            if rec.mode != "learning":
+                raise RecoveryError("a normal-mode record is never rated", 409,
+                                    "rating_unavailable")
+            if tid not in rec.record_ids:
+                raise RecoveryError("no such record in this recovery", 404, "no_record")
+        from reachy_ai.experience.store import ExperienceStore
+        from reachy_ai.tasks.recovery import guard as G, learning as LR
+        try:
+            with ExperienceStore.open(self._db()) as store:
+                out = RC.rate_recovery_record(store, tid, rating,
+                                              str(payload.get("note") or ""),
+                                              rated_at_utc=_utc(self._wall()),
+                                              session_id=session_id[:16])
+                demoted = self._demote_after(store, rec, tid, rating=rating)
+                LR.mark_candidates(store)
+        except (ValueError, G.RecoveryRefused) as exc:
+            raise RecoveryError(str(exc), 409, "rating_refused")
+        with self._lock:
+            rec.ratings[tid] = {k: out[k] for k in ("rating", "rating_note", "rated_at_utc")}
+            if demoted:
+                rec.demotions.append(demoted)
+        return 200, self.get_one(session_id, rid)
+
+    # -- promotion: the owner's approval and revocation (#214a, §5.4, §5.5) ------------------
+
+    def learning(self, session_id: str) -> Dict[str, Any]:
+        """The promotion records (in force, demoted and revoked), the candidates
+        waiting for the owner, the policy version and K.  The list is the same in
+        both modes (§6); approving and revoking need learning mode."""
+        from reachy_ai.experience.store import ExperienceStore
+        from reachy_ai.tasks import recovery_defaults as D
+        from reachy_ai.tasks.recovery import learning as LR
+        recs: List[Dict[str, Any]] = []
+        cands: List[Dict[str, Any]] = []
+        error = ""
+        try:
+            with ExperienceStore.open(self._db()) as store:
+                recs = LR.records(store)
+                cands = LR.candidates(store)
+        except Exception as exc:                        # noqa: BLE001 - shown, not raised
+            log.exception("could not read the promotion records")
+            error = "could not read the experience store: %s" % exc
+        return {"mode": self.mode_of(session_id), "k": D.PROMOTION_K,
+                "policy_version": LR.PROMOTION_POLICY_VERSION,
+                "records": [_public_record(r) for r in recs],
+                "in_force": LR.manifest_entry(LR.in_force(recs)),
+                "manifest": LR.manifest_entry(recs),
+                "candidates": cands, "promotable_strategies": list(LR.PROMOTABLE_STRATEGIES),
+                "error": error}
+
+    def approve(self, session_id: str, payload: Mapping[str, Any]
+                ) -> Tuple[int, Dict[str, Any]]:
+        """The OWNER's approval, in the panel, recorded with who (``approver``) and
+        when.  ``group_id``: a learned-edge candidate; or ``strategy_id`` with
+        ``scope`` and ``acceptance_ref``: a §4 strategy into normal mode.  Learning
+        mode only; never the operator's confirm or rating."""
+        from reachy_ai.experience.store import ExperienceStore
+        from reachy_ai.tasks.recovery import learning as LR
+        self._learning_only(session_id, "promotion")
+        approver = str(payload.get("approver") or "").strip()
+        if not approver:
+            raise RecoveryError("an approval names its approver", 400, "no_approver")
+        if payload.get("approve") is not True:
+            raise RecoveryError("an approval says approve: true", 400, "not_approved")
+        config = self._config()
+        try:
+            with ExperienceStore.open(self._db()) as store:
+                if payload.get("group_id"):
+                    rid = LR.approve_edge(store, str(payload["group_id"])[:32],
+                                          approver=approver, when_utc=_utc(self._wall()),
+                                          session_id=session_id[:16], config=config,
+                                          scene_name=self._scene_name_for_jobs())
+                else:
+                    rid = LR.approve_strategy(
+                        store, str(payload.get("strategy_id") or ""),
+                        scope=dict(payload.get("scope") or {}),
+                        acceptance_ref=dict(payload.get("acceptance_ref") or {}),
+                        approver=approver, when_utc=_utc(self._wall()),
+                        session_id=session_id[:16], config=config)
+        except LR.PromotionError as exc:
+            raise RecoveryError(str(exc), 409, "promotion_refused")
+        log.info("promotion %s approved by %s", rid, approver[:32])
+        return 200, dict(self.learning(session_id), approved=rid)
+
+    def revoke(self, session_id: str, payload: Mapping[str, Any]
+               ) -> Tuple[int, Dict[str, Any]]:
+        """The owner's revocation of an approval: ``record_id``, ``who`` and
+        ``reason``, recorded with the time.  Learning mode only."""
+        from reachy_ai.experience.store import ExperienceStore
+        from reachy_ai.tasks.recovery import learning as LR
+        self._learning_only(session_id, "revoking a promotion")
+        who = str(payload.get("who") or payload.get("approver") or "").strip()
+        if not who:
+            raise RecoveryError("a revocation names who revokes it", 400, "no_approver")
+        try:
+            with ExperienceStore.open(self._db()) as store:
+                LR.revoke(store, str(payload.get("record_id") or "")[:64], who=who,
+                          when_utc=_utc(self._wall()), why=str(payload.get("reason") or ""))
+        except LR.PromotionError as exc:
+            raise RecoveryError(str(exc), 409, "revoke_refused")
+        return 200, self.learning(session_id)
+
+    def _learning_only(self, session_id: str, what: str) -> None:
+        if self.mode_of(session_id) != "learning":
+            raise RecoveryError("%s exists only in learning mode" % what, 409,
+                                "learning_only")
+        self._guard()
+
+    # -- what learning mode reads from the store -------------------------------------------
+
+    def _tried_in_chain(self, session_id: str, previous: str) -> List[Dict[str, Any]]:
+        """The flights of this recovery's chain (``previous_recovery_id`` back) that
+        stopped, newest first: what a learning-mode re-plan treats as failed.
+        Under the lock."""
+        out: List[Dict[str, Any]] = []
+        seen = set()
+        rid = previous
+        while rid and rid not in seen and len(seen) < MAX_CHAIN:
+            seen.add(rid)
+            prev = self._items.get(rid)
+            if prev is None or prev.session_id != session_id:
+                break
+            for f in reversed(prev.flights):
+                if f.get("status") == "moved":
+                    continue
+                entry = _proposal_of(prev, f["proposal_id"])
+                if entry is None:
+                    continue
+                stop = _stop_contact(f)
+                out.append({"candidate": f["proposal_id"],
+                            "kind": str((prev.wires.get(f["proposal_id"]) or {}).get("kind")
+                                        or entry.get("kind") or ""),
+                            "stop_reason": f.get("stop_reason") or f.get("status"),
+                            "detail": str(f.get("detail") or "")[:240],
+                            "stop_pair": stop.get("pair"),
+                            "stop_depth_m": stop.get("depth_m"),
+                            "recovery_id": rid})
+            rid = prev.previous
+        return out[:MAX_TRIED]
+
+    def _edges(self) -> List[Dict[str, Any]]:
+        """The learned edges in force for this identity and scene (bounded)."""
+        try:
+            from reachy_ai.experience.store import ExperienceStore
+            from reachy_ai.motion import rig_routes as R
+            from reachy_ai.tasks.recovery import learning as LR
+            config = self._config()
+            with ExperienceStore.open(self._db()) as store:
+                recs = LR.records(store)
+            return LR.edges_for(recs, config.simulator_identity.to_dict(),
+                                R.geometry_scene(self._scene_name_for_jobs()))
+        except Exception:                               # noqa: BLE001 - no edges, not a crash
+            log.exception("could not read the learned edges")
+            return []
+
+    def _rank_with_experience(self, rec: _Recovery, pset: Dict[str, Any]) -> None:
+        """Rank a learning set with the store (§2.3, §5.3), in place."""
+        try:
+            from reachy_ai.experience.store import ExperienceStore
+            from reachy_ai.tasks.recovery import learning as LR
+            from reachy_ai.tasks.recovery import records as RC
+            config = self._config()
+            start = pset.get("start") or {}
+            present = dict(start.get("arm_joints") or {})
+            present["r_gripper"] = float(start.get("gripper_deg") or 0.0)
+            key = RC.context_key("arm", "-", "-", self._scene_name_for_jobs(),
+                                 trigger_code=rec.trigger.get("code", ""),
+                                 present=present)
+            with ExperienceStore.open(self._db()) as store:
+                items = LR.attempts(store)
+            LR.apply_experience(pset, LR.experience_for(
+                items, key, config.simulator_identity.to_dict()))
+        except AssertionError:
+            raise
+        except Exception:                               # noqa: BLE001 - unranked, not a crash
+            log.exception("could not rank the learning set with the store")
+
+    def _demote_after(self, store, rec: _Recovery, trial_id: str, *,
+                      rating: Optional[str] = None,
+                      spec: Optional[Mapping[str, Any]] = None) -> Optional[Dict[str, Any]]:
+        """Demote what a flight flew, when it was unclean (§5.4, §5.5): a learned
+        edge after an unclean learning-mode flight or a ``bad`` rating; a
+        promoted strategy after an unclean normal-mode run."""
+        import json as _json
+        from reachy_ai.tasks.recovery import learning as LR
+        row = store.get_trial(trial_id)
+        if row is None:
+            return None
+        spec = spec or _json.loads(row.get("task_spec_json") or "{}")
+        params = spec.get("parameters") or {}
+        kind = params.get("kind")
+        record_id = ""
+        if kind == "learned":
+            record_id = str((params.get("parameters") or {}).get("edge_id") or "")
+        elif kind == "promoted_strategy":
+            record_id = str((params.get("parameters") or {}).get("record_id") or "")
+        if not record_id:
+            return None
+        if kind == "learned":
+            why = ["rated bad"] if rating == "bad" else LR.unclean_reasons(
+                spec, {}, {}, need_rating=False)
+        else:
+            if spec.get("mode") != "normal":
+                return None
+            why = LR.unclean_reasons(spec, {}, {}, need_rating=False)
+        if not why:
+            return None
+        try:
+            return LR.demote(store, record_id, trial_id=trial_id,
+                             when_utc=_utc(self._wall()), why="; ".join(why)[:400])
+        except LR.PromotionError:
+            return None                               # already demoted or revoked
 
     # -- cancel ------------------------------------------------------------------------
 
@@ -803,8 +1347,9 @@ class RecoveryService:
     # -- the record --------------------------------------------------------------------
 
     def _write_record(self, rec: _Recovery, entry: Optional[Dict[str, Any]],
-                      flight: Optional[Dict[str, Any]]) -> None:
-        """One unrated `mode: normal` TrialRecord, never raising."""
+                      flight: Optional[Dict[str, Any]]) -> Optional[str]:
+        """One TrialRecord in the recovery's mode, written unrated, never raising.
+        Returns its trial id, or None."""
         try:
             _ensure_paths()
             from reachy_ai.experience.models import EpisodeConfig
@@ -812,7 +1357,7 @@ class RecoveryService:
             from reachy_ai.tasks.recovery import records as RC
             pset = rec.proposal_set
             if entry is None or flight is None:
-                return                                 # nothing flew: no attempt to record
+                return None                            # nothing flew: no attempt to record
             ev = (flight or {}).get("evidence") or {}
             fl = dict(ev.get("flight") or {})
             fl.setdefault("arrived", flight["status"] == "moved")
@@ -830,10 +1375,21 @@ class RecoveryService:
                 proposal=entry, look=_look_record(look),
                 confirms=[c for c in rec.confirms
                           if c["proposal_id"] == entry.get("id")],
-                flight=fl)
+                flight=fl, mode=rec.mode, override=bool(entry.get("override")),
+                consequences=({"failing_checks": entry.get("failing_checks"),
+                               "failed_by": entry.get("failed_by"),
+                               "signature": entry.get("signature"),
+                               "predicted_contacts": entry.get("predicted_contacts"),
+                               "measured": flight.get("consequences"),
+                               "selected_utc": (rec.override_selected or {}).get("wall_utc"),
+                               "confirmed_utc": (rec.override_confirmed or {}).get("wall_utc"),
+                               "second_confirm_text": (rec.override_confirmed or {}).get("text"),
+                               "overridden_strategy": (entry.get("checks") or {}).get("candidate")}
+                              if entry.get("override") else None),
+                path=_wire_path(rec.wires.get(entry.get("id") or "")))
             config = self._config()
             if config is None:
-                return
+                return None
             artifacts = [("recovery_look_%d" % i, a["path"], "image/jpeg")
                          for i, a in enumerate(look.get("artifacts") or []) if a]
             with ExperienceStore.open(self._db()) as store:
@@ -844,8 +1400,10 @@ class RecoveryService:
                     ended_at=ended)
             with self._lock:
                 rec.record_ids.append(tid)
+            return tid
         except Exception:                               # noqa: BLE001 - a record must not fail a motion
             log.exception("could not record the recovery attempt %s", rec.recovery_id)
+            return None
 
     def _config(self):
         if self._recorder_config is not None:
@@ -879,6 +1437,18 @@ class RecoveryService:
                 return p
         raise RecoveryError("No such proposal in this recovery.", 404, "no_proposal")
 
+    @staticmethod
+    def _entry_any(rec: _Recovery, proposal_id: str) -> Dict[str, Any]:
+        """A proposal, or (learning mode) one of the override's choices: what a
+        look may be taken of.  A confirm takes proposals only."""
+        for p in rec.proposal_set.get("proposals") or []:
+            if p["id"] == proposal_id:
+                return p
+        for c in ((rec.proposal_set.get("override") or {}).get("choices") or []):
+            if c["id"] == proposal_id:
+                return c
+        raise RecoveryError("No such proposal in this recovery.", 404, "no_proposal")
+
     def _card(self, rec: _Recovery) -> Dict[str, Any]:
         """The recovery as the page reads it.  Under the lock."""
         pset = rec.proposal_set or {}
@@ -894,12 +1464,12 @@ class RecoveryService:
                 confirm_enabled=(decision.get("action") == "proceed" and not confirmed
                                  and rec.state in ("ready", "stopped")),
                 confirmed=confirmed))
-        return {
+        card = {
             "recovery_id": rec.recovery_id, "task_id": rec.task_id, "state": rec.state,
             "detail": rec.detail, "phase": rec.phase, "trigger": dict(rec.trigger),
             "goal": rec.goal, "plan_seconds": rec.plan_seconds,
             "previous_recovery_id": rec.previous,
-            "mode": pset.get("mode", "normal"),
+            "mode": rec.mode if pset else rec.mode,
             "override_available": False,
             "override_reason": pset.get("override_reason", ""),
             "start": pset.get("start"), "proposals": proposals,
@@ -908,6 +1478,34 @@ class RecoveryService:
             "confirms": list(rec.confirms), "flights": list(rec.flights),
             "records": list(rec.record_ids), "input_source": "sim_truth",
         }
+        if rec.mode != "learning":
+            return card
+        choice, why = (self._override_choice(rec) if rec.state == "ready"
+                       else (None, "the recovery is %s" % rec.state))
+        look = rec.looks.get(choice["id"]) if choice else None
+        card.update({
+            "override_available": choice is not None,
+            "override_reason": why,
+            "override": None if choice is None else dict(
+                choice, look_state=(look or {}).get("state", "not taken"),
+                look_decision=(look or {}).get("decision") or {},
+                selected=bool(rec.override_selected
+                              and rec.override_selected.get("candidate") == choice["id"]),
+                second_confirm_enabled=bool(
+                    rec.override_selected
+                    and rec.override_selected.get("candidate") == choice["id"]
+                    and ((look or {}).get("decision") or {}).get("action")
+                    in ("proceed", "refuse"))),
+            "override_selected": rec.override_selected,
+            "override_confirmed": rec.override_confirmed,
+            "tried": list(rec.tried),
+            "experience": pset.get("experience"),
+            "rating_required": True,
+            "ratings": dict(rec.ratings),
+            "rating_needed": [t for t in rec.record_ids if t not in rec.ratings],
+            "demotions": list(rec.demotions),
+        })
+        return card
 
 
 # -- module helpers ------------------------------------------------------------------------
@@ -931,6 +1529,46 @@ def board_read_from_view(view: Any, motion_epoch: int, now: float) -> Any:
         scene_revision=str(getattr(view, "scene_revision", "") or ""),
         motion_epoch=motion_epoch, taken_at=now, unreported_objects=unreported)
 
+
+
+def _proposal_of(rec: _Recovery, pid: str) -> Optional[Dict[str, Any]]:
+    for p in (rec.proposal_set or {}).get("proposals") or []:
+        if p["id"] == pid:
+            return p
+    for c in (((rec.proposal_set or {}).get("override") or {}).get("choices") or []):
+        if c["id"] == pid:
+            return c
+    return None
+
+
+def _stop_contact(flight: Mapping[str, Any]) -> Dict[str, Any]:
+    """The contact that stopped a flight: its body pair and deepest penetration
+    (the last judged contact that was not allowed), or {}."""
+    fl = ((flight.get("evidence") or {}).get("flight")) or {}
+    bad = [c for c in fl.get("contacts") or [] if c.get("allowed") is False]
+    if not bad:
+        return {}
+    con = bad[-1].get("contact") or {}
+    return {"pair": [con.get("body1"), con.get("body2")],
+            "depth_m": con.get("deepest_m")}
+
+
+def _wire_path(wire: Optional[Mapping[str, Any]]) -> List[List[float]]:
+    """A candidate wire's commanded points, eight joints each (seven arm joints
+    and the gripper), for the record."""
+    out: List[List[float]] = []
+    for p in (wire or {}).get("points") or []:
+        j = list(p.get("joints") or [])
+        if len(j) == 7:
+            out.append([float(v) for v in j] + [float(p.get("gripper_deg") or 0.0)])
+    return out
+
+
+def _public_record(r: Mapping[str, Any]) -> Dict[str, Any]:
+    """A promotion record as the panel lists it (the path summarised)."""
+    out = {k: v for k, v in r.items() if k not in ("path",)}
+    out["path_points"] = len(r.get("path") or [])
+    return out
 
 
 def _slug(text: str) -> str:

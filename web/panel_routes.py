@@ -326,6 +326,10 @@ class PanelRoutes:
         try:
             if len(parts) == 1:
                 return 200, self.recovery.get(session_id)
+            if parts[1:] == ["mode"]:
+                return 200, self.recovery.get_mode(session_id)
+            if parts[1:] == ["learning"]:
+                return 200, self.recovery.learning(session_id)
             if len(parts) == 2:
                 return 200, self.recovery.get_one(session_id, parts[1])
         except Exception as exc:
@@ -336,8 +340,17 @@ class PanelRoutes:
         if self.recovery is None:
             return 404, {"error": "No recovery service is installed here.",
                          "code": "not_installed"}
-        action = path.strip("/").split("/")[1] if path.strip("/").count("/") == 1 else ""
+        parts = [p for p in path.strip("/").split("/") if p]
+        action = parts[1] if len(parts) == 2 else ""
         try:
+            if parts[1:] == ["learning", "approve"]:
+                return self.recovery.approve(session_id, payload)
+            if parts[1:] == ["learning", "revoke"]:
+                return self.recovery.revoke(session_id, payload)
+            if action == "mode":
+                return self.recovery.set_mode(session_id, payload)
+            if action == "rate":
+                return self.recovery.rate(session_id, payload)
             if action == "plan":
                 return self.recovery.plan(session_id, payload)
             if action == "override":
