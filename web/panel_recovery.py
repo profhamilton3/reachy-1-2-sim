@@ -919,6 +919,14 @@ class RecoveryService:
             flight["continued"] = continued
         with self._lock:
             rec.flights.append(flight)
+        # AFTER the lease and the motion lock are released (they were, in the
+        # executor's `finally`): the durable record, written BEFORE the card says
+        # the flight is over, so a reader that sees the end also sees its record
+        # (and, in learning mode, the rating it asks for).
+        tid = self._write_record(rec, entry, flight)
+        if tid and (rec.mode == "learning" or entry.get("kind") == "promoted_strategy"):
+            self._after_record(rec, tid)
+        with self._lock:
             if arrived:
                 rec.state = "done"
                 rec.detail = ("the arm is at %s" % out.get("final_posture")
@@ -930,11 +938,6 @@ class RecoveryService:
                 rec.state = "stopped"
                 rec.detail = flight["detail"] or "the recovery stopped"
             rec.updated = self._clock()
-        # AFTER the lease and the motion lock are released (they were, in the
-        # executor's `finally`): the durable record.
-        tid = self._write_record(rec, entry, flight)
-        if tid and (rec.mode == "learning" or entry.get("kind") == "promoted_strategy"):
-            self._after_record(rec, tid)
 
     def _after_record(self, rec: _Recovery, trial_id: str) -> None:
         """After a record: demote what an unclean flight flew (a learned edge in

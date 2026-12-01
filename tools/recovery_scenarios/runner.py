@@ -380,10 +380,12 @@ class Runner:
 
     def rate(self, rid: str, att: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """The operator's rating of the newest unrated record, by `RATING_RULE`."""
-        card = self.panel.get("/recovery/" + rid)[1]
+        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                          lambda c: bool(c.get("rating_needed")), 10.0)
         need = list(card.get("rating_needed") or [])
         if not need:
-            return None
+            return {"record_id": None, "rating": None, "http": None,
+                    "error": "no unrated record to rate", "rule": RATING_RULE}
         cons = att.get("consequences") or {}
         clean = (att.get("arrived")
                  and (att.get("flight") or {}).get("final_posture") in ("rest", "present")
