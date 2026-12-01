@@ -620,8 +620,17 @@ class TestPanel:
                 self.choice("b", objects=[], disp_mm=0.0, failing=3),
                 self.choice("c", available=False, failing=0)]}, "proposals": []},
             looks={}, wires={"a": {}, "b": {}, "c": {}}, goal="rest")
-        choice, why = PR.RecoveryService._override_choice(None, rec)
+        svc = PR.RecoveryService.__new__(PR.RecoveryService)
+        choice, why = svc._override_choice(rec)
         assert choice["id"] == "b", why
+        ranked, _ = svc._override_ranked(rec)
+        assert [c["id"] for c in ranked] == ["b", "a", "c"]
+
+    def test_the_learning_card_shows_the_whole_ranking(self):
+        import panel_recovery as PR
+        src = open(PR.__file__).read()
+        assert '"override_ranking": [{' in src
+        assert '"rollout_rank_key": (c.get("rollout") or {}).get("rank_key")' in src
 
     def test_the_page_shows_the_rollout(self):
         import panel_recovery_page as PG

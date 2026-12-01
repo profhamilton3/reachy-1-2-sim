@@ -311,9 +311,21 @@ class TestRollout:
         assert c["complete"] and c["stop"]["reason"] == "not_converged"
         assert c["stop"]["leg"] == 0 and len(c["legs"]) == 1
 
+    def test_the_flights_re_stream_passes_are_flown_before_it_gives_up(self, at_rest):
+        import rollout as RL
+        snap, j0 = at_rest
+        legs = legs_from(j0, "r_shoulder_pitch", 40.0, 1, seconds=0.3)   # into the table
+        out = RL.run_request(snap, req([{"id": "x", "legs": legs}], retries=2,
+                                       track_tol_deg=0.5, settle_pass_s=0.1))
+        c = out["candidates"][0]
+        assert c["legs"][0]["restreams"] == 2 and c["stop"]["reason"] == "not_converged"
+        # the passes are simulated time: 0.1 s and 0.2 s (plus a command period each)
+        assert c["sim_s"] > 0.1 + 0.3 + 0.1 + 0.2
+
 
 class TestProfile:
     def test_min_jerk_ends_where_it_should(self):
+        pytest.importorskip("mujoco")              # rollout.py imports it
         import rollout as RL
         a, b = np.array([0.0, 10.0]), np.array([10.0, -10.0])
         assert np.allclose(RL.min_jerk(a, b, 0.5, 0.0), a)

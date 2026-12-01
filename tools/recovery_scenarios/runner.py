@@ -592,6 +592,7 @@ def learning_of(card: Dict[str, Any]) -> Dict[str, Any]:
     o = card.get("override") or {}
     return {"mode": card.get("mode"), "tried": card.get("tried"),
             "experience": card.get("experience"),
+            "override_ranking": card.get("override_ranking"),
             "override_available": card.get("override_available"),
             "override_reason": card.get("override_reason"),
             "override": ({"candidate": o.get("id"), "arrival_posture": o.get("arrival_posture"),

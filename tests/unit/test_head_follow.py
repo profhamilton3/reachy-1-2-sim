@@ -52,12 +52,18 @@ class TestRecoveryDefaults:
                           # the workspace rows (#213, owner decisions 2026-11-30)
                           "LOOK_WORKSPACE_HEIGHT_M", "LOOK_WORKSPACE_KEEPOUT_M",
                           # the owner-set promotion count (#214a)
-                          "PROMOTION_K"}
+                          "PROMOTION_K",
+                          # the physics rollout (#248)
+                          "ROLLOUT_LEGS", "ROLLOUT_HOLD_S", "ROLLOUT_MAX_SIM_S",
+                          "ROLLOUT_BUDGET_S"}
         assert v["HEAD_FOLLOW_RATE_HZ"] == D.HEAD_FOLLOW_RATE_HZ
 
     def test_no_later_issue_constants_yet(self):
         # #214b/#214c and later: orientation classes and seeding.
         assert D.PROMOTION_K == 3                    # owner-set (#214a)
+        # #248, provisional: what the rollout looks at and its bounds
+        assert (D.ROLLOUT_LEGS, D.ROLLOUT_HOLD_S, D.ROLLOUT_MAX_SIM_S,
+                D.ROLLOUT_BUDGET_S) == (6, 0.1, 8.0, 5.0)
         for name in ("ORIENTATION_UPRIGHT_MAX_DEG",
                      "ORIENTATION_LYING_MIN_DEG", "SEED_POSE_JITTER_MM",
                      "SEED_YAW_JITTER_DEG"):
