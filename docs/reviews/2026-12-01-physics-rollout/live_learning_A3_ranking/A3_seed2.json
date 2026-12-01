@@ -1,0 +1,3192 @@
+{
+ "attempts": [
+  {
+   "arrival_posture": "rest",
+   "arrived": false,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T17:35:30Z",
+   "consequences": {
+    "arrived": false,
+    "board_disturbed": false,
+    "contacts": [
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 3.4159,
+      "min_distance_m": -0.000963,
+      "predicted": true,
+      "steps": 189
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 13.4963,
+      "min_distance_m": -0.001674,
+      "predicted": false,
+      "steps": 230
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": null,
+    "input_source": "sim_truth",
+    "max_pad_force_n": 3.386021,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.010241,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {},
+    "stop_reason": "contact",
+    "unpredicted_contacts": [
+     [
+      "r_gripper_thumb",
+      "red_cube"
+     ]
+    ]
+   },
+   "failed_by": [
+    "model"
+   ],
+   "failing_checks": [
+    {
+     "allowance_m": 0.000494,
+     "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+     "pair": "finger_pad|red_cube",
+     "rule": 2,
+     "rule_name": "strictly separating",
+     "sample": 1,
+     "value_m": 0.000354
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 230 sample(s), 1.67 mm deep (no rule allows pad on other_object in any phase)",
+    "final_posture": null,
+    "seconds": 2.29,
+    "status": "failed",
+    "stop_reason": "contact"
+   },
+   "kind": "override",
+   "look": {
+    "action": "refuse",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 0.4703,
+    "exempt": 410,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "410 of 774 swept points (52.97 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+    "refused_by": "bound_a",
+    "seen": 364,
+    "shadow_fraction": 0.52972,
+    "shadow_max_fraction": 0.02,
+    "total": 774,
+    "unseen": 410
+   },
+   "overridden_strategy": "retreat:lift_traverse",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "link": "finger_pad",
+     "obstacle": "red_cube",
+     "predicted_depth_mm": 0.858,
+     "why": [
+      "failing check"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "bad",
+    "record_id": "3851ada280bf4216bd0a53a07bf7507e",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "3851ada280bf4216bd0a53a07bf7507e"
+   ],
+   "rollout": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 10.835,
+    "new_contacts": [
+     "r_gripper_finger|red_cube",
+     "r_gripper_thumb|red_cube"
+    ],
+    "object_contacts": [
+     "red_cube"
+    ],
+    "predicted_flight_stop": {
+     "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 0,
+     "reason": "contact"
+    },
+    "rank_key": [
+     1.0,
+     108.0,
+     -0.0
+    ],
+    "reasons": [
+     {
+      "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_finger|red_cube",
+      "rule": "rollout_new_contact"
+     },
+     {
+      "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_thumb|red_cube",
+      "rule": "rollout_new_contact"
+     }
+    ],
+    "refused": true,
+    "sim_s": 3.196,
+    "sim_step": 325176,
+    "start_contacts": [],
+    "start_force_relief_n": 0.0,
+    "state_sha256": "a313fe8bbb45d4a37778690b9c30e162a015a22912d7c678ccbe92fdd18bd8be",
+    "wall_s": 1.2936
+   },
+   "seconds_wall": 3.07,
+   "select_http": 202,
+   "selected_utc": "2026-12-01T17:35:30Z",
+   "state": "stopped",
+   "stops": [
+    {
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 230 sample(s), 1.67 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 1,
+     "stop_reason": "contact"
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000963,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 189
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001674,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 230
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 0.14
+  },
+  {
+   "arrival_posture": "rest",
+   "arrived": false,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T17:36:58Z",
+   "consequences": {
+    "arrived": false,
+    "board_disturbed": false,
+    "contacts": [
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 1.9415,
+      "min_distance_m": -0.000285,
+      "predicted": false,
+      "steps": 97
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 9.958,
+      "min_distance_m": -0.001219,
+      "predicted": true,
+      "steps": 253
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": null,
+    "input_source": "sim_truth",
+    "max_pad_force_n": 1.481909,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.004038,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {},
+    "stop_reason": "contact",
+    "unpredicted_contacts": [
+     [
+      "r_gripper_finger",
+      "red_cube"
+     ]
+    ]
+   },
+   "failed_by": [
+    "model"
+   ],
+   "failing_checks": [
+    {
+     "allowance_m": 0.000494,
+     "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+     "pair": "palm|red_cube",
+     "rule": 1,
+     "rule_name": "no deep start",
+     "sample": 0,
+     "value_m": -0.000777
+    },
+    {
+     "allowance_m": 0.000494,
+     "detail": "a pair that started clear is 0.201 mm under its allowance",
+     "pair": "thumb_pad|red_cube",
+     "rule": 3,
+     "rule_name": "nothing else gets worse",
+     "sample": 2,
+     "value_m": 0.000293
+    },
+    {
+     "allowance_m": 0.0,
+     "detail": "the palm would be 0.516 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+     "pair": "table|palm",
+     "rule": 4,
+     "rule_name": "the table",
+     "sample": 257,
+     "value_m": -0.000516
+    },
+    {
+     "allowance_m": 0.0,
+     "detail": "the thumb_pad would be 0.268 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+     "pair": "table|thumb_pad",
+     "rule": 4,
+     "rule_name": "the table",
+     "sample": 244,
+     "value_m": -0.000268
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 97 sample(s), 0.28 mm deep (no rule allows pad on other_object in any phase)",
+    "final_posture": null,
+    "seconds": 1.8,
+    "status": "failed",
+    "stop_reason": "contact"
+   },
+   "kind": "override",
+   "look": {
+    "action": "refuse",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 0.7133,
+    "exempt": 207,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "207 of 722 swept points (28.67 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+    "refused_by": "bound_a",
+    "seen": 515,
+    "shadow_fraction": 0.2867,
+    "shadow_max_fraction": 0.02,
+    "total": 722,
+    "unseen": 207
+   },
+   "overridden_strategy": "retreat:joint",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "palm",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "failing check",
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "red_cube",
+     "predicted_depth_mm": 13.972,
+     "why": [
+      "failing check"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "palm",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "failing check",
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "retreat:joint:REST",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "bad",
+    "record_id": "3a8b5f55a6f94aaa9298cdccdb7fe8db",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "3a8b5f55a6f94aaa9298cdccdb7fe8db"
+   ],
+   "rollout": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 33.191,
+    "new_contacts": [
+     "r_gripper_finger|red_cube"
+    ],
+    "object_contacts": [
+     "red_cube"
+    ],
+    "predicted_flight_stop": {
+     "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 98 sample(s), 0.43 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 0,
+     "reason": "contact"
+    },
+    "rank_key": [
+     1.0,
+     332.0,
+     -46.0
+    ],
+    "reasons": [
+     {
+      "detail": "the start contact r_gripper_thumb|red_cube gets worse in leg 0 of the rollout: 0.977 mm and 6.945 N, from 0.828 mm and 6.215 N at the start",
+      "leg": 0,
+      "pair": "r_gripper_thumb|red_cube",
+      "rule": "rollout_start_contact"
+     },
+     {
+      "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_finger|red_cube",
+      "rule": "rollout_new_contact"
+     },
+     {
+      "detail": "the rollout moves red_cube 33.2 mm, beyond the 20.0 mm drift tolerance",
+      "leg": null,
+      "pair": "red_cube",
+      "rule": "rollout_object_moved"
+     }
+    ],
+    "refused": true,
+    "sim_s": 3.136,
+    "sim_step": 369952,
+    "start_contacts": [
+     {
+      "cleared_at_leg": null,
+      "increased_at_leg": 0,
+      "max_depth_mm": 0.977,
+      "max_force_n": 6.944501,
+      "pair": "r_gripper_thumb|red_cube",
+      "start_depth_mm": 0.828,
+      "start_force_n": 6.214643
+     }
+    ],
+    "start_force_relief_n": 4.6085,
+    "state_sha256": "609029afb2b8cb92d55acef15219877ac003f9062f3098b1accd971b4461de87",
+    "wall_s": 1.3132
+   },
+   "seconds_wall": 2.05,
+   "select_http": 202,
+   "selected_utc": "2026-12-01T17:36:58Z",
+   "state": "stopped",
+   "stops": [
+    {
+     "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 97 sample(s), 0.28 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 1,
+     "stop_reason": "contact"
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000285,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 97
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001219,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 253
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 1.271
+  },
+  {
+   "arrival_posture": "rest",
+   "arrived": true,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T17:38:26Z",
+   "consequences": {
+    "arrived": true,
+    "board_disturbed": false,
+    "contacts": [
+     {
+      "allowed_by_rules": true,
+      "bodies": [
+       "r_forearm",
+       "table_top"
+      ],
+      "legs": [
+       42
+      ],
+      "max_force_n": 5.0357,
+      "min_distance_m": -0.000122,
+      "predicted": true,
+      "steps": 34
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      "legs": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "max_force_n": 4.8263,
+      "min_distance_m": -0.001058,
+      "predicted": true,
+      "steps": 553
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "legs": [
+       0,
+       1,
+       2
+      ],
+      "max_force_n": 13.8613,
+      "min_distance_m": -0.001474,
+      "predicted": true,
+      "steps": 659
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": "rest",
+    "input_source": "sim_truth",
+    "max_pad_force_n": 3.93094,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.016497,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {},
+    "stop_reason": null,
+    "unpredicted_contacts": []
+   },
+   "failed_by": [
+    "model"
+   ],
+   "failing_checks": [
+    {
+     "allowance_m": 0.000494,
+     "detail": "the clearance does not increase (-0.000086 -> -0.000207) while the pair is under its allowance",
+     "pair": "finger_pad|red_cube",
+     "rule": 2,
+     "rule_name": "strictly separating",
+     "sample": 1,
+     "value_m": -0.000207
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "",
+    "final_posture": "rest",
+    "seconds": 23.07,
+    "status": "moved",
+    "stop_reason": null
+   },
+   "kind": "override",
+   "look": {
+    "action": "refuse",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 0.493,
+    "exempt": 433,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "433 of 854 swept points (50.70 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+    "refused_by": "bound_a",
+    "seen": 421,
+    "shadow_fraction": 0.50703,
+    "shadow_max_fraction": 0.02,
+    "total": 854,
+    "unseen": 433
+   },
+   "overridden_strategy": "retreat:lift_traverse",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "link": "finger_pad",
+     "obstacle": "red_cube",
+     "predicted_depth_mm": 1.88,
+     "why": [
+      "failing check"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "link": "palm",
+     "obstacle": "red_cube",
+     "predicted_depth_mm": 0.013,
+     "why": [
+      "starts under its allowance"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "acceptable",
+    "record_id": "18ea1c8b30c145d6a40357f3b3a7f540",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "18ea1c8b30c145d6a40357f3b3a7f540"
+   ],
+   "rollout": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 12.776,
+    "new_contacts": [
+     "r_gripper_thumb|red_cube"
+    ],
+    "object_contacts": [
+     "red_cube"
+    ],
+    "predicted_flight_stop": {
+     "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 129 sample(s), 0.13 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 0,
+     "reason": "contact"
+    },
+    "rank_key": [
+     1.0,
+     128.0,
+     -2.0
+    ],
+    "reasons": [
+     {
+      "detail": "the start contact r_gripper_finger|red_cube gets worse in leg 0 of the rollout: 0.128 mm and 0.977 N, from 0.107 mm and 0.199 N at the start",
+      "leg": 0,
+      "pair": "r_gripper_finger|red_cube",
+      "rule": "rollout_start_contact"
+     },
+     {
+      "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_thumb|red_cube",
+      "rule": "rollout_new_contact"
+     }
+    ],
+    "refused": true,
+    "sim_s": 3.112,
+    "sim_step": 413307,
+    "start_contacts": [
+     {
+      "cleared_at_leg": 4,
+      "increased_at_leg": 0,
+      "max_depth_mm": 0.259,
+      "max_force_n": 2.68432,
+      "pair": "r_gripper_finger|red_cube",
+      "start_depth_mm": 0.107,
+      "start_force_n": 0.199206
+     }
+    ],
+    "start_force_relief_n": 0.1992,
+    "state_sha256": "4b392f4d2986259dbace85269f00c2cd58764ce84e3e7beea212ec0e3a017a30",
+    "wall_s": 1.5341
+   },
+   "seconds_wall": 23.16,
+   "select_http": 202,
+   "selected_utc": "2026-12-01T17:38:26Z",
+   "state": "done",
+   "stops": [
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001058,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 212
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001474,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 233
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000543,
+     "leg": 1,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 86
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001249,
+     "leg": 1,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 245
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000478,
+     "leg": 2,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 143
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000469,
+     "leg": 2,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 181
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000147,
+     "leg": 3,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 112
+    },
+    {
+     "allowed": true,
+     "cap_n": null,
+     "depth_m": 0.000122,
+     "leg": 42,
+     "max_force_n": null,
+     "pair": [
+      "r_forearm",
+      "table_top"
+     ],
+     "steps": 34
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 0.701
+  }
+ ],
+ "construction": {
+  "allowance_mm": 0.494,
+  "cell": "cell_r3c2",
+  "clearance_mm": {
+   "finger": 0.344,
+   "palm": 1.976,
+   "thumb": 3.2066
+  },
+  "construct_seconds": 2.88,
+  "delta_mm": 0.15,
+  "deltas_tried": [
+   {
+    "delta_mm": 0.15,
+    "refused": true,
+    "way_out": null
+   }
+  ],
+  "gripper_deg": -57.0,
+  "input_source": "sim_truth",
+  "joints": [
+   -52.5534,
+   -10.1528,
+   89.2236,
+   -64.8741,
+   -23.6934,
+   42.4228,
+   44.4035
+  ],
+  "object_id": "red_cube",
+  "plan_present": [
+   -70.0,
+   -25.0,
+   0.0,
+   -80.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.21,
+     0.34
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.21,
+     0.34
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.21,
+     0.34
+    ]
+   }
+  ],
+  "requested_delta_mm": 0.15,
+  "target_finger_mm": 0.344,
+  "way_out": null
+ },
+ "final_joints_deg": {
+  "r_antenna": 0.0,
+  "r_arm_yaw": -55.13,
+  "r_elbow_pitch": -80.86,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.41,
+  "r_shoulder_roll": 14.63,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "final_posture": "rest",
+ "finished_utc": "2026-12-01T17:38:49Z",
+ "flight_seconds": [
+  2.29,
+  1.8,
+  23.07
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": true,
+  "cap_n": null,
+  "detail": "",
+  "max_force_n": null,
+  "pair": [
+   "r_gripper_finger",
+   "red_cube"
+  ],
+  "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+  "status": "moved",
+  "stop_reason": null
+ },
+ "mode": "learning",
+ "mode_set": {
+  "error": null,
+  "http": 200,
+  "mode": "learning"
+ },
+ "override_consequences": {
+  "arrived": true,
+  "board_disturbed": false,
+  "contacts": [
+   {
+    "allowed_by_rules": true,
+    "bodies": [
+     "r_forearm",
+     "table_top"
+    ],
+    "legs": [
+     42
+    ],
+    "max_force_n": 5.0357,
+    "min_distance_m": -0.000122,
+    "predicted": true,
+    "steps": 34
+   },
+   {
+    "allowed_by_rules": false,
+    "bodies": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "legs": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "max_force_n": 4.8263,
+    "min_distance_m": -0.001058,
+    "predicted": true,
+    "steps": 553
+   },
+   {
+    "allowed_by_rules": false,
+    "bodies": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "legs": [
+     0,
+     1,
+     2
+    ],
+    "max_force_n": 13.8613,
+    "min_distance_m": -0.001474,
+    "predicted": true,
+    "steps": 659
+   }
+  ],
+  "drift_tolerance_m": 0.02,
+  "final_posture": "rest",
+  "input_source": "sim_truth",
+  "max_pad_force_n": 3.93094,
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.016497,
+   "soda_can": 0.0
+  },
+  "over_drift_tolerance_m": {},
+  "stop_reason": null,
+  "unpredicted_contacts": []
+ },
+ "part_placed": {
+  "pos_xyz": [
+   0.5842000000742625,
+   3.6284172524184754e-10,
+   0.769955041320723
+  ],
+  "quat_wxyz": [
+   1.0,
+   3.507786872093564e-17,
+   9.619159715662917e-18,
+   7.795980037706508e-10
+  ]
+ },
+ "plan_seconds": [
+  85.66,
+  83.47,
+  84.52
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|withdrawal refused|present:+15/+15/+90/+15",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": {
+     "arrival_posture": "rest",
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failed_by": [
+      "model"
+     ],
+     "failing_checks": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "failing_count": 1,
+     "predicted_contacts": [
+      [
+       "board",
+       "r_forearm"
+      ],
+      [
+       "board",
+       "r_gripper_thumb"
+      ],
+      [
+       "r_forearm",
+       "table_top"
+      ],
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      [
+       "r_gripper_thumb",
+       "table_top"
+      ]
+     ],
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 10.835,
+      "new_contacts": [
+       "r_gripper_finger|red_cube",
+       "r_gripper_thumb|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "reasons": [
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_new_contact"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.196,
+      "sim_step": 325176,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "a313fe8bbb45d4a37778690b9c30e162a015a22912d7c678ccbe92fdd18bd8be",
+      "wall_s": 1.2936
+     },
+     "worst_violation_mm": 0.14
+    },
+    "override_available": true,
+    "override_ranking": [
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "max_displacement_mm": 10.835,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.14
+     },
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:PRESENT@5cm",
+      "max_displacement_mm": 10.835,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.14
+     },
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+      "max_displacement_mm": 10.835,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.14
+     }
+    ],
+    "override_reason": "",
+    "tried": []
+   },
+   "looks": [],
+   "plan_seconds_server": 85.43,
+   "proposal_ids": [],
+   "recovery_id": "3aaf19a537664aa2",
+   "refused": [
+    {
+     "candidate": "reseat",
+     "failing": [],
+     "reason": "no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat"
+    },
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.432 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.432 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.633 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.231 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.373 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.109 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the forearm would be 0.196 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the palm would be 0.275 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the palm would be 0.081 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.170 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the palm would be 0.235 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.716 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T17:34:02Z",
+   "reseat_refusal": null,
+   "rollout": {
+    "override_choice": {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 10.835,
+      "new_contacts": [
+       "r_gripper_finger|red_cube",
+       "r_gripper_thumb|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "reasons": [
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_new_contact"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.196,
+      "sim_step": 325176,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "a313fe8bbb45d4a37778690b9c30e162a015a22912d7c678ccbe92fdd18bd8be",
+      "wall_s": 1.2936
+     }
+    },
+    "proposals": {},
+    "refused_by_rollout": [],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      1.3139,
+      1.2936,
+      1.2753,
+      1.3054,
+      1.2904,
+      1.2822,
+      1.2843,
+      1.298,
+      1.4232,
+      2.0853,
+      1.5648,
+      1.3832,
+      1.3936,
+      1.3358,
+      1.3404,
+      1.3174
+     ],
+     "candidates": 16,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0028,
+     "request_sha256": "7c891d79c2f22372d29e7573b836ae93060f6216c3a39046cfecd8e586d0f9ff",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 325176,
+     "snapshot_ms": 0.93,
+     "state_sha256": "a313fe8bbb45d4a37778690b9c30e162a015a22912d7c678ccbe92fdd18bd8be",
+     "timeout_s": 90.0,
+     "wall_s": 22.1909
+    }
+   },
+   "seconds": 85.66,
+   "state": "ready"
+  },
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|present:+20/+15/+85/+15",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": {
+     "arrival_posture": "rest",
+     "candidate": "retreat:joint:REST",
+     "failed_by": [
+      "model"
+     ],
+     "failing_checks": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.201 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.516 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.268 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "failing_count": 4,
+     "predicted_contacts": [
+      [
+       "board",
+       "r_forearm"
+      ],
+      [
+       "board",
+       "r_gripper_thumb"
+      ],
+      [
+       "r_forearm",
+       "table_top"
+      ],
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      [
+       "r_gripper_thumb",
+       "table_top"
+      ]
+     ],
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 33.191,
+      "new_contacts": [
+       "r_gripper_finger|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 98 sample(s), 0.43 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       332.0,
+       -46.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_thumb|red_cube gets worse in leg 0 of the rollout: 0.977 mm and 6.945 N, from 0.828 mm and 6.215 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_start_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the rollout moves red_cube 33.2 mm, beyond the 20.0 mm drift tolerance",
+        "leg": null,
+        "pair": "red_cube",
+        "rule": "rollout_object_moved"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.136,
+      "sim_step": 369952,
+      "start_contacts": [
+       {
+        "cleared_at_leg": null,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.977,
+        "max_force_n": 6.944501,
+        "pair": "r_gripper_thumb|red_cube",
+        "start_depth_mm": 0.828,
+        "start_force_n": 6.214643
+       }
+      ],
+      "start_force_relief_n": 4.6085,
+      "state_sha256": "609029afb2b8cb92d55acef15219877ac003f9062f3098b1accd971b4461de87",
+      "wall_s": 1.3132
+     },
+     "worst_violation_mm": 1.271
+    },
+    "override_available": true,
+    "override_ranking": [
+     {
+      "failing_count": 4,
+      "id": "retreat:joint:REST",
+      "max_displacement_mm": 33.191,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       332.0,
+       -46.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 1.271
+     },
+     {
+      "failing_count": 3,
+      "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+      "max_displacement_mm": 34.034,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       340.0,
+       -62.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 1.446
+     },
+     {
+      "failing_count": 3,
+      "id": "retreat:lift_traverse:PRESENT@10cm",
+      "max_displacement_mm": 34.034,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       340.0,
+       -62.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 1.446
+     }
+    ],
+    "override_reason": "",
+    "tried": [
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 230 sample(s), 1.67 mm deep (no rule allows pad on other_object in any phase)",
+      "kind": "lift_traverse",
+      "recovery_id": "3aaf19a537664aa2",
+      "stop_depth_m": 0.001674,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "stop_reason": "contact"
+     }
+    ]
+   },
+   "looks": [],
+   "plan_seconds_server": 83.32,
+   "proposal_ids": [],
+   "recovery_id": "26721829eed942a4",
+   "refused": [
+    {
+     "candidate": "reseat",
+     "failing": [],
+     "reason": "no named posture is within 25 degrees on every gross joint (the nearest is present, 85.8 degrees off on its worst joint), so the arm goes to the checked retreat"
+    },
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.225 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.001005) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.008 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000952) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.111 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000917) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.296 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.225 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.001005) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.008 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000952) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.111 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000917) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.296 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.963 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.001005) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.008 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000952) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.111 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000917) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.296 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.201 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.516 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.001005) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.008 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000952) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.111 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.777 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000777 -> -0.000917) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.296 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T17:35:33Z",
+   "reseat_refusal": null,
+   "rollout": {
+    "override_choice": {
+     "candidate": "retreat:joint:REST",
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 33.191,
+      "new_contacts": [
+       "r_gripper_finger|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 98 sample(s), 0.43 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       332.0,
+       -46.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_thumb|red_cube gets worse in leg 0 of the rollout: 0.977 mm and 6.945 N, from 0.828 mm and 6.215 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_start_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the rollout moves red_cube 33.2 mm, beyond the 20.0 mm drift tolerance",
+        "leg": null,
+        "pair": "red_cube",
+        "rule": "rollout_object_moved"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.136,
+      "sim_step": 369952,
+      "start_contacts": [
+       {
+        "cleared_at_leg": null,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.977,
+        "max_force_n": 6.944501,
+        "pair": "r_gripper_thumb|red_cube",
+        "start_depth_mm": 0.828,
+        "start_force_n": 6.214643
+       }
+      ],
+      "start_force_relief_n": 4.6085,
+      "state_sha256": "609029afb2b8cb92d55acef15219877ac003f9062f3098b1accd971b4461de87",
+      "wall_s": 1.3132
+     }
+    },
+    "proposals": {},
+    "refused_by_rollout": [],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      1.3183,
+      1.3173,
+      1.3172,
+      1.2892,
+      1.2922,
+      1.381,
+      1.3684,
+      1.3707,
+      1.2498,
+      1.3397,
+      1.3856,
+      1.39,
+      1.3132,
+      1.305,
+      1.337,
+      1.3413
+     ],
+     "candidates": 16,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0019,
+     "request_sha256": "96303431c8f412d551892f2f7b00feb396753f6518c1169783e4cea46678617d",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 369952,
+     "snapshot_ms": 1.574,
+     "state_sha256": "609029afb2b8cb92d55acef15219877ac003f9062f3098b1accd971b4461de87",
+     "timeout_s": 90.0,
+     "wall_s": 21.3198
+    }
+   },
+   "seconds": 83.47,
+   "state": "ready"
+  },
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|present:+25/+15/+80/+15",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": {
+     "arrival_posture": "rest",
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failed_by": [
+      "model"
+     ],
+     "failing_checks": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000207) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "failing_count": 1,
+     "predicted_contacts": [
+      [
+       "board",
+       "r_forearm"
+      ],
+      [
+       "board",
+       "r_gripper_thumb"
+      ],
+      [
+       "r_forearm",
+       "table_top"
+      ],
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      [
+       "r_gripper_thumb",
+       "table_top"
+      ]
+     ],
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 12.776,
+      "new_contacts": [
+       "r_gripper_thumb|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 129 sample(s), 0.13 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       128.0,
+       -2.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_finger|red_cube gets worse in leg 0 of the rollout: 0.128 mm and 0.977 N, from 0.107 mm and 0.199 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_start_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_new_contact"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.112,
+      "sim_step": 413307,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 4,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.259,
+        "max_force_n": 2.68432,
+        "pair": "r_gripper_finger|red_cube",
+        "start_depth_mm": 0.107,
+        "start_force_n": 0.199206
+       }
+      ],
+      "start_force_relief_n": 0.1992,
+      "state_sha256": "4b392f4d2986259dbace85269f00c2cd58764ce84e3e7beea212ec0e3a017a30",
+      "wall_s": 1.5341
+     },
+     "worst_violation_mm": 0.701
+    },
+    "override_available": true,
+    "override_ranking": [
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+      "max_displacement_mm": 12.776,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       128.0,
+       -2.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.701
+     },
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:PRESENT@10cm",
+      "max_displacement_mm": 12.776,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       128.0,
+       -2.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.701
+     },
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+      "max_displacement_mm": 12.776,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       128.0,
+       -2.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.701
+     }
+    ],
+    "override_reason": "",
+    "tried": [
+     {
+      "candidate": "retreat:joint:REST",
+      "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 97 sample(s), 0.28 mm deep (no rule allows pad on other_object in any phase)",
+      "kind": "joint",
+      "recovery_id": "26721829eed942a4",
+      "stop_depth_m": 0.001219,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "stop_reason": "contact"
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 230 sample(s), 1.67 mm deep (no rule allows pad on other_object in any phase)",
+      "kind": "lift_traverse",
+      "recovery_id": "3aaf19a537664aa2",
+      "stop_depth_m": 0.001674,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "stop_reason": "contact"
+     }
+    ]
+   },
+   "looks": [],
+   "plan_seconds_server": 83.51,
+   "proposal_ids": [],
+   "recovery_id": "267fd18ab04840f9",
+   "refused": [
+    {
+     "candidate": "reseat",
+     "failing": [],
+     "reason": "no named posture is within 25 degrees on every gross joint (the nearest is present, 81.4 degrees off on its worst joint), so the arm goes to the checked retreat"
+    },
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.187 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000222) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.056 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000207) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000333) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.187 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000222) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.056 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000207) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000333) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 1.080 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000222) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000207) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000333) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.315 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.462 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.447 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000222) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.129 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the forearm would be 0.111 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|forearm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000207) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the forearm would be 0.128 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the palm would be 0.186 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (-0.000086 -> -0.000333) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the palm would be 0.091 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.216 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T17:37:00Z",
+   "reseat_refusal": null,
+   "rollout": {
+    "override_choice": {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 12.776,
+      "new_contacts": [
+       "r_gripper_thumb|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 129 sample(s), 0.13 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       128.0,
+       -2.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_finger|red_cube gets worse in leg 0 of the rollout: 0.128 mm and 0.977 N, from 0.107 mm and 0.199 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_start_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_new_contact"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.112,
+      "sim_step": 413307,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 4,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.259,
+        "max_force_n": 2.68432,
+        "pair": "r_gripper_finger|red_cube",
+        "start_depth_mm": 0.107,
+        "start_force_n": 0.199206
+       }
+      ],
+      "start_force_relief_n": 0.1992,
+      "state_sha256": "4b392f4d2986259dbace85269f00c2cd58764ce84e3e7beea212ec0e3a017a30",
+      "wall_s": 1.5341
+     }
+    },
+    "proposals": {},
+    "refused_by_rollout": [],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      1.3879,
+      1.5837,
+      1.5341,
+      1.3786,
+      1.3999,
+      1.4015,
+      1.3645,
+      1.3767,
+      1.3289,
+      1.3532,
+      1.3758,
+      1.2894,
+      1.3678,
+      1.3319,
+      1.3735,
+      1.3987
+     ],
+     "candidates": 16,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0015,
+     "request_sha256": "1a22acf035ab899e5ef5f73ef1f3caf16257d98d030d17fb45222268a8a244fe",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 413307,
+     "snapshot_ms": 1.221,
+     "state_sha256": "4b392f4d2986259dbace85269f00c2cd58764ce84e3e7beea212ec0e3a017a30",
+     "timeout_s": 90.0,
+     "wall_s": 22.2498
+    }
+   },
+   "seconds": 84.52,
+   "state": "ready"
+  }
+ ],
+ "rating_rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else",
+ "ratings": [
+  {
+   "error": null,
+   "http": 200,
+   "rating": "bad",
+   "record_id": "3851ada280bf4216bd0a53a07bf7507e",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  },
+  {
+   "error": null,
+   "http": 200,
+   "rating": "bad",
+   "record_id": "3a8b5f55a6f94aaa9298cdccdb7fe8db",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  },
+  {
+   "error": null,
+   "http": 200,
+   "rating": "acceptable",
+   "record_id": "18ea1c8b30c145d6a40357f3b3a7f540",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  }
+ ],
+ "recovered": true,
+ "recovered_by": "override",
+ "requested_delta_mm": 0.15,
+ "scenario": "A3",
+ "seed": 2,
+ "setup_retargets": [],
+ "setup_steps": [
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 14.2049,
+    "palm": 32.8759,
+    "thumb": 14.1382
+   },
+   "done": false,
+   "k": 0,
+   "offset_deg": [
+    0.9876,
+    -0.0359,
+    0.4056,
+    0.2552,
+    -0.0393,
+    0.0177,
+    0.0407
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 29.6 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 15.903,
+    "palm": 29.7996,
+    "thumb": 7.2851
+   },
+   "done": false,
+   "k": 1,
+   "offset_deg": [
+    0.9932,
+    -0.0474,
+    0.5236,
+    0.256,
+    -0.0422,
+    0.03,
+    0.0431
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 19.0 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 9.1573,
+    "palm": 20.799,
+    "thumb": 5.3209
+   },
+   "done": false,
+   "k": 2,
+   "offset_deg": [
+    0.986,
+    -0.0588,
+    0.5573,
+    0.2652,
+    -0.0441,
+    0.0375,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 10.6 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 3.1167,
+    "palm": 12.718,
+    "thumb": 3.7861
+   },
+   "done": false,
+   "k": 3,
+   "offset_deg": [
+    0.98,
+    -0.065,
+    0.5425,
+    0.271,
+    -0.0435,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 5.1 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 1.4343,
+    "palm": 7.1676,
+    "thumb": 2.9758
+   },
+   "done": false,
+   "k": 4,
+   "offset_deg": [
+    0.9773,
+    -0.0685,
+    0.5338,
+    0.2714,
+    -0.0427,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 2.1 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 1.374,
+    "palm": 4.1662,
+    "thumb": 2.5356
+   },
+   "done": false,
+   "k": 5,
+   "offset_deg": [
+    0.9759,
+    -0.0704,
+    0.529,
+    0.2712,
+    -0.0422,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 0.0 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 1.3421,
+    "palm": 2.0396,
+    "thumb": 2.2105
+   },
+   "done": false,
+   "k": 6,
+   "offset_deg": [
+    0.975,
+    -0.0717,
+    0.5256,
+    0.271,
+    -0.0419,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "fine: finger +0.998 mm, palm +0.063 mm"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 0.6507,
+    "palm": 2.002,
+    "thumb": 2.8864
+   },
+   "done": false,
+   "k": 7,
+   "offset_deg": [
+    0.9735,
+    -0.0714,
+    0.526,
+    0.2719,
+    -0.042,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "fine: finger +0.307 mm, palm +0.026 mm"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 0.4376,
+    "palm": 1.986,
+    "thumb": 3.094
+   },
+   "done": false,
+   "k": 8,
+   "offset_deg": [
+    0.9731,
+    -0.0713,
+    0.5261,
+    0.2722,
+    -0.042,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "fine: finger +0.094 mm, palm +0.010 mm"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 0.3726,
+    "palm": 1.9801,
+    "thumb": 3.157
+   },
+   "done": true,
+   "k": 9,
+   "part_moved_mm": 0.0,
+   "phase": "within tolerance"
+  }
+ ],
+ "setup_target": {
+  "allowance_mm": 0.494,
+  "finger_target_mm": 0.344,
+  "ladder_rungs_flown": 14,
+  "palm_target_mm": 1.9763,
+  "standoff_m": 0.04227872731778558
+ },
+ "setup_verification": {
+  "aborted": null,
+  "allowance_mm": 0.494,
+  "checks": {
+   "finger_inside_allowance_not_touching": true,
+   "no_arm_part_contact_in_sim": true,
+   "palm_not_in_part": true,
+   "part_not_moved": true,
+   "setup_completed": true,
+   "thumb_not_in_part": true,
+   "withdrawal_refused": true
+  },
+  "clearance_mm": {
+   "finger": 0.3726,
+   "palm": 1.9801,
+   "thumb": 3.157
+  },
+  "failed": [],
+  "finger_target_mm": 0.344,
+  "input_source": "sim_truth",
+  "palm_target_mm": 1.9763,
+  "part_limit_mm": 0.2,
+  "part_moved_mm": 0.0,
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   }
+  ],
+  "sim_contacts_checked": true,
+  "sim_contacts_with_part": [],
+  "verified": true,
+  "way_out": null
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": 89.23,
+  "r_elbow_pitch": -64.86,
+  "r_forearm_yaw": -23.7,
+  "r_gripper": -56.96,
+  "r_shoulder_pitch": -52.56,
+  "r_shoulder_roll": -10.15,
+  "r_wrist_pitch": 42.42,
+  "r_wrist_roll": 44.4
+ },
+ "start_posture": null,
+ "started_utc": "2026-12-01T17:31:42Z",
+ "stuck": false,
+ "total_recovery_seconds": 287.07,
+ "trigger": {
+  "code": "withdrawal refused",
+  "observed": true,
+  "plan_way_out_refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,527 @@
+{
+ "attempts": [],
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -63.68,
+  "r_elbow_pitch": -80.79,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.23,
+  "r_shoulder_roll": 15.06,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "final_posture": null,
+ "finished_utc": "2026-12-01T15:28:36Z",
+ "flight_seconds": [],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": null,
+ "mode": "normal",
+ "mode_set": {
+  "error": null,
+  "http": 200,
+  "mode": "normal"
+ },
+ "note": "no proposal: no recovery candidate passed every check, so today's refusal stands: no commanded history recorded; the exempt forearm is 0.417 mm below the table, deeper than max(its start depth 0.101 mm, its declared REST depth 0.357 mm); the exempt thumb_pad is 16.898 mm below the table, deeper than max(its start depth 16.237 mm, its declared REST depth 16.782 mm); the forearm started 0.101 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.153 mm deep, not shallower than the 0.101 mm before; the palm started 6.044 mm below the table, and a retreat may start in contact only if its depth strictly d",
+ "plan_seconds": [
+  169.03
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "looks": [],
+   "plan_seconds_server": 168.22,
+   "proposal_ids": [],
+   "recovery_id": "a3cb3a686a214ba6",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "the exempt forearm is 0.417 mm below the table, deeper than max(its start depth 0.101 mm, its declared REST depth 0.357 mm)",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the exempt thumb_pad is 16.898 mm below the table, deeper than max(its start depth 16.237 mm, its declared REST depth 16.782 mm)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the forearm started 0.101 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.153 mm deep, not shallower than the 0.101 mm before",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the palm started 6.044 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 6.156 mm deep, not shallower than the 6.044 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 16.237 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 16.326 mm deep, not shallower than the 16.237 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the thumb_pad would be 0.048 mm below the table surface (it cleared the table at sample 92 and is held to the surface from there; it is exempt again only at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:lift_lower",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:lift_lower@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.134 mm and 12.394 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start",
+       "pair": "r_forearm|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T15:25:47Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -417.0,
+      "detail": "the exempt forearm is 0.417 mm below the table, deeper than max(its start depth 0.101 mm, its declared REST depth 0.357 mm)",
+      "limit_um": -357.0,
+      "margin_um": -60.0,
+      "pair": "table|forearm",
+      "rule": 4,
+      "sample": 4
+     },
+     {
+      "clearance_um": -16898.0,
+      "detail": "the exempt thumb_pad is 16.898 mm below the table, deeper than max(its start depth 16.237 mm, its declared REST depth 16.782 mm)",
+      "limit_um": -16782.0,
+      "margin_um": -116.0,
+      "pair": "table|thumb_pad",
+      "rule": 4,
+      "sample": 5
+     }
+    ]
+   },
+   "rollout": {
+    "override_choice": null,
+    "proposals": {},
+    "refused_by_rollout": [
+     {
+      "candidate": "reseat:lift_lower",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "reseat:lift_lower@5cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:PRESENT",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.134 mm and 12.394 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:REST_OUT>PRESENT",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:PRESENT@5cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:PRESENT@10cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:PRESENT@15cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:REST_OUT>REST",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.106 mm and 11.123 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST@10cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST@15cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.121 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.117 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+      "details": [
+       "the start contact r_forearm|table_top gets worse in leg 0 of the rollout: 0.114 mm and 5.113 N, from 0.103 mm and 5.113 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     }
+    ],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      2.4041,
+      2.4457,
+      2.8163,
+      2.3462,
+      2.5012,
+      2.5905,
+      2.5405,
+      2.5668,
+      2.5889,
+      2.4917,
+      2.2903,
+      2.5581,
+      2.6135,
+      2.6794,
+      2.472,
+      2.5061
+     ],
+     "candidates": 16,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0095,
+     "request_sha256": "d4a573d75646bfa5c268d6dc17bd02954a328405e298eb6bb00c538bca256998",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 80091,
+     "snapshot_ms": 1.449,
+     "state_sha256": "5b96c2b996e42ee90b1bdf94be52ec27129858fdea32159d9c607b8a394319ce",
+     "timeout_s": 90.0,
+     "wall_s": 40.4176
+    }
+   },
+   "seconds": 169.03,
+   "state": "refused"
+  }
+ ],
+ "recovered": false,
+ "recovered_by": null,
+ "scenario": "A1",
+ "seed": 1,
+ "start": {
+  "base_offset_deg": -9.0,
+  "jitter_deg": 0.0,
+  "joint": "r_arm_yaw",
+  "offset_deg": -9.0,
+  "scenario": "A1",
+  "seed": 1,
+  "start_id": "r_arm_yaw -9"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -63.68,
+  "r_elbow_pitch": -80.79,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.23,
+  "r_shoulder_roll": 15.06,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "start_posture": null,
+ "started_utc": "2026-12-01T15:25:32Z",
+ "stuck": true,
+ "total_recovery_seconds": 169.04,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 9 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "e106ebe7a7bd40618fa4ad56e6dbf6f0",
+  "task_state": "failed"
+ }
+}

@@ -16,6 +16,7 @@
   - 2026-11-30 (owner decisions of the day, three, recorded together): **(1)** the robot-shadow exemption with its two bounds (the entry above, §2.4 item 5). **(2)** The look grades only the swept points inside a WORKSPACE (Option 1, §2.4 item 6): the `table_top` footprint from the table surface up to `LOOK_WORKSPACE_HEIGHT_M` (0.302 m), less a keep-out column round each of the robot's fixed bodies. Bound (a) at 2 % and bound (b) apply unchanged inside it, and the denominator of bound (a) is the inside points. A swept point outside it is guarded by the model check alone: counted, recorded with a location summary and shown on the card, and never a refusal reason. The look's neck poses are chosen on the inside points only. Why: the offline workspace analysis (2026-11-30) found that the points beside the torso, pedestal and shoulder cannot be seen from any neck pose and lie inside the table footprint and under the height, so no pose planner and no height alone could pass them; the 22 offline starts gave 0 recoveries with the footprint and the derived height alone, 4 with the height cut to 0.25 m, and 14 with the keep-out columns. **(3)** The keep-out: the xy extent of the torso, the pedestal and the right shoulder (from the compiled model), grown by `LOOK_WORKSPACE_KEEPOUT_M` (0.05 m), from the surface up to the workspace top. Height and margin are provisional constants (`recovery_defaults.py`, §0.1); a test holds the height to its derivation (`max(POINT_LIFT_MAX, CraneSpec.via_rungs x rung_m + the tallest manipulable part)`). The stuck starts that remain (the five thumb starts, the two A2 starts that rule 4 refuses at the start, and A1 yaw -9, whose retreat stops on the forearm's REST contact) are reported with their causes and given NO allowance. The mast is in neither the scene model nor the physics: recorded in §2.4, sim issue #245 ("Model the mast (geometry and collision) before any robot transfer of the recovery look"); it does not block #213 because nothing in the simulator can collide with it.
   - 2026-11-28 (amendments): (1) the §4 strategies (re-pick and re-place, rotated-block grasp, top-down cylinder grasp, and the orientation classes they use) stay in learning mode at first. Each moves into normal mode only after it has passed its acceptance scenarios and the owner has promoted it (`PROMOTION_K` clean runs plus owner approval). Promotion is stored as a promoted-strategy record, shown in the panel and the run manifest, and reverted by any unclean normal-mode run (§4, §5.5, §6). (3) Head follow keeps its own switch, ON by default in the sim once #215 is merged, OFF in the normal-mode regression, and never applies to the robot (§7). (4) Normal-mode recoveries are also written to the experience store, tagged `mode: normal` and unrated; unrated records never count toward promotion (§5.4, §6, §8 N2). (5) Stuck-run targets: normal mode 0 in A1–A3 and today's count in A4–A10, learning mode 0 in all ten, and the normal-mode targets tighten as strategies are promoted (§8). Accepted as written: (2) the override is reachable only after #214a (§3), and (6) the config path `src/reachy_ai/tasks/recovery_defaults.py` with `PROMOTION_K` = 3 as an owner setting (§0.1).
   - 2026-11-30 (owner decisions for #214a, sim #250): build the learning-mode switch (sim only, `normal` by default, locked during motion), the proposal set, the operator override to PRESENT or REST with its second confirm ("move despite the consequence"), ratings, experience records (normal-mode recoveries unrated), and promotion with the OWNER'S APPROVAL IN THE PANEL, **recorded with who and when, and revocable** (§5.4, §5.5; revocation is recorded with who, when and why, and a revoked record is out of force at once and needs the whole rule again). The readings #214a made where this note was silent are listed in §9.2 for review.
+  - 2026-12-01 (owner decisions on #253 and for #248): **(1)** the readings of §9.2 are accepted, except reading 2: the override's candidates are ranked FIRST by their predicted contact with, and displacement of, movable objects (fewest and least), then by the current keys (§3). #253 was merged with reading 2 as built; the new order came with #248. **(2)** #248: before flight, the first leg(s) of each ranked recovery candidate are rolled out in a copy of the simulator at its current state (same physics, same command profile, no effect on the live simulation). A candidate is refused when its rollout increases any start contact's depth or force, creates a new contact the existing rules do not allow, or moves an object beyond `OBJECT_DRIFT_TOL`. Surviving candidates are ranked by the rollout, and the rollout's predicted object contacts and displacement rank the override's choices. Thresholds are unchanged and the kinematic checks stay as they are (the rollout only adds refusals). The rollout result is recorded in each proposal and recovery record, and its time is bounded (§2.6). The readings #248 made are listed in §9.3 for review.
 
 ## 0. The problem, and what does not change
 
@@ -173,12 +174,30 @@ Until P3 exists the look does not add obstacle data. Its job in the sim is to pr
 - **A stop** halts streaming and holds the commanded pose. There is no automatic replan. The outcome is recorded. In `normal` mode the refusal stands and nothing further is offered. In learning mode a new proposal set is offered (§6).
 - **Arrival.** The flight has arrived only when `posture_of` recognises the target, or for REST_OUT, when the remaining measured legs have been flown.
 
+### 2.6 The physics rollout of the first legs (#248)
+
+The model check (§2.2, §2.3) judges a path in the kinematic model. #247's evidence is that physics disagrees at the start: every retreat from a start with a REST support pair in contact pressed that pair harder in its first leg (the forearm 5.1 → 16.6 N in A1 seed 1), and the strictly separating start rule stopped it in flight. So before a candidate is offered, and again before it flies, its first legs are flown in a COPY of the simulator (owner decision 2026-12-01).
+
+- **Where.** The native server, behind the read-only `rollout` message (`docs/remote_protocol.md`). The sim thread copies the model, the data and the actuator controller's state between two steps. A worker thread steps the copy; `mj_step` releases the GIL, so the live loop keeps its rate. The live simulation is never stepped, edited or reset (CLAUDE.md rules 7 and 8). One copy serves every candidate of a plan, so their results compare.
+- **What is flown.** The candidate's first `ROLLOUT_LEGS` (6) flight legs (`flight.split_legs`: ≤ 5° each at 10°/s), with the flight's command profile: the SDK's minimum-jerk `goto` from the joint's last commanded GOAL (the SDK starts a goto from `goal_position`, not the present position) sampled at 100 Hz and applied at the bridge's 20 ms cadence, then the flight's re-stream passes (`TRACK_TOL`, 5 retries). A compliant arm is stiffened in the copy, holding where it is, as the flight's `turn_on` does. Not modelled: the jitter of the SDK and bridge loops, and the pause between legs while the flight reads its monitor.
+- **What is measured.** With `contact_monitor.RuntimeContactMonitor` itself: a start window (`ROLLOUT_HOLD_S`, 0.1 s, goals unchanged) and one window per leg, each with the pairs (`steps`, `deepest_m`, `max_force_n`, `last_*`), the pad force, the tracked objects' positions and the arm's joints.
+- **Refused** (`rollout.py`, rule version 1), when in the rollout:
+  1. a **start contact** (a pair in the start window) gets worse: in a leg window before it has cleared, its `deepest_m` or `max_force_n` exceeds its start-window maximum;
+  2. a **new contact** (not in the start window, or back after clearing) is one the existing rules do not allow, judged by the flight's own judge (`flight.judge_recorded`: `contact_rules` under `Phase.RECOVER` with the posture and the contact route, and the REST re-seat's in-flight allowance with its depth bound and force cap);
+  3. a tracked object moves more than `OBJECT_DRIFT_TOL` (0.02 m) from where it was at the end of the start window;
+  4. the rollout did not cover its legs (the simulated bound `ROLLOUT_MAX_SIM_S`, 8 s, or the wall budget `ROLLOUT_BUDGET_S`, 5 s per candidate) or could not run at all.
+- **Recorded, not refused.** The flight's own verdict on the same windows (`predicted_flight_stop`): its first stop by any rule (a retreat's start exemption broken, the pad force cap, the 0.2 mm object-moved limit, a leg that does not converge).
+- **Ranked.** Survivors by the rollout first (fewest movable objects touched, the least displacement of any of them to 0.1 mm, the most start-contact force relieved to 0.1 N), then by the existing order. The override's choices (learning mode) FIRST by the two object terms, then by the current keys (§3). A movable object is a tracked object.
+- **Where it runs.** In the plan, for every candidate that passed the model check (and, in learning mode, every candidate to PRESENT or REST), before the look; a refused one is listed under `refused` with the rollout's checks and stays a choice for the override. In the flight job, again, for the one proposal confirmed, from the state it is about to fly from, after the board re-check and before the motors come on: a refusal there moves nothing. The override and the follow-on `LOWER_TO_REST` are not rolled out before they fly.
+- **Recorded.** Each proposal, override choice, flight and recovery record carries its rollout (rule version, refused and why, the start contacts and where each cleared or got worse, the new contacts, the objects touched and moved, the predicted flight stop, the simulated and wall times, `state_sha256`). The plan's set carries the run's time, queue time and copy time.
+- **Deterministic.** The same copy and request give the same windows (`state_sha256` hashes the copy's integration state and the controller's state).
+
 ## 3. Operator override to PRESENT or REST (simulator only)
 
 **When.** Learning mode, simulator backend, and no candidate of §1 or §2 passes. The target is **PRESENT or REST** only, never an arbitrary pose. The override is **learning-mode only and sim-only**: in `normal` mode it is not offered and its endpoint refuses, and a failed §1/§2 search ends in today's refusal. The override is also **reachable only after #214a** (PR 3 of §9) has supplied the learning-mode switch. Until then the mode is fixed at `normal` and the override cannot be offered, even though its flight code (PR 2) may already exist.
 
 **What the panel shows:**
-- the best failing candidate, chosen by the fewest failing checks, then the smallest worst violation;
+- the best failing candidate, chosen FIRST by its physics rollout's predicted contact with, and displacement of, movable objects (fewest objects touched, then the least displacement; owner decision 2026-12-01, §2.6), then by the fewest failing checks, then the smallest worst violation;
 - each failing check with its numbers: the pair, the minimum clearance against its allowance, the sample, and which of rules 1–4 failed;
 - the predicted contacts, as links and objects with their predicted depths;
 - the stereo views from the look, with the unseen points marked.
@@ -485,6 +504,7 @@ Offline (22 starts): 15 recovered (14 before). Evidence: `docs/reviews/2026-11-2
 | 1 | #215 | OUT intrinsics in `gaze` projection; one-step stereo capture; head follow with its own switch (default ON in the sim once merged, never on the robot); per-phase confirmation records; creates `src/reachy_ai/tasks/recovery_defaults.py` with the `HEAD_FOLLOW_*` constants (§0.1) | #208 (merged) |
 | 2 | #213 | re-seat; retreat candidates; the #55 rule over all links; the look gate; runtime contact monitor (arm/support pairs, `Phase.RECOVER`); recovery records, including the `normal`-mode experience-store record tagged `mode: normal` and unrated, with `RecoveryTaskSpec` and the context key (moved here from PR 3 because PR 2 writes that record); the `normal`-mode acceptance checks N1–N4; the override flight, built but reachable only once PR 3 supplies the switch (until then the mode is fixed at `normal`); adds its constants to the defaults module | PR 1 |
 | 3 | #214a (sim #250) | learning-mode switch; ratings and ranking; K = 3 promotion; learned edges; the promoted-strategy record, its loading into the `normal`-mode set, panel badge and list, manifest entry and demotion (§5.5); the pruning exemption | PR 2 |
+| 3a | #248 | the physics rollout of the first legs before flight (§2.6): the read-only `rollout` message; the refusal and the ranking; the override's ranking by objects touched and moved (decision on #253) | PR 3 |
 | 4 | #214b (sim #251) | drag on release (§4.1), with the thumb back-off release (#236) | PR 3 |
 | 5 | #214c (sim #252) with #227 | orientation classes; rotated block; reach map; top-down cylinder grasp (short and lying) | PR 3; #210 for the final forearm check |
 | 6 | #214 / #227 | PART220 seeded repeats; the acceptance run and report (§8), including the per-constant A1–A10 evidence for §0.1 | PRs 1–5 |
@@ -527,6 +547,53 @@ The surface of PR 3 (sim #250), simulator only.
 6. **"Full look coverage"** in the clean rule is coverage 1.0: a look that proceeded under the robot-shadow exemption is not full.
 7. **Approval and revocation need learning mode** (§5: promotion is learning-mode only); there is no login on the panel, so the approver is the name typed, recorded with the session and the UTC time.
 8. **The live check's ratings** are given by the scenario tool by one recorded rule (`tools/recovery_scenarios/runner.py` `RATING_RULE`): an arrival with no unpredicted contact and the board undisturbed is `good` (`acceptable` for an override), anything else `bad`.
+
+### 9.3 What #248 built, and the readings it made (for owner review)
+
+The physics rollout of §2.6 (sim #248), simulator only: the read-only `rollout` message and its worker
+(`native_mujoco/rollout.py`), the refusal and the ranking (`src/reachy_ai/tasks/recovery/rollout.py`), the flight's
+own judge over recorded windows (`flight.judge_recorded`), the plan's rollout before the look and the flight job's
+second rollout before the motors come on, and the override's new order (the decision on #253). The live check is in
+`docs/reviews/2026-12-01-physics-rollout/`.
+
+**Readings made where the decision was silent (review them):**
+
+1. **"Increases a start contact's depth or force"** is read as: in any leg window before the pair clears, its
+   `deepest_m` or `max_force_n` exceeds the pair's maximum in the start window (0.1 s, goals unchanged), with no
+   margin beyond the flight's own 1e-12. The start window's maxima are the start values because a resting
+   contact's values move from step to step; end-to-end comparisons (`last_*`) would refuse a contact that merely
+   stays. A rise of 1 µm counts (the monitor rounds to 1 µm).
+2. **"A new contact not allowed by the existing rules"** is a pair absent from the start window (or back after it
+   cleared), judged by the flight's own judge: `contact_rules` under `Phase.RECOVER` with the posture and the
+   candidate's route, and, for a REST re-seat, its in-flight allowance (depth bound and force cap). The start
+   contacts answer to rule 1 only.
+3. **The flight's other stops are recorded, not refused**: the same windows run through the flight's own per-leg
+   check (`predicted_flight_stop`: the retreat's strictly separating start rule, the pad force cap, the 0.2 mm
+   object-moved limit, a leg that does not converge). They are not among the three refusals decided. In the live
+   check this let one retreat fly whose rollout predicted its leg-0 stop (A1 seed 5).
+4. **Not knowing is not passing**: a rollout that could not run (no link, no capability, an error) or did not
+   cover its legs (`ROLLOUT_MAX_SIM_S`, `ROLLOUT_BUDGET_S`) refuses its candidate. A leg that does not converge is
+   the flight's own stop: the rollout ends there, complete, and records it (reading 3).
+5. **The survivors are ranked by the rollout first**, then by their existing order (§2.3 and the goal order of
+   2026-11-29): fewest movable objects touched, the least displacement of any one of them (to 0.1 mm), the most
+   start-contact force relieved by the last rolled-out leg (to 0.1 N). This can put a retreat before a re-seat.
+   In the live check it did not change which proposal flew first.
+6. **The override's order uses the rollout; its flight does not.** The override's choices are ranked by the
+   rollout's object terms first (the number of movable objects touched, then the largest displacement of one), a
+   choice with no rollout after every choice with one, then by the current keys. A candidate refused only by its
+   rollout is a choice with one failing check per rollout reason. The override is not rolled out again before it
+   flies, and its in-flight predicted contacts are still the MODEL's (§3): a contact only the rollout predicted
+   still stops it. In A3 this stopped the first override every time (§ "For the owner" in the review README).
+7. **The follow-on `LOWER_TO_REST`** is not rolled out: it is a measured route, judged by its own rules.
+8. **A movable object** is a tracked object (a free body the simulator reports a position for). The displacement
+   is from the end of the start window.
+9. **Six legs** (`ROLLOUT_LEGS`), a 0.1 s start window, an 8 s simulated bound and a 5 s wall budget per
+   candidate are provisional constants in `recovery_defaults.py`. Every candidate of one plan is rolled out from
+   ONE copy, so their results compare; the flight job's rollout takes a fresh copy.
+10. **The command profile** is the SDK's minimum-jerk `goto` from the last commanded goal, sampled at 100 Hz and
+    applied at the bridge's 20 ms, then the flight's re-stream passes. The rollout does not model the jitter of
+    those loops or the pause between legs while the flight reads its monitor. In A1 seed 5 the live leg 0 pressed
+    the thumb 0.33–0.47 mm deeper than the rollout had it.
 
 ## 10. Out of scope
 

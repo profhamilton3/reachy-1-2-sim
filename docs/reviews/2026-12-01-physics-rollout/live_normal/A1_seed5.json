@@ -1,0 +1,1890 @@
+{
+ "attempts": [
+  {
+   "arrived": false,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T15:41:51Z",
+   "exemption": null,
+   "flight": {
+    "continued": null,
+    "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start",
+    "final_posture": null,
+    "seconds": 2.78,
+    "status": "failed",
+    "stop_reason": "contact"
+   },
+   "kind": "retreat",
+   "look": {
+    "action": "proceed",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 1.0,
+    "exempt": 0,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "every swept point is seen in both frames and not hidden",
+    "refused_by": "",
+    "seen": 618,
+    "shadow_fraction": 0.0,
+    "shadow_max_fraction": 0.02,
+    "total": 618,
+    "unseen": 0
+   },
+   "proposal_id": "retreat:lift_traverse:PRESENT@10cm",
+   "records": [
+    "218157078211400985e6581f23966bce"
+   ],
+   "retreat_start_exemption": {
+    "active": true,
+    "inactive_reason": "",
+    "pairs": {
+     "r_gripper_thumb|table_top": {
+      "broken": "r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start",
+      "cleared_at_leg": null,
+      "start_last_depth_m": 0.00103,
+      "start_last_force_n": 14.420831,
+      "start_max_force_n": 14.430402,
+      "windows": [
+       {
+        "last_depth_m": 3e-06,
+        "last_force_n": 0.379332,
+        "leg": 0,
+        "max_depth_m": 0.001364,
+        "max_force_n": 15.392105,
+        "ok": false
+       }
+      ]
+     }
+    },
+    "used": []
+   },
+   "rollout_before_flight": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 0.0,
+    "new_contacts": [],
+    "object_contacts": [],
+    "predicted_flight_stop": {
+     "detail": "a pad reads 14.427 N (limit 0.000 N)",
+     "leg": 0,
+     "reason": "force"
+    },
+    "rank_key": [
+     0.0,
+     0.0,
+     -144.0
+    ],
+    "reasons": [],
+    "refused": false,
+    "sim_s": 3.112,
+    "sim_step": 441318,
+    "start_contacts": [
+     {
+      "cleared_at_leg": 1,
+      "increased_at_leg": null,
+      "max_depth_mm": 1.032,
+      "max_force_n": 14.427048,
+      "pair": "r_gripper_thumb|table_top",
+      "start_depth_mm": 1.032,
+      "start_force_n": 14.427334
+     }
+    ],
+    "start_force_relief_n": 14.4273,
+    "state_sha256": "c146f54d68189964666ec3a1c585d24979cf520c286daef11c5d818ee5dff68d",
+    "wall_s": 1.3156
+   },
+   "rollout_plan": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 0.0,
+    "new_contacts": [],
+    "object_contacts": [],
+    "predicted_flight_stop": {
+     "detail": "a pad reads 14.550 N (limit 0.000 N)",
+     "leg": 0,
+     "reason": "force"
+    },
+    "rank_key": [
+     0.0,
+     0.0,
+     -146.0
+    ],
+    "reasons": [],
+    "refused": false,
+    "sim_s": 3.112,
+    "sim_step": 420683,
+    "start_contacts": [
+     {
+      "cleared_at_leg": 1,
+      "increased_at_leg": null,
+      "max_depth_mm": 1.081,
+      "max_force_n": 14.549826,
+      "pair": "r_gripper_thumb|table_top",
+      "start_depth_mm": 1.081,
+      "start_force_n": 14.550136
+     }
+    ],
+    "start_force_relief_n": 14.5501,
+    "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+    "wall_s": 1.2917
+   },
+   "seconds_wall": 3.06,
+   "state": "stopped",
+   "stops": [
+    {
+     "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start",
+     "leg": 1,
+     "stop_reason": "contact"
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001364,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 237
+    }
+   ],
+   "strategy": "retreat:lift_traverse",
+   "workspace": {
+    "exempt": 0,
+    "inside": 618,
+    "nearest_outside_body": "r_shoulder",
+    "outside": 964,
+    "shadow_fraction": 0.0,
+    "swept_total": 1582
+   }
+  }
+ ],
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -34.47,
+  "r_elbow_pitch": -82.37,
+  "r_forearm_yaw": 79.77,
+  "r_gripper": 20.09,
+  "r_shoulder_pitch": 10.23,
+  "r_shoulder_roll": 15.2,
+  "r_wrist_pitch": -6.19,
+  "r_wrist_roll": -18.95
+ },
+ "final_posture": null,
+ "finished_utc": "2026-12-01T15:43:36Z",
+ "flight_seconds": [
+  2.78
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": false,
+  "cap_n": null,
+  "detail": "a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top reached 1.364 mm deep in leg 0, deeper than its 1.034 mm at the start",
+  "max_force_n": null,
+  "pair": [
+   "r_gripper_thumb",
+   "table_top"
+  ],
+  "proposal": "retreat:lift_traverse:PRESENT@10cm",
+  "status": "failed",
+  "stop_reason": "contact"
+ },
+ "mode": "normal",
+ "mode_set": {
+  "error": null,
+  "http": 200,
+  "mode": "normal"
+ },
+ "note": "no proposal of an untried kind passed its look",
+ "plan_seconds": [
+  143.73,
+  98.71
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "looks": [
+    {
+     "action": "proceed",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 1.0,
+     "exempt": 0,
+     "look_state": "proceed",
+     "out_of_frame": 0,
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "refused_by": "",
+     "shadow_fraction": 0.0,
+     "workspace": {
+      "exempt": 0,
+      "inside": 618,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 964,
+      "shadow_fraction": 0.0,
+      "swept_total": 1582
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 643,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1040,
+      "shadow_fraction": null,
+      "swept_total": 1683
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 443,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2089,
+      "shadow_fraction": null,
+      "swept_total": 2532
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 494,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2129,
+      "shadow_fraction": null,
+      "swept_total": 2623
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 408,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 744,
+      "shadow_fraction": null,
+      "swept_total": 1152
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 501,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 778,
+      "shadow_fraction": null,
+      "swept_total": 1279
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 449,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1409,
+      "shadow_fraction": null,
+      "swept_total": 1858
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 500,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1449,
+      "shadow_fraction": null,
+      "swept_total": 1949
+     }
+    }
+   ],
+   "plan_seconds_server": 143.17,
+   "proposal_ids": [
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "fd0130fabb424eb9",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the palm would be 0.033 mm below the table surface (it started on or above the table, so a retreat gives it no start exemption; it is exempt again only at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 1.206 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 1.773 mm deep, not shallower than the 1.206 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm would be 0.010 mm below the table surface (it started on or above the table, so a retreat gives it no start exemption; it is exempt again only at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.102 mm and 14.550 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:lift_lower",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:lift_lower@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.381 mm and 15.477 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T15:39:26Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -1102.0,
+      "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.102 mm and 14.550 N, from 1.081 mm and 14.550 N at the start",
+      "limit_um": -1081.0,
+      "margin_um": -21.0,
+      "pair": "r_gripper_thumb|table_top",
+      "rule": "rollout_start_contact",
+      "sample": 0
+     }
+    ]
+   },
+   "rollout": {
+    "override_choice": null,
+    "proposals": {
+     "retreat:lift_traverse:PRESENT@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2917
+     },
+     "retreat:lift_traverse:PRESENT@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2871
+     },
+     "retreat:lift_traverse:REST@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2901
+     },
+     "retreat:lift_traverse:REST@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2904
+     },
+     "retreat:lift_traverse:REST_OUT>PRESENT@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2855
+     },
+     "retreat:lift_traverse:REST_OUT>PRESENT@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2885
+     },
+     "retreat:lift_traverse:REST_OUT>REST@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2865
+     },
+     "retreat:lift_traverse:REST_OUT>REST@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "a pad reads 14.550 N (limit 0.000 N)",
+       "leg": 0,
+       "reason": "force"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -146.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 420683,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": null,
+        "max_depth_mm": 1.081,
+        "max_force_n": 14.549826,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 1.081,
+        "start_force_n": 14.550136
+       }
+      ],
+      "start_force_relief_n": 14.5501,
+      "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+      "wall_s": 1.2977
+     }
+    },
+    "refused_by_rollout": [
+     {
+      "candidate": "reseat:rest",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.102 mm and 14.550 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "reseat:lift_lower",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "reseat:lift_lower@5cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:PRESENT",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.381 mm and 15.477 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:REST_OUT>PRESENT",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:PRESENT@5cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:REST_OUT>REST",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.608 mm and 15.962 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.181 mm and 14.550 N, from 1.081 mm and 14.550 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     }
+    ],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      0.6582,
+      1.337,
+      1.2907,
+      1.3439,
+      1.3367,
+      1.2917,
+      1.3026,
+      1.2871,
+      1.2855,
+      1.3044,
+      1.2885,
+      1.3252,
+      1.2901,
+      1.2904,
+      1.2865,
+      1.2873,
+      1.2977
+     ],
+     "candidates": 17,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0011,
+     "request_sha256": "40bf25d62d2ef433571385bf0f108861b51c6df62008404b3d0fafbf36143210",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 420683,
+     "snapshot_ms": 0.807,
+     "state_sha256": "4715ec0f5a2a70d08f0e4fabf9872bd30a094110e0c8db65e9ff4a6c03346c9b",
+     "timeout_s": 95.0,
+     "wall_s": 21.5073
+    }
+   },
+   "seconds": 143.73,
+   "state": "ready"
+  },
+  {
+   "goal": "rest",
+   "http": 202,
+   "looks": [
+    {
+     "action": "refuse",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 0.797,
+     "exempt": 27,
+     "look_state": "refuse",
+     "out_of_frame": 0,
+     "proposal": "reseat:lift_lower",
+     "refused_by": "bound_a",
+     "shadow_fraction": 0.20301,
+     "workspace": {
+      "exempt": 27,
+      "inside": 133,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 858,
+      "shadow_fraction": 0.20301,
+      "swept_total": 991
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 349,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1391,
+      "shadow_fraction": null,
+      "swept_total": 1740
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 395,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 634,
+      "shadow_fraction": null,
+      "swept_total": 1029
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 127,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1537,
+      "shadow_fraction": null,
+      "swept_total": 1664
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 603,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 948,
+      "shadow_fraction": null,
+      "swept_total": 1551
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 552,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 901,
+      "shadow_fraction": null,
+      "swept_total": 1453
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 627,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1023,
+      "shadow_fraction": null,
+      "swept_total": 1650
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 430,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2072,
+      "shadow_fraction": null,
+      "swept_total": 2502
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 343,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2070,
+      "shadow_fraction": null,
+      "swept_total": 2413
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 479,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2112,
+      "shadow_fraction": null,
+      "swept_total": 2591
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>REST",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 133,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 858,
+      "shadow_fraction": null,
+      "swept_total": 991
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 397,
+      "nearest_outside_body": "torso",
+      "outside": 726,
+      "shadow_fraction": null,
+      "swept_total": 1123
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 298,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 687,
+      "shadow_fraction": null,
+      "swept_total": 985
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 486,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 759,
+      "shadow_fraction": null,
+      "swept_total": 1245
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 436,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1393,
+      "shadow_fraction": null,
+      "swept_total": 1829
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 349,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1391,
+      "shadow_fraction": null,
+      "swept_total": 1740
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 485,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1433,
+      "shadow_fraction": null,
+      "swept_total": 1918
+     }
+    }
+   ],
+   "plan_seconds_server": 97.89,
+   "proposal_ids": [
+    "reseat:lift_lower",
+    "reseat:lift_lower@5cm",
+    "retreat:joint:PRESENT",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@5cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@5cm",
+    "retreat:lift_traverse:REST@15cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@5cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "69353b403d504560",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the palm would be 0.067 mm below the table surface (it started on or above the table, so a retreat gives it no start exemption; it is exempt again only at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.384 mm below the table surface (it started on or above the table, so a retreat gives it no start exemption; it is exempt again only at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "the rollout makes a new contact r_gripper_thumb|table_top in leg 0 that the rules do not allow (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_new_contact"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T15:41:54Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -448.0,
+      "detail": "the rollout makes a new contact r_gripper_thumb|table_top in leg 0 that the rules do not allow (no rule allows pad on support in any phase)",
+      "limit_um": 0.0,
+      "margin_um": -448.0,
+      "pair": "r_gripper_thumb|table_top",
+      "rule": "rollout_new_contact",
+      "sample": 0
+     }
+    ]
+   },
+   "rollout": {
+    "override_choice": null,
+    "proposals": {
+     "reseat:lift_lower": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 2.896,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.1827
+     },
+     "reseat:lift_lower@5cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.281
+     },
+     "retreat:joint:PRESENT": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.052,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.265
+     },
+     "retreat:joint:REST_OUT>PRESENT": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 2.896,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.1859
+     },
+     "retreat:joint:REST_OUT>REST": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 2.896,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2324
+     },
+     "retreat:lift_traverse:PRESENT@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2852
+     },
+     "retreat:lift_traverse:PRESENT@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.3018
+     },
+     "retreat:lift_traverse:PRESENT@5cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2931
+     },
+     "retreat:lift_traverse:REST@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.3087
+     },
+     "retreat:lift_traverse:REST@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2691
+     },
+     "retreat:lift_traverse:REST@5cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2889
+     },
+     "retreat:lift_traverse:REST_OUT>PRESENT@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.3098
+     },
+     "retreat:lift_traverse:REST_OUT>PRESENT@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.267
+     },
+     "retreat:lift_traverse:REST_OUT>PRESENT@5cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2733
+     },
+     "retreat:lift_traverse:REST_OUT>REST@10cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.112,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2766
+     },
+     "retreat:lift_traverse:REST_OUT>REST@15cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2853
+     },
+     "retreat:lift_traverse:REST_OUT>REST@5cm": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": null,
+      "rank_key": [
+       0.0,
+       0.0,
+       -0.0
+      ],
+      "reasons": [],
+      "refused": false,
+      "sim_s": 3.1,
+      "sim_step": 496749,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+      "wall_s": 1.2751
+     }
+    },
+    "refused_by_rollout": [
+     {
+      "candidate": "reseat:rest",
+      "details": [
+       "the rollout makes a new contact r_gripper_thumb|table_top in leg 0 that the rules do not allow (no rule allows pad on support in any phase)"
+      ],
+      "rules": [
+       "rollout_new_contact"
+      ]
+     }
+    ],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      0.6773,
+      1.1827,
+      1.281,
+      1.265,
+      1.1859,
+      1.2852,
+      1.2931,
+      1.3018,
+      1.3098,
+      1.2733,
+      1.267,
+      1.2324,
+      1.3087,
+      1.2889,
+      1.2691,
+      1.2766,
+      1.2751,
+      1.2853
+     ],
+     "candidates": 18,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.006,
+     "request_sha256": "59e03d54f807a8565aab49a4f858dc923aaf9ccbc4fdcb27d03b8288f978397d",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 496749,
+     "snapshot_ms": 1.309,
+     "state_sha256": "b7d0a47cd0cb0d0bcd9ea8a5c973eb25845b09fb836533ad556f7662e6e24fc1",
+     "timeout_s": 100.0,
+     "wall_s": 22.2631
+    }
+   },
+   "seconds": 98.71,
+   "state": "ready"
+  }
+ ],
+ "recovered": false,
+ "recovered_by": null,
+ "scenario": "A1",
+ "seed": 5,
+ "start": {
+  "base_offset_deg": 20.0,
+  "jitter_deg": -0.17,
+  "joint": "r_arm_yaw",
+  "offset_deg": 19.83,
+  "scenario": "A1",
+  "seed": 5,
+  "start_id": "r_arm_yaw +20"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -34.76,
+  "r_elbow_pitch": -81.78,
+  "r_forearm_yaw": 84.58,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 10.16,
+  "r_shoulder_roll": 14.89,
+  "r_wrist_pitch": -5.04,
+  "r_wrist_roll": -18.73
+ },
+ "start_posture": null,
+ "started_utc": "2026-12-01T15:39:12Z",
+ "stuck": true,
+ "total_recovery_seconds": 250.57,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 20 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "c14c13d6d81a435d9ac132107b5106cd",
+  "task_state": "failed"
+ }
+}

@@ -1,0 +1,1 @@
+REACHY_PANEL_EPISODE_DB=/opt/runs/rollout_248_normal.db REACHY_SIM_SERVER_LOG=$PWD/docs/reviews/2026-12-01-physics-rollout/live_normal/native_server.log REACHY_PANEL_EXECUTOR=1 REACHY_SIM_SCENE=FWDCenterLabSivaPool ./scripts/start_sim.sh

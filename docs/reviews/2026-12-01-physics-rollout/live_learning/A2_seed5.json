@@ -1,0 +1,930 @@
+{
+ "attempts": [
+  {
+   "arrival_posture": "rest",
+   "arrived": true,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T16:36:00Z",
+   "consequences": {
+    "arrived": true,
+    "board_disturbed": false,
+    "contacts": [
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 90.034,
+      "min_distance_m": -0.000765,
+      "predicted": true,
+      "steps": 166
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": "rest",
+    "input_source": "sim_truth",
+    "max_pad_force_n": 90.033966,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.0,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {},
+    "stop_reason": null,
+    "unpredicted_contacts": []
+   },
+   "failed_by": [
+    "rollout"
+   ],
+   "failing_checks": [
+    {
+     "allowance_m": -0.000753,
+     "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+     "pair": "r_gripper_thumb|table_top",
+     "rule": "rollout_start_contact",
+     "rule_name": "the physics rollout",
+     "sample": 0,
+     "value_m": -0.000801
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "",
+    "final_posture": "rest",
+    "seconds": 1.36,
+    "status": "moved",
+    "stop_reason": null
+   },
+   "kind": "override",
+   "look": {
+    "action": "proceed",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 1.0,
+    "exempt": 0,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "there is nothing to see",
+    "refused_by": "",
+    "seen": 0,
+    "shadow_fraction": 0.0,
+    "shadow_max_fraction": null,
+    "total": 0,
+    "unseen": 0
+   },
+   "overridden_strategy": "reseat",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 9.937,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 9.937,
+     "why": [
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "reseat:rest",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "acceptable",
+    "record_id": "dd106f11b1cb4581bf518c52cd550cee",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "dd106f11b1cb4581bf518c52cd550cee"
+   ],
+   "rollout": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 2,
+    "legs_rolled": 2,
+    "max_displacement_mm": 0.0,
+    "new_contacts": [],
+    "object_contacts": [],
+    "predicted_flight_stop": {
+     "detail": "r_gripper_thumb presses on the support with 89.806 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+     "leg": 0,
+     "reason": "contact"
+    },
+    "rank_key": [
+     0.0,
+     0.0,
+     -898.0
+    ],
+    "reasons": [
+     {
+      "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+      "leg": 0,
+      "pair": "r_gripper_thumb|table_top",
+      "rule": "rollout_start_contact"
+     }
+    ],
+    "refused": true,
+    "sim_s": 1.028,
+    "sim_step": 631188,
+    "start_contacts": [
+     {
+      "cleared_at_leg": 1,
+      "increased_at_leg": 0,
+      "max_depth_mm": 0.801,
+      "max_force_n": 89.805904,
+      "pair": "r_gripper_thumb|table_top",
+      "start_depth_mm": 0.753,
+      "start_force_n": 89.805703
+     }
+    ],
+    "start_force_relief_n": 89.8057,
+    "state_sha256": "bbe8e78f744c178275f85812e89cc522c9ca87d38d03dad2685227b55171469a",
+    "wall_s": 0.4163
+   },
+   "seconds_wall": 2.05,
+   "select_http": 202,
+   "selected_utc": "2026-12-01T16:36:00Z",
+   "state": "done",
+   "stops": [
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000765,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 166
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 0.0
+  }
+ ],
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -48.95,
+  "r_elbow_pitch": -80.05,
+  "r_forearm_yaw": 83.91,
+  "r_gripper": 20.09,
+  "r_shoulder_pitch": 13.31,
+  "r_shoulder_roll": 9.64,
+  "r_wrist_pitch": 3.74,
+  "r_wrist_roll": -17.72
+ },
+ "final_posture": "rest",
+ "finished_utc": "2026-12-01T16:36:02Z",
+ "flight_seconds": [
+  1.36
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": true,
+  "cap_n": null,
+  "detail": "",
+  "max_force_n": null,
+  "pair": [
+   "r_gripper_thumb",
+   "table_top"
+  ],
+  "proposal": "reseat:rest",
+  "status": "moved",
+  "stop_reason": null
+ },
+ "mode": "learning",
+ "mode_set": {
+  "error": null,
+  "http": 200,
+  "mode": "learning"
+ },
+ "override_consequences": {
+  "arrived": true,
+  "board_disturbed": false,
+  "contacts": [
+   {
+    "allowed_by_rules": false,
+    "bodies": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "legs": [
+     0
+    ],
+    "max_force_n": 90.034,
+    "min_distance_m": -0.000765,
+    "predicted": true,
+    "steps": 166
+   }
+  ],
+  "drift_tolerance_m": 0.02,
+  "final_posture": "rest",
+  "input_source": "sim_truth",
+  "max_pad_force_n": 90.033966,
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "over_drift_tolerance_m": {},
+  "stop_reason": null,
+  "unpredicted_contacts": []
+ },
+ "plan_seconds": [
+  89.69
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|rest:+5/-5/+15/+0",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": {
+     "arrival_posture": "rest",
+     "candidate": "reseat:rest",
+     "failed_by": [
+      "rollout"
+     ],
+     "failing_checks": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "failing_count": 1,
+     "predicted_contacts": [
+      [
+       "board",
+       "r_gripper_thumb"
+      ],
+      [
+       "r_gripper_thumb",
+       "table_top"
+      ]
+     ],
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 2,
+      "legs_rolled": 2,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "r_gripper_thumb presses on the support with 89.806 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -898.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_thumb|table_top",
+        "rule": "rollout_start_contact"
+       }
+      ],
+      "refused": true,
+      "sim_s": 1.028,
+      "sim_step": 631188,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.801,
+        "max_force_n": 89.805904,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 0.753,
+        "start_force_n": 89.805703
+       }
+      ],
+      "start_force_relief_n": 89.8057,
+      "state_sha256": "bbe8e78f744c178275f85812e89cc522c9ca87d38d03dad2685227b55171469a",
+      "wall_s": 0.4163
+     },
+     "worst_violation_mm": 0.0
+    },
+    "override_available": true,
+    "override_reason": "",
+    "tried": []
+   },
+   "looks": [],
+   "plan_seconds_server": 89.39,
+   "proposal_ids": [],
+   "recovery_id": "f9afaaad4d864b25",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.618 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.060 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:lift_lower",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.163 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:lift_lower@5cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.866 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.153 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.163 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.163 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "rollout_start_contact"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T16:34:30Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -801.0,
+      "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+      "limit_um": -753.0,
+      "margin_um": -48.0,
+      "pair": "r_gripper_thumb|table_top",
+      "rule": "rollout_start_contact",
+      "sample": 0
+     }
+    ]
+   },
+   "rollout": {
+    "override_choice": {
+     "candidate": "reseat:rest",
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 2,
+      "legs_rolled": 2,
+      "max_displacement_mm": 0.0,
+      "new_contacts": [],
+      "object_contacts": [],
+      "predicted_flight_stop": {
+       "detail": "r_gripper_thumb presses on the support with 89.806 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       0.0,
+       0.0,
+       -898.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_thumb|table_top",
+        "rule": "rollout_start_contact"
+       }
+      ],
+      "refused": true,
+      "sim_s": 1.028,
+      "sim_step": 631188,
+      "start_contacts": [
+       {
+        "cleared_at_leg": 1,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.801,
+        "max_force_n": 89.805904,
+        "pair": "r_gripper_thumb|table_top",
+        "start_depth_mm": 0.753,
+        "start_force_n": 89.805703
+       }
+      ],
+      "start_force_relief_n": 89.8057,
+      "state_sha256": "bbe8e78f744c178275f85812e89cc522c9ca87d38d03dad2685227b55171469a",
+      "wall_s": 0.4163
+     }
+    },
+    "proposals": {},
+    "refused_by_rollout": [
+     {
+      "candidate": "reseat:rest",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.801 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "reseat:lift_lower",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.163 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "reseat:lift_lower@5cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.866 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:PRESENT",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.153 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:REST_OUT>PRESENT",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.163 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:PRESENT@10cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:PRESENT@15cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:joint:REST_OUT>REST",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 1.163 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST@10cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST@15cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.769 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     },
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+      "details": [
+       "the start contact r_gripper_thumb|table_top gets worse in leg 0 of the rollout: 0.876 mm and 89.806 N, from 0.753 mm and 89.806 N at the start"
+      ],
+      "rules": [
+       "rollout_start_contact"
+      ]
+     }
+    ],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      0.4163,
+      1.2428,
+      1.2144,
+      1.2382,
+      1.2425,
+      1.1955,
+      1.2402,
+      1.1977,
+      1.2811,
+      1.2546,
+      1.1921,
+      1.2567,
+      1.188,
+      1.2467,
+      1.2121,
+      1.2139,
+      1.219,
+      0.6564,
+      1.2275
+     ],
+     "candidates": 19,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0016,
+     "request_sha256": "7c05ed1ff8eab657bc129b94b16486045448b6855545bbf840e65695e49ad80d",
+     "rule_version": 1,
+     "scene_revision": "initial",
+     "sim_step": 631188,
+     "snapshot_ms": 0.986,
+     "state_sha256": "bbe8e78f744c178275f85812e89cc522c9ca87d38d03dad2685227b55171469a",
+     "timeout_s": 105.0,
+     "wall_s": 21.9401
+    }
+   },
+   "seconds": 89.69,
+   "state": "ready"
+  }
+ ],
+ "rating_rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else",
+ "ratings": [
+  {
+   "error": null,
+   "http": 200,
+   "rating": "acceptable",
+   "record_id": "dd106f11b1cb4581bf518c52cd550cee",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  }
+ ],
+ "recovered": true,
+ "recovered_by": "override",
+ "scenario": "A2",
+ "seed": 5,
+ "start": {
+  "base_offset_deg": 30.0,
+  "jitter_deg": 0.67,
+  "joint": "r_arm_yaw",
+  "offset_deg": 30.67,
+  "scenario": "A2",
+  "seed": 5,
+  "start_id": "r_arm_yaw +30"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -40.1,
+  "r_elbow_pitch": -80.57,
+  "r_forearm_yaw": 83.92,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 13.34,
+  "r_shoulder_roll": 9.54,
+  "r_wrist_pitch": 3.74,
+  "r_wrist_roll": -17.8
+ },
+ "start_posture": null,
+ "started_utc": "2026-12-01T16:34:19Z",
+ "stuck": false,
+ "total_recovery_seconds": 91.77,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 15 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "1a9ddee78e3c412ba65cf58dd7119a10",
+  "task_state": "failed"
+ }
+}
