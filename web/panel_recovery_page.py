@@ -1,7 +1,11 @@
-"""The recovery card of the command page (#213 stage B): its style, markup and
-script, kept out of `camera_server.py`'s big string and inserted into it.
+"""The recovery card of the command page (#213 stage B, #214a): its style, markup
+and script, kept out of `camera_server.py`'s big string and inserted into it.
 
-WHAT THE CARD SHOWS (normal mode): the trigger and the goal; the proposal set in
+THE MODE SWITCH (#214a): `normal` or `learning`, kept by the SERVER per session
+(`POST /recovery/mode`), never in browser storage; disabled off the simulator and
+while a motion runs; a change applies from the next proposal.
+
+WHAT THE CARD SHOWS (both modes): the trigger and the goal; the proposal set in
 rank order with, for each proposal, what it does, whether its checks passed and
 the numbers behind them (the #55 verdict, the REST exemptions it relies on), the
 look (poses, coverage, unseen points, the stereo views by `sim_step`) and ITS OWN
@@ -9,8 +13,18 @@ confirm button; the refused list with the reason of each; the flight with its
 stops and forces.  A confirm button is enabled only for a proposal whose look
 proceeded and that has not been confirmed.
 
-WHAT IT DOES NOT SHOW: no override control (the override does not exist until
-#214a), no rating prompt, no learned edge.  The note says so.
+IN NORMAL MODE there is no override control, no rating prompt and no learned
+edge; the note says so.
+
+IN LEARNING MODE (simulator only) it also shows: the stored strategies' badge;
+the OVERRIDE when no proposal passes, with the best failing candidate, each
+failing check with its numbers, the predicted contacts and the look's views with
+their unseen points; its FIRST confirm (select) and, once the look is taken, the
+SECOND confirm, which needs the words "move despite the consequence" typed; the
+measured consequences of an override flight; a RATING prompt (good, acceptable,
+bad, with a note) after every outcome; and the PROMOTIONS: the candidates waiting
+for the owner's approval (who approves is typed in) and every record with its
+status, approver and date, with a revoke control.
 
 All text from the server is put in with `textContent`, never as markup.  The
 script is plain ES5 like the rest of the page.
@@ -29,6 +43,12 @@ CSS = r"""
     #recovery .acts { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
     #recovery .thumbs img { max-width: 160px; margin-right: 4px; }
     #recovery .mode { font-size: .66em; color: #8a95b2; margin-top: 8px; }
+    #recovery .override { background: #3a1f1f; border: 1px solid #8a3b3b;
+                          border-radius: 4px; padding: 7px 9px; margin-top: 6px; }
+    #recovery .rate, #recovery .promo { background: #1c2b1c; border: 1px solid #3b6b3b;
+                                        border-radius: 4px; padding: 6px 9px; margin-top: 6px; }
+    #recovery input[type=text] { font-size: .95em; }
+    #recovery .modesw button.on { outline: 2px solid #81c784; }
 """
 
 HTML = r"""
@@ -37,8 +57,10 @@ HTML = r"""
         <h2>RECOVER THE ARM</h2>
         <span class="badge" id="recmode">normal mode</span>
       </div>
+      <div class="acts modesw" id="recmodesw"></div>
       <div class="acts" id="recstart"></div>
       <div id="recitems"></div>
+      <div id="recpromo"></div>
       <div class="mode" id="recnote"></div>
     </div>
 """
@@ -50,7 +72,9 @@ SCRIPT = r"""
     var itemsEl = document.getElementById('recitems');
     var startEl = document.getElementById('recstart');
     var noteEl = document.getElementById('recnote');
-    var last = null, timer = null;
+    var modeEl = document.getElementById('recmodesw');
+    var promoEl = document.getElementById('recpromo');
+    var last = null, timer = null, learningDoc = null, typing = false;
 
     function el(tag, cls, text) {
       var e = document.createElement(tag);
@@ -97,7 +121,9 @@ SCRIPT = r"""
                                     ? ' refusedlook' : ''));
       var v = (p.checks && p.checks.verdict) || {};
       box.appendChild(el('div', '', '#' + p.rank + '  ' + p.id + '  → ' +
-        p.arrival_posture + (p.then && p.then.length ? ', then ' + p.then.join(' ') : '')));
+        p.arrival_posture + (p.then && p.then.length ? ', then ' + p.then.join(' ') : '') +
+        (p.kind === 'learned' ? '  [learned edge, approved by ' + (p.parameters || {}).approver + ']' :
+         (p.stored ? '  [stored strategy]' : ''))));
       box.appendChild(el('div', v.passed ? 'pass' : 'fail',
         'checks: ' + (v.passed ? 'every rule passed' : 'failed') +
         ' (rule version ' + v.retreat_rule_version + ')'));
@@ -157,6 +183,136 @@ SCRIPT = r"""
       return box;
     }
 
+    function renderModeSwitch(d) {
+      modeEl.textContent = '';
+      ['normal', 'learning'].forEach(function (m) {
+        var b = el('button', d.mode === m ? 'on' : '', m + ' mode');
+        b.disabled = d.mode === m || d.mode_locked ||
+          (m === 'learning' && !d.learning_available);
+        b.onclick = function () { post('/recovery/mode', {mode: m}); };
+        modeEl.appendChild(b);
+      });
+      var why = d.mode_locked ? 'locked: ' + d.mode_locked_reason :
+        (!d.learning_available ? d.learning_unavailable_reason : 'a change applies ' + d.mode_applies);
+      modeEl.appendChild(el('span', 'why', why));
+    }
+
+    function renderOverride(rec) {
+      var o = rec.override;
+      var box = el('div', 'override');
+      box.appendChild(el('div', 'fail', 'OVERRIDE (learning mode, simulator only): no proposal passes. ' +
+        'Best failing candidate: ' + o.id + ' → ' + o.arrival_posture +
+        (o.then && o.then.length ? ', then ' + o.then.join(' ') : '') +
+        ' (' + o.failing_count + ' failing check(s), worst ' + o.worst_violation_mm + ' mm; failed by ' +
+        (o.failed_by || []).join(', ') + ')'));
+      (o.failing_checks || []).slice(0, 8).forEach(function (f) {
+        var nums = (f.value_m !== null && f.value_m !== undefined && f.allowance_m !== null &&
+                    f.allowance_m !== undefined) ? ' (' + (1000 * f.value_m).toFixed(3) +
+          ' mm against ' + (1000 * f.allowance_m).toFixed(3) + ' mm, sample ' + f.sample + ')' : '';
+        box.appendChild(el('div', 'why', '  rule ' + f.rule + ' ' + (f.pair || '') + nums +
+          ' — ' + (f.detail || '')));
+      });
+      box.appendChild(el('div', 'why', 'predicted contacts: ' + ((o.predicted_contacts || []).map(function (p) {
+        return p.bodies.join('/') + (p.predicted_depth_mm !== null && p.predicted_depth_mm !== undefined ?
+          ' ' + p.predicted_depth_mm + ' mm' : ''); }).join('; ') || 'none')));
+      var ld = o.look_decision || {};
+      box.appendChild(el('div', ld.action === 'proceed' ? 'pass' : 'fail', 'look: ' + o.look_state +
+        (ld.reason ? ' — ' + ld.reason : '') + (ld.coverage_fraction !== undefined ?
+          ' (coverage ' + Math.round(100 * ld.coverage_fraction) + '%, ' + (ld.unseen || 0) +
+          ' points unseen)' : '')));
+      var lk = (rec.looks || {})[o.id];
+      ((lk && lk.poses) || []).forEach(function (p) {
+        box.appendChild(el('div', 'why', '  view pose ' + p.pose + ' at sim_step ' + p.sim_step +
+          ': ' + p.seen + ' seen, ' + p.unseen + ' unseen'));
+      });
+      var acts = el('div', 'acts');
+      var sel = el('button', '', o.selected ? 'Selected (first confirm given)' :
+                                     'Select this override (first confirm)');
+      sel.disabled = !!o.selected || rec.state !== 'ready';
+      sel.onclick = function () { post('/recovery/override', {recovery_id: rec.recovery_id,
+        action: 'select', candidate: o.id}); };
+      acts.appendChild(sel);
+      if (o.selected) {
+        var input = el('input');
+        input.type = 'text';
+        input.placeholder = 'type: ' + o.second_confirm_text;
+        input.onfocus = function () { typing = true; };
+        input.onblur = function () { typing = false; };
+        var go = el('button', '', 'Move despite the consequence (second confirm)');
+        go.disabled = !o.second_confirm_enabled;
+        go.onclick = function () { typing = false; post('/recovery/override', {recovery_id: rec.recovery_id,
+          action: 'confirm', candidate: o.id, confirm_text: input.value}); };
+        acts.appendChild(input); acts.appendChild(go);
+      }
+      box.appendChild(acts);
+      return box;
+    }
+
+    function renderRating(rec, tid) {
+      var box = el('div', 'rate');
+      box.appendChild(el('div', '', 'Rate the outcome of record ' + tid + ' (learning mode):'));
+      var note = el('input');
+      note.type = 'text';
+      note.placeholder = 'optional note';
+      note.onfocus = function () { typing = true; };
+      note.onblur = function () { typing = false; };
+      var acts = el('div', 'acts');
+      ['good', 'acceptable', 'bad'].forEach(function (r) {
+        var b = el('button', '', r);
+        b.onclick = function () { typing = false; post('/recovery/rate', {recovery_id: rec.recovery_id,
+          record_id: tid, rating: r, note: note.value}); };
+        acts.appendChild(b);
+      });
+      acts.appendChild(note);
+      box.appendChild(acts);
+      return box;
+    }
+
+    function renderPromotions(doc) {
+      promoEl.textContent = '';
+      if (!doc) { return; }
+      var box = el('div', 'promo');
+      box.appendChild(el('div', '', 'PROMOTIONS (K = ' + doc.k + ' clean learning-mode runs plus the ' +
+        'owner’s approval; policy ' + doc.policy_version + ')' + (doc.error ? ' — ' + doc.error : '')));
+      var learning = doc.mode === 'learning';
+      (doc.candidates || []).forEach(function (c) {
+        var line = el('div', 'acts');
+        line.appendChild(el('span', c.approvable ? 'pass' : 'why', 'candidate ' + c.strategy_id + ' in ' +
+          c.context_key + ' (' + c.evidence_trial_ids.length + ' clean)' + (c.why_not ? ' — ' + c.why_not : '')));
+        if (learning && c.approvable) {
+          var who = el('input'); who.type = 'text'; who.placeholder = 'approver (who)';
+          who.onfocus = function () { typing = true; }; who.onblur = function () { typing = false; };
+          var ok = el('button', '', 'Approve (owner)');
+          ok.onclick = function () { typing = false; post('/recovery/learning/approve',
+            {group_id: c.group_id, approver: who.value, approve: true}); };
+          line.appendChild(who); line.appendChild(ok);
+        }
+        box.appendChild(line);
+      });
+      (doc.records || []).forEach(function (r) {
+        var line = el('div', 'acts');
+        line.appendChild(el('span', r.status === 'promoted' ? 'pass' : 'why',
+          r.record_kind + ' ' + r.strategy_id + ' · ' + r.status + ' · approved by ' + r.approver +
+          ' at ' + r.approved_at_utc + ' · evidence ' + (r.evidence_trial_ids || []).join(', ') +
+          ((r.status_history || []).length > 1 ? ' · last: ' +
+            r.status_history[r.status_history.length - 1].status + ' by ' +
+            r.status_history[r.status_history.length - 1].who + ' at ' +
+            r.status_history[r.status_history.length - 1].when_utc : '')));
+        if (learning && r.status === 'promoted') {
+          var who = el('input'); who.type = 'text'; who.placeholder = 'who revokes';
+          who.onfocus = function () { typing = true; }; who.onblur = function () { typing = false; };
+          var why = el('input'); why.type = 'text'; why.placeholder = 'why';
+          why.onfocus = function () { typing = true; }; why.onblur = function () { typing = false; };
+          var rv = el('button', '', 'Revoke');
+          rv.onclick = function () { typing = false; post('/recovery/learning/revoke',
+            {record_id: r.record_id, who: who.value, reason: why.value}); };
+          line.appendChild(who); line.appendChild(why); line.appendChild(rv);
+        }
+        box.appendChild(line);
+      });
+      promoEl.appendChild(box);
+    }
+
     function renderRecovery(rec) {
       var box = el('div', 'rec');
       box.appendChild(el('div', '', 'recovery ' + rec.recovery_id + ' · ' + rec.state +
@@ -186,11 +342,36 @@ SCRIPT = r"""
             ': stereo pair at sim_step ' + im.sim_step));
         });
       });
+      if (rec.mode === 'learning' && rec.override) { box.appendChild(renderOverride(rec)); }
+      else if (rec.mode === 'learning' && rec.override_reason && rec.state === 'ready') {
+        box.appendChild(el('div', 'why', 'override: ' + rec.override_reason));
+      }
       (rec.flights || []).forEach(function (f) {
         box.appendChild(el('div', f.status === 'moved' ? 'pass' : 'fail',
-          'flight of ' + f.proposal_id + ': ' + f.status + (f.stop_reason ? ' (' + f.stop_reason + ')' : '') +
+          (f.override ? 'OVERRIDE ' : '') + 'flight of ' + f.proposal_id + ': ' + f.status +
+          (f.stop_reason ? ' (' + f.stop_reason + ')' : '') +
           ' — ' + (f.detail || '') + ' [' + f.seconds + ' s]'));
+        var c = f.consequences;
+        if (c) {
+          box.appendChild(el('div', c.board_disturbed ? 'fail' : 'why', 'measured consequences: ' +
+            (c.contacts || []).map(function (p) { return p.bodies.join('/') + ' ' + p.steps + ' steps, ' +
+              p.max_force_n + ' N, ' + (1000 * p.min_distance_m).toFixed(3) + ' mm' +
+              (p.predicted ? ' (predicted)' : ' (NOT predicted)'); }).join('; ') +
+            ' · objects moved: ' + Object.keys(c.object_displacement_m || {}).map(function (k) {
+              return k + ' ' + (1000 * c.object_displacement_m[k]).toFixed(2) + ' mm'; }).join(', ') +
+            ' · board disturbed beyond ' + (1000 * c.drift_tolerance_m) + ' mm: ' +
+            (c.board_disturbed ? 'YES' : 'no') + ' · final posture ' + c.final_posture));
+        }
       });
+      if (rec.mode === 'learning') {
+        (rec.rating_needed || []).forEach(function (tid) { box.appendChild(renderRating(rec, tid)); });
+        Object.keys(rec.ratings || {}).forEach(function (tid) {
+          box.appendChild(el('div', 'why', 'rated ' + rec.ratings[tid].rating + ': ' + tid));
+        });
+        (rec.demotions || []).forEach(function (dm) {
+          box.appendChild(el('div', 'fail', 'demoted ' + dm.record_id + ': ' + dm.why));
+        });
+      }
       if (rec.state === 'stopped') {
         var again = el('button', '', 'Plan again from where the arm is');
         again.onclick = function () {
@@ -210,20 +391,32 @@ SCRIPT = r"""
     function render(d) {
       last = d;
       var any = (d.recoveries || []).length > 0;
-      card.hidden = !(any || failedTask());
+      card.hidden = !(any || failedTask() || d.learning_available || d.mode === 'learning');
       document.getElementById('recmode').textContent = d.mode + ' mode' + (d.available ? '' : ' · unavailable');
+      renderModeSwitch(d);
       renderStart();
       itemsEl.textContent = '';
       (d.recoveries || []).slice(-3).forEach(function (rec) { itemsEl.appendChild(renderRecovery(rec)); });
+      renderPromotions(learningDoc);
       noteEl.textContent = (d.available ? '' : (d.why + '. ')) +
-        'Each proposal needs its own look and its own confirm. There is no override in normal mode: ' +
-        d.override_reason + '.';
+        'Each proposal needs its own look and its own confirm. ' +
+        (d.mode === 'learning' ? 'Learning mode (simulator only): the override needs two confirms, ' +
+           'and every outcome asks for a rating.' :
+         'There is no override in normal mode: ' + d.override_reason + '.');
     }
 
     function refresh() {
+      if (typing) { return; }               // do not redraw under the operator's typing
       fetch('/recovery').then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d) { render(d); } }).catch(function () {});
     }
+
+    function refreshLearning() {
+      fetch('/recovery/learning').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { learningDoc = d; }).catch(function () {});
+    }
+    setInterval(refreshLearning, 5000);
+    refreshLearning();
     timer = setInterval(refresh, 1500);
     refresh();
   })();

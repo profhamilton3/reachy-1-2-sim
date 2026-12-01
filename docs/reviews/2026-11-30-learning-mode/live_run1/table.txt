@@ -1,0 +1,102 @@
+== A1 s1  recovered=True by=override final=rest plans=[102.03, 81.87] total=197.35s
+   plan b00b7c88b9c24fcc: 16 proposals; tried=[]; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   plan 5dbfce82c1c2491c: 0 proposals; tried=['retreat:joint:PRESENT']; override avail=True cand=retreat:joint:REST failed_by=['flight'] n=1 worst=0.235mm
+   flew retreat:joint:PRESENT: stopped rest stop=contact 1.37s rating=bad
+     detail: a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_forearm|table_top presses with 6.606 N at the end of leg 0, not less than the 5.107 N before
+   flew OVERRIDE retreat:joint:REST: done rest stop=None 1.03s rating=acceptable
+     failing: [('flight', 'r_forearm|table_top')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 46, 5.3231, -8.4e-05, True)]
+     moved: {} board_disturbed: False unpredicted: []
+== A1 s5  recovered=True by=override final=rest plans=[96.79, 96.02, 170.56] total=388.5s
+   plan 4ed3f122e35942f8: 14 proposals; tried=[]; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   plan c8f433f73ad64ef1: 12 proposals; tried=['reseat:rest']; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   plan 33b8b7b692b84a70: 2 proposals; tried=['retreat:joint:PRESENT', 'reseat:rest']; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   flew reseat:rest: stopped None stop=contact 0.83s rating=bad
+     detail: r_gripper_thumb presses on the support with 80.035 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)
+   flew retreat:joint:PRESENT: stopped None stop=contact 2.21s rating=bad
+     detail: a retreat may start in contact only while the contact's depth and force strictly decrease until it clears: r_gripper_thumb|table_top presses with 5.334 N at the end of leg 0, not less than the 1.660 N before
+   flew OVERRIDE reseat:lift_lower: done rest stop=None 9.77s rating=acceptable
+     failing: [('look', '')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 52, 0.9117, -3.8e-05, True)]
+     moved: {} board_disturbed: False unpredicted: []
+== A2 s2  recovered=True by=override final=rest plans=[83.9] total=95.11s
+   plan 59dbefd3d74d4d31: 0 proposals; tried=[]; override avail=True cand=retreat:joint:REST_OUT>REST failed_by=['model'] n=3 worst=35.591mm
+   flew OVERRIDE retreat:joint:REST_OUT>REST: done rest stop=None 9.66s rating=acceptable
+     failing: [(4, 'table|finger_pad'), (4, 'table|palm'), (4, 'table|thumb_pad')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_finger'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'table_top'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 43, 4.923, -0.000166, True)]
+     moved: {} board_disturbed: False unpredicted: []
+== A2 s5  recovered=True by=override final=rest plans=[217.58, 196.89, 202.8] total=645.39s
+   plan 51c77e4633d048b7: 14 proposals; tried=[]; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   plan 7b73549cd8464962: 13 proposals; tried=['reseat:rest']; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   plan 8d014b908b8e4f03: 2 proposals; tried=['retreat:joint:PRESENT', 'reseat:rest']; override avail=False cand=None failed_by=None n=None worst=Nonemm
+   flew reseat:rest: stopped None stop=contact 1.3s rating=bad
+     detail: r_gripper_thumb presses on the support with 115.221 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)
+   flew retreat:joint:PRESENT: stopped None stop=contact 2.01s rating=None
+     detail: a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 45 sample(s), 0.52 mm deep (no rule allows pad on support in any phase)
+   flew OVERRIDE reseat:lift_lower: done rest stop=None 9.51s rating=acceptable
+     failing: [('look', '')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 23, 5.5772, -0.000178, True)]
+     moved: {} board_disturbed: False unpredicted: []
+== A3 s1  recovered=True by=override final=rest plans=[173.2] total=198.98s  A3 setup verified=True
+   plan a9460d20f4e84811: 0 proposals; tried=[]; override avail=True cand=retreat:joint:REST_OUT>REST failed_by=['model'] n=1 worst=0.002mm
+   flew OVERRIDE retreat:joint:REST_OUT>REST: done rest stop=None 23.46s rating=None
+     failing: [(3, 'thumb_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_gripper_finger', 'red_cube'], 60, 5.2543, -0.000812, True), (['r_gripper_thumb', 'red_cube'], 1002, 8.5729, -0.003485, True)]
+     moved: {'red_cube': 0.048054} board_disturbed: True unpredicted: []
+== A3 s2  recovered=True by=override final=rest plans=[152.29, 83.67, 82.65] total=353.21s  A3 setup verified=True
+   plan 1558042d97e448a1: 0 proposals; tried=[]; override avail=True cand=retreat:lift_traverse:REST_OUT>REST@5cm failed_by=['model'] n=1 worst=0.14mm
+   plan bd945074b5aa401d: 0 proposals; tried=['retreat:lift_traverse:REST_OUT>REST@5cm']; override avail=True cand=retreat:joint:REST_OUT>REST failed_by=['model'] n=2 worst=1.271mm
+   plan 9d15e2a28e5645b6: 0 proposals; tried=['retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST_OUT>REST@5cm']; override avail=True cand=retreat:lift_traverse:REST_OUT>REST@10cm failed_by=['model'] n=1 worst=0.065mm
+   flew OVERRIDE retreat:lift_traverse:REST_OUT>REST@5cm: stopped None stop=contact 2.71s rating=bad
+     failing: [(2, 'finger_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_gripper_finger', 'red_cube'], 209, 3.6713, -0.000959, True), (['r_gripper_thumb', 'red_cube'], 332, 12.3486, -0.001524, False)]
+     moved: {'red_cube': 0.012983} board_disturbed: False unpredicted: [['r_gripper_thumb', 'red_cube']]
+   flew OVERRIDE retreat:joint:REST_OUT>REST: stopped None stop=contact 2.51s rating=bad
+     failing: [(1, 'palm|red_cube'), (3, 'thumb_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_gripper_finger', 'red_cube'], 83, 1.8348, -0.00017, False), (['r_gripper_thumb', 'red_cube'], 343, 9.6368, -0.001154, True)]
+     moved: {'red_cube': 0.002429} board_disturbed: False unpredicted: [['r_gripper_finger', 'red_cube']]
+   flew OVERRIDE retreat:lift_traverse:REST_OUT>REST@10cm: done rest stop=None 23.56s rating=bad
+     failing: [(3, 'finger_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 61, 4.5661, -0.000139, True), (['r_gripper_finger', 'red_cube'], 445, 5.6085, -0.001191, True), (['r_gripper_thumb', 'red_cube'], 1188, 12.1068, -0.001135, True)]
+     moved: {'red_cube': 0.037939} board_disturbed: True unpredicted: []
+== A3 s3  recovered=True by=override final=rest plans=[106.85, 75.46, 113.91] total=331.02s  A3 setup verified=True
+   plan 30a0fe76a2894074: 0 proposals; tried=[]; override avail=True cand=retreat:lift_traverse:REST_OUT>REST@5cm failed_by=['model'] n=1 worst=0.229mm
+   plan b5a2100cf4c84afe: 0 proposals; tried=['retreat:lift_traverse:REST_OUT>REST@5cm']; override avail=True cand=retreat:joint:REST_OUT>REST failed_by=['model'] n=2 worst=1.274mm
+   plan 20c09b7de81b45ec: 0 proposals; tried=['retreat:joint:REST_OUT>REST', 'retreat:lift_traverse:REST_OUT>REST@5cm']; override avail=True cand=retreat:lift_traverse:REST_OUT>REST@10cm failed_by=['model'] n=1 worst=0.015mm
+   flew OVERRIDE retreat:lift_traverse:REST_OUT>REST@5cm: stopped None stop=contact 2.54s rating=bad
+     failing: [(2, 'finger_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_gripper_finger', 'red_cube'], 251, 3.305, -0.000906, True), (['r_gripper_thumb', 'red_cube'], 349, 12.05, -0.001558, False)]
+     moved: {'red_cube': 0.012722} board_disturbed: False unpredicted: [['r_gripper_thumb', 'red_cube']]
+   flew OVERRIDE retreat:joint:REST_OUT>REST: stopped None stop=contact 2.29s rating=bad
+     failing: [(1, 'palm|red_cube'), (3, 'thumb_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_gripper_finger', 'red_cube'], 157, 2.539, -0.000365, False), (['r_gripper_thumb', 'red_cube'], 376, 9.6476, -0.001173, True)]
+     moved: {'red_cube': 0.00226} board_disturbed: False unpredicted: [['r_gripper_finger', 'red_cube']]
+   flew OVERRIDE retreat:lift_traverse:REST_OUT>REST@10cm: done rest stop=None 25.02s rating=bad
+     failing: [(3, 'finger_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 29, 4.8265, -0.000178, True), (['r_gripper_finger', 'red_cube'], 235, 5.8386, -0.00111, True), (['r_gripper_thumb', 'red_cube'], 778, 15.7918, -0.000906, True)]
+     moved: {'red_cube': 0.036917} board_disturbed: True unpredicted: []
+== A3 s4  recovered=True by=override final=rest plans=[73.42] total=96.61s  A3 setup verified=True
+   plan 8dba2816ff854813: 0 proposals; tried=[]; override avail=True cand=retreat:joint:REST_OUT>REST failed_by=['model'] n=1 worst=0.227mm
+   flew OVERRIDE retreat:joint:REST_OUT>REST: done rest stop=None 20.65s rating=bad
+     failing: [(3, 'thumb_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 62, 4.6059, -9.6e-05, True), (['r_gripper_finger', 'red_cube'], 199, 3.148, -0.00068, True), (['r_gripper_thumb', 'red_cube'], 2448, 4.6346, -0.001519, True)]
+     moved: {'red_cube': 0.045768} board_disturbed: True unpredicted: []
+== A3 s5  recovered=True by=override final=rest plans=[79.64] total=101.88s  A3 setup verified=True
+   plan 3b1b17b80968471b: 0 proposals; tried=[]; override avail=True cand=retreat:joint:REST_OUT>REST failed_by=['model'] n=1 worst=0.227mm
+   flew OVERRIDE retreat:joint:REST_OUT>REST: done rest stop=None 20.59s rating=bad
+     failing: [(3, 'thumb_pad|red_cube')]
+     predicted: [['board', 'r_forearm'], ['board', 'r_gripper_thumb'], ['r_forearm', 'table_top'], ['r_gripper_finger', 'red_cube'], ['r_gripper_thumb', 'red_cube'], ['r_gripper_thumb', 'table_top']]
+     measured: [(['r_forearm', 'table_top'], 69, 4.5948, -0.00014, True), (['r_gripper_finger', 'red_cube'], 179, 3.0902, -0.000679, True), (['r_gripper_thumb', 'red_cube'], 2428, 4.7711, -0.001275, True)]
+     moved: {'red_cube': 0.045975} board_disturbed: True unpredicted: []

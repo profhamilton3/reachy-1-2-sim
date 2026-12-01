@@ -1,0 +1,1 @@
+REACHY_PANEL_EPISODE_DB=/opt/runs/learning_214a_run2.db REACHY_SIM_SERVER_LOG=$PWD/docs/reviews/2026-11-30-learning-mode/live/native_server.log REACHY_PANEL_EXECUTOR=1 REACHY_SIM_SCENE=FWDCenterLabSivaPool ./scripts/start_sim.sh

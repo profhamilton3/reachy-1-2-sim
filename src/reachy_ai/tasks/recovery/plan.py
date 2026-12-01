@@ -38,9 +38,29 @@ THE PROPOSAL SET IN `normal` MODE holds only the re-seat, lift-and-lower and
 checked-retreat candidates that passed every check AND whose look can frame every
 swept point; a candidate that failed is listed under ``refused`` with its failing
 checks.  When none pass it is today's refusal, with the reasons.  There is no
-override entry (``override_available`` is false until #214a), no rating prompt,
-no learned edge and no stored or unpromoted strategy anywhere in it.  Every
-proposal needs its own operator confirm (``confirm_required``).
+override entry (``override_available`` is false), no rating prompt, no learned
+edge and no stored or unpromoted strategy anywhere in it.  Every proposal needs
+its own operator confirm (``confirm_required``).  `normal` is the default and
+nothing below changes it.
+
+THE PROPOSAL SET IN `learning` MODE (#214a, design note §3, §6) adds, on the
+simulator only:
+
+  * the LEARNED EDGES in force whose learned start is within 8 deg of the measured
+    pose (``edges``; kind ``learned``), checked like every candidate and ranked
+    first;
+  * the caller's rule of §1 made explicit: a candidate of a KIND already flown and
+    stopped in this recovery chain (``tried``: direct re-seat, lift-and-lower,
+    retreat) has failed its flight check, so it is not offered again; it is listed
+    under ``refused`` with that check and stays a choice for the override;
+  * the OVERRIDE as the last entry (``override``): the best failing candidate to
+    PRESENT or REST (`override.rank_key`), its failing checks with their numbers,
+    the contacts it predicts and its look plan.  ``override_available`` is true
+    when no proposal is left; the panel also makes it available once every
+    proposal's look has refused.  Flying it needs a second, explicit confirm.
+
+Stored strategies and ratings rank the learning set in the panel, which has the
+store (`learning.apply_experience`).
 
 Pure: no SDK, no sockets.  Python 3.8 compatible.
 """
@@ -55,6 +75,7 @@ from reachy_ai.scene.awareness import SceneModel
 from reachy_ai.tasks import recovery_defaults as D
 from reachy_ai.tasks.recovery import candidates as CA
 from reachy_ai.tasks.recovery import guard
+from reachy_ai.tasks.recovery import override as OV
 from reachy_ai.tasks.recovery.check import (CandidateCheck, check_candidate,
                                             rank_candidates)
 from reachy_ai.tasks.recovery.look import LookPlan, plan_look, swept_points
@@ -63,12 +84,19 @@ from reachy_ai.tasks.recovery.workspace import workspace_from_scene
 from reachy_ai.tasks.recovery.records import start_record
 from reachy_ai.tasks.recovery.reseat import reseat_plan
 
-OVERRIDE_REASON = "learning mode does not exist until #214a"
+OVERRIDE_REASON = ("the operator override exists only in learning mode, on the "
+                   "simulator")
 
 #: The only proposal kinds and strategies `normal` mode may offer.
 NORMAL_KINDS = ("reseat", "retreat")
 NORMAL_STRATEGIES = ("reseat", "reseat:lift_lower", "retreat:joint",
                      "retreat:lift_traverse", "retreat:reverse")
+#: What a learning-mode set may offer besides (#214a).
+LEARNING_KINDS = NORMAL_KINDS + ("learned",)
+LEARNING_STRATEGIES = NORMAL_STRATEGIES + (CA.STRATEGY_LEARNED,)
+#: Why the override is not available while proposals are left (learning mode).
+OVERRIDE_WAIT_REASON = ("the override is offered only when no proposal passes: "
+                        "a proposal is still left, or its look has not been taken")
 
 #: What follows a proposal that ends at PRESENT when the goal is REST (the
 #: original instruction needs REST, or nothing): the measured route flown as it
@@ -91,8 +119,19 @@ class Proposal:
     #: Measured routes flown after this proposal arrives, when the goal is REST
     #: and it ends at PRESENT (`FOLLOW_ON_TO_REST`); empty otherwise.
     then: Tuple[str, ...] = ()
+    #: Learning mode only: the contacts the model predicts (`override.
+    #: predicted_contacts`), shown so the override can be chosen from a
+    #: proposal whose look refused.  None in normal mode (not in the JSON).
+    predicted: Optional[List[Dict[str, Any]]] = None
 
     def to_dict(self) -> Dict[str, Any]:
+        c = self.candidate
+        out = self._dict()
+        if self.predicted is not None:
+            out["predicted_contacts"] = list(self.predicted)
+        return out
+
+    def _dict(self) -> Dict[str, Any]:
         c = self.candidate
         return {
             "id": self.id, "kind": self.kind, "strategy": c.strategy,
@@ -108,12 +147,52 @@ class Proposal:
 
 
 @dataclass
+class OverrideChoice:
+    """A FAILING candidate the override may fly (learning mode, §3)."""
+
+    candidate: CA.Candidate
+    check: CandidateCheck
+    failing: List[Dict[str, Any]]
+    worst_violation_m: float
+    failed_by: Tuple[str, ...]
+    predicted: List[Dict[str, Any]]
+    look: Optional[LookPlan]
+    then: Tuple[str, ...] = ()
+
+    @property
+    def n_failing(self) -> int:
+        return len(self.failing)
+
+    def to_dict(self) -> Dict[str, Any]:
+        c = self.candidate
+        return {
+            "id": c.id, "kind": ("reseat" if c.kind in _RESEAT_KINDS else
+                                 "learned" if c.kind == CA.KIND_LEARNED else "retreat"),
+            "strategy": c.strategy, "target": c.target,
+            "arrival_posture": c.arrival_posture, "then": list(self.then),
+            "path_summary": c.path_summary(),
+            "failing_checks": [dict(f) for f in self.failing],
+            "failing_count": self.n_failing,
+            "worst_violation_mm": round(self.worst_violation_m * 1000.0, 3),
+            "failed_by": list(self.failed_by),
+            "signature": OV.signature(self.failing),
+            "predicted_contacts": list(self.predicted),
+            "checks": self.check.to_dict(),
+            "look_plan": None if self.look is None else self.look.to_dict(),
+            "confirm_required": True,
+            "second_confirm_text": OV.SECOND_CONFIRM_TEXT,
+        }
+
+
+@dataclass
 class RecoveryPlan:
     """The result of `plan_recovery`."""
 
     proposal_set: Dict[str, Any]
     proposals: List[Proposal] = field(default_factory=list)
     checks: List[CandidateCheck] = field(default_factory=list)
+    #: Learning mode: the override's choices, best first (at most `OV.KEEP`).
+    override_choices: List[OverrideChoice] = field(default_factory=list)
 
     def proposal(self, proposal_id: str) -> Proposal:
         for p in self.proposals:
@@ -132,8 +211,13 @@ def build_proposal_set(trigger: Mapping[str, str], start: Mapping[str, Any],
                        proposals: Sequence[Proposal],
                        refused: Sequence[Mapping[str, Any]],
                        *, backend_reason: str = "",
-                       goal: Optional[str] = None) -> Dict[str, Any]:
-    """The proposal set, in the one JSON shape of §6 (`normal` mode)."""
+                       goal: Optional[str] = None,
+                       mode: str = guard.DEFAULT_MODE,
+                       override_choices: Sequence[OverrideChoice] = (),
+                       tried: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
+    """The proposal set, in the one JSON shape of §6.  In `normal` mode (the
+    default) it is exactly the set of #213; in `learning` mode it adds the
+    override entry, the tried kinds and the rating prompt."""
     entries = [p.to_dict() for p in proposals]
     reasons = [r.get("reason") or "; ".join(
         f.get("detail", "") for f in r.get("failing_checks", [])) for r in refused]
@@ -144,8 +228,8 @@ def build_proposal_set(trigger: Mapping[str, str], start: Mapping[str, Any],
     else:
         refusal = ("no recovery candidate passed every check, so today's "
                    "refusal stands: " + "; ".join(r for r in reasons if r)[:600])
-    return {
-        "mode": guard.RECOVERY_MODE,
+    out = {
+        "mode": guard.MODE_NORMAL,
         "goal": goal,
         "trigger": {"code": str(trigger.get("code", "")),
                     "text": str(trigger.get("text", ""))},
@@ -158,6 +242,26 @@ def build_proposal_set(trigger: Mapping[str, str], start: Mapping[str, Any],
         "input_source": "sim_truth",
         "values_in_force": D.values_in_force(),
     }
+    if mode != guard.MODE_LEARNING or backend_reason:
+        return out
+    choices = [c.to_dict() for c in override_choices]
+    out.update({
+        "mode": guard.MODE_LEARNING,
+        "refusal": (refusal if not entries else ""),
+        "override": ({"choices": choices, "candidate": choices[0]["id"]}
+                     if choices else None),
+        "override_available": bool(choices) and not entries,
+        "override_reason": ("" if choices and not entries else
+                            OVERRIDE_WAIT_REASON if choices else
+                            "no failing candidate goes to PRESENT or REST, so "
+                            "there is nothing to override"),
+        "tried": [dict(t) for t in tried],
+        "rating_required": True,
+    })
+    if not entries and choices:
+        out["refusal"] = ("no proposal passes every check; the override is offered: "
+                          + refusal)[:900]
+    return out
 
 
 def _order(passing: List[CandidateCheck], needed_posture: Optional[str]
@@ -197,7 +301,10 @@ def plan_recovery(
         last_commanded_gripper: Optional[float] = None,
         lift_steps_m: Optional[Sequence[float]] = None,
         stop_after_first: bool = False,
-        line_of_sight: bool = True) -> RecoveryPlan:
+        line_of_sight: bool = True,
+        mode: str = guard.DEFAULT_MODE,
+        tried: Sequence[Mapping[str, Any]] = (),
+        edges: Sequence[Mapping[str, Any]] = ()) -> RecoveryPlan:
     """Plan every recovery that applies from the MEASURED pose ``present``.
 
     ``present``: the eight SDK joints (degrees).  ``scene``: the scene model
@@ -227,6 +334,15 @@ def plan_recovery(
     the live poses), not by framing alone.  A model prediction, never a render;
     False is the framing cover.
 
+    ``mode`` (#214a): `normal` (the default) plans exactly the #213 set and
+    ignores ``tried`` and ``edges``.  `learning` adds the learned ``edges`` that
+    match the start, treats every candidate of a kind in ``tried`` (each
+    ``{"candidate", "kind", "stop_reason", "detail", "stop_pair",
+    "stop_depth_m"}``, a flight of this recovery chain that stopped) as failing
+    its flight check, and keeps the best failing candidates to PRESENT or REST as
+    the override's choices.  A `learning` request off the simulator is planned
+    as `normal` (`guard.effective_mode`).
+
     Not a motion, but a planning call whose only use is to fly: on a
     non-simulator backend it returns a set with NO proposals and the guard's
     reason, so `normal` mode ends in today's refusal.
@@ -238,6 +354,8 @@ def plan_recovery(
         return RecoveryPlan(build_proposal_set(trigger, start, [], [],
                                                backend_reason=why,
                                                goal=needed_posture))
+    mode, _why = guard.effective_mode(mode, backend, identity, env)
+    learning = mode == guard.MODE_LEARNING
 
     candidates: List[CA.Candidate] = []
     refused: List[Dict[str, Any]] = []
@@ -268,6 +386,16 @@ def plan_recovery(
     for u in unavailable:
         refused.append(_refused_entry(u.candidate, (), u.reason))
 
+    # #214a: the learned edges in force whose start matches, learning mode only.
+    if learning:
+        from reachy_ai.tasks.recovery.learning import edge_matches_start
+        for edge in edges:
+            if not edge_matches_start(edge, present):
+                continue
+            lc = CA.learned_candidate(edge, present)
+            if lc is not None:
+                candidates.insert(0, lc)
+
     # §2.2, §2.3: the model check, every candidate.
     checks: List[CandidateCheck] = []
     for cand in candidates:
@@ -277,7 +405,27 @@ def plan_recovery(
         if not chk.passed:
             refused.append(_refused_entry(cand.id, chk.failing_checks()))
 
-    ordered = _order(rank_candidates(checks, needed_posture), needed_posture)
+    # #214a: in learning mode a candidate of a kind already flown and stopped in
+    # this chain has failed its flight check (§1's caller rule, §2.5).
+    tried_by_group: Dict[str, Mapping[str, Any]] = {}
+    if learning:
+        for t in tried:
+            tried_by_group.setdefault(OV.kind_group(str(t.get("kind") or "")), t)
+    flight_failed: Dict[str, Mapping[str, Any]] = {}
+    if tried_by_group:
+        for chk in checks:
+            t = tried_by_group.get(OV.kind_group(chk.candidate.kind))
+            if t is None or not chk.passed:
+                continue
+            flight_failed[chk.candidate.id] = t
+            refused.append(_refused_entry(chk.candidate.id, [_flight_failure(t)]))
+
+    ordered = _order(rank_candidates([c for c in checks
+                                      if c.candidate.id not in flight_failed],
+                                     needed_posture), needed_posture)
+    if learning:                                   # learned edges first (stored)
+        ordered = ([c for c in ordered if c.candidate.kind == CA.KIND_LEARNED]
+                   + [c for c in ordered if c.candidate.kind != CA.KIND_LEARNED])
 
     # §2.4: the look, for each that passed.  A candidate whose swept points no
     # neck pose can frame is refused here, before any motion.
@@ -295,6 +443,7 @@ def plan_recovery(
     # all from the scene and the model.  A scene without a table has none, and then
     # every swept point is graded.
     region = workspace_from_scene(scene)
+    look_refused: Dict[str, Tuple[CandidateCheck, LookPlan]] = {}
     for chk in ordered:
         cand = chk.candidate
         look = plan_look(swept_points(cand), visibility=vis, workspace=region)
@@ -303,25 +452,102 @@ def plan_recovery(
                 "rule": "look", "rule_name": "the look",
                 "pair": "", "sample": None, "value_m": None, "allowance_m": None,
                 "detail": look.refusal_reason}]))
+            look_refused[cand.id] = (chk, look)
             continue
         then = ((FOLLOW_ON_TO_REST,)
                 if rest_goal and cand.arrival_posture == R.POSTURE_PRESENT else ())
         proposals.append(Proposal(
             id=cand.id,
-            kind=("reseat" if cand.kind in _RESEAT_KINDS else "retreat"),
+            kind=("reseat" if cand.kind in _RESEAT_KINDS else
+                  "learned" if cand.kind == CA.KIND_LEARNED else "retreat"),
             candidate=cand, check=chk, look=look, rank=len(proposals) + 1,
-            then=then))
+            then=then,
+            predicted=(OV.predicted_contacts(chk) if learning else None)))
         if stop_after_first:
             break
+    choices: List[OverrideChoice] = []
+    if learning:
+        choices = _override_choices(checks, flight_failed, look_refused,
+                                    needed_posture, rest_goal, vis, region)
     return RecoveryPlan(build_proposal_set(trigger, start, proposals, refused,
-                                           goal=needed_posture),
-                        proposals, checks)
+                                           goal=needed_posture, mode=mode,
+                                           override_choices=choices,
+                                           tried=[dict(t) for t in tried] if learning else ()),
+                        proposals, checks, choices)
+
+
+def _flight_failure(t: Mapping[str, Any]) -> Dict[str, Any]:
+    """The flight check a tried kind failed, as a failing-check entry."""
+    depth = t.get("stop_depth_m")
+    return {"rule": "flight", "rule_name": "the contact monitor in flight",
+            "pair": "|".join(str(b) for b in (t.get("stop_pair") or [])),
+            "sample": None, "value_m": None if depth is None else -float(depth),
+            "allowance_m": 0.0 if depth is not None else None,
+            "detail": ("a %s was flown in this recovery and stopped (%s): %s"
+                       % (OV.kind_group(str(t.get("kind") or "")),
+                          t.get("stop_reason") or "stopped",
+                          str(t.get("detail") or "")[:240]))}
+
+
+def _override_choices(checks: Sequence[CandidateCheck],
+                      flight_failed: Mapping[str, Mapping[str, Any]],
+                      look_refused: Mapping[str, Tuple[CandidateCheck, LookPlan]],
+                      needed_posture: Optional[str], rest_goal: bool, vis, region
+                      ) -> List[OverrideChoice]:
+    """The override's choices (§3): every FAILING candidate to PRESENT or REST
+    (model check, look plan or flight check), best first by `OV.rank_key`, at most
+    `OV.KEEP`, each with its predicted contacts and a look plan."""
+    scored = []
+    for chk in checks:
+        cand = chk.candidate
+        if cand.arrival_posture not in OV.TARGETS:
+            continue
+        failed_by: List[str] = []
+        failing: List[Dict[str, Any]] = []
+        worst = 0.0
+        stop_pair = None
+        if not chk.passed:
+            n, worst, failing = OV.failing_summary(chk)
+            failed_by.append("model")
+        if cand.id in look_refused:
+            failed_by.append("look")
+            failing.append({"rule": "look", "rule_name": "the look", "pair": "",
+                            "sample": None, "value_m": None, "allowance_m": None,
+                            "detail": look_refused[cand.id][1].refusal_reason})
+        if cand.id in flight_failed:
+            t = flight_failed[cand.id]
+            failed_by.append("flight")
+            f = _flight_failure(t)
+            failing.append(f)
+            if t.get("stop_depth_m") is not None:
+                worst = max(worst, float(t["stop_depth_m"]))
+            stop_pair = t.get("stop_pair")
+        if not failed_by:
+            continue
+        scored.append((OV.rank_key(len(failing), worst, cand, needed_posture),
+                       chk, failing, worst, tuple(failed_by), stop_pair))
+    scored.sort(key=lambda x: x[0])
+    out: List[OverrideChoice] = []
+    for _key, chk, failing, worst, failed_by, stop_pair in scored[:OV.KEEP]:
+        cand = chk.candidate
+        look = (look_refused[cand.id][1] if cand.id in look_refused else
+                plan_look(swept_points(cand), visibility=vis, workspace=region))
+        then = ((FOLLOW_ON_TO_REST,)
+                if rest_goal and cand.arrival_posture == R.POSTURE_PRESENT else ())
+        out.append(OverrideChoice(cand, chk, failing, worst, failed_by,
+                                  OV.predicted_contacts(chk, stop_pair=stop_pair),
+                                  look, then))
+    return out
+
+
 
 
 def assert_normal_set(proposal_set: Mapping[str, Any]) -> None:
     """N2: nothing adaptive is in a `normal`-mode set.  Raises AssertionError
     naming what is."""
     s = proposal_set
+    for banned in ("override", "tried", "rating_required", "experience"):
+        assert banned not in s, "%r in a normal set" % banned
     assert s["mode"] == "normal", "the set is not normal mode"
     assert s["override_available"] is False, "an override is offered"
     assert s["override_reason"] == OVERRIDE_REASON, s["override_reason"]
@@ -335,3 +561,25 @@ def assert_normal_set(proposal_set: Mapping[str, Any]) -> None:
             assert banned not in p, "%r in a normal proposal" % banned
     for banned in ("rating", "rating_prompt", "learned_edges", "stored_strategies"):
         assert banned not in s, "%r in a normal set" % banned
+
+
+def assert_learning_set(proposal_set: Mapping[str, Any]) -> None:
+    """What a `learning`-mode set must be (#214a): every proposal a known kind and
+    strategy with its own confirm; the override, when present, LAST and separate
+    from the proposals, to PRESENT or REST only, with the second confirm's text;
+    available only when no proposal is left.  Raises AssertionError."""
+    s = proposal_set
+    assert s["mode"] == guard.MODE_LEARNING, "the set is not learning mode"
+    for p in s["proposals"]:
+        assert p["kind"] in LEARNING_KINDS, "kind %r" % p["kind"]
+        assert p["strategy"] in LEARNING_STRATEGIES, "strategy %r" % p["strategy"]
+        assert p["confirm_required"] is True
+        assert p["id"] != "override" and "override" not in p
+    ov = s.get("override")
+    if ov is not None:
+        for c in ov["choices"]:
+            assert c["arrival_posture"] in OV.TARGETS, c["arrival_posture"]
+            assert c["second_confirm_text"] == OV.SECOND_CONFIRM_TEXT
+            assert c["failing_count"] >= 1, "an override choice that fails nothing"
+    if s["override_available"]:
+        assert ov is not None and not s["proposals"], "override offered beside proposals"

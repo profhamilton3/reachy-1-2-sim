@@ -682,6 +682,11 @@ class SimulatorExecutor:
                 self._bump_motion_epoch()
             self._motion_lock.release()
 
+    def motion_busy(self) -> bool:
+        """Is a job holding the motion lock now (a task, a look or a flight)?
+        The learning-mode switch cannot change while it is (#214a)."""
+        return self._motion_lock.locked()
+
     def motion_epoch(self) -> int:
         """How many arm-moving jobs have ended (see `__init__`)."""
         with self._epoch_lock:

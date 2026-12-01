@@ -64,9 +64,9 @@ recognising the target after every leg was flown.
 THE OVERRIDE (§3) is the same flight with one difference: contacts that were
 PREDICTED for the candidate are recorded rather than stopping it, and so are the
 forces and object moves they cause.  An unpredicted contact, a tracking
-departure and stale feedback still stop it.  `fly_override` is BUILT BUT
-UNREACHABLE: it refuses unless the mode is "learning" and the backend is the
-simulator, and the mode is fixed at "normal" (`guard.RECOVERY_MODE`) until #214a.
+departure and stale feedback still stop it.  `fly_override` refuses unless the
+mode it is GIVEN is "learning" (`guard.require_learning`) and the backend is the
+simulator; the panel gives it the session's mode (#214a), `normal` by default.
 
 Every entry point calls `guard.recovery_allowed` first (N4).  Python 3.8
 compatible.  Bounded: a finite list of legs, `retries` re-streams per leg, and a
@@ -607,7 +607,8 @@ class RecoveryFlight:
                 continue                                  # not the arm's doing
             was_predicted = _pair(s.body1, s.body2) in predicted
             entry = {"leg": leg, "contact": s.to_dict(), "allowed": j.allowed,
-                     "why": j.why, "predicted": was_predicted}
+                     "why": j.why, "predicted": was_predicted,
+                     "max_force_n": _force_of(raw)}
             res.contacts.append(entry)
             if self._start_on:
                 body = self._exempt_body(j)
@@ -720,7 +721,7 @@ class RecoveryFlight:
         return res
 
 
-def fly_override(points: Sequence[PathPoint], *, arrival_posture: str,
+def fly_override(points: Sequence[PathPoint], *, mode: str, arrival_posture: str,
                  predicted_contacts: Iterable[Tuple[str, str]],
                  move: Callable[[Pose, float], None],
                  read_joints: Callable[[], Pose], observe: Callable[[], Any],
@@ -733,25 +734,19 @@ def fly_override(points: Sequence[PathPoint], *, arrival_posture: str,
                  settle_pass_s: float = 0.8,
                  time_budget_s: Optional[float] = None,
                  clock: Callable[[], float] = time.monotonic) -> FlightResult:
-    """The operator override's flight (§3): BUILT, NOT REACHABLE.
+    """The operator override's flight (§3).
 
-    Refuses (raising `guard.RecoveryRefused`, before anything moves) unless the
-    recovery mode is "learning" AND the backend and identity are the
-    simulator's.  The mode is `guard.RECOVERY_MODE`, fixed at "normal" until
-    #214a; it is read here at call time and is not a parameter, so no caller can
-    reach this flight.  The target is PRESENT or REST only.
+    Refuses (raising `guard.RecoveryRefused`, before anything moves) unless
+    ``mode`` is "learning" AND the backend and identity are the simulator's
+    (`guard.require_learning`).  The target is PRESENT or REST only.
 
     ``predicted_contacts``: the body-name pairs the candidate's check predicted;
     a contact between a predicted pair is recorded rather than stopping the
     flight.  Any other contact, a tracking departure and stale feedback still
     stop it.
     """
-    if guard.RECOVERY_MODE != "learning":
-        raise guard.RecoveryRefused(
-            "the operator override exists only in learning mode, and the mode "
-            "is %r until #214a; a failed search ends in today's refusal"
-            % guard.RECOVERY_MODE)
-    guard.require_recovery_allowed(backend, identity, env)
+    guard.require_learning(mode, backend, identity, env,
+                           what="the operator override")
     if arrival_posture not in (R.POSTURE_PRESENT, R.POSTURE_REST):
         raise guard.RecoveryRefused(
             "the override goes to PRESENT or REST only, never %r" % arrival_posture)

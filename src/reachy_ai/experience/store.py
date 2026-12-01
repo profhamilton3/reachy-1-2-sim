@@ -31,7 +31,7 @@ import os
 import pathlib
 import sqlite3
 import uuid
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Dict, Iterator, List, Optional, Sequence
 
 from .models import (
     EpisodeConfig,
@@ -544,12 +544,17 @@ class ExperienceStore:
         """
         if keep < 0:
             raise ValueError("keep must be >= 0")
+        # A trial whose promotion_state is not 'unpromoted' is EVIDENCE: a
+        # candidate or promoted learned edge, a promoted-strategy record, the
+        # trials they reference and the trial that demoted one (#214a, design
+        # note §5.4, §5.5).  Pruning it would pull the evidence out from under a
+        # promotion, so it is never pruned and never counted against `keep`.
         with self._conn:
             cur = self._conn.execute(
                 """
                 DELETE FROM trials WHERE trial_id IN (
                     SELECT trial_id FROM trials
-                    WHERE live_interactive=1
+                    WHERE live_interactive=1 AND promotion_state='unpromoted'
                     ORDER BY created_at DESC, rowid DESC
                     LIMIT -1 OFFSET ?
                 )
@@ -584,6 +589,73 @@ class ExperienceStore:
                 "UPDATE trials SET optimizer_metadata_json=? WHERE trial_id=?",
                 (json.dumps(existing), trial_id),
             )
+
+    def patch_review_metadata(self, trial_id: str, update: Dict[str, Any]) -> None:
+        """Merge update dict into the trial's review_metadata_json in-place."""
+        row = self._conn.execute(
+            "SELECT review_metadata_json FROM trials WHERE trial_id=?", (trial_id,)
+        ).fetchone()
+        if row is None:
+            raise ExperienceStoreError(f"Trial '{trial_id}' not found")
+        existing = json.loads(row[0] or "{}")
+        existing.update(update)
+        with self._conn:
+            self._conn.execute(
+                "UPDATE trials SET review_metadata_json=? WHERE trial_id=?",
+                (json.dumps(existing), trial_id),
+            )
+
+    def patch_task_spec(self, trial_id: str, update: Dict[str, Any]) -> None:
+        """Merge update dict into the trial's task_spec_json in-place.  Only keys
+        the stored spec already has are changed: a spec gains no field this way,
+        so the schema it was written with is what it still reads as."""
+        row = self._conn.execute(
+            "SELECT task_spec_json FROM trials WHERE trial_id=?", (trial_id,)
+        ).fetchone()
+        if row is None:
+            raise ExperienceStoreError(f"Trial '{trial_id}' not found")
+        existing = json.loads(row[0] or "{}")
+        unknown = sorted(set(update) - set(existing))
+        if unknown:
+            raise ExperienceStoreError(
+                f"Trial '{trial_id}' task spec has no field(s) {unknown}")
+        existing.update(update)
+        with self._conn:
+            self._conn.execute(
+                "UPDATE trials SET task_spec_json=? WHERE trial_id=?",
+                (json.dumps(existing), trial_id),
+            )
+
+    def set_promotion_state(self, trial_ids: Sequence[str], state: str) -> int:
+        """Set promotion_state on ``trial_ids``; returns how many rows changed.
+        A trial in any state but 'unpromoted' is exempt from
+        `prune_live_interactive`."""
+        if not state:
+            raise ValueError("promotion_state must not be empty")
+        ids = [str(t) for t in trial_ids]
+        if not ids:
+            return 0
+        with self._conn:
+            cur = self._conn.execute(
+                "UPDATE trials SET promotion_state=? WHERE trial_id IN (%s)"
+                % ",".join("?" * len(ids)), [state] + ids)
+        return cur.rowcount
+
+    def list_by_task_type(self, task_type: str, *, study_id: Optional[str] = None,
+                          limit: Optional[int] = 2000) -> List[Dict[str, Any]]:
+        """Trials of one task type, OLDEST first (bounded by ``limit``, the
+        newest ``limit`` kept)."""
+        sql = "SELECT * FROM trials WHERE task_type=?"
+        params: List[Any] = [task_type]
+        if study_id:
+            sql += " AND study_id=?"
+            params.append(study_id)
+        sql += " ORDER BY created_at DESC, rowid DESC LIMIT ?"
+        params.append(-1 if limit is None else int(limit))
+        cur = self._conn.execute(sql, params)
+        rows = [_row_dict(cur, r) for r in cur.fetchall()]
+        rows.reverse()
+        return rows
 
     def _recover_orphans(self, threshold_s: float = _DEFAULT_ORPHAN_THRESHOLD_S) -> int:
         """Mark stale RUNNING trials as ABORTED. Returns the count recovered.

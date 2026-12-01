@@ -510,3 +510,104 @@ class TestEndOfWindowValues:
         reply["pairs"][0].update(last_force_n="x", last_depth_m=float("nan"))
         c = MON.observation_from_window(reply).contacts[0]
         assert c.last_force_n is None and c.last_depth_m is None
+
+
+# -- #214a: the learning mode in the motion process ---------------------------------------
+
+class TestLearningJobs:
+    """The plan job plans the learning set only when the job says learning; the
+    flight job flies an override or a learned edge only in learning mode."""
+
+    def stuck_job(self, **extra):
+        j = {"backend": "mujoco-remote", "identity": IDENT,
+             "trigger": {"code": "RecoveryNeeded", "text": "stuck"},
+             "needed_posture": "rest", "live": {}, "lift_steps_m": [0.05]}
+        j.update(extra)
+        return j
+
+    def stuck(self):
+        p = dict(R.REST)
+        p["r_shoulder_pitch"] += 35.0            # A2 seed 2: nothing passes
+        return p
+
+    def planned(self, scene, mode="learning"):
+        return J.run_plan(self.stuck_job(mode=mode), present=self.stuck(), neck=None,
+                          scene=scene, solve=FakeIK([R.PRESENT[n] for n in R.ARM7]))
+
+    def test_the_plan_job_carries_the_overrides_wires_and_looks(self, scene):
+        rec = self.planned(scene)["recovery"]
+        s = rec["proposal_set"]
+        assert s["mode"] == "learning" and s["override_available"]
+        for c in s["override"]["choices"]:
+            assert c["id"] in rec["wires"] and c["id"] in rec["look_points"]
+            W.candidate_from_wire(rec["wires"][c["id"]])
+
+    def test_without_the_mode_the_plan_job_is_normal(self, scene):
+        for mode in (None, "normal", "Learning", 1):
+            rec = self.planned(scene, mode=mode)["recovery"]
+            assert rec["proposal_set"]["mode"] == "normal"
+            assert "override" not in rec["proposal_set"]
+
+    def override_job(self, scene, mode="learning", signature=None, predicted=None):
+        rec = self.planned(scene)["recovery"]
+        c = rec["proposal_set"]["override"]["choices"][0]
+        job = {"backend": "mujoco-remote", "identity": IDENT, "mode": mode,
+               "candidate": rec["wires"][c["id"]], "then": list(c["then"]), "live": {},
+               "override": {"signature": c["signature"] if signature is None else signature,
+                            "predicted_contacts": [p["bodies"] for p in c["predicted_contacts"]]
+                            if predicted is None else predicted}}
+        return job, c
+
+    def test_an_override_flies_in_learning_mode_with_its_contacts_recorded(self, scene):
+        job, c = self.override_job(scene)
+        bodies = c["predicted_contacts"][0]["bodies"]
+        io = FakeIO(self.stuck(), windows=[window(), window([(bodies[0], bodies[1], 3, 0.004, 9.0)])])
+        out = J.run_fly(job, io, scene=scene)
+        assert out["status"] == "moved", out.get("detail")
+        ev = out["evidence"]["recovery"]
+        assert ev["strategy"] == "override" and ev["flight"]["override"] is True
+        cons = ev["consequences"]
+        assert cons["contacts"] and cons["contacts"][0]["predicted"] is True
+        assert cons["contacts"][0]["max_force_n"] == 9.0
+        assert ev["override"]["accepted_signature"] == sorted(c["signature"])
+
+    def test_an_override_refuses_in_normal_mode_before_anything_moves(self, scene):
+        for mode in ("normal", None, "LEARNING"):
+            job, _c = self.override_job(scene, mode=mode)
+            io = FakeIO(self.stuck())
+            out = J.run_fly(job, io, scene=scene)
+            assert out["status"] == "failed" and io.moves == []
+            assert "learning mode" in out["detail"]
+
+    def test_an_override_refuses_a_consequence_the_operator_did_not_accept(self, scene):
+        job, c = self.override_job(scene, signature=c_first_only(scene, self))
+        io = FakeIO(self.stuck())
+        out = J.run_fly(job, io, scene=scene)
+        assert out["status"] == "failed" and io.moves == []
+        assert "consequences changed" in out["detail"]
+
+    def test_an_unpredicted_contact_still_stops_the_override(self, scene):
+        job, _c = self.override_job(scene, predicted=[])
+        io = FakeIO(self.stuck(), windows=[window(), window([("r_forearm", "soda_can", 4, 0.002, 1.0)])])
+        out = J.run_fly(job, io, scene=scene)
+        assert out["status"] == "failed" and out["stop_reason"] == "contact"
+
+    def test_a_learned_edge_flies_only_in_learning_mode(self, scene):
+        present, cand, job = reseat_job()
+        w = dict(job["candidate"], kind="learned", strategy="learned_edge",
+                 id="learned:x:REST")
+        for mode, ok in (("normal", False), (None, False), ("learning", True)):
+            io = FakeIO(present)
+            out = J.run_fly(dict(job, candidate=w, mode=mode), io, scene=scene)
+            if ok:
+                assert io.moves, out.get("detail")
+            else:
+                assert out["status"] == "failed" and io.moves == []
+                assert "learned edge" in out["detail"]
+
+
+def c_first_only(scene, t):
+    """A signature that leaves out every failing check but the first."""
+    rec = t.planned(scene)["recovery"]
+    sig = rec["proposal_set"]["override"]["choices"][0]["signature"]
+    return sig[:1]

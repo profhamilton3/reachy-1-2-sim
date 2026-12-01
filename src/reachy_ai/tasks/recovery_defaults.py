@@ -11,9 +11,10 @@ A1-A10 evidence for the old and the new value.
 
 This module holds only the constants of the issues that have landed.  #215 (head
 follow) added the head-follow rows and the two grading rows below.  #213 (the
-re-seat, the checked retreat and the look) added the recovery rows.  The
-orientation and seeding rows and `PROMOTION_K` (#214 and later) arrive with
-their issues; they are not added here ahead of them.
+re-seat, the checked retreat and the look) added the recovery rows.  #214a (the
+learning mode) added `PROMOTION_K`, an OWNER-SET value, not a provisional one.
+The orientation and seeding rows (#214b, #214c) arrive with their issues; they
+are not added here ahead of them.
 
 Python 3.8 compatible: this file is imported by the container-side panel and
 motion worker.
@@ -169,6 +170,14 @@ RESEAT_CONTACT_FORCE_FACTOR = 1.5
 #: rule accepts.  Not a tunable.  2 (2026-11-30): a retreat's start exemption
 #: for the REST support pairs is the strictly separating one.
 RETREAT_RULE_VERSION = 2
+
+# -- §5.4, §5.5: promotion (#214a) ---------------------------------------------
+
+#: How many clean learning-mode attempts in a row (same strategy, context key
+#: and identity) make a promotion candidate.  OWNER-SET (accepted 2026-11-28),
+#: NOT a provisional default and not a tunable: an evidence PR does not change
+#: it (design note §0.1).  Promotion also needs the owner's approval.
+PROMOTION_K = 3
 
 
 def values_in_force() -> Dict[str, object]:

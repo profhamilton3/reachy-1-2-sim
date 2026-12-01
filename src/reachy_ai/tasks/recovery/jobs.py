@@ -14,6 +14,12 @@ same code runs in the worker and in the tests.  Three jobs:
                  ``then: ["LOWER_TO_REST"]``, the measured route as it is, judged by
                  its own rules.
 
+THE MODE (#214a) travels in the job (``mode``), put there by the parent from the
+session's switch; `normal` when absent.  The plan job plans the learning set only
+in `learning` mode on the simulator; the flight job flies an OVERRIDE
+(``override`` in the job) or a LEARNED EDGE (kind ``learned``) only in `learning`
+mode (`guard.require_learning`), and refuses anything else before the SDK moves.
+
 EVERY ENTRY POINT CALLS THE GUARD FIRST (N4): `guard.recovery_allowed(backend,
 identity)`, with the backend and the simulator identity the PARENT put in the job
 (the worker has no `SimulatorIdentity` of its own).  A non-simulator backend is a
@@ -40,6 +46,7 @@ from reachy_ai.experience.models import SimulatorIdentity
 from reachy_ai.motion import rig_routes as R
 from reachy_ai.tasks.recovery import flight as FL
 from reachy_ai.tasks.recovery import guard, wire
+from reachy_ai.tasks.recovery import override as OV
 from reachy_ai.tasks.recovery import monitor as MON
 from reachy_ai.tasks.recovery.check import (check_candidate, live_scene,
                                             reseat_allowance)
@@ -74,6 +81,12 @@ def guard_job(job: Mapping[str, Any],
             "evidence": {"recovery_refused": True, "reason": why}}
 
 
+def job_mode(job: Mapping[str, Any]) -> str:
+    """The mode the parent put in the job: `learning` only when it says exactly
+    that, else `normal`."""
+    return guard.MODE_LEARNING if job.get("mode") == guard.MODE_LEARNING else guard.MODE_NORMAL
+
+
 def _fail(detail: str, **evidence: Any) -> Result:
     return {"status": "failed", "detail": detail, "evidence": dict(evidence)}
 
@@ -97,6 +110,10 @@ def run_plan(job: Mapping[str, Any], *, present: Mapping[str, float],
                   last_checked_index=int(hist.get("last_checked_index") or 0))
     if job.get("lift_steps_m"):
         kw["lift_steps_m"] = [float(v) for v in job["lift_steps_m"]]
+    mode = job_mode(job)
+    if mode == guard.MODE_LEARNING:
+        kw.update(mode=mode, tried=[dict(t) for t in (job.get("tried") or [])][:8],
+                  edges=[dict(e) for e in (job.get("edges") or [])][:32])
     t0 = clock()
     rp = plan_recovery(
         dict(present), scene=scene,
@@ -108,10 +125,16 @@ def run_plan(job: Mapping[str, Any], *, present: Mapping[str, float],
         live_quats={k: list(v) for k, v in (job.get("live_quats") or {}).items()} or None,
         needed_posture=job.get("needed_posture"), neck=neck, **kw)
     seconds = clock() - t0
+    wires = {p.id: wire.candidate_to_wire(p.candidate) for p in rp.proposals}
+    looks = {p.id: _look_points(p) for p in rp.proposals}
+    for c in rp.override_choices:                 # learning mode only
+        wires[c.candidate.id] = wire.candidate_to_wire(c.candidate)
+        if c.look is not None:
+            looks[c.candidate.id] = _look_points(c)
     return {"status": "planned", "recovery": {
         "proposal_set": rp.proposal_set,
-        "wires": {p.id: wire.candidate_to_wire(p.candidate) for p in rp.proposals},
-        "look_points": {p.id: _look_points(p) for p in rp.proposals},
+        "wires": wires,
+        "look_points": looks,
         "plan_seconds": round(seconds, 2),
         "start_posture": R.posture_of(dict(present)),
         "history_used": bool(joints)}}
@@ -190,6 +213,21 @@ def run_fly(job: Mapping[str, Any], io: FlyIO, *, scene,
     then = [str(t) for t in (job.get("then") or [])]
     if any(t != FOLLOW_ON_TO_REST for t in then):
         return _fail("I do not know the follow-on %r" % then, recovery_refused=True)
+    mode = job_mode(job)
+    ov = job.get("override")
+    try:
+        if ov is not None:
+            guard.require_learning(mode, job.get("backend"), identity_from_job(job),
+                                   env, what="the operator override")
+        if cand.kind == "learned":
+            guard.require_learning(mode, job.get("backend"), identity_from_job(job),
+                                   env, what="a learned edge")
+    except guard.RecoveryRefused as exc:
+        return _fail(str(exc), recovery_refused=True)
+    if ov is not None:
+        return _run_override(job, io, cand, then, ov, scene=scene,
+                             should_abort=should_abort, emit=emit, env=env,
+                             clock=clock, footprint=footprint, route_check=route_check)
 
     present = io.present()
     ok, why = wire.arm_matches_start(present, cand)
@@ -316,3 +354,87 @@ def _follow_on_lower_to_rest(job, io: FlyIO, scene, live, phase, abort,
             "contacts": judged,
             "disallowed": [j for j in judged if not j["allowed"]],
             "seconds": round(clock() - t0, 2), "input_source": "sim_truth"}
+
+
+# -- the operator override (#214a, design note §3) -----------------------------------
+
+def _run_override(job, io: FlyIO, cand, then, ov: Mapping[str, Any], *, scene,
+                  should_abort, emit, env, clock, footprint, route_check) -> Result:
+    """Fly the override the operator confirmed twice.  The path is re-checked
+    against the board as it is NOW, and the flight refuses before anything moves
+    if a check fails that the operator did not accept (a pair outside the
+    accepted ``signature``) or the arm moved since the plan.  The predicted
+    contacts the operator accepted are recorded rather than stopping the flight;
+    any other contact, a tracking departure and stale feedback still stop it."""
+    phase = emit or (lambda _n: None)
+    abort = should_abort or (lambda: False)
+    if cand.arrival_posture not in OV.TARGETS:
+        return _fail("the override goes to PRESENT or REST only", recovery_refused=True)
+    present = io.present()
+    ok, why = wire.arm_matches_start(present, cand)
+    if not ok:
+        return _fail(why, recovery_refused=True, stale_plan=True,
+                     start_posture=R.posture_of(present))
+    accepted = set(str(x) for x in (ov.get("signature") or []))
+    live = {k: list(v) for k, v in (job.get("live") or {}).items()}
+    quats = {k: list(v) for k, v in (job.get("live_quats") or {}).items()} or None
+    phase("checking the override's path against the board as it is now")
+    chk = check_candidate(cand, scene, live_poses=live, live_quats=quats)
+    now = set(OV.signature(chk.failing_checks()))
+    new = sorted(now - accepted)
+    if new:
+        return _fail("the override's consequences changed since it was confirmed: "
+                     "%s now fails as well, so I will not fly it" % ", ".join(new[:3]),
+                     recovery_refused=True, board_changed=True, check=chk.to_dict(),
+                     start_posture=R.posture_of(present))
+    predicted = []
+    for p in ov.get("predicted_contacts") or []:
+        bodies = p.get("bodies") if isinstance(p, Mapping) else p
+        if isinstance(bodies, (list, tuple)) and len(bodies) == 2:
+            predicted.append((str(bodies[0]), str(bodies[1])))
+    if not io.turn_on():
+        return _fail("the arm's motors did not come on, so I will not command "
+                     "a move it cannot make", motors_off=True)
+    phase("flying the override %s" % cand.id)
+    res = FL.fly_override(
+        cand.points, mode=job_mode(job), arrival_posture=cand.arrival_posture,
+        predicted_contacts=predicted, move=io.move, read_joints=io.present,
+        observe=lambda: MON.observation_from_window(io.monitor_read()),
+        should_abort=abort, backend=job.get("backend"),
+        identity=identity_from_job(job), env=env,
+        contact_route=cand.contact_route, candidate_id=cand.id, clock=clock)
+    out_flight = res.to_dict()
+    evidence: Dict[str, Any] = {
+        "recovery": {"candidate": cand.id, "strategy": "override",
+                     "overridden_strategy": cand.strategy,
+                     "arrival_posture": cand.arrival_posture, "then": then,
+                     "flight": out_flight, "check": chk.to_dict(),
+                     "override": {"accepted_signature": sorted(accepted),
+                                  "predicted_contacts": [list(p) for p in predicted],
+                                  "failing_now": sorted(now)},
+                     "consequences": OV.consequences(out_flight),
+                     "start_posture": R.posture_of(present),
+                     "input_source": "sim_truth"}}
+    if res.stop_reason == FL.STOP_ABORT:
+        return {"status": "cancelled", "detail": "Stopped, and the arm holds where it is.",
+                "evidence": evidence, "final_posture": res.final_posture}
+    if not res.arrived:
+        return {"status": "failed",
+                "detail": res.detail or "the override flight did not arrive",
+                "evidence": evidence, "final_posture": res.final_posture,
+                "start_posture": R.posture_of(present), "stop_reason": res.stop_reason}
+    follow = None
+    if FOLLOW_ON_TO_REST in then:
+        follow = _follow_on_lower_to_rest(job, io, scene, live, phase, abort,
+                                          footprint, route_check, clock)
+        evidence["recovery"]["follow_on"] = follow
+        if not follow.get("ok"):
+            return {"status": "failed",
+                    "detail": "the override arrived at PRESENT, but LOWER_TO_REST did "
+                              "not complete: %s" % follow.get("detail"),
+                    "evidence": evidence, "final_posture": follow.get("final_posture"),
+                    "start_posture": R.posture_of(present)}
+    return {"status": "moved", "evidence": evidence,
+            "flown": [cand.id] + (follow.get("flown", []) if follow else []),
+            "start_posture": R.posture_of(present),
+            "final_posture": (follow or {}).get("final_posture") or res.final_posture}

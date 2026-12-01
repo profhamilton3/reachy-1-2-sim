@@ -12,6 +12,10 @@ Examples (the stack is up: `scripts/start_sim.sh`, image rebuilt from this branc
 
 Every run writes DIR/<scenario>_seed<N>.json; the set writes DIR/summary.json and
 DIR/manifest.json.  `--goal present` plans for a wave (PRESENT) instead of REST.
+`--mode learning` (#214a) puts the panel session in learning mode: when no
+proposal is left the tool takes the override (both confirms) and rates every
+outcome by the runner's `RATING_RULE`; the manifest records the promotions in
+force at the start and the end.
 
 A run is RECOVERED only when a flown proposal ARRIVED and the simulator reads REST
 or PRESENT at the end; otherwise it is STUCK, even if `posture_of` reads REST after
@@ -44,6 +48,7 @@ def main(argv=None) -> int:
     run.add_argument("--all-starts", action="store_true",
                      help="A1/A2: run every start once (seed = index, no jitter)")
     run.add_argument("--goal", choices=("rest", "present"), default="rest")
+    run.add_argument("--mode", choices=("normal", "learning"), default="normal")
     run.add_argument("--out", required=True)
     run.add_argument("--panel", default="http://127.0.0.1:8080")
     run.add_argument("--ws", default="ws://127.0.0.1:8765")
@@ -74,14 +79,21 @@ def main(argv=None) -> int:
     runner = Runner(PanelClient(args.panel), SimWs(args.ws),
                     DockerSeeder(args.container, port=args.sdk_port),
                     scene_path=args.scene, out_dir=args.out, goal=args.goal,
-                    object_id=args.object, cell=args.cell)
+                    object_id=args.object, cell=args.cell, mode=args.mode)
     os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, "manifest.json"), "w") as handle:
-        json.dump(scrub_paths(manifest(REPO, args.scene, sys.argv, {
-            "scenarios": scenarios, "seeds": seeds, "goal": args.goal,
-            "all_starts": args.all_starts, "panel": args.panel, "ws": args.ws,
-            "container": args.container, "order_seed": S.ORDER_SEED}), REPO), handle,
-            indent=1, sort_keys=True)
+    man = manifest(REPO, args.scene, sys.argv, {
+        "scenarios": scenarios, "seeds": seeds, "goal": args.goal,
+        "all_starts": args.all_starts, "panel": args.panel, "ws": args.ws,
+        "container": args.container, "order_seed": S.ORDER_SEED, "mode": args.mode})
+    man["promotions_at_start"] = promotions(runner)
+    if args.mode == "learning":
+        from .runner import RATING_RULE
+        man["rating_rule"] = RATING_RULE
+
+    def write_manifest():
+        with open(os.path.join(args.out, "manifest.json"), "w") as handle:
+            json.dump(scrub_paths(man, REPO), handle, indent=1, sort_keys=True)
+    write_manifest()
     records = []
     for scen in scenarios:
         for seed in seeds:
@@ -95,10 +107,25 @@ def main(argv=None) -> int:
             print("   ", runner.write(rec), "stuck=%s final=%s" % (
                 rec.get("stuck"), rec.get("final_posture")), flush=True)
             records.append(rec)
+    man["promotions_at_end"] = promotions(runner)
+    write_manifest()
     with open(os.path.join(args.out, "summary.json"), "w") as handle:
         json.dump(scrub_paths(summarise(records), REPO), handle, indent=1, sort_keys=True)
     print(json.dumps(summarise(records), indent=1, sort_keys=True))
     return 0
+
+
+def promotions(runner) -> dict:
+    """The promotion records in force (id and policy version) and every record's
+    status, as the panel lists them (design note §5.5: the run manifest)."""
+    try:
+        code, body = runner.panel.get("/recovery/learning")
+    except Exception as exc:                              # noqa: BLE001 - recorded
+        return {"error": str(exc)}
+    if code >= 400:
+        return {"error": body.get("error"), "http": code}
+    return {"in_force": body.get("in_force"), "records": body.get("manifest"),
+            "policy_version": body.get("policy_version"), "k": body.get("k")}
 
 
 if __name__ == "__main__":

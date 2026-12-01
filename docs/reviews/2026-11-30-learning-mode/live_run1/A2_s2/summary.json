@@ -1,0 +1,130 @@
+{
+ "A2": {
+  "direct_reseat_forearm_margin_um_by_start": {},
+  "final_postures": [
+   "rest"
+  ],
+  "flight_seconds": {
+   "max": 9.66,
+   "median": 9.66,
+   "min": 9.66,
+   "n": 1,
+   "total": 9.66
+  },
+  "forearm_refusal_margins_um": [],
+  "look_coverage": {
+   "inside_points": null,
+   "outside_points": null,
+   "shadow_fraction_of_inside": null
+  },
+  "modes": [
+   "learning"
+  ],
+  "not_reproduced": 0,
+  "overrides": [
+   {
+    "arrived": true,
+    "candidate": "retreat:joint:REST_OUT>REST",
+    "consequences": {
+     "arrived": true,
+     "board_disturbed": false,
+     "contacts": [
+      {
+       "allowed_by_rules": true,
+       "bodies": [
+        "r_forearm",
+        "table_top"
+       ],
+       "legs": [
+        16
+       ],
+       "max_force_n": 4.923,
+       "min_distance_m": -0.000166,
+       "predicted": true,
+       "steps": 43
+      }
+     ],
+     "drift_tolerance_m": 0.02,
+     "final_posture": "rest",
+     "input_source": "sim_truth",
+     "max_pad_force_n": 0.0,
+     "object_displacement_m": {
+      "blue_cylinder": 0.0,
+      "foam_block": 0.0,
+      "part110_a": 0.0,
+      "part110_b": 0.0,
+      "part111_a": 0.0,
+      "part111_b": 0.0,
+      "part120_a": 0.0,
+      "part120_b": 0.0,
+      "part121_a": 0.0,
+      "part121_b": 0.0,
+      "part210_a": 0.0,
+      "part210_b": 0.0,
+      "part211_a": 0.0,
+      "part211_b": 0.0,
+      "part220_a": 0.0,
+      "part220_b": 0.0,
+      "part221_a": 0.0,
+      "part221_b": 0.0,
+      "pool_box_1": 0.0,
+      "pool_box_2": 0.0,
+      "pool_box_3": 0.0,
+      "pool_box_4": 0.0,
+      "pool_box_5": 0.0,
+      "pool_cyl_1": 0.0,
+      "pool_cyl_2": 0.0,
+      "pool_cyl_3": 0.0,
+      "pool_cyl_4": 0.0,
+      "pool_cyl_5": 0.0,
+      "red_cube": 0.0,
+      "soda_can": 0.0
+     },
+     "over_drift_tolerance_m": {},
+     "stop_reason": null,
+     "unpredicted_contacts": []
+    },
+    "seed": 2,
+    "state": "done"
+   }
+  ],
+  "overrides_flown": 1,
+  "plan_seconds": {
+   "max": 83.9,
+   "median": 83.9,
+   "min": 83.9,
+   "n": 1,
+   "total": 83.9
+  },
+  "plans_per_run": [
+   1
+  ],
+  "proposals_flown": 1,
+  "ratings": [
+   {
+    "rating": "acceptable",
+    "seed": 2
+   }
+  ],
+  "recovered_runs": 1,
+  "recoveries_by_kind": {
+   "override": 1
+  },
+  "retreat_start_exemptions": [],
+  "runs": 1,
+  "seeds": [
+   2
+  ],
+  "setup_not_verified": [],
+  "stops_with_forces": [],
+  "stuck_detail": [],
+  "stuck_runs": 0,
+  "total_recovery_seconds": {
+   "max": 95.11,
+   "median": 95.11,
+   "min": 95.11,
+   "n": 1,
+   "total": 95.11
+  }
+ }
+}

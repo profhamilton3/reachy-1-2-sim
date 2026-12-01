@@ -77,6 +77,15 @@ def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
                 for r in runs for a in (r.get("attempts") or [])
                 if (a.get("retreat_start_exemption") or {}).get("used")],
             "recoveries_by_kind": by_kind,
+            "overrides_flown": sum(1 for a in flown if a.get("override")),
+            "overrides": [{"seed": r["seed"], "candidate": a.get("proposal_id"),
+                           "arrived": a.get("arrived"), "state": a.get("state"),
+                           "consequences": a.get("consequences")}
+                          for r in runs for a in (r.get("attempts") or [])
+                          if a.get("override")],
+            "ratings": [{"seed": r["seed"], "rating": (x or {}).get("rating")}
+                        for r in runs for x in (r.get("ratings") or [])],
+            "modes": sorted({str(r.get("mode")) for r in runs}),
             "final_postures": [r.get("final_posture") for r in runs],
             "plans_per_run": [len(r.get("plans") or []) for r in runs],
             "plan_seconds": _stats([s for r in runs for s in (r.get("plan_seconds") or [])]),

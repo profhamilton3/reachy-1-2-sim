@@ -582,15 +582,19 @@ class TestOverride:
         assert all(p["strategy"] != "override" and p["id"] != "override"
                    for p in card["proposals"])
 
-    def test_the_page_has_no_override_control(self):
-        text = PAGE.HTML + PAGE.SCRIPT + PAGE.CSS
-        assert "/recovery/override" not in text
+    def test_the_override_and_rating_controls_are_drawn_only_for_a_learning_card(self):
+        # #214a: a normal-mode card has no override control and no rating prompt;
+        # the controls exist, and are drawn only when the card's mode is learning.
+        s = PAGE.SCRIPT
         assert "override" not in PAGE.HTML.lower()
-        # the only mention is the note that says there is none
-        for line in PAGE.SCRIPT.splitlines():
-            if "override" in line.lower():
-                assert "override_reason" in line or "no override" in line.lower()
-        assert "rating" not in text.lower() and "rate " not in text.lower()
+        assert s.count("appendChild(renderOverride(rec))") == 1
+        assert "if (rec.mode === 'learning' && rec.override) { box.appendChild(renderOverride(rec)); }" in s
+        assert "if (rec.mode === 'learning') {\n        (rec.rating_needed || []).forEach" in s
+        start = s.index("function renderOverride(rec)")
+        end = s.index("function renderRating(rec, tid)")
+        assert s.count("/recovery/override") == s[start:end].count("/recovery/override") == 2
+        assert s.count("/recovery/rate") == 1 and s.index("/recovery/rate") > end
+        assert "There is no override in normal mode: " in s
 
 
 # -- N4 --------------------------------------------------------------------------------------------------

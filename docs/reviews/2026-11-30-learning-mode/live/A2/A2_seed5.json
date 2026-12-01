@@ -1,0 +1,1668 @@
+{
+ "attempts": [
+  {
+   "arrived": false,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T09:02:45Z",
+   "exemption": null,
+   "flight": {
+    "continued": null,
+    "detail": "r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+    "final_posture": null,
+    "seconds": 0.94,
+    "status": "failed",
+    "stop_reason": "contact"
+   },
+   "kind": "reseat",
+   "look": {
+    "action": "proceed",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 1.0,
+    "exempt": 0,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "there is nothing to see",
+    "refused_by": "",
+    "seen": 0,
+    "shadow_fraction": 0.0,
+    "shadow_max_fraction": null,
+    "total": 0,
+    "unseen": 0
+   },
+   "proposal_id": "reseat:rest",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "bad",
+    "record_id": "83aa2499364246d78a13ea20f741e63b",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "83aa2499364246d78a13ea20f741e63b"
+   ],
+   "retreat_start_exemption": null,
+   "seconds_wall": 1.03,
+   "state": "stopped",
+   "stops": [
+    {
+     "detail": "r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+     "leg": 1,
+     "stop_reason": "contact"
+    },
+    {
+     "allowed": false,
+     "cap_n": 0.0,
+     "depth_m": 0.001081,
+     "leg": 0,
+     "max_force_n": 114.56782,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 163
+    }
+   ],
+   "strategy": "reseat",
+   "workspace": {
+    "exempt": 0,
+    "inside": 0,
+    "nearest_outside_body": "r_shoulder",
+    "outside": 46,
+    "shadow_fraction": 0.0,
+    "swept_total": 46
+   }
+  },
+  {
+   "arrived": false,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T09:04:11Z",
+   "exemption": null,
+   "flight": {
+    "continued": null,
+    "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+    "final_posture": null,
+    "seconds": 1.27,
+    "status": "failed",
+    "stop_reason": "contact"
+   },
+   "kind": "retreat",
+   "look": {
+    "action": "proceed",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 1.0,
+    "exempt": 0,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "every swept point is seen in both frames and not hidden",
+    "refused_by": "",
+    "seen": 292,
+    "shadow_fraction": 0.0,
+    "shadow_max_fraction": 0.02,
+    "total": 292,
+    "unseen": 0
+   },
+   "proposal_id": "retreat:joint:PRESENT",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "bad",
+    "record_id": "b1ecc2dd4459480a8166ccf8168b55b4",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "b1ecc2dd4459480a8166ccf8168b55b4"
+   ],
+   "retreat_start_exemption": {
+    "active": false,
+    "inactive_reason": "no declared REST support pair was in contact at the start",
+    "pairs": {},
+    "used": []
+   },
+   "seconds_wall": 2.03,
+   "state": "stopped",
+   "stops": [
+    {
+     "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+     "leg": 1,
+     "stop_reason": "contact"
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.00055,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 70
+    }
+   ],
+   "strategy": "retreat:joint",
+   "workspace": {
+    "exempt": 0,
+    "inside": 292,
+    "nearest_outside_body": "r_shoulder",
+    "outside": 772,
+    "shadow_fraction": 0.0,
+    "swept_total": 1064
+   }
+  },
+  {
+   "arrival_posture": "rest",
+   "arrived": true,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-01T09:05:37Z",
+   "consequences": {
+    "arrived": true,
+    "board_disturbed": false,
+    "contacts": [
+     {
+      "allowed_by_rules": true,
+      "bodies": [
+       "r_forearm",
+       "table_top"
+      ],
+      "legs": [
+       14
+      ],
+      "max_force_n": 4.9158,
+      "min_distance_m": -0.000152,
+      "predicted": true,
+      "steps": 35
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": "rest",
+    "input_source": "sim_truth",
+    "max_pad_force_n": 0.0,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.0,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {},
+    "stop_reason": null,
+    "unpredicted_contacts": []
+   },
+   "failed_by": [
+    "look"
+   ],
+   "failing_checks": [
+    {
+     "detail": "27 of 112 swept points (24.11 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+     "pair": "",
+     "rule": "look",
+     "rule_name": "the look"
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "",
+    "final_posture": "rest",
+    "seconds": 8.15,
+    "status": "moved",
+    "stop_reason": null
+   },
+   "kind": "override",
+   "look": {
+    "action": "refuse",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 0.7589,
+    "exempt": 27,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "27 of 112 swept points (24.11 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+    "refused_by": "bound_a",
+    "seen": 85,
+    "shadow_fraction": 0.24107,
+    "shadow_max_fraction": 0.02,
+    "total": 112,
+    "unseen": 27
+   },
+   "overridden_strategy": "reseat:lift_lower",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "reseat:lift_lower",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "acceptable",
+    "record_id": "a645f7fafcac4f7e95f7a4772573b914",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "a645f7fafcac4f7e95f7a4772573b914"
+   ],
+   "seconds_wall": 9.13,
+   "select_http": 202,
+   "selected_utc": "2026-12-01T09:05:37Z",
+   "state": "done",
+   "stops": [
+    {
+     "allowed": true,
+     "cap_n": null,
+     "depth_m": 0.000152,
+     "leg": 14,
+     "max_force_n": null,
+     "pair": [
+      "r_forearm",
+      "table_top"
+     ],
+     "steps": 35
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 0.0
+  }
+ ],
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -55.11,
+  "r_elbow_pitch": -80.91,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.04,
+  "r_shoulder_pitch": 10.41,
+  "r_shoulder_roll": 14.72,
+  "r_wrist_pitch": -4.49,
+  "r_wrist_roll": -17.42
+ },
+ "final_posture": "rest",
+ "finished_utc": "2026-12-01T09:05:47Z",
+ "flight_seconds": [
+  0.94,
+  1.27,
+  8.15
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": true,
+  "cap_n": null,
+  "detail": "",
+  "max_force_n": null,
+  "pair": null,
+  "proposal": "reseat:lift_lower",
+  "status": "moved",
+  "stop_reason": null
+ },
+ "mode": "learning",
+ "mode_set": {
+  "error": null,
+  "http": 200,
+  "mode": "learning"
+ },
+ "override_consequences": {
+  "arrived": true,
+  "board_disturbed": false,
+  "contacts": [
+   {
+    "allowed_by_rules": true,
+    "bodies": [
+     "r_forearm",
+     "table_top"
+    ],
+    "legs": [
+     14
+    ],
+    "max_force_n": 4.9158,
+    "min_distance_m": -0.000152,
+    "predicted": true,
+    "steps": 35
+   }
+  ],
+  "drift_tolerance_m": 0.02,
+  "final_posture": "rest",
+  "input_source": "sim_truth",
+  "max_pad_force_n": 0.0,
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.0,
+   "soda_can": 0.0
+  },
+  "over_drift_tolerance_m": {},
+  "stop_reason": null,
+  "unpredicted_contacts": []
+ },
+ "plan_seconds": [
+  78.65,
+  80.69,
+  77.66
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|rest:+5/-5/+15/+0",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": null,
+    "override_available": false,
+    "override_reason": "the override is offered only when no proposal passes: 14 proposal(s) are left (reseat:rest)",
+    "tried": []
+   },
+   "looks": [
+    {
+     "action": "proceed",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 1.0,
+     "exempt": 0,
+     "look_state": "proceed",
+     "out_of_frame": 0,
+     "proposal": "reseat:rest",
+     "refused_by": "",
+     "shadow_fraction": 0.0,
+     "workspace": {
+      "exempt": 0,
+      "inside": 0,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 46,
+      "shadow_fraction": 0.0,
+      "swept_total": 46
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 110,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 750,
+      "shadow_fraction": null,
+      "swept_total": 860
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 314,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1629,
+      "shadow_fraction": null,
+      "swept_total": 1943
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 320,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 742,
+      "shadow_fraction": null,
+      "swept_total": 1062
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 108,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1473,
+      "shadow_fraction": null,
+      "swept_total": 1581
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 457,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1262,
+      "shadow_fraction": null,
+      "swept_total": 1719
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 449,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1347,
+      "shadow_fraction": null,
+      "swept_total": 1796
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 328,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2449,
+      "shadow_fraction": null,
+      "swept_total": 2777
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 339,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2518,
+      "shadow_fraction": null,
+      "swept_total": 2857
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>REST",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 110,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 750,
+      "shadow_fraction": null,
+      "swept_total": 860
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 217,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1032,
+      "shadow_fraction": null,
+      "swept_total": 1249
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 257,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1165,
+      "shadow_fraction": null,
+      "swept_total": 1422
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 330,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1726,
+      "shadow_fraction": null,
+      "swept_total": 2056
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 341,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1795,
+      "shadow_fraction": null,
+      "swept_total": 2136
+     }
+    }
+   ],
+   "plan_seconds_server": 78.41,
+   "proposal_ids": [
+    "reseat:rest",
+    "reseat:lift_lower",
+    "reseat:lift_lower@5cm",
+    "retreat:joint:PRESENT",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "b76e3aec559f4ed3",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.618 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.060 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 0.484 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 0.731 mm deep, not shallower than the 0.484 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 9.937 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 10.123 mm deep, not shallower than the 9.937 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T09:01:26Z",
+   "reseat_refusal": null,
+   "seconds": 78.65,
+   "state": "ready"
+  },
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|rest:+5/-5/+10/+0",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": null,
+    "override_available": false,
+    "override_reason": "the override is offered only when no proposal passes: 12 proposal(s) are left (reseat:lift_lower@5cm)",
+    "tried": [
+     {
+      "candidate": "reseat:rest",
+      "detail": "r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+      "kind": "reseat",
+      "recovery_id": "b76e3aec559f4ed3",
+      "stop_depth_m": 0.001081,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "stop_reason": "contact"
+     }
+    ]
+   },
+   "looks": [
+    {
+     "action": "refuse",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 0.6514,
+     "exempt": 38,
+     "look_state": "refuse",
+     "out_of_frame": 0,
+     "proposal": "reseat:lift_lower",
+     "refused_by": "bound_a",
+     "shadow_fraction": 0.34862,
+     "workspace": {
+      "exempt": 38,
+      "inside": 109,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 732,
+      "shadow_fraction": 0.34862,
+      "swept_total": 841
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 228,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1769,
+      "shadow_fraction": null,
+      "swept_total": 1997
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 292,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 772,
+      "shadow_fraction": null,
+      "swept_total": 1064
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>PRESENT",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 108,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1469,
+      "shadow_fraction": null,
+      "swept_total": 1577
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 397,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1350,
+      "shadow_fraction": null,
+      "swept_total": 1747
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 385,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1470,
+      "shadow_fraction": null,
+      "swept_total": 1855
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 290,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2537,
+      "shadow_fraction": null,
+      "swept_total": 2827
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 297,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 2650,
+      "shadow_fraction": null,
+      "swept_total": 2947
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:joint:REST_OUT>REST",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 109,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 732,
+      "shadow_fraction": null,
+      "swept_total": 841
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 168,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1113,
+      "shadow_fraction": null,
+      "swept_total": 1281
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 179,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1296,
+      "shadow_fraction": null,
+      "swept_total": 1475
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 291,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1800,
+      "shadow_fraction": null,
+      "swept_total": 2091
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 298,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1913,
+      "shadow_fraction": null,
+      "swept_total": 2211
+     }
+    }
+   ],
+   "plan_seconds_server": 79.93,
+   "proposal_ids": [
+    "reseat:lift_lower",
+    "reseat:lift_lower@5cm",
+    "retreat:joint:PRESENT",
+    "retreat:joint:REST_OUT>PRESENT",
+    "retreat:lift_traverse:PRESENT@10cm",
+    "retreat:lift_traverse:PRESENT@15cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+    "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+    "retreat:joint:REST_OUT>REST",
+    "retreat:lift_traverse:REST@10cm",
+    "retreat:lift_traverse:REST@15cm",
+    "retreat:lift_traverse:REST_OUT>REST@10cm",
+    "retreat:lift_traverse:REST_OUT>REST@15cm"
+   ],
+   "recovery_id": "45bab7ae45a34de1",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 1.972 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 2.014 mm deep, not shallower than the 1.972 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 11.965 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 11.992 mm deep, not shallower than the 11.965 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 1.972 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 2.014 mm deep, not shallower than the 1.972 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 11.965 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 11.992 mm deep, not shallower than the 11.965 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 1.972 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 2.014 mm deep, not shallower than the 1.972 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 11.965 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 11.992 mm deep, not shallower than the 11.965 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the palm started 1.972 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 2.142 mm deep, not shallower than the 1.972 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 11.965 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 12.108 mm deep, not shallower than the 11.965 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the palm started 1.972 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 2.014 mm deep, not shallower than the 1.972 mm before",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad started 11.965 mm below the table, and a retreat may start in contact only if its depth strictly decreases until it clears: at sample 1 it is 11.992 mm deep, not shallower than the 11.965 mm before",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "a reseat was flown in this recovery and stopped (contact): r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T09:02:46Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -1081.0,
+      "detail": "a reseat was flown in this recovery and stopped (contact): r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+      "limit_um": 0.0,
+      "margin_um": -1081.0,
+      "pair": "r_gripper_thumb|table_top",
+      "rule": "flight",
+      "sample": null
+     }
+    ]
+   },
+   "seconds": 80.69,
+   "state": "ready"
+  },
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|rest:+0/-5/+15/+0",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": null,
+    "override_available": false,
+    "override_reason": "the override is offered only when no proposal passes: 1 proposal(s) are left (reseat:lift_lower@5cm)",
+    "tried": [
+     {
+      "candidate": "retreat:joint:PRESENT",
+      "detail": "a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+      "kind": "joint",
+      "recovery_id": "45bab7ae45a34de1",
+      "stop_depth_m": 0.00055,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "stop_reason": "contact"
+     },
+     {
+      "candidate": "reseat:rest",
+      "detail": "r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+      "kind": "reseat",
+      "recovery_id": "b76e3aec559f4ed3",
+      "stop_depth_m": 0.001081,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "stop_reason": "contact"
+     }
+    ]
+   },
+   "looks": [
+    {
+     "action": "refuse",
+     "blocked_by_environment": 0,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": 0.7589,
+     "exempt": 27,
+     "look_state": "refuse",
+     "out_of_frame": 0,
+     "proposal": "reseat:lift_lower",
+     "refused_by": "bound_a",
+     "shadow_fraction": 0.24107,
+     "workspace": {
+      "exempt": 27,
+      "inside": 112,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 716,
+      "shadow_fraction": 0.24107,
+      "swept_total": 828
+     }
+    },
+    {
+     "action": null,
+     "blocked_by_environment": null,
+     "board_read": null,
+     "bound_b": null,
+     "coverage": null,
+     "exempt": null,
+     "look_state": "not taken",
+     "out_of_frame": null,
+     "proposal": "reseat:lift_lower@5cm",
+     "refused_by": null,
+     "shadow_fraction": null,
+     "workspace": {
+      "exempt": null,
+      "inside": 283,
+      "nearest_outside_body": "r_shoulder",
+      "outside": 1606,
+      "shadow_fraction": null,
+      "swept_total": 1889
+     }
+    }
+   ],
+   "plan_seconds_server": 76.74,
+   "proposal_ids": [
+    "reseat:lift_lower",
+    "reseat:lift_lower@5cm"
+   ],
+   "recovery_id": "2ed88a4109bb4f85",
+   "refused": [
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "the thumb_pad would be 0.394 mm below the table surface (it started on or above the table, so a retreat gives it no start exemption; it is exempt again only at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "reseat:rest",
+     "failing": [
+      {
+       "detail": "a reseat was flown in this recovery and stopped (contact): r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "a retreat was flown in this recovery and stopped (contact): a contact the rules do not allow: r_gripper_thumb (pad) on table_top (support) during recover, 70 sample(s), 0.55 mm deep (no rule allows pad on support in any phase)",
+       "pair": "r_gripper_thumb|table_top",
+       "rule": "flight"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-01T09:04:13Z",
+   "reseat_refusal": {
+    "checks": [
+     {
+      "clearance_um": -1081.0,
+      "detail": "a reseat was flown in this recovery and stopped (contact): r_gripper_thumb presses on the support with 114.568 N, over its cap of 0.000 N (1.50 x its settled-at-REST force of 0.000 N)",
+      "limit_um": 0.0,
+      "margin_um": -1081.0,
+      "pair": "r_gripper_thumb|table_top",
+      "rule": "flight",
+      "sample": null
+     }
+    ]
+   },
+   "seconds": 77.66,
+   "state": "ready"
+  }
+ ],
+ "rating_rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else",
+ "ratings": [
+  {
+   "error": null,
+   "http": 200,
+   "rating": "bad",
+   "record_id": "83aa2499364246d78a13ea20f741e63b",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  },
+  {
+   "error": null,
+   "http": 200,
+   "rating": "bad",
+   "record_id": "b1ecc2dd4459480a8166ccf8168b55b4",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  },
+  {
+   "error": null,
+   "http": 200,
+   "rating": "acceptable",
+   "record_id": "a645f7fafcac4f7e95f7a4772573b914",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  }
+ ],
+ "recovered": true,
+ "recovered_by": "override",
+ "scenario": "A2",
+ "seed": 5,
+ "start": {
+  "base_offset_deg": 30.0,
+  "jitter_deg": 0.67,
+  "joint": "r_arm_yaw",
+  "offset_deg": 30.67,
+  "scenario": "A2",
+  "seed": 5,
+  "start_id": "r_arm_yaw +30"
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -40.1,
+  "r_elbow_pitch": -80.57,
+  "r_forearm_yaw": 83.92,
+  "r_gripper": 20.05,
+  "r_shoulder_pitch": 13.34,
+  "r_shoulder_roll": 9.54,
+  "r_wrist_pitch": 3.74,
+  "r_wrist_roll": -17.8
+ },
+ "start_posture": null,
+ "started_utc": "2026-12-01T09:01:15Z",
+ "stuck": false,
+ "total_recovery_seconds": 260.47,
+ "trigger": {
+  "code": "RecoveryNeeded",
+  "detail": "my arm is not at a posture I have a measured route out of \u2014 the nearest waypoint is REST, 15 degrees away. I will not guess a path from here.",
+  "instruction": "rest your forearm on the table",
+  "observed": true,
+  "recovery_needed": true,
+  "submit_http": 202,
+  "task_id": "769d552b12094715a295945d143d495f",
+  "task_state": "failed"
+ }
+}

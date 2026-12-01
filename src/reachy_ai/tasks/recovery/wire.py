@@ -33,7 +33,9 @@ MAX_PARAMETER_BYTES = 4096
 #: fraction of a degree.
 START_TOLERANCE_DEG = 1.5
 
-_ALLOWED_KINDS = ("joint", "lift_traverse", "reverse", "reseat", "lift_lower")
+#: ``learned`` (a learned edge, #214a) is accepted on the wire; `jobs.run_fly`
+#: refuses to fly one unless the job's mode is learning.
+_ALLOWED_KINDS = ("joint", "lift_traverse", "reverse", "reseat", "lift_lower", "learned")
 
 
 class WireError(ValueError):

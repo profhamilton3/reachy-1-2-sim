@@ -860,5 +860,9 @@ class TestNoHostPaths:
     def test_the_manifest_written_by_the_tool_is_scrubbed(self):
         from tools.recovery_scenarios import __main__ as MAIN
         src = open(MAIN.__file__).read()
-        assert "json.dump(scrub_paths(manifest(" in src
+        # #214a: the manifest is built, gains the promotions in force, and is
+        # written (at the start and again at the end) only through scrub_paths
+        assert "man = manifest(" in src
+        assert src.count("json.dump(scrub_paths(man, REPO)") == 1
+        assert src.count("json.dump(") == 2
         assert "json.dump(scrub_paths(summarise(" in src

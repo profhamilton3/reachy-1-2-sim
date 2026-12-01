@@ -160,8 +160,10 @@ class Candidate:
     @property
     def is_retreat(self) -> bool:
         """A checked retreat (§2.1), not a re-seat: its start exemption for the
-        REST support pairs is the strictly separating one (rule 4, version 2)."""
-        return self.kind in RETREAT_KINDS
+        REST support pairs is the strictly separating one (rule 4, version 2).
+        A LEARNED EDGE (#214a, kind ``learned``) is judged as a retreat too,
+        whatever it was learned from: the strictest start rule, no allowance."""
+        return self.kind in RETREAT_KINDS or self.kind == "learned"
 
     def path_summary(self) -> Dict[str, object]:
         return {

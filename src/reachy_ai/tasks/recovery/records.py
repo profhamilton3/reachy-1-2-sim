@@ -8,8 +8,15 @@ motion lock are released, the way `web/panel_episodes.py` writes a panel episode
 The record is the audit trail and the evidence for the demotion check; it is
 never counted toward promotion, never used for ranking, and creates no learned
 edge.  This is structural, not a flag the caller sets: the builder takes no
-rating and no mode (`guard.RECOVERY_MODE` is the mode), and a record whose
-``override`` is true is refused while the mode is `normal`.
+rating, a record whose ``override`` is true is refused unless its mode is
+`learning`, and `rate_recovery_record` refuses a record whose mode is not
+`learning` (#214a).
+
+LEARNING MODE (#214a) writes the same record with ``mode: learning``, unrated
+when written; the operator's rating (`good`, `acceptable`, `bad`, with an
+optional note) is added afterwards by `rate_recovery_record`.  An override
+record carries ``override: true``, the confirm times, the failing checks, the
+predicted and the measured consequences (`override_record`).
 
 THE CONTEXT KEY is one canonical string, so "the same situation" means the same
 thing in every query::
@@ -47,7 +54,12 @@ log = logging.getLogger("reachy_ai.tasks.recovery.records")
 RECOVERY_STUDY_ID = "recovery-live"
 
 STRATEGIES = ("reseat", "reseat:lift_lower", "retreat:joint", "retreat:lift_traverse",
-              "retreat:reverse", "override")
+              "retreat:reverse", "override", "learned_edge")
+
+#: The operator's ratings (design note §5.3), best first.
+RATINGS = ("good", "acceptable", "bad")
+#: Longest note kept with a rating.
+RATING_NOTE_MAX = 400
 
 NECK_JOINTS = ("neck_roll", "neck_pitch", "neck_yaw")
 
@@ -130,17 +142,26 @@ def build_recovery_spec(*, trigger_code: str, trigger_text: str,
                         flight: Optional[Mapping[str, Any]] = None,
                         subject: str = "arm", cell: str = "-",
                         orientation_class: str = "-",
-                        override: bool = False) -> RecoveryTaskSpec:
+                        override: bool = False,
+                        mode: str = guard.DEFAULT_MODE,
+                        consequences: Optional[Mapping[str, Any]] = None,
+                        path: Optional[Sequence[Sequence[float]]] = None
+                        ) -> RecoveryTaskSpec:
     """The `RecoveryTaskSpec` of one attempt.
 
     ``proposal``: the proposal-set entry that was flown (its ``strategy``,
-    ``target``, ``path_summary`` and ``checks``).  There is no rating and no
-    mode argument: the record is unrated and carries `guard.RECOVERY_MODE`.
+    ``target``, ``path_summary`` and ``checks``).  There is no rating argument:
+    every record is written unrated (a learning-mode record is rated afterwards,
+    `rate_recovery_record`).  ``mode`` is the mode the attempt was planned and
+    flown in.  ``consequences``: an override's failing checks, predicted and
+    measured consequences (`override_record`).  ``path``: the commanded points
+    (eight joints each), kept so that a promotion can name the path it promotes.
     """
-    if override and guard.RECOVERY_MODE != "learning":
+    if mode not in guard.MODES:
+        raise ValueError("unknown recovery mode %r" % (mode,))
+    if override and mode != guard.MODE_LEARNING:
         raise guard.RecoveryRefused(
-            "an override record cannot be written while the mode is %r"
-            % guard.RECOVERY_MODE)
+            "an override record cannot be written while the mode is %r" % mode)
     strategy = str(proposal.get("strategy", ""))
     if strategy not in STRATEGIES:
         raise ValueError("unknown recovery strategy %r" % strategy)
@@ -163,14 +184,18 @@ def build_recovery_spec(*, trigger_code: str, trigger_text: str,
                            or proposal.get("target") or ""),
         strategy=strategy,
         parameters={"path_summary": dict(proposal.get("path_summary") or {}),
-                    "parameters": dict(proposal.get("parameters") or {})},
+                    "parameters": dict(proposal.get("parameters") or {}),
+                    "proposal_id": str(proposal.get("id") or ""),
+                    "kind": str(proposal.get("kind") or ""),
+                    "path": [[round(float(v), 4) for v in q] for q in (path or [])],
+                    "consequences": dict(consequences or {})},
         checks=checks,
         look=dict(look or proposal.get("look_plan") or {}),
         confirms=[dict(c) for c in confirms],
         flight=flight,
         outcome=outcome_of(flight) if flight else {},
         override=bool(override), rating=None, input_source="sim_truth",
-        mode=guard.RECOVERY_MODE,
+        mode=mode,
         context_key=context_key(subject, cell, orientation_class, scene_name,
                                 trigger_code=trigger_code, present=present),
         retreat_rule_version=int(verdict.get("retreat_rule_version") or 0),
@@ -221,6 +246,9 @@ def write_recovery_record(store, spec: RecoveryTaskSpec, config: EpisodeConfig, 
         "mode": spec.mode, "rating": None, "override": spec.override,
         "input_source": spec.input_source, "context_key": spec.context_key,
         "strategy": spec.strategy, "trigger_code": spec.trigger_code,
+        "target": spec.target_posture,
+        "proposal_id": (spec.parameters or {}).get("proposal_id", ""),
+        "kind": (spec.parameters or {}).get("kind", ""),
         "retreat_rule_version": spec.retreat_rule_version,
         "scene_name": scene_name,
         "values_in_force": dict(spec.values_in_force),
@@ -265,3 +293,46 @@ def record_recovery(store, spec: RecoveryTaskSpec, config: EpisodeConfig,
     except Exception:                                      # noqa: BLE001
         log.exception("could not record the recovery attempt (%s)", spec.task_id)
         return None
+
+
+# -- learning mode: ratings (#214a, design note §5.3) --------------------------------
+
+def rate_recovery_record(store, trial_id: str, rating: str, note: str = "", *,
+                         rated_at_utc: str = "", session_id: str = "") -> Dict[str, Any]:
+    """Store the operator's rating of one LEARNING-mode attempt and return it.
+
+    Refuses (`guard.RecoveryRefused`) a record that is not a recovery record and
+    a record whose mode is not `learning` (a `normal` record stays unrated, §6);
+    a rating not in `RATINGS` is a ValueError.  An override record is rated like
+    any other (§3 records the operator's rating) and still never counts toward
+    promotion (`learning.is_clean`).  The rating goes into the trial's metadata (``rating``,
+    ``rating_note``, ``rated_at_utc``), its review metadata and its task spec,
+    so every reader sees the same value.  Re-rating replaces the earlier rating
+    and keeps it in ``rating_history``.
+    """
+    if rating not in RATINGS:
+        raise ValueError("a rating is one of %s, not %r" % (", ".join(RATINGS), rating))
+    row = store.get_trial(trial_id)
+    if row is None:
+        raise ValueError("no such record %r" % trial_id)
+    meta = json.loads(row.get("optimizer_metadata_json") or "{}")
+    if meta.get("source") != "recovery":
+        raise guard.RecoveryRefused("%s is not a recovery record" % trial_id)
+    if meta.get("mode") != guard.MODE_LEARNING:
+        raise guard.RecoveryRefused(
+            "a %s-mode record is never rated (design note §6)" % meta.get("mode"))
+    note = str(note or "")[:RATING_NOTE_MAX]
+    review = json.loads(row.get("review_metadata_json") or "{}")
+    history = list(review.get("rating_history") or [])
+    if review.get("rating"):
+        history.append({k: review.get(k) for k in ("rating", "rating_note",
+                                                     "rated_at_utc", "session_id")})
+    entry = {"rating": rating, "rating_note": note, "rated_at_utc": rated_at_utc,
+             "session_id": session_id}
+    review.update(entry)
+    review["rating_history"] = history[-8:]
+    store.patch_review_metadata(trial_id, review)
+    store.patch_optimizer_metadata(trial_id, {"rating": rating, "rating_note": note,
+                                              "rated_at_utc": rated_at_utc})
+    store.patch_task_spec(trial_id, {"rating": rating})
+    return dict(entry, trial_id=trial_id)
