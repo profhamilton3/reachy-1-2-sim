@@ -834,3 +834,31 @@ class TestFollowupRecordPieces:
         assert out["A3"]["stuck_runs"] == 0
         assert out["A1"]["retreat_start_exemptions"] == [
             {"seed": 2, "proposal": "retreat:joint:PRESENT", "used": ["r_forearm|table_top"]}]
+
+
+class TestNoHostPaths:
+    """Review artifacts are published: the tool writes <repo> and <home>, never a
+    host home path (owner decision 2026-11-30)."""
+
+    def test_scrub_replaces_the_repo_and_any_home_path(self):
+        out = SM.scrub_paths({"argv": ["/Users/alice/reachy/tools/x.py", "--out",
+                                       "/Users/alice/reachy/runs/A1"],
+                              "log": "/home/bob/a C:\\Users\\Carol\\b", "n": 3,
+                              "/Users/dan/k": ["/opt/src/ok"]}, "/Users/alice/reachy")
+        assert out == {"argv": ["<repo>/tools/x.py", "--out", "<repo>/runs/A1"],
+                       "log": "<home>/a <home>\\b", "n": 3, "<home>/k": ["/opt/src/ok"]}
+
+    def test_every_record_the_runner_writes_is_scrubbed(self, tmp_path):
+        runner = RN.Runner(None, None, None, scene_path=SCENE, out_dir=str(tmp_path))
+        path = runner.write({"scenario": "A1", "seed": 1,
+                             "where": os.path.join(_REPO, "docs", "x"),
+                             "other": "/Users/someone/elsewhere"})
+        text = open(path).read()
+        assert _REPO not in text and "/Users/" not in text
+        assert '"<repo>/docs/x"' in text and '"<home>/elsewhere"' in text
+
+    def test_the_manifest_written_by_the_tool_is_scrubbed(self):
+        from tools.recovery_scenarios import __main__ as MAIN
+        src = open(MAIN.__file__).read()
+        assert "json.dump(scrub_paths(manifest(" in src
+        assert "json.dump(scrub_paths(summarise(" in src

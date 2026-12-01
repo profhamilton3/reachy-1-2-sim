@@ -35,6 +35,7 @@ from typing import Any, Callable, Dict, List, Optional
 from . import a3 as A3
 from . import starts as S
 from .client import arm_from_state, now_utc, object_from_state
+from .summary import scrub_paths
 
 MAX_PROPOSALS = 3
 TERMINAL_RECOVERY = ("done", "stopped", "failed", "cancelled", "refused")
@@ -415,8 +416,10 @@ class Runner:
     def write(self, rec: Dict[str, Any]) -> str:
         os.makedirs(self.out_dir, exist_ok=True)
         path = os.path.join(self.out_dir, "%s_seed%s.json" % (rec["scenario"], rec["seed"]))
+        repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+        clean = scrub_paths(json.loads(json.dumps(rec, default=str)), repo)
         with open(path, "w") as handle:
-            json.dump(rec, handle, indent=1, sort_keys=True, default=str)
+            json.dump(clean, handle, indent=1, sort_keys=True)
         return path
 
 

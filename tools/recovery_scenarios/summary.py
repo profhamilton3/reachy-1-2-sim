@@ -10,6 +10,7 @@ when a flown proposal arrived AND the simulator reads REST or PRESENT at the end
 
 import hashlib
 import json
+import re
 import platform
 import subprocess
 import sys
@@ -92,6 +93,27 @@ def summarise(records: List[Dict[str, Any]]) -> Dict[str, Any]:
                 for sid in MARGIN_START_IDS if any(
                     (r.get("start") or {}).get("start_id") == sid for r in runs)}}
     return out
+
+
+#: A host home path: macOS ``/Users/<name>``, Linux ``/home/<name>``, Windows
+#: ``C:\\Users\\<name>``.  Review artifacts are published; they carry ``<repo>``
+#: and ``<home>`` instead (CLAUDE.md: no user paths in committed files).
+HOME_PATH_RE = re.compile(r"(/Users/[A-Za-z0-9_.-]+|/home/[A-Za-z0-9_.-]+|"
+                          r"[A-Za-z]:\\{1,2}Users\\{1,2}[A-Za-z0-9_.-]+)")
+
+
+def scrub_paths(obj: Any, repo: str = "") -> Any:
+    """``obj`` (a JSON-like value or a string) with the repository path replaced by
+    ``<repo>`` and any other host home path by ``<home>``.  Applied to every
+    artifact the scenario tool writes."""
+    if isinstance(obj, str):
+        out = obj.replace(repo.rstrip("/"), "<repo>") if repo else obj
+        return HOME_PATH_RE.sub("<home>", out)
+    if isinstance(obj, dict):
+        return {scrub_paths(k, repo): scrub_paths(v, repo) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [scrub_paths(v, repo) for v in obj]
+    return obj
 
 
 def sha256_file(path: str) -> str:

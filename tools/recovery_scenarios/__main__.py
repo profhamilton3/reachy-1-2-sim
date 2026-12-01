@@ -28,7 +28,7 @@ import sys
 from . import starts as S
 from .client import DockerSeeder, PanelClient, SimWs
 from .runner import Runner
-from .summary import manifest, summarise
+from .summary import manifest, scrub_paths, summarise
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -77,10 +77,10 @@ def main(argv=None) -> int:
                     object_id=args.object, cell=args.cell)
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "manifest.json"), "w") as handle:
-        json.dump(manifest(REPO, args.scene, sys.argv, {
+        json.dump(scrub_paths(manifest(REPO, args.scene, sys.argv, {
             "scenarios": scenarios, "seeds": seeds, "goal": args.goal,
             "all_starts": args.all_starts, "panel": args.panel, "ws": args.ws,
-            "container": args.container, "order_seed": S.ORDER_SEED}), handle,
+            "container": args.container, "order_seed": S.ORDER_SEED}), REPO), handle,
             indent=1, sort_keys=True)
     records = []
     for scen in scenarios:
@@ -96,7 +96,7 @@ def main(argv=None) -> int:
                 rec.get("stuck"), rec.get("final_posture")), flush=True)
             records.append(rec)
     with open(os.path.join(args.out, "summary.json"), "w") as handle:
-        json.dump(summarise(records), handle, indent=1, sort_keys=True)
+        json.dump(scrub_paths(summarise(records), REPO), handle, indent=1, sort_keys=True)
     print(json.dumps(summarise(records), indent=1, sort_keys=True))
     return 0
 
