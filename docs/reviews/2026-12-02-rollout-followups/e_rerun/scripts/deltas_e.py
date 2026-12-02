@@ -7,7 +7,7 @@ Everything is counted from the raw per-run records, never from a summary."""
 import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REVIEWS = os.path.abspath(os.path.join(HERE, '..', '..'))
-OLD = os.path.abspath(os.path.join(HERE, '..'))   # this PR's live_learning before E1-E4
+OLD = os.path.abspath(os.path.join(HERE, '..', '..'))   # this PR's live_learning before E1-E4
 NEW = sys.argv[1]
 RULES = ['rollout_start_contact', 'rollout_new_contact', 'rollout_object_moved',
          'rollout_incomplete', 'rollout_flight_stop']

@@ -1,0 +1,293 @@
+[
+ {
+  "rule": "E1",
+  "id": "f1 the force factor is 2.0",
+  "file": "src/reachy_ai/tasks/recovery_defaults.py",
+  "tests": [
+   "tests/unit/test_head_follow.py",
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_head_follow.py::TestRecoveryDefaults::test_no_later_issue_constants_yet"
+  ],
+  "summary": "1 failed, 3 passed in 0.77s"
+ },
+ {
+  "rule": "E1",
+  "id": "f2 the force factor is 3.0",
+  "file": "src/reachy_ai/tasks/recovery_defaults.py",
+  "tests": [
+   "tests/unit/test_head_follow.py",
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_head_follow.py::TestRecoveryDefaults::test_no_later_issue_constants_yet"
+  ],
+  "summary": "1 failed, 3 passed in 0.73s"
+ },
+ {
+  "rule": "E1",
+  "id": "f3 the depth margin is 2 mm",
+  "file": "src/reachy_ai/tasks/recovery_defaults.py",
+  "tests": [
+   "tests/unit/test_head_follow.py",
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_head_follow.py::TestRecoveryDefaults::test_no_later_issue_constants_yet"
+  ],
+  "summary": "1 failed, 3 passed in 0.72s"
+ },
+ {
+  "rule": "E1",
+  "id": "f4 the accepted set ignores the constant (1.5)",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE1::test_the_accepted_set_bound_is_two_and_a_half_times_the_rollout_force"
+  ],
+  "summary": "1 failed, 1 passed in 0.68s"
+ },
+ {
+  "rule": "E2",
+  "id": "w1 no warning ever",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Warning::test_a_move_over_the_tolerance_warns_with_the_object_and_its_millimetres"
+  ],
+  "summary": "1 failed, 4 passed in 0.68s"
+ },
+ {
+  "rule": "E2",
+  "id": "w2 exactly the tolerance warns",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Warning::test_exactly_the_tolerance_is_not_over_it"
+  ],
+  "summary": "1 failed, 6 passed in 0.70s"
+ },
+ {
+  "rule": "E2",
+  "id": "w3 the tolerance is 10 mm",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Warning::test_a_move_under_the_tolerance_does_not"
+  ],
+  "summary": "1 failed, 5 passed in 0.81s"
+ },
+ {
+  "rule": "E2",
+  "id": "w4 the line leaves out the millimetres",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Warning::test_a_move_over_the_tolerance_warns_with_the_object_and_its_millimetres"
+  ],
+  "summary": "1 failed, 4 passed in 0.76s"
+ },
+ {
+  "rule": "E2",
+  "id": "w5 a rollout that did not run still warns",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Warning::test_no_rollout_is_no_warning_and_not_a_claim_of_a_quiet_board"
+  ],
+  "summary": "1 failed, 8 passed in 0.69s"
+ },
+ {
+  "rule": "E2",
+  "id": "w6 the card carries no warning",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Panel::test_the_card_warns_when_the_selected_choice_is_predicted_over_the_tolerance"
+  ],
+  "summary": "1 failed, 10 passed in 18.30s"
+ },
+ {
+  "rule": "E2",
+  "id": "w7 a choice over the tolerance is withheld (a hard bound)",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Panel::test_the_card_warns_when_the_selected_choice_is_predicted_over_the_tolerance"
+  ],
+  "summary": "1 failed, 10 passed in 17.44s"
+ },
+ {
+  "rule": "E2",
+  "id": "w8 the record keeps no predicted flag",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Panel::test_the_record_keeps_both_flags[0.027-True]"
+  ],
+  "summary": "1 failed, 14 passed in 17.65s"
+ },
+ {
+  "rule": "E2",
+  "id": "w9 the record keeps no predicted objects",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Panel::test_the_record_keeps_both_flags[0.027-True]"
+  ],
+  "summary": "1 failed, 14 passed in 17.65s"
+ },
+ {
+  "rule": "E2",
+  "id": "w10 the record keeps no measured flag",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Panel::test_the_record_keeps_both_flags[0.027-True]"
+  ],
+  "summary": "1 failed, 14 passed in 17.72s"
+ },
+ {
+  "rule": "E2",
+  "id": "w11 the page draws no warning",
+  "file": "web/panel_recovery_page.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE2Panel::test_the_page_draws_the_warning_line"
+  ],
+  "summary": "1 failed, 13 passed in 17.44s"
+ },
+ {
+  "rule": "E4",
+  "id": "h1 an empty pose is accepted again",
+  "file": "native_mujoco/protocol.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE4Protocol::test_an_empty_pose_is_refused_again"
+  ],
+  "summary": "1 failed, 19 passed in 18.85s"
+ },
+ {
+  "rule": "E4",
+  "id": "h2 any truthy hold is accepted",
+  "file": "native_mujoco/protocol.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE4Protocol::test_a_malformed_hold_is_refused[leg3]"
+  ],
+  "summary": "1 failed, 23 passed in 17.91s"
+ },
+ {
+  "rule": "E4",
+  "id": "h3 a hold with a pose is accepted",
+  "file": "native_mujoco/protocol.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE4Protocol::test_a_malformed_hold_is_refused[leg0]"
+  ],
+  "summary": "1 failed, 20 passed in 17.92s"
+ },
+ {
+  "rule": "E4",
+  "id": "h4 an unknown joint is accepted",
+  "file": "native_mujoco/protocol.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE4Protocol::test_an_unknown_joint_is_still_refused"
+  ],
+  "summary": "1 failed, 29 passed in 17.96s"
+ },
+ {
+  "rule": "E4",
+  "id": "h5 the server does not know a hold leg",
+  "file": "native_mujoco/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_server.py",
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_server.py::TestRollout::test_a_hold_leg_keeps_the_goals_and_its_window_is_a_tenth_of_a_second"
+  ],
+  "summary": "1 failed, 33 passed in 7.78s"
+ },
+ {
+  "rule": "E4",
+  "id": "h6 the probe still sends an empty pose",
+  "file": "tools/recovery_scenarios/noise.py",
+  "tests": [
+   "tests/unit/test_rollout_noise.py",
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_noise.py::TestRequests::test_both_are_valid_rollouts_that_command_nothing"
+  ],
+  "summary": "1 failed in 0.67s"
+ },
+ {
+  "rule": "E4",
+  "id": "h7 the hold leg is not counted in its seconds bound",
+  "file": "native_mujoco/protocol.py",
+  "tests": [
+   "tests/unit/test_rollout_e.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_e.py::TestE4Protocol::test_a_malformed_hold_is_refused[leg5]"
+  ],
+  "summary": "1 failed, 25 passed in 17.94s"
+ }
+]
