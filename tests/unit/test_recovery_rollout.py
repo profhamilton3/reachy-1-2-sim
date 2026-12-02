@@ -164,9 +164,11 @@ class TestStartContacts:
         assert v.refused and v.reasons[0]["rule"] == RO.RULE_START
 
     def test_a_start_contact_that_eases_and_clears_passes(self):
-        st = win([pair("r_forearm", "table_top", 0.0003, 5.0)])
-        legs = [win([pair("r_forearm", "table_top", 0.0002, 3.0)], leg=0),
-                win([], leg=1), win([], leg=2)]
+        # from within the reseat radius of REST, where the flight's own strictly
+        # separating start rule applies (rule 5, #248b, would refuse it otherwise)
+        st = win([pair("r_forearm", "table_top", 0.0003, 5.0)], joints=R.REST)
+        legs = [win([pair("r_forearm", "table_top", 0.0002, 3.0)], joints=R.REST, leg=0),
+                win([], joints=R.REST, leg=1), win([], joints=R.REST, leg=2)]
         v = judge(cand(), result(st, legs))
         assert not v.refused, v.reasons
         assert v.start_contacts[0]["cleared_at_leg"] == 1
@@ -244,10 +246,11 @@ class TestIncomplete:
                                  stop={"reason": "sim_bound", "leg": 0, "detail": "bound"}))
         assert v.refused and v.reasons[0]["rule"] == RO.RULE_INCOMPLETE
 
-    def test_a_leg_that_does_not_converge_is_the_flights_stop_not_a_refusal(self):
+    def test_a_leg_that_does_not_converge_is_the_flights_stop_and_rule_5_refuses_it(self):
+        # #254 recorded it; since rule version 2 (#248b, decision D2) it is refused
         v = judge(cand(), result(win(), [win(worst=9.0)],
                                  stop={"reason": "not_converged", "leg": 0, "detail": "off"}))
-        assert not v.refused
+        assert v.refused and [r["rule"] for r in v.reasons] == [RO.RULE_FLIGHT_STOP]
         assert v.predicted_flight_stop["reason"] == FL.STOP_NOT_CONVERGED
 
     def test_no_reply_a_failed_reply_and_a_missing_entry_refuse(self):
@@ -438,7 +441,7 @@ class TestPlan:
         ids = [p.id for p in base.proposals]
         assert len(ids) >= 2
         # the first one moves an object (within every rule), so it goes last
-        rules = {ids[0]: (win(), [win(objects=moved(0.001))])}
+        rules = {ids[0]: (win(), [win(objects=moved(0.00015))])}   # under the flight's 0.2 mm stop
         rp = self.plan(scene, fake_link(rules))
         got = [p.id for p in rp.proposals]
         assert set(got) == set(ids) and got[-1] == ids[0], (ids, got)

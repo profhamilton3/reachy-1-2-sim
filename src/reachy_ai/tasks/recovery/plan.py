@@ -191,6 +191,10 @@ class OverrideChoice:
             "confirm_required": True,
             "second_confirm_text": OV.SECOND_CONFIRM_TEXT,
             "rollout": None if self.rollout is None else self.rollout.summary(),
+            # #248b (owner decision D1): what its flight will accept, and from where
+            "accepted_pairs": RO.accepted_set(
+                self.predicted, None if self.rollout is None else self.rollout.summary()),
+            "acceptance": RO.acceptance_bounds(),
         }
 
 
@@ -517,8 +521,8 @@ def _roll_out(ordered: List[CandidateCheck], checks: Sequence[CandidateCheck],
               scene: SceneModel, live_poses, live_quats, backend, identity, env):
     """Roll out the passing candidates (and, in learning mode, every candidate to
     PRESENT or REST, for the override's ranking); refuse the passing ones their
-    rollout refuses; rank the survivors by the rollout, then by their order.
-    Returns ``(ordered, verdicts, meta, refused_by_rollout)``."""
+    rollout refuses; rank the survivors by the rollout's object terms, then by their order, then
+    by the start force relieved (D4).  Returns ``(ordered, verdicts, meta, refused_by_rollout)``."""
     from reachy_ai.tasks.recovery.check import reseat_allowance
     passing_ids = {c.candidate.id for c in ordered}
     to_roll = [c for c in ordered]
@@ -550,8 +554,11 @@ def _roll_out(ordered: List[CandidateCheck], checks: Sequence[CandidateCheck],
             out_refused[chk.candidate.id] = v
         else:
             keep.append(chk)
+    # Owner decision D4 (2026-12-01): objects touched, then the displacement, then
+    # the EXISTING order (``keep`` is in it), and the start force relieved only as
+    # the final tie-break.
     ranked = [c for _i, c in sorted(enumerate(keep), key=lambda ic: (
-        verdicts[ic[1].candidate.id].rank_key(), ic[0]))]
+        verdicts[ic[1].candidate.id].survivor_key(ic[0]), ic[0]))]
     return ranked, verdicts, meta, out_refused
 
 

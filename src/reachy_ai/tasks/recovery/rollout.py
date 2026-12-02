@@ -32,19 +32,29 @@ never let through by its rollout.  A candidate is REFUSED when, in its rollout:
   4. ``rollout_incomplete``: the rollout did not cover its legs (the simulated
      bound `ROLLOUT_MAX_SIM_S` or the wall budget `ROLLOUT_BUDGET_S`), or it could
      not run at all (no simulator link, a server without the capability, an error
-     reply).  Not knowing is not passing.
+     reply).  Not knowing is not passing;
+  5. ``rollout_flight_stop`` (rule version 2, owner decision D2 on PR #254): the
+     flight's own verdict on the same windows (``predicted_flight_stop``: the first
+     stop `RecoveryFlight` would make, by any of its rules: a start exemption
+     broken, the pad force cap, the 0.2 mm object-moved limit, a leg that does not
+     converge) is a stop.  A flight the rollout predicts will stop is not offered.
 
-WHAT IS RECORDED, NOT REFUSED: the flight's own verdict on the same windows
-(``predicted_flight_stop``: the first stop `RecoveryFlight` would make, by any of
-its rules: a start exemption broken, the pad force cap, the 0.2 mm object-moved
-limit, a leg that does not converge).  It predicts the flight; the owner's three
-rules decide the offer.
+In learning mode every refusal, this one too, leaves the candidate among the
+override's choices, as one failing check (§3).
 
-THE RANKING.  Surviving candidates are ranked by the rollout first, then by the
-existing order (§2.3 and the owner's goal order): fewest movable objects touched,
-then the least displacement of any of them (to 0.1 mm), then the largest relief
-of the start contacts' force (the sum, over the start pairs, of the start force
-less the pair's force in the last leg window, to 0.1 N).  The override's choices
+WHAT THE ROLLOUT ALSO GIVES THE OVERRIDE (owner decision D1): the pairs it predicts
+(``pairs``: every pair in the start window and every leg window, with its deepest
+penetration and largest force), from which the override's flight accepts a
+rollout-predicted pair only within `ROLLOUT_ACCEPT_DEPTH_M` and
+`ROLLOUT_ACCEPT_FORCE_FACTOR` of those numbers (`accepted_set`), and the test of
+whether a fresh rollout predicts anything the card did not show (`unshown`).
+
+THE RANKING.  Surviving candidates are ranked by fewest movable objects touched, then
+the least displacement of any of them (to 0.1 mm), then the EXISTING order (§2.3 and
+the owner's goal order), and only then, as the last tie-break, the largest relief of
+the start contacts' force (the sum, over the start pairs, of the start force less
+the pair's force in the last leg window, to 0.1 N): owner decision D4, 2026-12-01
+(`RolloutVerdict.survivor_key`).  The override's choices
 (learning mode, §3, decision on #253) are ranked FIRST by the same two object terms
 and then by the current keys (fewest failing checks, smallest worst violation,
 §2.3's order).  A movable object is a tracked object (a free body the simulator
@@ -66,7 +76,7 @@ from reachy_ai.tasks.recovery import flight as FL
 
 #: The version of the rollout's refusal rule, recorded with every verdict.  Not a
 #: tunable; bumped in the same change as anything that alters what it refuses.
-ROLLOUT_RULE_VERSION = 1
+ROLLOUT_RULE_VERSION = 2
 
 #: The SDK's `goto` samples its trajectory at 100 Hz (`reachy_sdk.trajectory`,
 #: ``sampling_freq=100``) and the bridge forwards the latest goal every 20 ms
@@ -92,6 +102,12 @@ RULE_START = "rollout_start_contact"
 RULE_NEW = "rollout_new_contact"
 RULE_OBJECT = "rollout_object_moved"
 RULE_INCOMPLETE = "rollout_incomplete"
+RULE_FLIGHT_STOP = "rollout_flight_stop"
+
+#: Where an accepted pair comes from (`accepted_set`).
+SOURCE_MODEL = "model"
+SOURCE_ROLLOUT = "rollout"
+SOURCE_BOTH = "model+rollout"
 
 #: The most candidates one request carries (`protocol.MAX_ROLLOUT_CANDIDATES`,
 #: restated: `src/` never imports `native_mujoco`; a test holds them equal).
@@ -160,6 +176,8 @@ class RolloutVerdict:
     max_displacement_m: float = 0.0
     start_force_relief_n: float = 0.0
     windows: List[Dict[str, Any]] = field(default_factory=list)
+    #: Every pair the rollout saw (start window and legs), by sorted-body key.
+    pairs: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     sim_s: float = 0.0
     wall_s: float = 0.0
     state_sha256: str = ""
@@ -182,6 +200,13 @@ class RolloutVerdict:
         start-force relief (to 0.1 N)."""
         return self.object_key() + (-float(round(self.start_force_relief_n
                                                   / RELIEF_RESOLUTION_N)),)
+
+    def survivor_key(self, position: int) -> Tuple[float, float, int, int]:
+        """A SURVIVING candidate's ranking key (owner decision D4): the object terms,
+        then its position in the existing order (``position``), and only then the
+        start-force relief, to 0.1 N, as the last tie-break."""
+        return self.object_key() + (int(position), -int(round(
+            self.start_force_relief_n / RELIEF_RESOLUTION_N)))
 
     # -- the plan's shape ----------------------------------------------------
 
@@ -207,6 +232,7 @@ class RolloutVerdict:
                                     for k, v in sorted(self.displacement_m.items())
                                     if v >= DISPLACEMENT_RESOLUTION_M},
                 "start_force_relief_n": round(self.start_force_relief_n, 4),
+                "pairs": [dict(p) for _k, p in sorted(self.pairs.items())],
                 "rank_key": (list(self.rank_key()) if self.available else None),
                 "sim_s": self.sim_s, "wall_s": self.wall_s,
                 "state_sha256": self.state_sha256, "request_sha256": self.request_sha256,
@@ -321,6 +347,7 @@ def judge(candidate: Any, result: Mapping[str, Any], *,
         st["last_force_n"] = float(p.get("max_force_n") or 0.0) if p else 0.0
         v.start_force_relief_n += st["start_force_n"] - st["last_force_n"]
     v.start_contacts = [dict(st) for st in starts.values()]
+    _collect_pairs(v, start, legs)
 
     # Rule 2 (and the predicted flight stop): the flight's own judge.
     rec = FL.judge_recorded(
@@ -356,6 +383,12 @@ def judge(candidate: Any, result: Mapping[str, Any], *,
             stop = {"reason": FL.STOP_NOT_CONVERGED, "leg": sleg,
                     "detail": str(v.server_stop.get("detail") or "")[:400]}
     v.predicted_flight_stop = stop
+    if stop is not None:                                  # rule 5 (version 2)
+        v.reasons.append({
+            "rule": RULE_FLIGHT_STOP, "leg": stop.get("leg"), "pair": "",
+            "detail": ("the flight would stop in leg %s of the rollout (%s): %s"
+                       % (stop.get("leg"), stop.get("reason"),
+                          str(stop.get("detail") or "")[:200]))})
 
     # Rule 3 and the ranking's object terms.
     base = {k: tuple(float(x) for x in pos)
@@ -380,6 +413,90 @@ def judge(candidate: Any, result: Mapping[str, Any], *,
                            "tolerance" % (oid, d * 1000.0, R.OBJECT_DRIFT_TOL * 1000.0))})
     v.refused = bool(v.reasons)
     return v
+
+
+def _collect_pairs(v: RolloutVerdict, start: Mapping[str, Any],
+                   legs: Sequence[Mapping[str, Any]]) -> None:
+    """Every pair of the start window and the leg windows, with the largest depth
+    and force it had in any of them (the numbers the override's bounds are made
+    of), where it first appeared and whether it was already in contact at the start."""
+    for k, w in [(-1, start)] + list(enumerate(legs)):
+        for p in w.get("pairs") or ():
+            bodies = sorted((str(p.get("body1")), str(p.get("body2"))))
+            key = "|".join(bodies)
+            e = v.pairs.setdefault(key, {
+                "key": key, "bodies": bodies, "deepest_m": 0.0, "max_force_n": 0.0,
+                "first_leg": k, "in_start_window": k < 0})
+            e["deepest_m"] = max(e["deepest_m"], float(p.get("deepest_m") or 0.0))
+            e["max_force_n"] = max(e["max_force_n"], float(p.get("max_force_n") or 0.0))
+
+
+def _bodies_key(bodies: Sequence[Any]) -> Tuple[str, str]:
+    a, b = sorted(str(x) for x in bodies)
+    return (a, b)
+
+
+def accepted_set(model_pairs: Iterable[Mapping[str, Any]],
+                 rollout: Optional[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    """The pairs an override's flight accepts (owner decision D1): the MODEL's
+    predicted pairs (``model_pairs``: `override.predicted_contacts` entries, each
+    with ``bodies``), accepted as before, plus the ROLLOUT's (``rollout``: a
+    `RolloutVerdict.summary`), each accepted only within its bounds: depth at most
+    its rollout depth + `ROLLOUT_ACCEPT_DEPTH_M`, force at most its rollout force x
+    `ROLLOUT_ACCEPT_FORCE_FACTOR`.  A pair BOTH predict stays the model's unbounded
+    acceptance (source ``model+rollout``).  A rollout that did not run adds none.
+    Sorted by bodies."""
+    out: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for m in model_pairs or ():
+        bodies = m.get("bodies") if isinstance(m, Mapping) else m
+        if not isinstance(bodies, (list, tuple)) or len(bodies) != 2:
+            continue
+        key = _bodies_key(bodies)
+        out[key] = {"bodies": list(key), "source": SOURCE_MODEL,
+                    "bound_depth_m": None, "bound_force_n": None,
+                    "rollout_deepest_m": None, "rollout_max_force_n": None}
+    if isinstance(rollout, Mapping) and rollout.get("available"):
+        for p in rollout.get("pairs") or ():
+            key = _bodies_key(p.get("bodies") or ())
+            if len(key) != 2:
+                continue
+            deepest, force = float(p.get("deepest_m") or 0.0), float(p.get("max_force_n") or 0.0)
+            cur = out.get(key)
+            if cur is not None:                           # both predict it
+                cur["source"] = SOURCE_BOTH
+                cur["rollout_deepest_m"], cur["rollout_max_force_n"] = deepest, force
+                continue
+            out[key] = {"bodies": list(key), "source": SOURCE_ROLLOUT,
+                        "bound_depth_m": deepest + D.ROLLOUT_ACCEPT_DEPTH_M,
+                        "bound_force_n": force * D.ROLLOUT_ACCEPT_FORCE_FACTOR,
+                        "rollout_deepest_m": deepest, "rollout_max_force_n": force}
+    return [out[k] for k in sorted(out)]
+
+
+def acceptance_bounds() -> Dict[str, float]:
+    """The two numbers of a rollout-predicted pair's acceptance, as the card and the
+    records show them."""
+    return {"depth_m": D.ROLLOUT_ACCEPT_DEPTH_M,
+            "force_factor": D.ROLLOUT_ACCEPT_FORCE_FACTOR}
+
+
+def unshown(shown: Optional[Mapping[str, Any]], fresh: Optional[Mapping[str, Any]]
+            ) -> Dict[str, List[Any]]:
+    """What a fresh rollout (a `RolloutVerdict.summary`) predicts that the card did
+    not show: the pairs (``shown["pairs"]``: body pairs, the model's and the plan's
+    rollout's) and the moved objects (``shown["objects"]``: ids; a displacement under
+    `DISPLACEMENT_RESOLUTION_M` is not a move) it lacks.  Owner decision D1: any
+    such pair or object sends the operator back to the card for a new second
+    confirm."""
+    shown = shown or {}
+    seen_pairs = {_bodies_key(p) for p in (shown.get("pairs") or ())
+                  if isinstance(p, (list, tuple)) and len(p) == 2}
+    seen_objs = {str(o) for o in (shown.get("objects") or ())}
+    fresh = fresh or {}
+    pairs = sorted({_bodies_key(p.get("bodies") or ()) for p in (fresh.get("pairs") or ())}
+                   - seen_pairs)
+    objs = sorted(set(str(o) for o in (fresh.get("displacement_mm") or {})) - seen_objs)
+    return {"pairs": [list(p) for p in pairs], "objects": objs}
 
 
 def judge_reply(candidates: Sequence[Any], reply: Optional[Mapping[str, Any]], *,

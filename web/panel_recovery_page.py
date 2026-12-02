@@ -245,6 +245,23 @@ SCRIPT = r"""
       box.appendChild(el('div', 'why', 'predicted contacts: ' + ((o.predicted_contacts || []).map(function (p) {
         return p.bodies.join('/') + (p.predicted_depth_mm !== null && p.predicted_depth_mm !== undefined ?
           ' ' + p.predicted_depth_mm + ' mm' : ''); }).join('; ') || 'none')));
+      // #248b (decision D1): what the flight accepts, from where, and its bounds
+      var acc = (o.accepted_pairs || []).map(function (a) {
+        var w = a.bound_depth_m !== null && a.bound_depth_m !== undefined && a.bound_force_n !== null &&
+          a.bound_force_n !== undefined ? ' stops past ' + (1000 * a.bound_depth_m).toFixed(2) + ' mm deep or ' +
+          a.bound_force_n.toFixed(2) + ' N' : ' no bound';
+        return a.bodies.join('/') + ' (' + a.source + ';' + w + ')'; });
+      box.appendChild(el('div', 'why', 'the flight accepts these contacts and stops on any other: ' +
+        (acc.join('; ') || 'none') + (o.acceptance ? ' · a rollout-predicted pair is accepted within its rollout depth + ' +
+        (1000 * o.acceptance.depth_m).toFixed(1) + ' mm and force x ' + o.acceptance.force_factor : '')));
+      var rcf = (rec.reconfirms || []).slice(-1)[0];
+      if (rcf) {
+        var np = rcf.new_prediction || {};
+        box.appendChild(el('div', 'fail', 'back to the card: the rollout before the flight predicted what you were not shown (' +
+          ((np.pairs || []).map(function (p) { return p.join('/'); }).concat(
+            (np.objects || []).map(function (x) { return x + ' moved'; })).join('; ')) +
+          '). Nothing moved. Read the new prediction above and confirm again.'));
+      }
       var ld = o.look_decision || {};
       box.appendChild(el('div', ld.action === 'proceed' ? 'pass' : 'fail', 'look: ' + o.look_state +
         (ld.reason ? ' — ' + ld.reason : '') + (ld.coverage_fraction !== undefined ?

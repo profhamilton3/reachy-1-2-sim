@@ -238,7 +238,8 @@ def run_fly(job: Mapping[str, Any], io: FlyIO, *, scene,
     if ov is not None:
         return _run_override(job, io, cand, then, ov, scene=scene,
                              should_abort=should_abort, emit=emit, env=env,
-                             clock=clock, footprint=footprint, route_check=route_check)
+                             clock=clock, footprint=footprint, route_check=route_check,
+                             rollout=rollout)
 
     present = io.present()
     ok, why = wire.arm_matches_start(present, cand)
@@ -383,13 +384,25 @@ def _follow_on_lower_to_rest(job, io: FlyIO, scene, live, phase, abort,
 # -- the operator override (#214a, design note §3) -----------------------------------
 
 def _run_override(job, io: FlyIO, cand, then, ov: Mapping[str, Any], *, scene,
-                  should_abort, emit, env, clock, footprint, route_check) -> Result:
+                  should_abort, emit, env, clock, footprint, route_check,
+                  rollout: Optional[RO.Rollout] = None) -> Result:
     """Fly the override the operator confirmed twice.  The path is re-checked
     against the board as it is NOW, and the flight refuses before anything moves
     if a check fails that the operator did not accept (a pair outside the
     accepted ``signature``) or the arm moved since the plan.  The predicted
     contacts the operator accepted are recorded rather than stopping the flight;
-    any other contact, a tracking departure and stale feedback still stop it."""
+    any other contact, a tracking departure and stale feedback still stop it.
+
+    ``rollout`` (#248b, owner decision D1): the override is rolled out afresh from
+    the state it will fly from, after the board re-check and before the motors come
+    on.  What it accepts in flight is the MODEL's predicted pairs plus that
+    rollout's, a rollout-predicted pair only within its bounds
+    (`rollout.accepted_set`).  If the fresh rollout predicts a pair or a moved
+    object the card did not show (``override["shown"]``, what the operator saw at
+    the second confirm) nothing flies: the job returns ``reconfirm`` with the new
+    prediction, for a new second confirm.  A rollout that cannot run flies nothing
+    either.  The rollout's own refusals (rules 1-5) do not stop the override: it is
+    flown despite them."""
     phase = emit or (lambda _n: None)
     abort = should_abort or (lambda: False)
     if cand.arrival_posture not in OV.TARGETS:
@@ -399,16 +412,16 @@ def _run_override(job, io: FlyIO, cand, then, ov: Mapping[str, Any], *, scene,
     if not ok:
         return _fail(why, recovery_refused=True, stale_plan=True,
                      start_posture=R.posture_of(present))
-    accepted = set(str(x) for x in (ov.get("signature") or []))
+    accepted_sig = set(str(x) for x in (ov.get("signature") or []))
     live = {k: list(v) for k, v in (job.get("live") or {}).items()}
     quats = {k: list(v) for k, v in (job.get("live_quats") or {}).items()} or None
     phase("checking the override's path against the board as it is now")
     chk = check_candidate(cand, scene, live_poses=live, live_quats=quats)
     now = set(OV.signature(chk.failing_checks()))
-    new = sorted(now - accepted)
-    if new:
+    new_checks = sorted(now - accepted_sig)
+    if new_checks:
         return _fail("the override's consequences changed since it was confirmed: "
-                     "%s now fails as well, so I will not fly it" % ", ".join(new[:3]),
+                     "%s now fails as well, so I will not fly it" % ", ".join(new_checks[:3]),
                      recovery_refused=True, board_changed=True, check=chk.to_dict(),
                      start_posture=R.posture_of(present))
     predicted = []
@@ -416,6 +429,38 @@ def _run_override(job, io: FlyIO, cand, then, ov: Mapping[str, Any], *, scene,
         bodies = p.get("bodies") if isinstance(p, Mapping) else p
         if isinstance(bodies, (list, tuple)) and len(bodies) == 2:
             predicted.append((str(bodies[0]), str(bodies[1])))
+    model_pairs = [{"bodies": [a, b]} for a, b in predicted]
+    roll = None
+    accepted = RO.accepted_set(model_pairs, None)
+    shown = {"pairs": [list(p) for p in predicted]
+             + [list(p) for p in ((ov.get("shown") or {}).get("pairs") or [])],
+             "objects": list((ov.get("shown") or {}).get("objects") or [])}
+    if rollout is not None:
+        phase("rolling out the override's first legs in a copy of the simulator")
+        verdicts, meta = RO.run([cand], rollout, backend=job.get("backend"),
+                                identity=identity_from_job(job), env=env)
+        v = verdicts.get(cand.id) or RO.unavailable(cand.id, "no verdict")
+        roll = dict(v.summary(), run=meta)
+        if not v.available:
+            return _fail("the physics rollout could not run, so I will not fly the "
+                         "override on a prediction I cannot check: %s"
+                         % "; ".join(r["detail"] for r in v.reasons[:1]),
+                         recovery_refused=True, rollout_unavailable=True, rollout=roll,
+                         check=chk.to_dict(), start_posture=R.posture_of(present))
+        accepted = RO.accepted_set(model_pairs, roll)
+        new = RO.unshown(shown, roll)
+        if new["pairs"] or new["objects"]:
+            bits = ["the contact %s" % "-".join(p) for p in new["pairs"]]
+            bits += ["%s moved" % o for o in new["objects"]]
+            return _fail("the fresh rollout predicts what the card did not show (%s), "
+                         "so nothing moved: confirm again with the new prediction"
+                         % "; ".join(bits[:4]),
+                         recovery_refused=True, reconfirm=True, new_prediction=new,
+                         accepted_set=accepted, shown=shown, rollout=roll,
+                         check=chk.to_dict(), start_posture=R.posture_of(present))
+    bounds = [{"bodies": a["bodies"], "max_depth_m": a["bound_depth_m"],
+               "max_force_n": a["bound_force_n"]}
+              for a in accepted if a["source"] == RO.SOURCE_ROLLOUT]
     if not io.turn_on():
         return _fail("the arm's motors did not come on, so I will not command "
                      "a move it cannot make", motors_off=True)
@@ -426,16 +471,23 @@ def _run_override(job, io: FlyIO, cand, then, ov: Mapping[str, Any], *, scene,
         observe=lambda: MON.observation_from_window(io.monitor_read()),
         should_abort=abort, backend=job.get("backend"),
         identity=identity_from_job(job), env=env,
-        contact_route=cand.contact_route, candidate_id=cand.id, clock=clock)
+        contact_route=cand.contact_route, candidate_id=cand.id, clock=clock,
+        rollout_bounds=bounds)
     out_flight = res.to_dict()
     evidence: Dict[str, Any] = {
         "recovery": {"candidate": cand.id, "strategy": "override",
                      "overridden_strategy": cand.strategy,
                      "arrival_posture": cand.arrival_posture, "then": then,
                      "flight": out_flight, "check": chk.to_dict(),
-                     "override": {"accepted_signature": sorted(accepted),
+                     "override": {"accepted_signature": sorted(accepted_sig),
                                   "predicted_contacts": [list(p) for p in predicted],
-                                  "failing_now": sorted(now)},
+                                  "failing_now": sorted(now),
+                                  # #248b (D1): what the flight accepted, from where,
+                                  # and the bounds of each rollout-predicted pair
+                                  "accepted_set": accepted,
+                                  "acceptance": RO.acceptance_bounds(),
+                                  "shown": shown},
+                     "rollout": roll,
                      "consequences": OV.consequences(out_flight),
                      "start_posture": R.posture_of(present),
                      "input_source": "sim_truth"}}

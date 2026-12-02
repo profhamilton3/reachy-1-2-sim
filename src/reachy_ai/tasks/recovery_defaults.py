@@ -210,6 +210,20 @@ ROLLOUT_MAX_SIM_S = 8.0
 #: its candidate.  PROVISIONAL (#248).
 ROLLOUT_BUDGET_S = 5.0
 
+#: #248b (owner decision D1, 2026-12-01): how far past its ROLLOUT'S numbers a pair
+#: the rollout predicted may go in an override's flight before it stops the flight.
+#: A rollout-predicted pair is accepted only while its window's depth is at most the
+#: rollout's `deepest_m` for the pair PLUS this, metres, and its window's normal
+#: force is at most the rollout's `max_force_n` TIMES `ROLLOUT_ACCEPT_FORCE_FACTOR`.
+#: The rollout is a copy flown without the live loops' jitter (§9.3 reading 10: the
+#: live thumb went 0.33-0.47 mm deeper than the rollout had it), so the bound is a
+#: millimetre.  PROVISIONAL (#248b), measured against A1-A3.
+ROLLOUT_ACCEPT_DEPTH_M = 1.0e-3
+
+#: The force factor of the same bound (the same 1.5 as `RESEAT_CONTACT_FORCE_FACTOR`,
+#: but its own number: the two bounds are decided separately).  PROVISIONAL (#248b).
+ROLLOUT_ACCEPT_FORCE_FACTOR = 1.5
+
 
 def values_in_force() -> Dict[str, object]:
     """Every constant in this module, name -> value, for run manifests and
