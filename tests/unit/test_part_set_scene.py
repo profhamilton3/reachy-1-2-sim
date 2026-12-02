@@ -26,7 +26,7 @@ from placement import (  # noqa: E402
     pool_ids,
     shoulder_distance,
 )
-from scene_io import SceneLoadError, compound_bounds, load_scene  # noqa: E402
+from scene_io import SceneLoadError, compound_bounds, load_scene, mesh_size  # noqa: E402
 from scene_loader import SceneValidationError  # noqa: E402
 from scene_loader import load_scene as validate_scene  # noqa: E402
 
@@ -97,6 +97,8 @@ def _envelope(obj):
     if geo["kind"] == "compound":
         lo, hi = compound_bounds(geo)
         return tuple(h - l for l, h in zip(lo, hi))
+    if geo["kind"] == "mesh":                       # the NSF prisms (#255)
+        return mesh_size(geo)
     if geo["kind"] == "box":
         return tuple(geo["size"])
     return (2 * geo["radius"], 2 * geo["radius"], geo["length"])
@@ -156,9 +158,11 @@ class TestTheSixteenParts:
             assert len(colours) == 1, design
 
     def test_no_object_in_the_scene_refers_to_a_mesh(self, doc):
-        """The printer files are not committed and may not be published."""
-        assert not [o["id"] for o in doc["objects"]
-                    if o["geometry"]["kind"] == "mesh"]
+        """The printer files are not committed and may not be published.  The
+        only meshes are the two NSF prisms, generated from their dimensions
+        (#255; tests/unit/test_nsf_part_set.py holds that)."""
+        assert sorted(o["id"] for o in doc["objects"]
+                      if o["geometry"]["kind"] == "mesh") == ["NSF-TRI70", "NSF-TRI90"]
         for path in (FAMILY, BLACK, RANDOM):
             assert "input_3D_printer_files/digital" not in path.read_text()
 
@@ -352,13 +356,15 @@ def _without_part_colours(doc):
     for key in ("name", "description", "color_randomization"):
         out.pop(key, None)
     for o in out["objects"]:
-        if o["id"] in PART_IDS:
+        if "part-set" in o.get("tags", []):          # the sixteen and the NSF ten (#255)
             o["material"].pop("rgba")
     return out
 
 
 def _part_colours(doc):
-    return {oid: tuple(_by_id(doc)[oid]["material"]["rgba"]) for oid in PART_IDS}
+    """Colours of every `part-set` object: the sixteen and the NSF ten (#255)."""
+    return {o["id"]: tuple(o["material"]["rgba"]) for o in doc["objects"]
+            if "part-set" in o.get("tags", [])}
 
 
 class TestBlackVariant:
@@ -395,7 +401,8 @@ class TestRandomVariant:
         direct = _part_colours(load_scene(RANDOM))
         validated = validate_scene(RANDOM)
         assert direct == {o.id: o.material.rgba for o in validated.objects
-                          if o.id in PART_IDS}
+                          if o.id in direct}
+        assert len(direct) == 26
 
     def test_the_seed_changes_the_colours_and_is_kept_in_the_document(self, tmp_path):
         a, b = self._child(tmp_path, 1), self._child(tmp_path, 2)
@@ -419,13 +426,14 @@ class TestRandomVariant:
         seen = {d: set() for d in DESIGNS}
         for seed in range(60):
             for oid, colour in _part_colours(self._child(tmp_path, seed)).items():
-                seen[oid[4:7]].add(colour)
+                if oid in PART_IDS:                  # the NSF ten: test_nsf_part_set.py
+                    seen[oid[4:7]].add(colour)
         assert all(v == PALETTE for v in seen.values())
 
     def test_only_tagged_objects_are_recoloured(self, doc):
         rnd = _by_id(load_scene(RANDOM))
         for oid, obj in _by_id(doc).items():
-            if oid not in PART_IDS:
+            if "part-set" not in obj.get("tags", []):
                 assert rnd[oid] == obj, oid
 
     @pytest.mark.parametrize("block, needle", [

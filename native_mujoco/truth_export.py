@@ -21,7 +21,7 @@ import pathlib
 from typing import Any, Mapping, Optional
 
 from placement import cells_from_scene
-from scene_io import SceneLoadError, compound_size
+from scene_io import SceneLoadError, compound_size, mesh_size
 
 SCHEMA_VERSION = "truth.v1"
 PROTOCOL_VERSION = 1
@@ -79,12 +79,33 @@ def _compound_outline(obj: Mapping[str, Any]) -> tuple:
                      f"{outline!r} and a {sx:.5f} x {sy:.5f} footprint")
 
 
+def _mesh_outline(obj: Mapping[str, Any]) -> tuple:
+    """A generated prism mesh (the NSF set, #255) as truth.v1 can say it.
+
+    truth.v1 knows only box and cylinder and its fields are fixed, so a
+    triangular prism is reported as its bounding BOX, and `semantic_class`
+    ("prism") is what tells a reader it is not one.  Anything else that is a
+    mesh is refused rather than guessed.
+    """
+    oid = obj.get("id")
+    try:
+        sx, sy, sz = mesh_size(obj.get("geometry") or {}, str(oid))
+    except SceneLoadError as exc:
+        raise TruthError(str(exc)) from exc
+    if obj.get("semantic_class") == "prism":
+        return "box", [sx, sy, sz], None
+    raise TruthError(f"{oid}: truth.v1 describes a mesh only for semantic_class 'prism' "
+                     f"(its bounding box); got {obj.get('semantic_class')!r}")
+
+
 def _geometry(obj: Mapping[str, Any]) -> tuple:
     """(shape, bounding size [x, y, z] full extents, radius or None) of a scene object."""
     geo = obj.get("geometry") or {}
     shape = geo.get("kind")
     if shape == "compound":
         return _compound_outline(obj)
+    if shape == "mesh":
+        return _mesh_outline(obj)
     if shape == "box":
         size = _finite_vec(geo.get("size"), 3, f"{obj.get('id')}: box size")
         radius = None

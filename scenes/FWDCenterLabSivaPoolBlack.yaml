@@ -3,8 +3,9 @@ extends: FWDCenterLabSivaPool.yaml
 name: FWDCenterLabSivaPoolBlack
 
 description: >-
-  FWDCenterLabSivaPool with every printed PART object matte black, like the
-  black PLA prints on hand.  Geometry, mass and friction are inherited.
+  FWDCenterLabSivaPool with every printed PART object (the sixteen, and the
+  ten NSF parts of #255) matte black, like the black PLA prints on hand.
+  Geometry, mass and friction are inherited.
 
 # Colour variant (#212, owner 2026-11-27).  Reachy should register colour and
 # sort by it, but height, hole and orientation must not depend on it, so
@@ -49,4 +50,26 @@ objects:
   - id: part221_a
     material: {rgba: [0.05, 0.05, 0.05, 1.0]}
   - id: part221_b
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+
+  # Willis's NSF set (#255): the same matte black.
+  - id: NSF-CYL70
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-CYL70-H
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-BLK70
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-BLK70-H
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-TRI70
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-CYL90
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-CYL90-H
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-BLK90
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-BLK90-H
+    material: {rgba: [0.05, 0.05, 0.05, 1.0]}
+  - id: NSF-TRI90
     material: {rgba: [0.05, 0.05, 0.05, 1.0]}

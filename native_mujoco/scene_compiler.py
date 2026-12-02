@@ -29,7 +29,7 @@ from __future__ import annotations
 import math
 from typing import Any, List, Mapping, Optional, Tuple
 
-from scene_io import SceneLoadError, check_compound_object, rotation_matrix
+from scene_io import SceneLoadError, check_compound_object, mesh_vertices, rotation_matrix
 
 # Object contact channel (see reachy_1_2.xml R12-500 collision model).
 _OBJ_CONTYPE = 4
@@ -293,7 +293,18 @@ def _compile_geometry(
     elif kind == "mesh":
         path = str(geo.get("path") or geo.get("uri") or "")
         mesh_asset_name = _safe_name(obj_id)
-        asset_xml = f'<mesh name="{mesh_asset_name}" file="{_xml_attr(path)}"/>'
+        if path.lower().endswith(".obj"):
+            # Generated OBJ assets (#255) are inlined as vertices: MuJoCo builds
+            # the convex hull itself, and the MJCF text then holds no path (it
+            # is hashed, and compiled on the host but read in the container).
+            try:
+                verts = mesh_vertices(geo, f"Object '{obj_id}'")
+            except SceneLoadError as exc:
+                raise SceneCompilerError(str(exc)) from exc
+            flat = " ".join(f"{c:.7f}".rstrip("0").rstrip(".") for v in verts for c in v)
+            asset_xml = f'<mesh name="{mesh_asset_name}" vertex="{flat}"/>'
+        else:
+            asset_xml = f'<mesh name="{mesh_asset_name}" file="{_xml_attr(path)}"/>'
         shape = f'type="mesh" mesh="{mesh_asset_name}"'
 
     else:

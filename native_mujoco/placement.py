@@ -369,6 +369,14 @@ class ObjectPlacer:
         # but [radius, half-length] for a cylinder.  Writing `size` to a cylinder
         # would set its radius from hx and its half-length from hy, which is a
         # plausible-looking object of entirely the wrong shape.
+        # A mesh has no size to write: geom_size of a mesh geom is its bounding
+        # box, owned by the compiler (the generated NSF prisms, #255).  Colour
+        # and mass still apply.
+        if gtype == G.mjGEOM_MESH and (size is not None or radius is not None
+                                       or length is not None):
+            raise PlacementError(
+                f"{object_id!r} is a mesh; reshape cannot resize it "
+                f"(colour and mass only)")
         if size is not None and gtype != G.mjGEOM_BOX:
             raise PlacementError(
                 f"{object_id!r} is not a box; use radius=/length= instead of size=")

@@ -614,7 +614,7 @@ def bounding_radius(obj) -> float:
     """The radius of a ball about ``obj.center`` that holds the solid
     `awareness.object_sdf` measures: its box (box, plane, compound), else its
     upright cylinder of ``footprint_radius``."""
-    if obj.kind in ("box", "plane", "compound"):
+    if obj.kind in ("box", "plane", "compound", "mesh"):
         return 0.5 * math.sqrt(sum(float(v) ** 2 for v in obj.size))
     return math.hypot(obj.footprint_radius, obj.half_height)
 

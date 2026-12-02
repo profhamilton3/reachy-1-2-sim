@@ -223,6 +223,71 @@ def check_compound_object(obj: Mapping[str, Any]) -> list:
     return parts
 
 
+# ── OBJ meshes (generated assets, #255) ─────────────────────────────────────
+
+#: Mesh paths are relative to the repository's scenes/ directory, the same root
+#: scene_loader approves them against.
+#: On the host this file is native_mujoco/scene_io.py; in the container it is
+#: /opt/scene_io.py beside /opt/scenes.
+_HERE = pathlib.Path(__file__).resolve()
+SCENES_ROOT = next((c for c in (_HERE.parent / "scenes", _HERE.parents[1] / "scenes")
+                    if c.is_dir()), _HERE.parents[1] / "scenes")
+MAX_MESH_VERTICES = 4096
+
+
+def mesh_vertices(geometry: Mapping[str, Any], what: str = "mesh") -> list:
+    """The vertices (metres, object frame) of a `kind: mesh` OBJ asset.
+
+    Only `v` lines are read: MuJoCo collides a mesh as its convex hull, so the
+    vertices are all the compiler needs, and inlining them keeps the compiled
+    MJCF free of file paths (it is hashed, and compiled on the host while the
+    container only sees the text).  The path must stay below `scenes/`.
+    """
+    if not isinstance(geometry, Mapping) or geometry.get("kind") != "mesh":
+        raise SceneLoadError(f"{what}: not a mesh geometry")
+    raw = str(geometry.get("path") or "")
+    if not raw.lower().endswith(".obj"):
+        raise SceneLoadError(f"{what}: only .obj mesh assets are read here, got {raw!r}")
+    if "://" in raw:
+        raise SceneLoadError(f"{what}: remote mesh paths are not allowed: {raw!r}")
+    resolved = (SCENES_ROOT / raw).resolve()
+    try:
+        resolved.relative_to(SCENES_ROOT.resolve())
+    except ValueError:
+        raise SceneLoadError(f"{what}: mesh path {raw!r} escapes the scenes root") from None
+    try:
+        text = resolved.read_text()
+    except FileNotFoundError as exc:
+        raise SceneLoadError(f"{what}: mesh asset not found: {raw!r}") from exc
+    out = []
+    for line in text.splitlines():
+        if line.startswith("v "):
+            vals = line.split()[1:]
+            if len(vals) != 3:
+                raise SceneLoadError(f"{what}: bad vertex line {line!r}")
+            out.append(_numbers([float(v) for v in vals], 3, f"{what}: vertex"))
+    if not 4 <= len(out) <= MAX_MESH_VERTICES:
+        raise SceneLoadError(f"{what}: mesh has {len(out)} vertices, need 4..{MAX_MESH_VERTICES}")
+    scale = geometry.get("scale")
+    if scale is not None:
+        s = _numbers(list(scale), 3, f"{what}: scale")
+        out = [[v[i] * s[i] for i in range(3)] for v in out]
+    return out
+
+
+def mesh_bounds(geometry: Mapping[str, Any], what: str = "mesh") -> tuple:
+    """((x, y, z) low, (x, y, z) high) of a mesh in the object frame."""
+    verts = mesh_vertices(geometry, what)
+    return (tuple(min(v[i] for v in verts) for i in range(3)),
+            tuple(max(v[i] for v in verts) for i in range(3)))
+
+
+def mesh_size(geometry: Mapping[str, Any], what: str = "mesh") -> tuple:
+    """Full extents [x, y, z] of a mesh's bounding box."""
+    lo, hi = mesh_bounds(geometry, what)
+    return tuple(h - l for l, h in zip(lo, hi))
+
+
 # ── Colour randomisation ────────────────────────────────────────────────────
 
 def _randomized_index(seed: int, object_id: str, n: int) -> int:
