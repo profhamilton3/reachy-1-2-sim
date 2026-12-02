@@ -760,7 +760,9 @@ def validate_rollout(msg: Mapping[str, Any]) -> None:
                              f"1..{MAX_ROLLOUT_LEGS}")
         for leg in legs:
             pose = leg.get("pose") if isinstance(leg, Mapping) else None
-            if not isinstance(pose, Mapping) or not pose:
+            # An EMPTY pose is a hold: every goal stays where it is for the leg's
+            # seconds (#248b, the D3 noise measurement).  It commands nothing.
+            if not isinstance(pose, Mapping):
                 raise ValueError(f"rollout candidate {cid!r}: a leg needs a pose")
             unknown = sorted(set(pose) - set(ROLLOUT_JOINTS))
             if unknown:

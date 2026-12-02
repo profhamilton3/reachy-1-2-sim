@@ -86,12 +86,15 @@ class Runner:
                  clock: Callable[[], float] = time.monotonic,
                  sleep: Callable[[float], None] = time.sleep,
                  timeouts: Any = Timeouts, log: Callable[[str], None] = print,
-                 interval_s: float = 1.0, mode: str = "normal") -> None:
+                 interval_s: float = 1.0, mode: str = "normal",
+                 noise_probe: bool = False) -> None:
         if goal not in ("rest", "present"):
             raise ValueError("goal is rest or present")
         if mode not in ("normal", "learning"):
             raise ValueError("mode is normal or learning")
         self.mode = mode
+        #: #248b (D3a): hold rollouts from each start, before any recovery is planned.
+        self.noise_probe = bool(noise_probe)
         self.panel, self.sim, self.seeder = panel, sim, seeder
         self.scene_path, self.out_dir = scene_path, out_dir
         self.goal = goal
@@ -112,6 +115,19 @@ class Runner:
 
     def arm(self) -> Dict[str, float]:
         return arm_from_state(self.sim.state())
+
+    def probe_noise(self, rec: Dict[str, Any]) -> None:
+        """#248b (D3a): the resting-contact noise from the arm's present state, goals
+        unchanged, 2.0 s in 0.1 s windows (`noise.probe`).  Read-only; recorded under
+        ``noise_probe``; a failure is recorded, never raised."""
+        if not self.noise_probe:
+            return
+        from reachy_ai.motion import rig_routes as R
+        from . import noise
+        try:
+            rec["noise_probe"] = noise.probe(self.sim, list(R.GROSS_JOINTS))
+        except Exception as exc:                          # noqa: BLE001 - recorded
+            rec["noise_probe"] = {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
 
     def posture(self, joints: Dict[str, float]) -> Optional[str]:
         from reachy_ai.motion import rig_routes as R
@@ -483,6 +499,7 @@ class Runner:
         rec["trigger"] = trig
         trigger = {"code": trig.get("code") or "manual",
                    "text": str(trig.get("detail") or "seeded %s" % start["start_id"])[:300]}
+        self.probe_noise(rec)
         self.recover(rec, trig.get("task_id", ""), trigger)
         return self.finish(rec)
 
@@ -564,6 +581,7 @@ class Runner:
                 "from the part, allowance %s mm)" % (self.object_id,
                                                       ver["clearance_mm"]["finger"],
                                                       ver["allowance_mm"]))
+        self.probe_noise(rec)
         self.recover(rec, "", {"code": "withdrawal refused", "text": text})
         return self.finish(rec)
 

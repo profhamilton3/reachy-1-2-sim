@@ -94,6 +94,12 @@ class TestRule5:
         assert v.predicted_flight_stop["reason"] == FL.STOP_NOT_CONVERGED
         assert any(r["rule"] == RO.RULE_FLIGHT_STOP for r in v.reasons)
 
+    def test_a_stop_in_a_later_leg_refuses_too(self):
+        v = judge(cand(), result(win(), [win(leg=0), win(leg=1), win(pad=50.0, leg=2)]))
+        assert v.predicted_flight_stop["leg"] == 2
+        assert [r["rule"] for r in v.reasons] == [RO.RULE_FLIGHT_STOP]
+        assert v.reasons[0]["leg"] == 2
+
     def test_it_refuses_alongside_the_other_rules_not_instead_of_them(self):
         # the forearm gets worse (rule 1) AND the pad force cap would stop it (rule 5)
         legs = [win([pair("r_forearm", "table_top", 0.0002, 16.0)], pad=40.0)]
