@@ -201,11 +201,12 @@ The model check (§2.2, §2.3) judges a path in the kinematic model. #247's evid
 - the best failing candidate, chosen FIRST by its physics rollout's predicted contact with, and displacement of, movable objects (fewest objects touched, then the least displacement; owner decision 2026-12-01, §2.6), then by the fewest failing checks, then the smallest worst violation;
 - each failing check with its numbers: the pair, the minimum clearance against its allowance, the sample, and which of rules 1–4 failed;
 - the predicted contacts, as links and objects with their predicted depths, and **the pairs the flight will accept** (#248b): the MODEL's predicted pairs and the ROLLOUT's, each with its source (`model`, `rollout`, or `model+rollout`) and, for a rollout-predicted pair, the bounds past which it stops the flight (depth at most its rollout depth + `ROLLOUT_ACCEPT_DEPTH_M`, force at most its rollout force × `ROLLOUT_ACCEPT_FORCE_FACTOR`);
+- **a warning line when the choice is predicted to disturb the board** (owner decision E2, PR #257): "predicted to disturb the board: <object> <mm>" for each object its rollout predicts moving MORE than `rig_routes.OBJECT_DRIFT_TOL` (20 mm; exactly 20 mm is not over it). It is a warning, not a bound: the displacement ranking already prefers a choice within the tolerance, and a hard bound would leave the arm stuck where every choice exceeds it, so the choice is still offered;
 - the stereo views from the look, with the unseen points marked.
 
 **What the operator does.** A second, explicit confirmation: "move despite the consequence". The first confirm only selects the candidate.
 
-**How it flies.** As §2.5, with one difference: contacts that were **predicted** for this candidate are recorded rather than stopping the flight. Any contact that was not predicted (another link, another object), any tracking departure, and stale feedback still stop it. **What is predicted** (owner decision D1, 2026-12-01, #248b): the MODEL's predicted pairs, accepted as before, plus the ROLLOUT's. Before the override flies, a fresh rollout is run in its flight job from the state it will fly from (as a proposal's is), after the board re-check and before the motors come on. A rollout-predicted pair is accepted only while a window's depth is at most the pair's `deepest_m` in that rollout + `ROLLOUT_ACCEPT_DEPTH_M` (1.0e-3, provisional) and its normal force is at most the pair's `max_force_n` there × `ROLLOUT_ACCEPT_FORCE_FACTOR` (1.5, provisional); beyond either it stops the flight like any other unpredicted contact. A pair both predict stays the model's unbounded acceptance. **If the fresh rollout predicts a pair, or a moved object, that the card did not show at the second confirm, nothing flies**: the job returns to the card with the new prediction, nothing is recorded as an attempt, and the operator confirms again (a new second confirm, with the words). A fresh rollout that cannot run flies nothing either.
+**How it flies.** As §2.5, with one difference: contacts that were **predicted** for this candidate are recorded rather than stopping the flight. Any contact that was not predicted (another link, another object), any tracking departure, and stale feedback still stop it. **What is predicted** (owner decision D1, 2026-12-01, #248b): the MODEL's predicted pairs, accepted as before, plus the ROLLOUT's. Before the override flies, a fresh rollout is run in its flight job from the state it will fly from (as a proposal's is), after the board re-check and before the motors come on. A rollout-predicted pair is accepted only while a window's depth is at most the pair's `deepest_m` in that rollout + `ROLLOUT_ACCEPT_DEPTH_M` (1.0e-3, provisional) and its normal force is at most the pair's `max_force_n` there × `ROLLOUT_ACCEPT_FORCE_FACTOR` (2.5, provisional; owner decision E1, PR #257: the live thumb-cube force in A3 was 1.76-1.92 times the rollout's); beyond either it stops the flight like any other unpredicted contact. A pair both predict stays the model's unbounded acceptance. **If the fresh rollout predicts a pair, or a moved object, that the card did not show at the second confirm, nothing flies**: the job returns to the card with the new prediction, nothing is recorded as an attempt, and the operator confirms again (a new second confirm, with the words). A fresh rollout that cannot run flies nothing either.
 
 **What is recorded:**
 - `override: true`, and the operator's confirm time;
@@ -214,7 +215,7 @@ The model check (§2.2, §2.3) judges a path in the kinematic model. #247's evid
 - the **measured consequences:**
   - every contact pair the monitor saw, with its steps, maximum normal force and minimum distance;
   - each object's displacement, from its pose before against after;
-  - whether the board was disturbed beyond `rig_routes.OBJECT_DRIFT_TOL` (0.02 m);
+  - whether the board was disturbed beyond `rig_routes.OBJECT_DRIFT_TOL` (0.02 m) (`board_disturbed`), beside what the card predicted of it (`predicted_board_disturbed` and the objects with their predicted millimetres; owner decision E2);
 - the final posture, the views and the operator's rating (§5).
 
 **Limits.** An override never counts toward promotion (§5), it can never be promoted into normal mode (§5.5), and it is never offered on the robot.
@@ -599,7 +600,7 @@ second rollout before the motors come on, and the override's new order (the deci
 
 ### 9.4 What #248b built, and the readings it made (for owner review)
 
-The owner's decisions of 2026-12-01 on PR #254 (comment on #248), as code: the override's in-flight stop set (D1, §3),
+The owner's decisions of 2026-12-01 on PR #254 (comment on #248) and, under "Follow-up decisions E1-E4" below, on PR #257, as code: the override's in-flight stop set (D1, §3),
 rollout rule 5 (D2, §2.6), the measurement of rule 1's margin (D3, analysis only), and the survivors' order (D4, §2.6).
 The live check, the offline re-run, the mutants and the D3 analysis are in `docs/reviews/2026-12-02-rollout-followups/`.
 Readings 1, 3, 4, 7, 8, 9 and 10 of §9.3 stand as written; reading 6 is replaced by D1, reading 3 by D2 and reading 5 by D4.
@@ -638,12 +639,41 @@ Readings 1, 3, 4, 7, 8, 9 and 10 of §9.3 stand as written; reading 6 is replace
    relief only decides between candidates the order cannot tell apart, which does not happen with distinct ids. It is
    kept as the decided final tie-break and recorded (`start_force_relief_n`); `rank_key` in the summary still lists it
    third, for the card's override ranking, which is unchanged.
-9. **An empty leg pose is a hold** (protocol, additive): D3(a) needs the goals unchanged for 2.0 s in 0.1 s windows,
-   and the goals are not otherwise readable by a client. A leg of 0.08 s is a window of 0.1 s. A pose naming an
-   unknown joint is still refused. Nothing in the planner or the flight sends one.
+9. **An empty leg pose is a hold** (protocol, additive) (REPLACED by E4 below: the hold is now an explicit leg, and an
+   empty pose is refused again).
+
+**Follow-up decisions E1-E4 (2026-12-01, on PR #257).** Readings 1-8 above were accepted as written.
+
+- **E1: `ROLLOUT_ACCEPT_FORCE_FACTOR` = 2.5** (provisional), from 1.5: the live thumb-cube force in A3 was 1.76-1.92
+  times the rollout's, so the 1.5 bound stopped the first A3 override in every seed. `ROLLOUT_ACCEPT_DEPTH_M` stays
+  1.0e-3. Pinned in `test_head_follow`.
+- **E2: no hard bound on the override's object movement.** The displacement ranking (§2.6, D4) already prefers
+  a choice within `OBJECT_DRIFT_TOL`, and a hard bound would leave the arm stuck where every choice exceeds it. The card
+  instead shows a warning line when the selected choice's rollout predicts an object moving MORE than the tolerance
+  (`rollout.board_warning`: "predicted to disturb the board: <object> <mm>", one entry per object). The recovery record
+  stores `predicted_board_disturbed` (and `predicted_board_objects`) and the measured `board_disturbed`. A rollout that
+  did not run predicts nothing and warns of nothing: that is "not known", not "quiet", and the card already shows the
+  failing check that says the rollout was incomplete.
+- **E3: D3 is closed.** Rule 1 keeps no margin (resting noise is zero where measured). No code changed.
+- **E4: the hold is an explicit leg**, `{"hold": true, "seconds": s}` with no pose (`docs/remote_protocol.md`). An empty
+  pose is refused again, as in #254, and so is a pose naming an unknown joint; `hold` must be the JSON `true` and cannot
+  come with a pose. The server holds every goal for the leg and runs the same re-stream rule as for any leg. The D3 probe
+  (`tools/recovery_scenarios/noise.py`) sends hold legs. Nothing in the planner or the flight sends one.
+
+**Readings made in E1-E4 (review them):**
+
+10. **The warning reads the rollout the card carries.** After a return to the card (D1) that is the fresh rollout, so the
+    warning follows it. The record's `predicted_board_disturbed` is the warning of the choice that flew, as the card
+    showed it at the second confirm. The rollout covers its first legs only (`ROLLOUT_LEGS`); a later leg that moves
+    an object farther is not predicted, and the measured `board_disturbed` is the check on that.
+11. **"More than" is strict, on the displayed millimetres.** The rollout's displacement is rounded to 0.001 mm in the
+    summary and the line shows 0.1 mm; a move of 20.0 mm exactly does not warn.
+12. **The hold leg is a leg.** It counts toward `MAX_ROLLOUT_LEGS`, takes the same `seconds` bound and, like any leg, ends
+    its candidate with `not_converged` if a gross joint is off by more than `track_tol_deg` after the re-streams (the
+    arm held in a stiffened copy never is, at rest).
 
 **Constants (`recovery_defaults.py`, provisional, pinned in `test_head_follow`):** `ROLLOUT_ACCEPT_DEPTH_M` = 1.0e-3,
-`ROLLOUT_ACCEPT_FORCE_FACTOR` = 1.5.
+`ROLLOUT_ACCEPT_FORCE_FACTOR` = 2.5.
 
 ## 10. Out of scope
 

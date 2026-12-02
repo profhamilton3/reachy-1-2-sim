@@ -254,6 +254,13 @@ SCRIPT = r"""
       box.appendChild(el('div', 'why', 'the flight accepts these contacts and stops on any other: ' +
         (acc.join('; ') || 'none') + (o.acceptance ? ' · a rollout-predicted pair is accepted within its rollout depth + ' +
         (1000 * o.acceptance.depth_m).toFixed(1) + ' mm and force x ' + o.acceptance.force_factor : '')));
+      // #248b (owner decision E2): a warning, never a bound, when the rollout predicts
+      // an object moving more than the drift tolerance
+      var bw = o.board_warning || {};
+      if (bw.predicted_board_disturbed) {
+        box.appendChild(el('div', 'fail', bw.line + ' (more than ' + bw.tolerance_mm +
+          ' mm; the choice is still yours to make)'));
+      }
       var rcf = (rec.reconfirms || []).slice(-1)[0];
       if (rcf) {
         var np = rcf.new_prediction || {};

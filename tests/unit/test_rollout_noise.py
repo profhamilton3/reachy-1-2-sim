@@ -34,7 +34,7 @@ class TestRequests:
         for req in N.hold_requests(GROSS):
             P.validate_rollout(dict(req, request_id="x"))
             for c in req["candidates"]:
-                assert all(leg["pose"] == {} for leg in c["legs"])
+                assert all(leg == {"hold": True, "seconds": 0.08} for leg in c["legs"])
                 assert all(leg["seconds"] == 0.08 for leg in c["legs"])
 
     def test_they_cover_two_seconds_in_tenth_second_windows(self):

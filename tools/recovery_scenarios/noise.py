@@ -10,7 +10,7 @@ The simulator's ``rollout`` takes at most `MAX_ROLLOUT_LEGS` (16) legs and a sta
 window of at most 1 s, so the 2.0 s are two requests from the same arm state: the
 first covers 0.0-1.7 s (the start window and 16 legs), the second its legs 7-9 from a
 1.0 s hold (1.7-2.0 s).  A leg of 0.08 s is a 0.1 s window (the goto runs one command
-period past it) and an EMPTY pose holds every goal.
+period past it) and a HOLD leg (`{"hold": true}`) holds every goal.
 
 Pure functions and one runner; nothing here changes a rule.  Python 3.8 compatible.
 """
@@ -35,9 +35,9 @@ def hold_requests(gross_joints: Sequence[str]) -> List[Dict[str, Any]]:
     """The two requests (see the module doc)."""
     common = dict(COMMON, gross_joints=list(gross_joints))
     first = dict(common, hold_s=WINDOW_S, candidates=[
-        {"id": "hold_a", "legs": [{"pose": {}, "seconds": LEG_S}] * FIRST_LEGS}])
+        {"id": "hold_a", "legs": [{"hold": True, "seconds": LEG_S}] * FIRST_LEGS}])
     second = dict(common, hold_s=SECOND_HOLD_S, candidates=[
-        {"id": "hold_b", "legs": [{"pose": {}, "seconds": LEG_S}] * (max(SECOND_LEGS) + 1)}])
+        {"id": "hold_b", "legs": [{"hold": True, "seconds": LEG_S}] * (max(SECOND_LEGS) + 1)}])
     return [first, second]
 
 

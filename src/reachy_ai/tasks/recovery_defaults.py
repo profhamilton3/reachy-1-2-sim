@@ -220,9 +220,12 @@ ROLLOUT_BUDGET_S = 5.0
 #: millimetre.  PROVISIONAL (#248b), measured against A1-A3.
 ROLLOUT_ACCEPT_DEPTH_M = 1.0e-3
 
-#: The force factor of the same bound (the same 1.5 as `RESEAT_CONTACT_FORCE_FACTOR`,
-#: but its own number: the two bounds are decided separately).  PROVISIONAL (#248b).
-ROLLOUT_ACCEPT_FORCE_FACTOR = 1.5
+#: The force factor of the same bound.  OWNER-SET 2026-12-01 (E1, PR #257): 2.5, from
+#: 1.5 (D1), because the live thumb-cube force in A3 was 1.76-1.92 times the
+#: rollout's (the copy flies without the live loops' jitter).  Its own number, not
+#: `RESEAT_CONTACT_FORCE_FACTOR`'s: the two bounds are decided separately.
+#: PROVISIONAL (#248b).
+ROLLOUT_ACCEPT_FORCE_FACTOR = 2.5
 
 
 def values_in_force() -> Dict[str, object]:

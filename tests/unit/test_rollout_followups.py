@@ -63,7 +63,7 @@ class SpyIO(FakeIO):
 class TestConstants:
     def test_the_acceptance_bounds_are_the_owners(self):
         assert D.ROLLOUT_ACCEPT_DEPTH_M == 1.0e-3
-        assert D.ROLLOUT_ACCEPT_FORCE_FACTOR == 1.5
+        assert D.ROLLOUT_ACCEPT_FORCE_FACTOR == 2.5
 
     def test_the_rule_version_is_two(self):
         assert RO.ROLLOUT_RULE_VERSION == 2
@@ -293,15 +293,15 @@ class TestFlightBounds:
         return mc("r_gripper_thumb", force, route="", other="red_cube", deepest=deepest)
 
     def test_a_rollout_predicted_pair_within_its_bounds_is_recorded_not_a_stop(self):
-        _arm, res = self.fly([self.contact(0.0014, 4.4)], _bounds())
+        _arm, res = self.fly([self.contact(0.0014, 7.4)], _bounds())
         assert not res.stopped and res.arrived
         e = res.contacts[0]
         assert e["predicted"] is True and e["predicted_by"] == "rollout"
         assert e["rollout_bounds"]["max_depth_m"] == pytest.approx(0.0015)
-        assert e["rollout_bounds"]["max_force_n"] == pytest.approx(4.5)
+        assert e["rollout_bounds"]["max_force_n"] == pytest.approx(7.5)
 
     def test_exactly_at_the_bounds_is_within(self):
-        _arm, res = self.fly([self.contact(0.0015, 4.5)], _bounds())
+        _arm, res = self.fly([self.contact(0.0015, 7.5)], _bounds())
         assert not res.stopped
 
     def test_deeper_than_its_bound_stops_the_flight(self):
@@ -310,7 +310,7 @@ class TestFlightBounds:
         assert "depth" in res.detail and "rollout" in res.detail
 
     def test_harder_than_its_bound_stops_the_flight(self):
-        _arm, res = self.fly([self.contact(0.0005, 4.6)], _bounds())
+        _arm, res = self.fly([self.contact(0.0005, 7.6)], _bounds())
         assert res.stopped and res.stop_reason == FL.STOP_CONTACT
         assert "force" in res.detail and "rollout" in res.detail
 
@@ -396,14 +396,14 @@ class TestOverrideFlightJob:
         r = by[tuple(sorted(THUMB_CUBE))]
         assert r["source"] == "rollout"
         assert r["bound_depth_m"] == pytest.approx(0.0015)
-        assert r["bound_force_n"] == pytest.approx(4.5)
+        assert r["bound_force_n"] == pytest.approx(7.5)
         assert out["evidence"]["recovery"]["override"]["acceptance"] == {
             "depth_m": D.ROLLOUT_ACCEPT_DEPTH_M,
             "force_factor": D.ROLLOUT_ACCEPT_FORCE_FACTOR}
 
     def test_a_rollout_predicted_contact_within_its_bounds_flies_on(self, scene):
         present, c, job = override_job(shown_pairs=[THUMB_CUBE], shown_objects=["red_cube"])
-        io = SpyIO(present, windows=[window(), window([(*THUMB_CUBE, 3, 0.0014, 4.4)])])
+        io = SpyIO(present, windows=[window(), window([(*THUMB_CUBE, 3, 0.0014, 7.4)])])
         out = J.run_fly(job, io, scene=scene, env={}, rollout=fake_link({c.id: THUMB_ON_CUBE}))
         assert out["status"] == "moved", out.get("detail")
         cons = out["evidence"]["recovery"]["consequences"]
@@ -603,7 +603,7 @@ class TestPanelRecord:
         cons = spec["parameters"]["consequences"]
         assert cons["accepted_set"] == acc
         r = [a for a in cons["accepted_set"] if a["source"] == "rollout"][0]
-        assert r["bound_depth_m"] == pytest.approx(0.0015) and r["bound_force_n"] == pytest.approx(4.5)
+        assert r["bound_depth_m"] == pytest.approx(0.0015) and r["bound_force_n"] == pytest.approx(7.5)
         assert cons["acceptance"] == {"depth_m": D.ROLLOUT_ACCEPT_DEPTH_M,
                                       "force_factor": D.ROLLOUT_ACCEPT_FORCE_FACTOR}
         assert cons["reconfirms"] == [] and card["override"]

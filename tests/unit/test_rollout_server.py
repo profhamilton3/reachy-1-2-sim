@@ -73,6 +73,7 @@ class TestWire:
         {"candidates": [{"id": "", "legs": [{"pose": {"r_elbow_pitch": 0.0}, "seconds": 0.5}]}]},
         {"candidates": [{"id": "a", "legs": [{"seconds": 0.5}]}]},
         {"candidates": [{"id": "a", "legs": [{"pose": [], "seconds": 0.5}]}]},
+        {"candidates": [{"id": "a", "legs": [{"pose": {}, "seconds": 0.5}]}]},
         {"retries": True}, {"retries": 11}, {"retries": -1},
         {"gross_joints": []}, {"gross_joints": ["neck_yaw"]},
         {"hold_s": 2.0}, {"max_sim_s": 31.0}, {"max_sim_s": 0.0}, {"budget_s": 0.0},
@@ -83,11 +84,12 @@ class TestWire:
         with pytest.raises(ValueError):
             P.validate_rollout(bad)
 
-    def test_an_empty_pose_is_a_hold_and_commands_nothing(self):
-        # #248b (the D3 noise measurement): the goals stay where they are for the leg
-        hold = req([{"id": "h", "legs": [{"pose": {}, "seconds": 0.08}] * 16}])
-        P.validate_rollout(hold)
-        with pytest.raises(ValueError):                   # still a pose, still known joints
+    def test_a_hold_leg_is_valid_and_an_empty_pose_is_not(self):
+        # #248b (E4): the hold is explicit; an empty pose is refused again as in #254
+        P.validate_rollout(req([{"id": "h", "legs": [{"hold": True, "seconds": 0.08}] * 16}]))
+        with pytest.raises(ValueError):
+            P.validate_rollout(req([{"id": "h", "legs": [{"pose": {}, "seconds": 0.08}]}]))
+        with pytest.raises(ValueError):                   # still known joints
             P.validate_rollout(req([{"id": "h", "legs": [{"pose": {"neck_yaw": 1.0},
                                                             "seconds": 0.08}]}]))
 
@@ -222,12 +224,12 @@ class TestRollout:
         assert RL.take_snapshot(srv._sim).state_sha256 != snap.state_sha256
 
     def test_a_hold_leg_keeps_the_goals_and_its_window_is_a_tenth_of_a_second(self, at_rest):
-        """#248b: an empty pose holds the goals (the D3 noise measurement).  A leg of
+        """#248b (E4): a hold leg holds the goals (the D3 noise measurement).  A leg of
         0.08 s is a 0.1 s window (the goto runs one command period past it); the arm
         does not move and the resting contacts stay."""
         import rollout as RL
         snap, j0 = at_rest
-        out = RL.run_request(snap, req([{"id": "hold", "legs": [{"pose": {}, "seconds": 0.08}] * 6}]))
+        out = RL.run_request(snap, req([{"id": "hold", "legs": [{"hold": True, "seconds": 0.08}] * 6}]))
         c = out["candidates"][0]
         assert c["complete"] and c["stop"] is None and len(c["legs"]) == 6
         dt = snap.model.opt.timestep

@@ -699,7 +699,7 @@ class Rollout:
     of the simulator's current state (#248, `rollout.py`).
 
     ``candidates``: ``[{"id": str, "legs": [{"pose": {sdk joint: deg}, "seconds":
-    float}]}]``, every candidate rolled out from the SAME snapshot.  The command
+    float} or {"hold": true, "seconds": float}]}]``, every candidate rolled out from the SAME snapshot.  The command
     profile (``sample_period_s``, ``command_period_s``) and the flight's re-stream
     rule (``track_tol_deg``, ``gross_joints``, ``retries``, ``settle_pass_s``)
     come with the request, so the server holds no flight constant of its own.
@@ -759,18 +759,27 @@ def validate_rollout(msg: Mapping[str, Any]) -> None:
             raise ValueError(f"rollout candidate {cid!r}: legs must be a list of "
                              f"1..{MAX_ROLLOUT_LEGS}")
         for leg in legs:
-            pose = leg.get("pose") if isinstance(leg, Mapping) else None
-            # An EMPTY pose is a hold: every goal stays where it is for the leg's
-            # seconds (#248b, the D3 noise measurement).  It commands nothing.
-            if not isinstance(pose, Mapping):
-                raise ValueError(f"rollout candidate {cid!r}: a leg needs a pose")
-            unknown = sorted(set(pose) - set(ROLLOUT_JOINTS))
-            if unknown:
-                raise ValueError(f"rollout candidate {cid!r}: a rollout commands "
-                                 f"only {ROLLOUT_JOINTS}, not {unknown}")
-            if not all(_finite(v) for v in pose.values()):
-                raise ValueError(f"rollout candidate {cid!r}: a pose value is "
-                                 f"not finite")
+            if not isinstance(leg, Mapping):
+                raise ValueError(f"rollout candidate {cid!r}: a leg must be an object")
+            if "hold" in leg:
+                # A HOLD leg (#248b, E4): every goal stays where it is for the leg's
+                # seconds; it commands nothing.  ``{"hold": true, "seconds": s}``,
+                # with no pose.  (An EMPTY pose is not a hold: it is refused.)
+                if leg["hold"] is not True or "pose" in leg:
+                    raise ValueError(f"rollout candidate {cid!r}: a hold leg is "
+                                     f'{{"hold": true, "seconds": s}} with no pose')
+            else:
+                pose = leg.get("pose")
+                if not isinstance(pose, Mapping) or not pose:
+                    raise ValueError(f"rollout candidate {cid!r}: a leg needs a pose "
+                                     f"(or is a hold leg)")
+                unknown = sorted(set(pose) - set(ROLLOUT_JOINTS))
+                if unknown:
+                    raise ValueError(f"rollout candidate {cid!r}: a rollout commands "
+                                     f"only {ROLLOUT_JOINTS}, not {unknown}")
+                if not all(_finite(v) for v in pose.values()):
+                    raise ValueError(f"rollout candidate {cid!r}: a pose value is "
+                                     f"not finite")
             _bounded(leg, "seconds", 0.0, MAX_ROLLOUT_LEG_S, lo_open=True)
     _bounded(msg, "hold_s", 0.0, MAX_ROLLOUT_HOLD_S)
     _bounded(msg, "sample_period_s", 0.0, 0.1, lo_open=True)

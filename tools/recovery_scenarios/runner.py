@@ -363,7 +363,9 @@ class Runner:
                                "worst_violation_mm": o.get("worst_violation_mm"),
                                "predicted_contacts": o.get("predicted_contacts"),
                                "arrival_posture": o.get("arrival_posture"),
-                               "rollout": rollout_brief(o.get("rollout"))}
+                               "rollout": rollout_brief(o.get("rollout")),
+                               # #248b (E2): the warning line the card showed
+                               "board_warning": o.get("board_warning")}
         code, body = self.panel.post("/recovery/override", {
             "recovery_id": rid, "action": "select", "candidate": o.get("id")})
         att["select_http"] = code

@@ -950,6 +950,9 @@ class RecoveryService:
                 after=dict(getattr(after, "objects", None) or {}))
             flight["consequences"]["final_posture"] = out.get("final_posture")
             flight["predicted"] = {"failing_checks": entry.get("failing_checks"),
+                                   "predicted_board_disturbed": bool(
+                                       (entry.get("board_warning") or {})
+                                       .get("predicted_board_disturbed")),
                                    "predicted_contacts": entry.get("predicted_contacts"),
                                    "signature": entry.get("signature")}
         arrived = status == "moved"
@@ -1152,7 +1155,9 @@ class RecoveryService:
                         accepted_pairs=RO.accepted_set(
                             c.get("predicted_contacts"),
                             fresh.get(c["id"], c.get("rollout"))),
-                        acceptance=RO.acceptance_bounds()) for c in choices]
+                        acceptance=RO.acceptance_bounds(),
+                        board_warning=RO.board_warning(
+                            fresh.get(c["id"], c.get("rollout")))) for c in choices]
         if not choices:
             return [], ("no failing candidate goes to PRESENT or REST, so there is "
                         "nothing to override")
@@ -1455,6 +1460,15 @@ class RecoveryService:
                                "acceptance": ((ev.get("override") or {}).get("acceptance")),
                                "shown": ((ev.get("override") or {}).get("shown")),
                                "reconfirms": list(rec.reconfirms),
+                               # #248b (E2): what the card predicted of the board
+                               # and what the flight measured
+                               "predicted_board_disturbed": bool(
+                                   (entry.get("board_warning") or {})
+                                   .get("predicted_board_disturbed")),
+                               "predicted_board_objects": list(
+                                   (entry.get("board_warning") or {}).get("objects") or []),
+                               "board_disturbed": bool(
+                                   (flight.get("consequences") or {}).get("board_disturbed")),
                                "overridden_strategy": (entry.get("checks") or {}).get("candidate")}
                               if entry.get("override") else None),
                 path=_wire_path(rec.wires.get(entry.get("id") or "")),

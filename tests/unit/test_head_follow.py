@@ -67,7 +67,7 @@ class TestRecoveryDefaults:
         assert (D.ROLLOUT_LEGS, D.ROLLOUT_HOLD_S, D.ROLLOUT_MAX_SIM_S,
                 D.ROLLOUT_BUDGET_S) == (6, 0.1, 8.0, 5.0)
         # #248b, provisional: how far past its rollout a predicted pair may go
-        assert (D.ROLLOUT_ACCEPT_DEPTH_M, D.ROLLOUT_ACCEPT_FORCE_FACTOR) == (1.0e-3, 1.5)
+        assert (D.ROLLOUT_ACCEPT_DEPTH_M, D.ROLLOUT_ACCEPT_FORCE_FACTOR) == (1.0e-3, 2.5)
         for name in ("ORIENTATION_UPRIGHT_MAX_DEG",
                      "ORIENTATION_LYING_MIN_DEG", "SEED_POSE_JITTER_MM",
                      "SEED_YAW_JITTER_DEG"):

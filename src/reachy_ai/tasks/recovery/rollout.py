@@ -499,6 +499,31 @@ def unshown(shown: Optional[Mapping[str, Any]], fresh: Optional[Mapping[str, Any
     return {"pairs": [list(p) for p in pairs], "objects": objs}
 
 
+def board_warning(rollout: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
+    """The override card's warning line (owner decision E2, PR #257): the objects a
+    choice's rollout (a `RolloutVerdict.summary`) predicts moving MORE than
+    `rig_routes.OBJECT_DRIFT_TOL`, strictly (a move of exactly the tolerance is not
+    over it).  NOT a bound: a choice over the tolerance is still offered (the
+    displacement ranking already prefers one within it, and a hard bound would leave
+    the arm stuck where every choice exceeds it).  A rollout that did not run
+    predicts nothing, and says nothing either way.
+
+    ``{"predicted_board_disturbed": bool, "objects": [{"object", "displacement_mm"}],
+    "tolerance_mm": float, "line": "predicted to disturb the board: <object> <mm>"
+    (``; `` between objects, "" when none)}``."""
+    tol_mm = R.OBJECT_DRIFT_TOL * 1000.0
+    over: List[Dict[str, Any]] = []
+    if isinstance(rollout, Mapping) and rollout.get("available"):
+        for k, mm in sorted((rollout.get("displacement_mm") or {}).items()):
+            if float(mm) > tol_mm:
+                over.append({"object": str(k), "displacement_mm": float(mm)})
+    line = ("predicted to disturb the board: "
+            + "; ".join("%s %.1f mm" % (o["object"], o["displacement_mm"]) for o in over)
+            if over else "")
+    return {"predicted_board_disturbed": bool(over), "objects": over,
+            "tolerance_mm": tol_mm, "line": line}
+
+
 def judge_reply(candidates: Sequence[Any], reply: Optional[Mapping[str, Any]], *,
                 allowances: Optional[Mapping[str, Any]] = None,
                 backend: Optional[str] = None, identity: Any = None,
