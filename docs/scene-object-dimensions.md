@@ -29,7 +29,8 @@ Siva measured the lab's real tic-tac-toe pieces with a tape measure on 2026-10-1
 - They replace the 40 mm boxes and 40 × 80 mm cylinders that #193 kept as a stand-in "until Siva measures". All ten change together, so every pool box and every pool cylinder is still one size.
 - Both pieces fit the open jaw: it leaves 67.8 mm at −65° (`docs/reviews/2026-10-19-side-on-grasp-180/hand_geometry.txt`).
 - Floor-resting pool centres are half the height: 0.0254 m for a box, 0.03555 m for a cylinder. The generated E1 boards B4 and B5 (`scripts/make_e1_boards.py`) take the same half-heights on the board.
-- **Not measured, unchanged:** mass (0.05 kg), friction and colour.
+- **Mass is measured since #256:** `pool_cyl_*` 24.74 g and `pool_box_*` 22.49 g, Willis's "original" items 11 and 12 (owner's mapping; see *Measured masses* below). It was a synthetic 0.05 kg.
+- **Not measured, unchanged:** friction and colour.
 - **Unchanged by owner ruling (2026-10-17):** `red_cube`, `blue_cylinder`, `soda_can` and `foam_block` keep the dimensions above.
 
 ## Willis's printed parts: the PART set (#212)
@@ -64,7 +65,7 @@ The dimensions and volumes below are those recorded in #212, parsed from the STE
 | PART220 | cylinder | r 0.024606, h 0.06985 | — | 132.8 | 0.235 | Grass Green #4E9A34 | 0.306, 0.604, 0.204 |
 | PART221 | cylinder | same | Ø0.0254 through | 97.4 | 0.205 | Grass Green | same |
 
-- **Mass is synthetic, not measured.** Owner rule: 1.25× to 2.25× the heaviest object the scene already had (`red_cube`, 0.12 kg), which is 0.150–0.270 kg, mapped linearly on volume (35.4 → 169.2 cm³) and rounded to the nearest 5 g. So similar volumes give similar masses (PART121 ≈ PART220, PART111 ≈ PART210) and a hole always reduces mass. These are not PLA densities. The prints can be weighed later.
+- **Mass is synthetic, not measured.** Owner rule: 1.25× to 2.25× the heaviest object the scene already had (`red_cube`, 0.12 kg), which is 0.150–0.270 kg, mapped linearly on volume (35.4 → 169.2 cm³) and rounded to the nearest 5 g. So similar volumes give similar masses (PART121 ≈ PART220, PART111 ≈ PART210) and a hole always reduces mass. These are not PLA densities. **They stay synthetic after #256**: no measured weight matches this set (owner, 2026-12-02).
 - **Friction:** as the pool pieces, not measured: block 0.8, cylinder 0.75 (torsional 0.01, rolling 0.001).
 - **Colour** follows the family (shape × height) and never the hole. Source: the owner's palette file, kept with the uncommitted printer inputs. The RGBA values above are the scene's *material* colours. Rendered pixels differ with lighting, so do not compare a camera pixel to these numbers: use the *rendered reference colours* below.
 - **Variants:** `FWDCenterLabSivaPoolBlack.yaml` paints every part matte black (0.05, 0.05, 0.05). `FWDCenterLabSivaPoolRandom.yaml` draws each part's colour from the four family colours by a recorded seed (the committed file keeps seed 2026). `scripts/make_part_colour_scene.py` writes one scene per run to `scenes/generated/` (git-ignored, and visible to the container through `./scenes`); the seed is in that file, and the server's recorder manifest and `generate_dataset`'s manifest repeat it with the colours (`color_randomization`).
@@ -137,21 +138,21 @@ Owner decisions: Terrance, 2026-12-01 (#255, comment 7336804666; part of reachy-
 
 Ids follow the owner's decision: `NSF-<shape><height in cm>[-H]`, tag `nsf`. Footprint 49 mm; a hole is Ø30 mm, through, vertical. The scene also tags every one `part-set`, `pool`, `manipulable`, `pickable`.
 
-| Id | Shape | Size (m) | Hole | Volume (cm³) | Mass (kg), synthetic | Family colour (**provisional**) | RGBA |
+| Id | Shape | Size (m) | Hole | Volume (cm³) | Mass (kg), **measured** (#256) | Family colour (**provisional**) | RGBA |
 |---|---|---|---|---|---|---|---|
-| NSF-CYL70 | cylinder | r 0.0245, h 0.070 | — | 131.9 | 0.235 | violet #7D4099 | 0.49, 0.25, 0.60 |
-| NSF-CYL70-H | cylinder | same | Ø0.030 | 82.5 | 0.190 | violet | same |
-| NSF-CYL90 | cylinder | r 0.0245, h 0.090 | — | 169.7 | 0.270 | violet | same |
-| NSF-CYL90-H | cylinder | same | Ø0.030 | 106.1 | 0.215 | violet | same |
-| NSF-BLK70 | block | 0.049 × 0.049 × 0.070 | — | 168.1 | 0.270 | teal #148F94 | 0.08, 0.56, 0.58 |
-| NSF-BLK70-H | block | same | Ø0.030 | 118.6 | 0.225 | teal | same |
-| NSF-BLK90 | block | 0.049 × 0.049 × 0.090 | — | 216.1 | 0.270 | teal | same |
-| NSF-BLK90-H | block | same | Ø0.030 | 152.5 | 0.255 | teal | same |
-| NSF-TRI70 | right-isosceles prism | legs 0.049, h 0.070 | — | 84.0 | 0.195 | magenta #D94080 | 0.85, 0.25, 0.50 |
-| NSF-TRI90 | right-isosceles prism | legs 0.049, h 0.090 | — | 108.0 | 0.215 | magenta | same |
+| NSF-CYL70 | cylinder | r 0.0245, h 0.070 | — | 131.9 | 0.03554 | violet #7D4099 | 0.49, 0.25, 0.60 |
+| NSF-CYL70-H | cylinder | same | Ø0.030 | 82.5 | 0.03078 | violet | same |
+| NSF-CYL90 | cylinder | r 0.0245, h 0.090 | — | 169.7 | 0.04289 | violet | same |
+| NSF-CYL90-H | cylinder | same | Ø0.030 | 106.1 | 0.03863 | violet | same |
+| NSF-BLK70 | block | 0.049 × 0.049 × 0.070 | — | 168.1 | 0.04491 | teal #148F94 | 0.08, 0.56, 0.58 |
+| NSF-BLK70-H | block | same | Ø0.030 | 118.6 | 0.04109 | teal | same |
+| NSF-BLK90 | block | 0.049 × 0.049 × 0.090 | — | 216.1 | 0.05197 | teal | same |
+| NSF-BLK90-H | block | same | Ø0.030 | 152.5 | 0.04708 | teal | same |
+| NSF-TRI70 | right-isosceles prism | legs 0.049, h 0.070 | — | 84.0 | 0.02629 | magenta #D94080 | 0.85, 0.25, 0.50 |
+| NSF-TRI90 | right-isosceles prism | legs 0.049, h 0.090 | — | 108.0 | 0.03234 | magenta | same |
 
 - **Colours are provisional, pending Willis** (owner decision 2026-12-01): one per shape family, chosen to be distinct from the four PART family colours (CIELAB ΔE76 ≥ 25 from each) and from each other (≥ 40); `tests/unit/test_nsf_part_set.py` pins both. Changing them is a one-line edit to `COLOURS` in `scripts/make_nsf_parts.py`.
-- **Mass is synthetic, not measured**, on the PART set's own line (35.4 → 169.2 cm³ onto 0.150 → 0.270 kg, to the nearest 5 g). One part, **NSF-BLK90** (216.1 cm³), is above the line's end: it would be 0.312 kg and is held at the owner's 0.270 kg cap, so equal volume no longer means equal mass above 169.2 cm³ (NSF-BLK70 and NSF-CYL90 only round to 0.270). #256 replaces the scheme.
+- **Mass is measured** (#256): Willis's print weights, items 1–10; see *Measured masses* below. The synthetic scheme (0.150–0.270 kg, capped at 0.270 kg) that #255 used no longer applies to these parts.
 - **Friction:** block and prism 0.8, cylinder 0.75 (torsional 0.01, rolling 0.001), as the PART set.
 - **Holed parts are compound primitives** (#212's mechanism). A cylinder's bore is a 16-sided ring of boxes between r 15 mm and r 24.5 mm; a block's is four walls and an inner ring, so the bore is round, not square. Every other ring segment is 0.1 mm short at each end, which keeps the end-face contact count inside the guard (≤ 32 for a holed cylinder, ≤ 8 for a holed block). The hole is tested by ray: Ø30 clear, full height.
 - **The prisms are the only meshes**: `scenes/meshes/nsf_tri70.obj` and `nsf_tri90.obj`, 12 vertices each (about 1 kB), written by `scripts/make_nsf_parts.py` and marked `GENERATED`; a test regenerates them and compares. Origin at the bounding-box centre, metres, z up. Each of the six corners is cut **0.3 mm**: MuJoCo gives a convex mesh with a three-cornered flat end only two contacts against the floor plane, so the plain prism rocked and crept (0.9 mm in 30 s in the pool scene, 11 mm in a bare model); with six corners it gets three contacts and rests (≤ 0.1 mm, like every other part). The cut shrinks the 49 mm legs by 0.21 mm (limit 0.5) and the volume by 0.02 %. On a board (a box) the plain triangle was already stable; `test_no_parked_part_creeps_on_the_floor` keeps the floor case honest.
@@ -160,6 +161,32 @@ Ids follow the owner's decision: `NSF-<shape><height in cm>[-H]`, tag `nsf`. Foo
 - **Consumers.** `truth.v1` has only box and cylinder, so a prism is reported as its **bounding box** with `semantic_class: prism` (reachy-tabletop-ai#84 should read that field). The planner and awareness model read a prism as its bounding box (clearance is conservative). **The grasp planners refuse a prism** with a stated reason; no grasp has been designed for it. `placement.reshape` refuses to resize a mesh (colour and mass only).
 
 Rendered frames, one stereo pair at `gaze.BOARD_VIEW` and the parked rows: `docs/reviews/2026-12-02-nsf-parts-255/`.
+
+## Measured masses (#256)
+
+Source: `docs/input_3D_printer_files/weights_and_rules.xlsx` (gitignored, not committed; SHA-256 `e46ac2ceaa57daf3985408e241c0bac90f5a3906e494beb1cecfddb8966977cb`; its CSV export `weights and rules(Sheet1).csv`, SHA-256 `69cb7bbd8e61e20a974164d31f8fdf28c18f4d0fdc721bf64a8fc2d6f00d97fc`). Date 2026-11-30, measured by Willis, printed PLA. The coding agent weighed nothing; it read the file. Owner decisions: 2026-12-02, posted on #256.
+
+| Item | Spreadsheet label | Weight (g) | Scene object(s) |
+|---|---|---|---|
+| 1 | tall square block solid | 51.97 | `NSF-BLK90` |
+| 2 | tall square block hole | 47.08 | `NSF-BLK90-H` |
+| 3 | short square block solid | 44.91 | `NSF-BLK70` |
+| 4 | short square block hole | 41.09 | `NSF-BLK70-H` |
+| 5 | tall cylinder solid | 42.89 | `NSF-CYL90` |
+| 6 | tall cylinder hole | 38.63 | `NSF-CYL90-H` |
+| 7 | short cylinder solid | 35.54 | `NSF-CYL70` |
+| 8 | short cylinder hole | 30.78 | `NSF-CYL70-H` |
+| 9 | tall triangle solid | 32.34 | `NSF-TRI90` |
+| 10 | short triangle solid | 26.29 | `NSF-TRI70` |
+| 11 | original cylinder solid | 24.74 | `pool_cyl_1`–`pool_cyl_5` (owner's mapping) |
+| 12 | original square block solid | 22.49 | `pool_box_1`–`pool_box_5` (owner's mapping) |
+
+- **Mapping.** Items 1–10 are the NSF set: "short" = 70 mm, "tall" = 90 mm; square block → `NSF-BLK`, cylinder → `NSF-CYL`, triangle → `NSF-TRI`, "hole" → `-H`. Evidence (owner): the ten items match the NSF set's ten designs one to one (only that set has triangles), and the weights fit it (tall/short block 1.16× against a 1.29× volume ratio, implied densities 0.24–0.37 g/cm³; the 25.4/69.85 mm PART set would need a 2.75× volume ratio and 0.73 g/cm³). Items 11–12 → the pool pieces is the **owner's mapping**, recorded as such; one weighed piece stands for all five of its kind.
+- **Scene mass = measured weight** (kg = g / 1000, exact to 0.01 g). The PART set (#212) keeps its synthetic masses, labelled synthetic.
+- **Inertia** comes from each part's own geometry at one **uniform density**, scaled to the measured mass (MuJoCo for primitives and the prism meshes; `scene_compiler._compound_inertial` for the holed parts). This is an assumption: printed infill makes the real density non-uniform.
+- **Provenance per value** is machine-readable in `scenes/mass_provenance.json` (basis measured/synthetic, source file and hash, item, mapping); `tests/unit/test_measured_masses.py` checks it against the scene and against the table above.
+- **Checked in-process with the new masses** (no live run, no pick/place/release flight in #256): every NSF part and `pool_box_1`/`pool_cyl_1` rest stably on a board cell for 2 s, and no parked manipulable creeps on the floor in 20 s (`tests/unit/test_nsf_part_set.py`). Pool-piece behaviour in the existing flights is checked when the recovery chain resumes.
+- **Compiled-model hashes.** The Pool scene and its children (Black, Random, the E1 boards) change by design; every scene that does not hold these objects keeps its hash (`test_existing_scenes_compile_to_the_same_text_as_before`). The REST contact baseline (`src/reachy_ai/tasks/recovery/rest_contact_baseline.json`, #213) was re-measured on the new Pool scene: forces unchanged (r_forearm 5.122891 N, thumb 0 N), only its scene hash moved; the previous entry is kept in its `history`.
 
 ## Scene representation
 

@@ -1,0 +1,303 @@
+{
+  "schema": "reachy-sim.mass-provenance.v1",
+  "scene": "scenes/FWDCenterLabSivaPool.yaml",
+  "note": "The scene YAML is authoritative for every mass; this file records where each value came from. Checked by tests/unit/test_measured_masses.py.",
+  "inertia": "Every body's inertia is computed from its own geometry at one uniform density (MuJoCo for primitives and meshes, scene_compiler._compound_inertial for compound parts), scaled to the stated mass. This is an assumption: printed infill makes the real density non-uniform.",
+  "sources": {
+    "willis-2026-11-30": {
+      "basis": "measured",
+      "file": "docs/input_3D_printer_files/weights_and_rules.xlsx",
+      "committed": false,
+      "sha256": "e46ac2ceaa57daf3985408e241c0bac90f5a3906e494beb1cecfddb8966977cb",
+      "csv_export": "docs/input_3D_printer_files/weights and rules(Sheet1).csv",
+      "csv_export_sha256": "69cb7bbd8e61e20a974164d31f8fdf28c18f4d0fdc721bf64a8fc2d6f00d97fc",
+      "date": "2026-11-30",
+      "measured_by": "Willis",
+      "material": "printed PLA",
+      "units": "grams, as weighed; scene mass_kg = weight_g / 1000",
+      "issue": "#256"
+    },
+    "synthetic-212": {
+      "basis": "synthetic",
+      "issue": "#212",
+      "rule": "1.25x to 2.25x red_cube (0.12 kg), linear on volume 35.4 -> 169.2 cm3 onto 0.150 -> 0.270 kg, nearest 5 g. Not measured: no measured weight matches this set (owner, 2026-12-02)."
+    }
+  },
+  "mappings": {
+    "owner-2026-12-02-nsf": {
+      "decided_by": "owner",
+      "date": "2026-12-02",
+      "issue": "#256",
+      "rule": "Items 1-10 are the NSF set (#255): short = 70 mm, tall = 90 mm; square block -> NSF-BLK, cylinder -> NSF-CYL, triangle -> NSF-TRI, 'hole' -> -H.",
+      "evidence": "Ten items match the NSF set's ten designs one to one (only the NSF set has triangles); tall/short block weight ratio 1.16 against a 1.29 volume ratio, implied densities 0.24-0.37 g/cm3 (the 25.4/69.85 mm set would need a 2.75 volume ratio and 0.73 g/cm3)."
+    },
+    "owner-2026-12-02-pool": {
+      "decided_by": "owner",
+      "date": "2026-12-02",
+      "issue": "#256",
+      "rule": "Item 11 (original cylinder solid) -> pool_cyl_1..5; item 12 (original square block solid) -> pool_box_1..5. The owner's mapping; one weighed piece stands for all five of its kind."
+    }
+  },
+  "objects": {
+    "NSF-BLK90": {
+      "mass_kg": 0.05197,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 1,
+      "item_label": "tall square block solid",
+      "weight_g": 51.97
+    },
+    "NSF-BLK90-H": {
+      "mass_kg": 0.04708,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 2,
+      "item_label": "tall square block hole",
+      "weight_g": 47.08
+    },
+    "NSF-BLK70": {
+      "mass_kg": 0.04491,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 3,
+      "item_label": "short square block solid",
+      "weight_g": 44.91
+    },
+    "NSF-BLK70-H": {
+      "mass_kg": 0.04109,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 4,
+      "item_label": "short square block hole",
+      "weight_g": 41.09
+    },
+    "NSF-CYL90": {
+      "mass_kg": 0.04289,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 5,
+      "item_label": "tall cylinder solid",
+      "weight_g": 42.89
+    },
+    "NSF-CYL90-H": {
+      "mass_kg": 0.03863,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 6,
+      "item_label": "tall cylinder hole",
+      "weight_g": 38.63
+    },
+    "NSF-CYL70": {
+      "mass_kg": 0.03554,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 7,
+      "item_label": "short cylinder solid",
+      "weight_g": 35.54
+    },
+    "NSF-CYL70-H": {
+      "mass_kg": 0.03078,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 8,
+      "item_label": "short cylinder hole",
+      "weight_g": 30.78
+    },
+    "NSF-TRI90": {
+      "mass_kg": 0.03234,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 9,
+      "item_label": "tall triangle solid",
+      "weight_g": 32.34
+    },
+    "NSF-TRI70": {
+      "mass_kg": 0.02629,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-nsf",
+      "item": 10,
+      "item_label": "short triangle solid",
+      "weight_g": 26.29
+    },
+    "pool_cyl_1": {
+      "mass_kg": 0.02474,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 11,
+      "item_label": "original cylinder solid",
+      "weight_g": 24.74
+    },
+    "pool_box_1": {
+      "mass_kg": 0.02249,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 12,
+      "item_label": "original square block solid",
+      "weight_g": 22.49
+    },
+    "pool_cyl_2": {
+      "mass_kg": 0.02474,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 11,
+      "item_label": "original cylinder solid",
+      "weight_g": 24.74
+    },
+    "pool_box_2": {
+      "mass_kg": 0.02249,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 12,
+      "item_label": "original square block solid",
+      "weight_g": 22.49
+    },
+    "pool_cyl_3": {
+      "mass_kg": 0.02474,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 11,
+      "item_label": "original cylinder solid",
+      "weight_g": 24.74
+    },
+    "pool_box_3": {
+      "mass_kg": 0.02249,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 12,
+      "item_label": "original square block solid",
+      "weight_g": 22.49
+    },
+    "pool_cyl_4": {
+      "mass_kg": 0.02474,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 11,
+      "item_label": "original cylinder solid",
+      "weight_g": 24.74
+    },
+    "pool_box_4": {
+      "mass_kg": 0.02249,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 12,
+      "item_label": "original square block solid",
+      "weight_g": 22.49
+    },
+    "pool_cyl_5": {
+      "mass_kg": 0.02474,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 11,
+      "item_label": "original cylinder solid",
+      "weight_g": 24.74
+    },
+    "pool_box_5": {
+      "mass_kg": 0.02249,
+      "basis": "measured",
+      "source": "willis-2026-11-30",
+      "mapping": "owner-2026-12-02-pool",
+      "item": 12,
+      "item_label": "original square block solid",
+      "weight_g": 22.49
+    },
+    "part110_a": {
+      "mass_kg": 0.175,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part110_b": {
+      "mass_kg": 0.175,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part111_a": {
+      "mass_kg": 0.16,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part111_b": {
+      "mass_kg": 0.16,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part120_a": {
+      "mass_kg": 0.27,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part120_b": {
+      "mass_kg": 0.27,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part121_a": {
+      "mass_kg": 0.24,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part121_b": {
+      "mass_kg": 0.24,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part210_a": {
+      "mass_kg": 0.16,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part210_b": {
+      "mass_kg": 0.16,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part211_a": {
+      "mass_kg": 0.15,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part211_b": {
+      "mass_kg": 0.15,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part220_a": {
+      "mass_kg": 0.235,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part220_b": {
+      "mass_kg": 0.235,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part221_a": {
+      "mass_kg": 0.205,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    },
+    "part221_b": {
+      "mass_kg": 0.205,
+      "basis": "synthetic",
+      "source": "synthetic-212"
+    }
+  }
+}

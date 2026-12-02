@@ -58,17 +58,28 @@ COLOURS = {
     TRI:   (0.850, 0.250, 0.500, 1.0),    # magenta-pink
 }
 
-#: Synthetic masses, the #212 scheme extended (owner: "leave it for now"; #256
-#: replaces it with measured weights).  #212: linear on volume, 0.150 kg at
-#: 35.4 cm3 to 0.270 kg at 169.2 cm3, nearest 5 g.  The same line is used here so
-#: equal volumes give equal masses across the two sets, capped at the owner's
-#: 2.25 x red_cube = 0.270 kg.
-_M_LO, _M_HI, _V_LO, _V_HI = 0.150, 0.270, 35.4, 169.2
+#: MEASURED masses (#256): Willis's print weights, printed PLA, weighed
+#: 2026-11-30 (weights_and_rules.xlsx, gitignored; SHA-256 and the per-value
+#: provenance are in scenes/mass_provenance.json).  Owner mapping, 2026-12-02:
+#: "short" = 70 mm, "tall" = 90 mm.  id: (spreadsheet item, its label, grams).
+#: The body's inertia is MuJoCo's (or scene_compiler's) from the geometry at
+#: one uniform density: an assumption, since real infill is not uniform.
+MEASURED_G = {
+    "NSF-BLK90":   (1, "tall square block solid", 51.97),
+    "NSF-BLK90-H": (2, "tall square block hole", 47.08),
+    "NSF-BLK70":   (3, "short square block solid", 44.91),
+    "NSF-BLK70-H": (4, "short square block hole", 41.09),
+    "NSF-CYL90":   (5, "tall cylinder solid", 42.89),
+    "NSF-CYL90-H": (6, "tall cylinder hole", 38.63),
+    "NSF-CYL70":   (7, "short cylinder solid", 35.54),
+    "NSF-CYL70-H": (8, "short cylinder hole", 30.78),
+    "NSF-TRI90":   (9, "tall triangle solid", 32.34),
+    "NSF-TRI70":   (10, "short triangle solid", 26.29),
+}
 
 
-def mass_for(volume_cm3: float) -> float:
-    raw = _M_LO + (volume_cm3 - _V_LO) * (_M_HI - _M_LO) / (_V_HI - _V_LO)
-    return round(min(round(raw / 0.005) * 0.005, _M_HI), 3)
+def mass_kg(design: str) -> float:
+    return round(MEASURED_G[design][2] / 1000, 5)
 
 
 def friction_for(shape: str) -> tuple:
@@ -147,13 +158,14 @@ def _part_line(p: dict) -> str:
 
 
 def object_yaml(design: str) -> str:
-    shape, height, holed, volume = DESIGNS[design]
+    shape, height, holed, _volume = DESIGNS[design]
     x, y = PARK[design]
     rgba = ", ".join(_f(v) for v in COLOURS[shape])
     fr = ", ".join(_f(v) for v in friction_for(shape))
     lines = [f"  # {design}: {shape}, {height * 1000:.0f} mm"
              f"{', through hole' if holed else ', solid'}"
-             f" -- provisional {'violet' if shape == ROUND else 'teal' if shape == BLOCK else 'magenta'}"]
+             f" -- provisional {'violet' if shape == ROUND else 'teal' if shape == BLOCK else 'magenta'}"
+             f"; mass measured (#256, item {MEASURED_G[design][0]})"]
     lines.append(f"  - id: {design}")
     if shape == TRI:
         lines.append(f"    geometry: {{kind: mesh, path: {mesh_path(design)}}}")
@@ -170,7 +182,7 @@ def object_yaml(design: str) -> str:
     lines.append(f"    pose: {{position: [{_f(x)}, {_f(y)}, {_f(height / 2)}], "
                  f"orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}}")
     lines.append(f"    material: {{rgba: [{rgba}], roughness: 0.85}}")
-    lines.append(f"    physics: {{dynamic: true, collision: true, mass: {_f(mass_for(volume))},")
+    lines.append(f"    physics: {{dynamic: true, collision: true, mass: {_f(mass_kg(design))},")
     lines.append(f"              friction: [{fr}], restitution: {_f(restitution_for(shape))}}}")
     lines.append("    tracked: true")
     lines.append(f"    semantic_class: {'cylinder' if shape == ROUND else 'block' if shape == BLOCK else 'prism'}")

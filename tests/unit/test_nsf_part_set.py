@@ -26,6 +26,8 @@ from scene_io import (SceneLoadError, compound_bounds, load_scene,  # noqa: E402
                       mesh_bounds, mesh_size, mesh_vertices)
 from scene_loader import load_scene as validate_scene  # noqa: E402
 
+import make_nsf_parts as G  # noqa: E402
+
 _SCENES = _ROOT / "scenes"
 FAMILY = _SCENES / "FWDCenterLabSivaPool.yaml"
 BLACK = _SCENES / "FWDCenterLabSivaPoolBlack.yaml"
@@ -240,16 +242,13 @@ class TestTheTenParts:
         assert vol > 0
         assert vol * 1e6 == pytest.approx(DESIGNS[oid][3], rel=0.01)
 
-    def test_masses_are_the_synthetic_scheme_extended_and_capped(self, parts):
-        for oid, (shape, _, _, volume) in DESIGNS.items():
-            raw = 0.150 + (volume - 35.4) * (0.270 - 0.150) / (169.2 - 35.4)
-            expected = min(round(raw / 0.005) * 0.005, 0.270)
-            assert parts[oid]["physics"]["mass"] == pytest.approx(expected, abs=1e-9), oid
-            assert 0.150 <= parts[oid]["physics"]["mass"] <= 0.270
-        # equal volume, equal mass, across the old set and this one
-        old = _by_id(load_scene(FAMILY))
-        assert parts["NSF-CYL70"]["physics"]["mass"] == pytest.approx(
-            old["part220_a"]["physics"]["mass"], abs=0.045)
+    def test_masses_are_the_measured_weights(self, parts):
+        """#256: Willis's print weights (tests/unit/test_measured_masses.py holds
+        the table and the provenance); the 0.270 kg synthetic cap is gone."""
+        for oid in DESIGNS:
+            assert parts[oid]["physics"]["mass"] == pytest.approx(
+                G.MEASURED_G[oid][2] / 1000, abs=1e-9), oid
+            assert 0.020 < parts[oid]["physics"]["mass"] < 0.060, oid
 
     @pytest.mark.parametrize("oid", NSF_IDS)
     def test_physics_and_tracking(self, parts, oid):
@@ -268,9 +267,15 @@ class TestTheTenParts:
                              cwd=_ROOT, capture_output=True, text=True)
         if old.returncode != 0:
             pytest.skip("origin/main is not available in this checkout")
-        before = yaml.safe_load(old.stdout)["objects"]
+        before = [o for o in yaml.safe_load(old.stdout)["objects"] if o["id"] not in NSF_IDS]
         after = [o for o in yaml.safe_load(FAMILY.read_text())["objects"]
                  if o["id"] not in NSF_IDS]
+        # #256 changed only the pool pieces' masses (measured items 11-12).
+        measured = {"pool_cyl": 0.02474, "pool_box": 0.02249}
+        for o in before:
+            stem = o["id"].rsplit("_", 1)[0]
+            if stem in measured and o["physics"]["mass"] == 0.05:
+                o["physics"]["mass"] = measured[stem]
         assert after == before
 
 
@@ -393,7 +398,7 @@ class TestNoPrinterFiles:
             assert "NOT nsf_blocks.stl" in text
 
     def test_the_scene_block_and_meshes_equal_what_the_generator_writes(self):
-        import make_nsf_parts as G
+
         text = FAMILY.read_text()
         assert G.yaml_block() in text
         for d in ("NSF-TRI70", "NSF-TRI90"):
@@ -555,7 +560,15 @@ def _sim(world, doc):
                     interactive_specs=interactive_specs(doc), scene_doc=doc)
 
 
-@pytest.mark.parametrize("oid", NSF_IDS)
+#: #256: the two pool-piece shapes, at their measured masses, take the same gate.
+POOL_PIECES = {"pool_box_1": 0.0508, "pool_cyl_1": 0.0711}
+
+
+def _height(oid):
+    return POOL_PIECES[oid] if oid in POOL_PIECES else DESIGNS[oid][1]
+
+
+@pytest.mark.parametrize("oid", NSF_IDS + list(POOL_PIECES))
 def test_each_part_rests_stably_on_a_board_cell(world, doc, oid):
     import mujoco
     model, sim = world, _sim(world, doc)
@@ -577,7 +590,7 @@ def test_each_part_rests_stably_on_a_board_cell(world, doc, oid):
     board_top = float(sim.data.geom_xpos[g][2] + model.geom_size[g][2])
     assert board_top == pytest.approx(0.740, abs=1e-6)
     assert math.hypot(pos[0] - cell.x, pos[1] - cell.y) < 0.002
-    assert pos[2] == pytest.approx(board_top + DESIGNS[oid][1] / 2, abs=TOL)
+    assert pos[2] == pytest.approx(board_top + _height(oid) / 2, abs=TOL)
     assert sim.data.xmat[bid][8] > math.cos(math.radians(1.0))
     adr = model.jnt_dofadr[model.body_jntadr[bid]]
     assert max(abs(float(v)) for v in sim.data.qvel[adr:adr + 3]) < 0.002

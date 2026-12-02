@@ -56,9 +56,10 @@ description: >-
 # is 1.8 in = 45.7 mm across and 2.8 in = 71.1 mm tall.  All five boxes and
 # all five cylinders take those sizes (#193 made each set one size; the 40 mm
 # boxes and 40 x 80 mm cylinders were a stand-in "until Siva measures").
-# Provenance: docs/scene-object-dimensions.md.  Mass and friction are
-# unchanged: they were not measured.  The named manipulables (red_cube,
-# blue_cylinder, soda_can, foam_block) keep their own confirmed dimensions.
+# Provenance: docs/scene-object-dimensions.md.  Friction is unchanged (not
+# measured); mass is Willis's measured weight since #256 (below).
+# The named manipulables (red_cube, blue_cylinder, soda_can,
+# foam_block) keep their own confirmed dimensions.
 # placement.py's reshape() sets size, colour and mass on the LIVE model, so a
 # slot becomes whatever the run needs without a recompile.
 #
@@ -70,11 +71,15 @@ description: >-
 # ─────────────────────────────────────────────────────────────────────────────
 
 objects:
+  # Pool-piece masses are MEASURED (#256): Willis's "original" print weights,
+  # item 11 (cylinder, 24.74 g) -> pool_cyl_*, item 12 (square block, 22.49 g)
+  # -> pool_box_* (owner's mapping, 2026-12-02).  Provenance per value:
+  # scenes/mass_provenance.json.  They were a synthetic 0.05 kg.
   - id: pool_box_1
     geometry: {kind: box, size: [0.0508, 0.0508, 0.0508]}
     pose: {position: [0.15, 0.75, 0.0254], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.46, 0.45, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02249,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: cube
@@ -84,7 +89,7 @@ objects:
     geometry: {kind: box, size: [0.0508, 0.0508, 0.0508]}
     pose: {position: [0.35, 0.75, 0.0254], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.46, 0.45, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02249,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: cube
@@ -94,7 +99,7 @@ objects:
     geometry: {kind: box, size: [0.0508, 0.0508, 0.0508]}
     pose: {position: [0.55, 0.75, 0.0254], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.46, 0.45, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02249,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: cube
@@ -104,7 +109,7 @@ objects:
     geometry: {kind: cylinder, radius: 0.02285, length: 0.0711}
     pose: {position: [0.15, -0.75, 0.03555], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.47, 0.46, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02474,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
@@ -114,7 +119,7 @@ objects:
     geometry: {kind: cylinder, radius: 0.02285, length: 0.0711}
     pose: {position: [0.35, -0.75, 0.03555], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.47, 0.46, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02474,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
@@ -124,7 +129,7 @@ objects:
     geometry: {kind: cylinder, radius: 0.02285, length: 0.0711}
     pose: {position: [0.55, -0.75, 0.03555], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.47, 0.46, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02474,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
@@ -134,7 +139,7 @@ objects:
     geometry: {kind: box, size: [0.0508, 0.0508, 0.0508]}
     pose: {position: [0.75, 0.75, 0.0254], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.46, 0.45, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02249,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: cube
@@ -144,7 +149,7 @@ objects:
     geometry: {kind: box, size: [0.0508, 0.0508, 0.0508]}
     pose: {position: [0.95, 0.75, 0.0254], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.46, 0.45, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02249,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: cube
@@ -154,7 +159,7 @@ objects:
     geometry: {kind: cylinder, radius: 0.02285, length: 0.0711}
     pose: {position: [0.75, -0.75, 0.03555], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.47, 0.46, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02474,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
@@ -164,7 +169,7 @@ objects:
     geometry: {kind: cylinder, radius: 0.02285, length: 0.0711}
     pose: {position: [0.95, -0.75, 0.03555], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.46, 0.47, 0.46, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.05,
+    physics: {dynamic: true, collision: true, mass: 0.02474,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
@@ -201,7 +206,8 @@ objects:
   # to be perceived.  FWDCenterLabSivaPoolBlack and ...Random repaint these by
   # the `part-set` tag or by id.
   #
-  # MASS IS SYNTHETIC, NOT MEASURED.  Provenance: docs/scene-object-dimensions.md.
+  # MASS IS SYNTHETIC, NOT MEASURED (#256: no measured weight matches this set).
+  # Provenance: docs/scene-object-dimensions.md, scenes/mass_provenance.json.
   #
   # Parked like the pool slots: blocks at y = +1.15, cylinders at y = -1.15.
   # reshape() refuses the holed ones; use them as they are.
@@ -457,18 +463,18 @@ objects:
 
   # >>> NSF PARTS (generated by scripts/make_nsf_parts.py; YAML is authoritative) >>>
 
-  # NSF-CYL70: cylinder, 70 mm, solid -- provisional violet
+  # NSF-CYL70: cylinder, 70 mm, solid -- provisional violet; mass measured (#256, item 7)
   - id: NSF-CYL70
     geometry: {kind: cylinder, radius: 0.0245, length: 0.07}
     pose: {position: [0.15, -1.35, 0.035], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.49, 0.25, 0.6, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.235,
+    physics: {dynamic: true, collision: true, mass: 0.03554,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-CYL70-H: cylinder, 70 mm, through hole -- provisional violet
+  # NSF-CYL70-H: cylinder, 70 mm, through hole -- provisional violet; mass measured (#256, item 8)
   - id: NSF-CYL70-H
     geometry:
       kind: compound
@@ -491,24 +497,24 @@ objects:
         - {kind: box, size: [0.0095, 0.0097467, 0.0698], pos: [0.0182466, -0.007558, 0.0], quat_wxyz: [-0.9807853, 0.0, 0.0, 0.1950903]}
     pose: {position: [0.35, -1.35, 0.035], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.49, 0.25, 0.6, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.19,
+    physics: {dynamic: true, collision: true, mass: 0.03078,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-BLK70: block, 70 mm, solid -- provisional teal
+  # NSF-BLK70: block, 70 mm, solid -- provisional teal; mass measured (#256, item 3)
   - id: NSF-BLK70
     geometry: {kind: box, size: [0.049, 0.049, 0.07]}
     pose: {position: [0.15, 1.35, 0.035], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.08, 0.56, 0.58, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.27,
+    physics: {dynamic: true, collision: true, mass: 0.04491,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: block
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-BLK70-H: block, 70 mm, through hole -- provisional teal
+  # NSF-BLK70-H: block, 70 mm, through hole -- provisional teal; mass measured (#256, item 4)
   - id: NSF-BLK70-H
     geometry:
       kind: compound
@@ -535,35 +541,35 @@ objects:
         - {kind: box, size: [0.0067, 0.0086328, 0.0696], pos: [0.0169532, -0.0070222, 0.0], quat_wxyz: [-0.9807853, 0.0, 0.0, 0.1950903]}
     pose: {position: [0.35, 1.35, 0.035], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.08, 0.56, 0.58, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.225,
+    physics: {dynamic: true, collision: true, mass: 0.04109,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: block
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-TRI70: triangle, 70 mm, solid -- provisional magenta
+  # NSF-TRI70: triangle, 70 mm, solid -- provisional magenta; mass measured (#256, item 10)
   - id: NSF-TRI70
     geometry: {kind: mesh, path: meshes/nsf_tri70.obj}
     pose: {position: [0.95, 1.35, 0.035], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.85, 0.25, 0.5, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.195,
+    physics: {dynamic: true, collision: true, mass: 0.02629,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: prism
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-CYL90: cylinder, 90 mm, solid -- provisional violet
+  # NSF-CYL90: cylinder, 90 mm, solid -- provisional violet; mass measured (#256, item 5)
   - id: NSF-CYL90
     geometry: {kind: cylinder, radius: 0.0245, length: 0.09}
     pose: {position: [0.55, -1.35, 0.045], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.49, 0.25, 0.6, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.27,
+    physics: {dynamic: true, collision: true, mass: 0.04289,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-CYL90-H: cylinder, 90 mm, through hole -- provisional violet
+  # NSF-CYL90-H: cylinder, 90 mm, through hole -- provisional violet; mass measured (#256, item 6)
   - id: NSF-CYL90-H
     geometry:
       kind: compound
@@ -586,24 +592,24 @@ objects:
         - {kind: box, size: [0.0095, 0.0097467, 0.0898], pos: [0.0182466, -0.007558, 0.0], quat_wxyz: [-0.9807853, 0.0, 0.0, 0.1950903]}
     pose: {position: [0.75, -1.35, 0.045], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.49, 0.25, 0.6, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.215,
+    physics: {dynamic: true, collision: true, mass: 0.03863,
               friction: [0.75, 0.01, 0.001], restitution: 0.03}
     tracked: true
     semantic_class: cylinder
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-BLK90: block, 90 mm, solid -- provisional teal
+  # NSF-BLK90: block, 90 mm, solid -- provisional teal; mass measured (#256, item 1)
   - id: NSF-BLK90
     geometry: {kind: box, size: [0.049, 0.049, 0.09]}
     pose: {position: [0.55, 1.35, 0.045], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.08, 0.56, 0.58, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.27,
+    physics: {dynamic: true, collision: true, mass: 0.05197,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: block
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-BLK90-H: block, 90 mm, through hole -- provisional teal
+  # NSF-BLK90-H: block, 90 mm, through hole -- provisional teal; mass measured (#256, item 2)
   - id: NSF-BLK90-H
     geometry:
       kind: compound
@@ -630,18 +636,18 @@ objects:
         - {kind: box, size: [0.0067, 0.0086328, 0.0896], pos: [0.0169532, -0.0070222, 0.0], quat_wxyz: [-0.9807853, 0.0, 0.0, 0.1950903]}
     pose: {position: [0.75, 1.35, 0.045], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.08, 0.56, 0.58, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.255,
+    physics: {dynamic: true, collision: true, mass: 0.04708,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: block
     tags: [pool, part-set, nsf, manipulable, pickable]
 
-  # NSF-TRI90: triangle, 90 mm, solid -- provisional magenta
+  # NSF-TRI90: triangle, 90 mm, solid -- provisional magenta; mass measured (#256, item 9)
   - id: NSF-TRI90
     geometry: {kind: mesh, path: meshes/nsf_tri90.obj}
     pose: {position: [1.15, 1.35, 0.045], orientation_wxyz: [1.0, 0.0, 0.0, 0.0]}
     material: {rgba: [0.85, 0.25, 0.5, 1.0], roughness: 0.85}
-    physics: {dynamic: true, collision: true, mass: 0.215,
+    physics: {dynamic: true, collision: true, mass: 0.03234,
               friction: [0.8, 0.01, 0.001], restitution: 0.05}
     tracked: true
     semantic_class: prism
