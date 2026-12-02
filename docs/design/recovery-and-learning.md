@@ -660,20 +660,25 @@ Readings 1, 3, 4, 7, 8, 9 and 10 of §9.3 stand as written; reading 6 is replace
   come with a pose. The server holds every goal for the leg and runs the same re-stream rule as for any leg. The D3 probe
   (`tools/recovery_scenarios/noise.py`) sends hold legs. Nothing in the planner or the flight sends one.
 
-- **E5: the A3 board disturbance is accepted** (owner choice, option 4 of the E-rerun report, PR #257). The live re-check
-  (`docs/reviews/2026-12-02-rollout-followups/e_rerun/`) moved the cube 29.1-31.2 mm in all five A3 runs under every override
-  choice, while the rollout predicted 10.8-17.2 mm, so the card's warning (E2) did not fire. No change: the warning keeps
-  firing only on the rollout's own number, the record keeps the measured `board_disturbed`, and the rollout's
-  under-prediction of the cube's move (1.7-2.9x, the live thumb presses 1.7-1.9x harder and 0.6-0.8 mm deeper than the
-  copy) is a known limit, not a defect to chase here.
+- **F1: the A3 board disturbance is accepted** (owner decision 2026-12-01 on the E1-E4 re-run, option 4). In A3 every override choice offered pushes `red_cube` by the same predicted amount, so no ranking avoids it; the
+  override is learning-mode and sim-only, and the record stores the measured `board_disturbed`. No further tuning: a lower
+  warning threshold, a scaled prediction and a pessimistic re-rollout are not adopted.
+- **F2: known limitation (no code change): the rollout under-predicts the displacement of a pushed movable object.** In A3
+  (5 runs, `docs/reviews/2026-12-02-rollout-followups/e_rerun/`) the rollout predicted 10.8-17.2 mm (6 legs) and the cube
+  moved 29.1-31.2 mm, 1.7-2.9 times more, because the live contact presses 0.6-0.8 mm deeper and harder than the copy (live
+  thumb force 1.74-1.85 times the rollout's, finger 1.69-2.04). So **the board warning (E2) cannot be relied on for pushed
+  objects, and the measured `board_disturbed` in the record is the authority.** The warning fires only on the rollout's own
+  number; it did not fire in any A3 run.
+- **F3: the recovery chain (#251 #214b, #252 #214c, #249, #245) is paused after this merge** until the robot's hand and
+  forearm measurements arrive (sim #210; operator-guide Task 12). Next sim work: #255, #256, #243.
 
 **Readings made in E1-E4 (review them):**
 
 10. **The warning reads the rollout the card carries.** After a return to the card (D1) that is the fresh rollout, so the
     warning follows it. The record's `predicted_board_disturbed` is the warning of the choice that flew, as the card
     showed it at the second confirm. The rollout covers its first legs only (`ROLLOUT_LEGS`); a later leg that moves
-    an object farther is not predicted, and the measured `board_disturbed` is the check on that. A3 is the case (E5): the rollout's own
-    number was 10.8-17.2 mm and the measured move 29-31 mm, so the warning did not fire there.
+    an object farther is not predicted, and the measured `board_disturbed` is the check on that. A3 is the case (F2): the rollout's own
+    number was 10.8-17.2 mm and the measured move 29-31 mm, so the warning did not fire there (F2).
 11. **"More than" is strict, on the displayed millimetres.** The rollout's displacement is rounded to 0.001 mm in the
     summary and the line shows 0.1 mm; a move of 20.0 mm exactly does not warn.
 12. **The hold leg is a leg.** It counts toward `MAX_ROLLOUT_LEGS`, takes the same `seconds` bound and, like any leg, ends

@@ -74,8 +74,16 @@ Differences from the previous run: no noise probe (E3); the stack was started fr
 average at start in `live_learning/00_loadavg.txt`. A first launch with a relative output path failed at the native
 server's log (nothing ran) and was repeated with an absolute one.
 
-## Owner's choice: option 4, accept
+## Owner's decisions F1-F3 (2026-12-01, on this re-run; posted on #248)
 
-The board disturbance in A3 is accepted as it is: no change to the warning, the ranking or the bounds (design note
-§9.4, E5). The rest of the work (full host suite, container shards, PR description) followed; its results are in
-`suites.md`.
+- **F1.** Option 4, accept. In A3 every override choice offered pushes `red_cube` by the same predicted amount, so no ranking
+  avoids it; the override is learning-mode and sim-only, and the record stores the measured `board_disturbed`. No further
+  tuning (options 2 and 3 not adopted).
+- **F2. Known limitation, no code change.** For a pushed movable object the rollout under-predicts the displacement (A3:
+  predicted 10.8-17.2 mm, measured 29.1-31.2 mm, 1.7-2.9x), because the live contact presses 0.6-0.8 mm deeper and harder
+  than the copy (live thumb force 1.74-1.85x the rollout's, finger 1.69-2.04x). The board warning cannot be relied on for
+  pushed objects; the measured `board_disturbed` in the record is the authority. (Design note §9.4.)
+- **F3.** The recovery chain (#251 #214b, #252 #214c, #249, #245) is paused after this merge until the robot's hand and
+  forearm measurements arrive (sim #210; operator-guide Task 12). Next sim work: #255, #256, #243.
+
+The work after the stop (targeted tests, full host suite, container shards) is in `suites.md`.
