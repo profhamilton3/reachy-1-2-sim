@@ -82,7 +82,7 @@ def main(argv=None) -> int:
         out = noise.probe(SimWs(args.ws), list(R.GROSS_JOINTS))
         path = os.path.join(args.out, "REST_noise.json")
         with open(path, "w") as handle:
-            json.dump(out, handle, indent=1, sort_keys=True)
+            json.dump(scrub_paths(out, REPO), handle, indent=1, sort_keys=True)
         print(path, "ok" if out.get("ok") else out.get("error"))
         return 0 if out.get("ok") else 1
 
