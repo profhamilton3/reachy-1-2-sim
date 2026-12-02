@@ -96,6 +96,28 @@ class SimWs:
         return asyncio.run(self._session(go))
 
 
+    def rollout(self, request: Dict[str, Any], timeout_s: float = 60.0) -> Dict[str, Any]:
+        """One read-only ``rollout`` (#248; the simulator copies its state and steps the
+        copy): its ``rollout_result``, or ``{"ok": False, "error": ...}``."""
+        rid = "rs-%s" % uuid.uuid4().hex[:8]
+        msg = dict(request, type="rollout", request_id=rid)
+
+        async def go(ws):
+            await ws.send(json.dumps(msg))
+            end = time.monotonic() + float(timeout_s)
+            while time.monotonic() < end:
+                m = json.loads(await asyncio.wait_for(ws.recv(), max(0.1, end - time.monotonic())))
+                if m.get("type") == "heartbeat":
+                    await ws.send(json.dumps({"type": "heartbeat_ack",
+                                              "echo_ns": m.get("sent_ns", 0)}))
+                elif m.get("type") == "rollout_result" and m.get("request_id") == rid:
+                    return m
+            return {"ok": False, "error": "no rollout_result in %.0f s" % timeout_s}
+        try:
+            return asyncio.run(self._session(go))
+        except Exception as exc:                         # noqa: BLE001 - recorded
+            return {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
+
     def contacts(self, seconds: float = 1.0) -> Dict[str, Any]:
         """The simulator's contact monitor over ``seconds`` (start, wait, read,
         stop on one connection): the arm's contacts with the support and with

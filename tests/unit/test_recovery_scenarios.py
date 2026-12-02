@@ -864,5 +864,7 @@ class TestNoHostPaths:
         # written (at the start and again at the end) only through scrub_paths
         assert "man = manifest(" in src
         assert src.count("json.dump(scrub_paths(man, REPO)") == 1
-        assert src.count("json.dump(") == 2
+        # #248b: the REST noise probe's file (`noise` subcommand) is the third, scrubbed too
+        assert src.count("json.dump(scrub_paths(out, REPO)") == 1
+        assert src.count("json.dump(") == 3
         assert "json.dump(scrub_paths(summarise(" in src

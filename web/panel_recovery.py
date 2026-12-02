@@ -166,6 +166,11 @@ class _Recovery:
         #: confirm, the record ids still to be rated and the ratings given.
         self.override_selected: Optional[Dict[str, Any]] = None
         self.override_confirmed: Optional[Dict[str, Any]] = None
+        #: #248b (owner decision D1): the fresh rollout of an override whose flight
+        #: job sent the operator back to the card (candidate id -> its summary),
+        #: and each such return.  The card shows the fresh prediction.
+        self.override_fresh: Dict[str, Dict[str, Any]] = {}
+        self.reconfirms: List[Dict[str, Any]] = []
         self.ratings: Dict[str, Dict[str, Any]] = {}
         self.tried: List[Dict[str, Any]] = []
         self.demotions: List[Dict[str, Any]] = []
@@ -880,14 +885,47 @@ class RecoveryService:
                 job["override"] = {
                     "signature": list(override.get("signature") or []),
                     "predicted_contacts": [list(p.get("bodies") or [])
-                                           for p in override.get("predicted_contacts") or []]}
+                                           for p in override.get("predicted_contacts") or []],
+                    # what the card showed at the second confirm (#248b): the flight
+                    # job's fresh rollout may predict nothing beyond it
+                    "shown": {"pairs": [list(a.get("bodies") or [])
+                                        for a in override.get("accepted_pairs") or []],
+                              "objects": sorted(((override.get("rollout") or {})
+                                                 .get("displacement_mm") or {}))}}
         out = self._executor.run_recovery_job(
             "recovery_fly", job, on_phase=lambda n: self._set(rec, phase=n),
             should_cancel=lambda: rec.cancel, deadline_s=FLIGHT_DEADLINE_S, flight=True)
         self._finish(rec, proposal_id, entry, out or {}, started, snap)
 
+    def _back_to_the_card(self, rec: _Recovery, proposal_id: str, out: Dict[str, Any]
+                          ) -> None:
+        """#248b (owner decision D1): the override's fresh rollout predicted a pair
+        or a moved object the card did not show.  Nothing moved and no attempt is
+        recorded; the card shows the NEW prediction and asks for a new second
+        confirm (the first confirm stands if the choice is still the best)."""
+        ev = out.get("evidence") or {}
+        with self._lock:
+            if ev.get("rollout"):
+                rec.override_fresh[proposal_id] = dict(ev["rollout"])
+            rec.reconfirms.append({
+                "candidate": proposal_id, "wall_utc": _utc(self._wall()),
+                "new_prediction": ev.get("new_prediction"),
+                "accepted_set": ev.get("accepted_set"),
+                "shown": ev.get("shown"),
+                "rollout_state_sha256": (ev.get("rollout") or {}).get("state_sha256"),
+                "detail": str(out.get("detail") or "")})
+            rec.override_confirmed = None
+            rec.confirms = [c for c in rec.confirms if not c.get("override")]
+            rec.state = "ready"
+            rec.detail = str(out.get("detail") or "")
+            rec.cancel = False
+            rec.updated = self._clock()
+
     def _finish(self, rec: _Recovery, proposal_id: str, entry: Dict[str, Any],
                 out: Dict[str, Any], started: float, before: Any) -> None:
+        if entry.get("override") and (out.get("evidence") or {}).get("reconfirm"):
+            self._back_to_the_card(rec, proposal_id, out)
+            return
         seconds = round(self._clock() - started, 2)
         evidence = (out.get("evidence") or {}).get("recovery") or {}
         status = str(out.get("status") or "failed")
@@ -912,6 +950,9 @@ class RecoveryService:
                 after=dict(getattr(after, "objects", None) or {}))
             flight["consequences"]["final_posture"] = out.get("final_posture")
             flight["predicted"] = {"failing_checks": entry.get("failing_checks"),
+                                   "predicted_board_disturbed": bool(
+                                       (entry.get("board_warning") or {})
+                                       .get("predicted_board_disturbed")),
                                    "predicted_contacts": entry.get("predicted_contacts"),
                                    "signature": entry.get("signature")}
         arrived = status == "moved"
@@ -1106,6 +1147,17 @@ class RecoveryService:
                     second_confirm_text=OV.SECOND_CONFIRM_TEXT))
         choices = [c for c in choices if c.get("arrival_posture") in OV.TARGETS
                    and c["id"] in rec.wires]
+        # #248b (decision D1): a choice whose flight job sent the operator back to
+        # the card carries its FRESH rollout; every choice lists what its flight
+        # would accept (the model's pairs and the rollout's, with the bounds).
+        fresh = getattr(rec, "override_fresh", {}) or {}
+        choices = [dict(c, rollout=fresh.get(c["id"], c.get("rollout")),
+                        accepted_pairs=RO.accepted_set(
+                            c.get("predicted_contacts"),
+                            fresh.get(c["id"], c.get("rollout"))),
+                        acceptance=RO.acceptance_bounds(),
+                        board_warning=RO.board_warning(
+                            fresh.get(c["id"], c.get("rollout")))) for c in choices]
         if not choices:
             return [], ("no failing candidate goes to PRESENT or REST, so there is "
                         "nothing to override")
@@ -1402,6 +1454,21 @@ class RecoveryService:
                                "selected_utc": (rec.override_selected or {}).get("wall_utc"),
                                "confirmed_utc": (rec.override_confirmed or {}).get("wall_utc"),
                                "second_confirm_text": (rec.override_confirmed or {}).get("text"),
+                               # #248b (D1): what the flight accepted, from where, with
+                               # the bounds, and every return to the card before it
+                               "accepted_set": ((ev.get("override") or {}).get("accepted_set")),
+                               "acceptance": ((ev.get("override") or {}).get("acceptance")),
+                               "shown": ((ev.get("override") or {}).get("shown")),
+                               "reconfirms": list(rec.reconfirms),
+                               # #248b (E2): what the card predicted of the board
+                               # and what the flight measured
+                               "predicted_board_disturbed": bool(
+                                   (entry.get("board_warning") or {})
+                                   .get("predicted_board_disturbed")),
+                               "predicted_board_objects": list(
+                                   (entry.get("board_warning") or {}).get("objects") or []),
+                               "board_disturbed": bool(
+                                   (flight.get("consequences") or {}).get("board_disturbed")),
                                "overridden_strategy": (entry.get("checks") or {}).get("candidate")}
                               if entry.get("override") else None),
                 path=_wire_path(rec.wires.get(entry.get("id") or "")),
@@ -1528,6 +1595,7 @@ class RecoveryService:
                 "worst_violation_mm": c.get("worst_violation_mm")} for c in ranked],
             "override_selected": rec.override_selected,
             "override_confirmed": rec.override_confirmed,
+            "reconfirms": list(rec.reconfirms),
             "tried": list(rec.tried),
             "experience": pset.get("experience"),
             "rating_required": True,

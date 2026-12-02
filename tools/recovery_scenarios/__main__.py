@@ -42,6 +42,10 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
+    nz = sub.add_parser("noise", help="#248b D3a: the resting-contact noise from the arm's "
+                                      "present state (at REST), goals unchanged")
+    nz.add_argument("--out", required=True)
+    nz.add_argument("--ws", default="ws://127.0.0.1:8765")
     run = sub.add_parser("run")
     run.add_argument("--scenario", default="A1,A2,A3")
     run.add_argument("--seeds", default="1-5")
@@ -56,6 +60,8 @@ def main(argv=None) -> int:
     run.add_argument("--sdk-port", type=int, default=50051,
                      help="joints AND cameras are served on this port (default 50051)")
     run.add_argument("--scene", default=os.path.join(REPO, "scenes", "FWDCenterLabSivaPool.yaml"))
+    run.add_argument("--noise-probe", action="store_true",
+                     help="#248b D3a: hold rollouts (2.0 s, 0.1 s windows) from each start")
     run.add_argument("--object", default="red_cube")
     run.add_argument("--cell", default="r3c2")
     args = ap.parse_args(argv)
@@ -69,6 +75,17 @@ def main(argv=None) -> int:
         print("A3: delta (mm inside the allowance) = 0.05 + 0.1 * ((seed - 1) % 5)")
         return 0
 
+    if args.cmd == "noise":
+        from . import noise
+        from reachy_ai.motion import rig_routes as R
+        os.makedirs(args.out, exist_ok=True)
+        out = noise.probe(SimWs(args.ws), list(R.GROSS_JOINTS))
+        path = os.path.join(args.out, "REST_noise.json")
+        with open(path, "w") as handle:
+            json.dump(scrub_paths(out, REPO), handle, indent=1, sort_keys=True)
+        print(path, "ok" if out.get("ok") else out.get("error"))
+        return 0 if out.get("ok") else 1
+
     scenarios = [s.strip() for s in args.scenario.split(",") if s.strip()]
     for s in scenarios:
         if s not in S.SCENARIOS:
@@ -79,7 +96,8 @@ def main(argv=None) -> int:
     runner = Runner(PanelClient(args.panel), SimWs(args.ws),
                     DockerSeeder(args.container, port=args.sdk_port),
                     scene_path=args.scene, out_dir=args.out, goal=args.goal,
-                    object_id=args.object, cell=args.cell, mode=args.mode)
+                    object_id=args.object, cell=args.cell, mode=args.mode,
+                    noise_probe=args.noise_probe)
     os.makedirs(args.out, exist_ok=True)
     man = manifest(REPO, args.scene, sys.argv, {
         "scenarios": scenarios, "seeds": seeds, "goal": args.goal,

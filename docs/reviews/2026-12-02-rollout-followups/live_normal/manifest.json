@@ -1,0 +1,62 @@
+{
+ "argv": [
+  "<repo>/tools/recovery_scenarios/__main__.py",
+  "run",
+  "--scenario",
+  "A1,A2,A3",
+  "--seeds",
+  "1-5",
+  "--mode",
+  "normal",
+  "--noise-probe",
+  "--out",
+  "<repo>/docs/reviews/2026-12-02-rollout-followups/live_normal"
+ ],
+ "git_dirty": true,
+ "git_head": "18578245b07f9e482a25be4ce837b0139f44892c",
+ "input_source": "sim_truth",
+ "load_average": [
+  3.35,
+  2.96,
+  2.71
+ ],
+ "model_sha256": "da3aeed2040a42982f70f7fa5ea27b612cc31578c6ee16590a63e744ea7d97ab",
+ "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+ "promotions_at_end": {
+  "in_force": [],
+  "k": 3,
+  "policy_version": 1,
+  "records": []
+ },
+ "promotions_at_start": {
+  "in_force": [],
+  "k": 3,
+  "policy_version": 1,
+  "records": []
+ },
+ "python": "3.14.0",
+ "scene": "FWDCenterLabSivaPool.yaml",
+ "scene_sha256": "8b3d66e90402864ef7da27991b79053e592223281977fa155d7ba98a69deb79f",
+ "settings": {
+  "all_starts": false,
+  "container": "reachy-1-2-sim",
+  "goal": "rest",
+  "mode": "normal",
+  "order_seed": 213,
+  "panel": "http://127.0.0.1:8080",
+  "scenarios": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ws": "ws://127.0.0.1:8765"
+ },
+ "timing_note": "plan and flight durations are those measured in this run; the load average is the host's at the start"
+}

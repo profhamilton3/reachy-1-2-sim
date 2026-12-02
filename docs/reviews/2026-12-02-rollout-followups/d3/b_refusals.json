@@ -1,0 +1,3666 @@
+[
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "reseat:lift_lower",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 106.0,
+    "force_n": 11.123,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.01,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.01,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "reseat:lift_lower@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 121.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:joint:PRESENT",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 134.0,
+    "force_n": 12.394,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 31.0,
+      "force_increase_n": 7.281,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 31.0,
+      "force_increase_n": 7.281,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>PRESENT",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 106.0,
+    "force_n": 11.123,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.01,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.01,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 121.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 117.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 114.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 121.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 117.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 114.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>REST",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 106.0,
+    "force_n": 11.123,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.01,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.01,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 117.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 114.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 121.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 18.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 117.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 14.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 114.0,
+    "force_n": 5.113,
+    "start_depth_um": 103.0,
+    "start_force_n": 5.113
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 11.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:rest",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1102.0,
+    "force_n": 14.55,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 21.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 21.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1608.0,
+    "force_n": 15.962,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 527.0,
+      "force_increase_n": 1.412,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 527.0,
+      "force_increase_n": 1.412,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1181.0,
+    "force_n": 14.55,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1381.0,
+    "force_n": 15.477,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 300.0,
+      "force_increase_n": 0.927,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 300.0,
+      "force_increase_n": 0.927,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1608.0,
+    "force_n": 15.962,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 527.0,
+      "force_increase_n": 1.412,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 527.0,
+      "force_increase_n": 1.412,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1181.0,
+    "force_n": 14.55,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1181.0,
+    "force_n": 14.55,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>REST",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1608.0,
+    "force_n": 15.962,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 527.0,
+      "force_increase_n": 1.412,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 527.0,
+      "force_increase_n": 1.412,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1181.0,
+    "force_n": 14.55,
+    "start_depth_um": 1081.0,
+    "start_force_n": 14.55
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 100.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 1.1,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.3,
+      "margin_force_n": 0.0021,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:rest",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 800.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1216.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 880.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1203.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1216.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 794.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 927.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 794.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 927.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>REST",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1216.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 794.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 927.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 794.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 927.0,
+    "force_n": 90.009,
+    "start_depth_um": 794.0,
+    "start_force_n": 90.009
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "reseat:lift_lower",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 104.0,
+    "force_n": 11.087,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.032,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.032,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "reseat:lift_lower@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 120.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:joint:PRESENT",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 135.0,
+    "force_n": 12.372,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 34.0,
+      "force_increase_n": 7.317,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 34.0,
+      "force_increase_n": 7.317,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>PRESENT",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 104.0,
+    "force_n": 11.087,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.032,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.032,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 120.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 116.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 113.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 120.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 116.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 113.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>REST",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 104.0,
+    "force_n": 11.087,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.032,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 3.0,
+      "force_increase_n": 6.032,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 116.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 113.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 120.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 19.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 116.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 15.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+  "increases": [
+   {
+    "pair": "r_forearm|table_top",
+    "leg": 0,
+    "depth_um": 113.0,
+    "force_n": 5.055,
+    "start_depth_um": 101.0,
+    "start_force_n": 5.055
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0019,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0057,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_forearm|table_top",
+      "depth_increase_um": 12.0,
+      "force_increase_n": 0.0,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0001,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0004,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:rest",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1139.0,
+    "force_n": 14.678,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 7.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 7.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1759.0,
+    "force_n": 16.086,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 627.0,
+      "force_increase_n": 1.407,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 627.0,
+      "force_increase_n": 1.407,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1230.0,
+    "force_n": 14.678,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1456.0,
+    "force_n": 15.635,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 324.0,
+      "force_increase_n": 0.956,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 324.0,
+      "force_increase_n": 0.956,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1759.0,
+    "force_n": 16.086,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 627.0,
+      "force_increase_n": 1.407,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 627.0,
+      "force_increase_n": 1.407,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1230.0,
+    "force_n": 14.678,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1230.0,
+    "force_n": 14.678,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>REST",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1759.0,
+    "force_n": 16.086,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 627.0,
+      "force_increase_n": 1.407,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 627.0,
+      "force_increase_n": 1.407,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": true
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1230.0,
+    "force_n": 14.678,
+    "start_depth_um": 1132.0,
+    "start_force_n": 14.679
+   }
+  ],
+  "noise_available": true,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 0.0,
+      "noise_p95_force_n": 0.0,
+      "margin_depth_um": 0.0,
+      "margin_force_n": 0.0,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "depth_increase_um": 98.0,
+      "force_increase_n": -0.001,
+      "noise_p95_depth_um": 1.0,
+      "noise_p95_force_n": 0.0007,
+      "margin_depth_um": 3.0,
+      "margin_force_n": 0.002,
+      "depth_over_margin": true,
+      "force_over_margin": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:rest",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 801.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1163.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "reseat:lift_lower@5cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 866.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1153.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>PRESENT",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1163.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 769.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 876.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 769.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 876.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:joint:REST_OUT>REST",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 1163.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 769.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 876.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 769.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "plan": 0,
+  "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+  "increases": [
+   {
+    "pair": "r_gripper_thumb|table_top",
+    "leg": 0,
+    "depth_um": 876.0,
+    "force_n": 89.806,
+    "start_depth_um": 753.0,
+    "start_force_n": 89.806
+   }
+  ],
+  "noise_available": false,
+  "with_margin": {
+   "exceed_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   },
+   "step_p95": {
+    "passes_rule_1_with_margin": false,
+    "pairs": [
+     {
+      "pair": "r_gripper_thumb|table_top",
+      "note": "no noise for this pair at this start"
+     }
+    ]
+   }
+  }
+ }
+]

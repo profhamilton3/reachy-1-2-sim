@@ -51,6 +51,9 @@ from .summary import scrub_paths
 MAX_PROPOSALS = 3
 #: Learning mode: at most this many flights per run (three kinds and the override,
 #: and one more override after a stopped one).
+#: #248b: the most times the tool, as the operator, confirms an override again after
+#: the flight job's fresh rollout sent it back to the card.
+MAX_RECONFIRMS = 3
 MAX_LEARNING_FLIGHTS = 5
 SECOND_CONFIRM_TEXT = "move despite the consequence"
 RATING_RULE = ("good: the flight arrived at REST or PRESENT with no contact the panel "
@@ -83,12 +86,15 @@ class Runner:
                  clock: Callable[[], float] = time.monotonic,
                  sleep: Callable[[float], None] = time.sleep,
                  timeouts: Any = Timeouts, log: Callable[[str], None] = print,
-                 interval_s: float = 1.0, mode: str = "normal") -> None:
+                 interval_s: float = 1.0, mode: str = "normal",
+                 noise_probe: bool = False) -> None:
         if goal not in ("rest", "present"):
             raise ValueError("goal is rest or present")
         if mode not in ("normal", "learning"):
             raise ValueError("mode is normal or learning")
         self.mode = mode
+        #: #248b (D3a): hold rollouts from each start, before any recovery is planned.
+        self.noise_probe = bool(noise_probe)
         self.panel, self.sim, self.seeder = panel, sim, seeder
         self.scene_path, self.out_dir = scene_path, out_dir
         self.goal = goal
@@ -109,6 +115,19 @@ class Runner:
 
     def arm(self) -> Dict[str, float]:
         return arm_from_state(self.sim.state())
+
+    def probe_noise(self, rec: Dict[str, Any]) -> None:
+        """#248b (D3a): the resting-contact noise from the arm's present state, goals
+        unchanged, 2.0 s in 0.1 s windows (`noise.probe`).  Read-only; recorded under
+        ``noise_probe``; a failure is recorded, never raised."""
+        if not self.noise_probe:
+            return
+        from reachy_ai.motion import rig_routes as R
+        from . import noise
+        try:
+            rec["noise_probe"] = noise.probe(self.sim, list(R.GROSS_JOINTS))
+        except Exception as exc:                          # noqa: BLE001 - recorded
+            rec["noise_probe"] = {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
 
     def posture(self, joints: Dict[str, float]) -> Optional[str]:
         from reachy_ai.motion import rig_routes as R
@@ -344,7 +363,9 @@ class Runner:
                                "worst_violation_mm": o.get("worst_violation_mm"),
                                "predicted_contacts": o.get("predicted_contacts"),
                                "arrival_posture": o.get("arrival_posture"),
-                               "rollout": rollout_brief(o.get("rollout"))}
+                               "rollout": rollout_brief(o.get("rollout")),
+                               # #248b (E2): the warning line the card showed
+                               "board_warning": o.get("board_warning")}
         code, body = self.panel.post("/recovery/override", {
             "recovery_id": rid, "action": "select", "candidate": o.get("id")})
         att["select_http"] = code
@@ -358,16 +379,51 @@ class Runner:
         o = card.get("override") or {}
         att["look"] = o.get("look_decision")
         att["selected_utc"] = (card.get("override_selected") or {}).get("wall_utc")
-        code, body = self.panel.post("/recovery/override", {
-            "recovery_id": rid, "action": "confirm", "candidate": o.get("id"),
-            "confirm_text": SECOND_CONFIRM_TEXT})
-        att["confirm_http"] = code
-        att["confirmed_utc"] = now_utc()
-        if code >= 400:
-            att["error"] = body.get("error")
-            return att
-        card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
-                          lambda c: c.get("state") in TERMINAL_RECOVERY, self.t.flight)
+        # #248b (owner decision D1): the flight job's fresh rollout may send the operator
+        # back to the card with a prediction it did not show; the tool, playing the
+        # operator, reads the new card and confirms again (at most MAX_RECONFIRMS times).
+        att["returns_to_card"] = []
+        for attempt in range(MAX_RECONFIRMS + 1):
+            before = len(card.get("reconfirms") or [])
+            code, body = self.panel.post("/recovery/override", {
+                "recovery_id": rid, "action": "confirm", "candidate": o.get("id"),
+                "confirm_text": SECOND_CONFIRM_TEXT})
+            att["confirm_http"] = code
+            att["confirmed_utc"] = now_utc()
+            if code >= 400:
+                att["error"] = body.get("error")
+                return att
+            card = self._wait(
+                lambda: self.panel.get("/recovery/" + rid)[1],
+                lambda c, b=before: (c.get("state") in TERMINAL_RECOVERY
+                                     or (c.get("state") == "ready"
+                                         and len(c.get("reconfirms") or []) > b)),
+                self.t.flight)
+            if card.get("state") != "ready":
+                break
+            back = (card.get("reconfirms") or [])[-1]
+            att["returns_to_card"].append({
+                "new_prediction": back.get("new_prediction"),
+                "rollout_state_sha256": back.get("rollout_state_sha256"),
+                "detail": back.get("detail"), "wall_utc": back.get("wall_utc")})
+            o = card.get("override") or {}
+            if not card.get("override_available") or attempt >= MAX_RECONFIRMS:
+                att["error"] = "sent back to the card %d time(s); not flown" % (attempt + 1)
+                att["state"] = card.get("state")
+                att["card"] = card
+                return att
+            if not o.get("selected"):                  # the best choice changed: first confirm again
+                code, body = self.panel.post("/recovery/override", {
+                    "recovery_id": rid, "action": "select", "candidate": o.get("id")})
+                if code >= 400:
+                    att["error"] = body.get("error")
+                    return att
+                card = self._wait(lambda: self.panel.get("/recovery/" + rid)[1],
+                                  lambda c: (c.get("override") or {}).get("look_state")
+                                  in ("proceed", "refuse") and c.get("state") != "looking",
+                                  self.t.look)
+                o = card.get("override") or {}
+        att["accepted_pairs"] = (card.get("override") or o).get("accepted_pairs")
         att["seconds_wall"] = round(self._clock() - t0, 2)
         att["state"] = card.get("state")
         fl = (card.get("flights") or [{}])[-1]
@@ -445,6 +501,7 @@ class Runner:
         rec["trigger"] = trig
         trigger = {"code": trig.get("code") or "manual",
                    "text": str(trig.get("detail") or "seeded %s" % start["start_id"])[:300]}
+        self.probe_noise(rec)
         self.recover(rec, trig.get("task_id", ""), trigger)
         return self.finish(rec)
 
@@ -526,6 +583,7 @@ class Runner:
                 "from the part, allowance %s mm)" % (self.object_id,
                                                       ver["clearance_mm"]["finger"],
                                                       ver["allowance_mm"]))
+        self.probe_noise(rec)
         self.recover(rec, "", {"code": "withdrawal refused", "text": text})
         return self.finish(rec)
 

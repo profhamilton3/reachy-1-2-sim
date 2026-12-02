@@ -298,7 +298,10 @@ def rollout_candidate(snap: Snapshot, cand: Mapping[str, Any], req: Mapping[str,
     out["start"] = run.window()
     legs = list(cand.get("legs") or [])
     for k, leg in enumerate(legs if ok else []):
-        pose = np.array([float(leg["pose"].get(n, run.goals_deg()[j]))
+        # a hold leg (#248b, E4) commands nothing: every goal stays where it is
+        held = leg.get("hold") is True
+        pose = np.array([float(run.goals_deg()[j] if held
+                               else leg["pose"].get(n, run.goals_deg()[j]))
                          for j, n in enumerate(ARM_JOINTS)])
         ok = run.goto(pose, float(leg["seconds"]))
         restreams = 0

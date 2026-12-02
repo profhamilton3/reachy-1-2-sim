@@ -1,0 +1,628 @@
+[
+ {
+  "rule": "D1",
+  "id": "c1 the depth margin is 2 mm",
+  "file": "src/reachy_ai/tasks/recovery_defaults.py",
+  "tests": [
+   "tests/unit/test_head_follow.py",
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_head_follow.py::TestRecoveryDefaults::test_no_later_issue_constants_yet"
+  ],
+  "summary": "1 failed, 3 passed in 0.71s"
+ },
+ {
+  "rule": "D1",
+  "id": "c2 the force factor is 2",
+  "file": "src/reachy_ai/tasks/recovery_defaults.py",
+  "tests": [
+   "tests/unit/test_head_follow.py",
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_head_follow.py::TestRecoveryDefaults::test_no_later_issue_constants_yet"
+  ],
+  "summary": "1 failed, 3 passed in 0.69s"
+ },
+ {
+  "rule": "D2",
+  "id": "r1 the rule version stays 1",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestConstants::test_the_rule_version_is_two"
+  ],
+  "summary": "1 failed, 1 passed in 0.66s"
+ },
+ {
+  "rule": "D2",
+  "id": "r2 a predicted flight stop does not refuse",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestRule5::test_a_predicted_flight_stop_refuses_the_candidate"
+  ],
+  "summary": "1 failed, 2 passed in 0.66s"
+ },
+ {
+  "rule": "D2",
+  "id": "r3 only a stop in leg 0 refuses",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestRule5::test_a_stop_in_a_later_leg_refuses_too"
+  ],
+  "summary": "1 failed, 5 passed in 0.67s"
+ },
+ {
+  "rule": "D4",
+  "id": "k1 the relief ranks before the existing order",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestSurvivorRanking::test_the_existing_order_comes_before_the_relief"
+  ],
+  "summary": "1 failed, 10 passed in 20.41s"
+ },
+ {
+  "rule": "D4",
+  "id": "k2 the object terms rank after the existing order",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestSurvivorRanking::test_the_object_terms_still_come_first"
+  ],
+  "summary": "1 failed, 11 passed in 20.26s"
+ },
+ {
+  "rule": "D4",
+  "id": "k3 the plan ranks by the old key",
+  "file": "src/reachy_ai/tasks/recovery/plan.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestSurvivorRanking::test_a_reseat_stays_ahead_of_a_retreat_with_equal_object_terms"
+  ],
+  "summary": "1 failed, 14 passed in 33.55s"
+ },
+ {
+  "rule": "D4",
+  "id": "k4 the relief is not a tie-break at all",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestSurvivorRanking::test_relief_is_only_the_final_tie_break"
+  ],
+  "summary": "1 failed, 13 passed in 20.34s"
+ },
+ {
+  "rule": "D1",
+  "id": "p1 the verdict keeps no pairs",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_verdict_lists_every_pair_with_its_worst_numbers"
+  ],
+  "summary": "1 failed, 15 passed in 40.16s"
+ },
+ {
+  "rule": "D1",
+  "id": "p2 the start window is not in the pairs",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_verdict_lists_every_pair_with_its_worst_numbers"
+  ],
+  "summary": "1 failed, 15 passed in 40.78s"
+ },
+ {
+  "rule": "D1",
+  "id": "p3 the pair keeps its first numbers, not its worst",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_verdict_lists_every_pair_with_its_worst_numbers"
+  ],
+  "summary": "1 failed, 15 passed in 40.19s"
+ },
+ {
+  "rule": "D1",
+  "id": "p4 the pair keeps its last force, not its worst",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_verdict_lists_every_pair_with_its_worst_numbers"
+  ],
+  "summary": "1 failed, 15 passed in 40.34s"
+ },
+ {
+  "rule": "D1",
+  "id": "a1 the accepted set drops the model pairs",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_accepted_set_is_the_models_pairs_plus_the_rollouts"
+  ],
+  "summary": "1 failed, 16 passed in 40.16s"
+ },
+ {
+  "rule": "D1",
+  "id": "a2 the accepted set drops the rollout pairs",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_accepted_set_is_the_models_pairs_plus_the_rollouts"
+  ],
+  "summary": "1 failed, 16 passed in 40.19s"
+ },
+ {
+  "rule": "D1",
+  "id": "a3 the depth bound has no margin",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_accepted_set_is_the_models_pairs_plus_the_rollouts"
+  ],
+  "summary": "1 failed, 16 passed in 40.25s"
+ },
+ {
+  "rule": "D1",
+  "id": "a4 the force bound has no factor",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_accepted_set_is_the_models_pairs_plus_the_rollouts"
+  ],
+  "summary": "1 failed, 16 passed in 40.36s"
+ },
+ {
+  "rule": "D1",
+  "id": "a5 a pair both predict becomes bounded",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_a_pair_both_predict_stays_the_models_unbounded_acceptance"
+  ],
+  "summary": "1 failed, 17 passed in 40.24s"
+ },
+ {
+  "rule": "D1",
+  "id": "a6 a rollout that did not run still adds pairs",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_without_a_rollout_the_set_is_the_models"
+  ],
+  "summary": "1 failed, 18 passed in 39.17s"
+ },
+ {
+  "rule": "D1",
+  "id": "a7 the source is not recorded",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_the_accepted_set_is_the_models_pairs_plus_the_rollouts"
+  ],
+  "summary": "1 failed, 16 passed in 38.84s"
+ },
+ {
+  "rule": "D1",
+  "id": "u1 a new pair is not noticed",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_what_the_card_did_not_show"
+  ],
+  "summary": "1 failed, 19 passed in 40.44s"
+ },
+ {
+  "rule": "D1",
+  "id": "u2 a new moved object is not noticed",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_what_the_card_did_not_show"
+  ],
+  "summary": "1 failed, 19 passed in 40.46s"
+ },
+ {
+  "rule": "D1",
+  "id": "u3 a move under the resolution counts",
+  "file": "src/reachy_ai/tasks/recovery/rollout.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPredictedPairs::test_what_the_card_did_not_show"
+  ],
+  "summary": "1 failed, 19 passed in 40.25s"
+ },
+ {
+  "rule": "D1",
+  "id": "f1 the depth bound is not enforced",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_deeper_than_its_bound_stops_the_flight"
+  ],
+  "summary": "1 failed, 22 passed in 40.51s"
+ },
+ {
+  "rule": "D1",
+  "id": "f2 the force bound is not enforced",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_harder_than_its_bound_stops_the_flight"
+  ],
+  "summary": "1 failed, 23 passed in 40.28s"
+ },
+ {
+  "rule": "D1",
+  "id": "f3 an unreported force passes",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_a_force_the_monitor_did_not_report_cannot_be_checked_and_stops"
+  ],
+  "summary": "1 failed, 24 passed in 40.24s"
+ },
+ {
+  "rule": "D1",
+  "id": "f4 a rollout-predicted pair is always accepted",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_deeper_than_its_bound_stops_the_flight"
+  ],
+  "summary": "1 failed, 22 passed in 40.32s"
+ },
+ {
+  "rule": "D1",
+  "id": "f5 the override registers no bounds",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_a_rollout_predicted_pair_within_its_bounds_is_recorded_not_a_stop"
+  ],
+  "summary": "1 failed, 20 passed in 40.26s"
+ },
+ {
+  "rule": "D1",
+  "id": "f6 a pair both predict is bounded",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_a_pair_both_predict_keeps_the_models_unbounded_acceptance"
+  ],
+  "summary": "1 failed, 27 passed in 40.25s"
+ },
+ {
+  "rule": "D1",
+  "id": "f7 the entry does not say where the prediction came from",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_a_rollout_predicted_pair_within_its_bounds_is_recorded_not_a_stop"
+  ],
+  "summary": "1 failed, 20 passed in 40.23s"
+ },
+ {
+  "rule": "D1",
+  "id": "f8 the entry does not keep the bounds",
+  "file": "src/reachy_ai/tasks/recovery/flight.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestFlightBounds::test_a_rollout_predicted_pair_within_its_bounds_is_recorded_not_a_stop"
+  ],
+  "summary": "1 failed, 20 passed in 40.16s"
+ },
+ {
+  "rule": "D1",
+  "id": "j1 the override is not rolled out again",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_fresh_rollout_runs_before_the_motors_come_on"
+  ],
+  "summary": "1 failed, 30 passed in 39.64s"
+ },
+ {
+  "rule": "D1",
+  "id": "j2 the override is rolled out after the motors come on",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_fresh_rollout_runs_before_the_motors_come_on"
+  ],
+  "summary": "1 failed, 30 passed in 39.06s"
+ },
+ {
+  "rule": "D1",
+  "id": "j3 what the card did not show flies anyway",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_pair_the_card_did_not_show_sends_it_back_and_moves_nothing"
+  ],
+  "summary": "1 failed, 35 passed in 38.43s"
+ },
+ {
+  "rule": "D1",
+  "id": "j4 a rollout that cannot run flies the override",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_rollout_that_cannot_run_does_not_fly_the_override"
+  ],
+  "summary": "1 failed, 38 passed in 38.15s"
+ },
+ {
+  "rule": "D1",
+  "id": "j5 the bounds are not handed to the flight",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_rollout_predicted_contact_within_its_bounds_flies_on"
+  ],
+  "summary": "1 failed, 32 passed in 38.05s"
+ },
+ {
+  "rule": "D1",
+  "id": "j6 the pairs the model showed count as unshown",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_contact_the_model_showed_is_not_new"
+  ],
+  "summary": "1 failed, 37 passed in 38.23s"
+ },
+ {
+  "rule": "D1",
+  "id": "j7 the evidence drops the accepted set",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_the_accepted_set_and_its_bounds_are_recorded"
+  ],
+  "summary": "1 failed, 31 passed in 37.98s"
+ },
+ {
+  "rule": "D1",
+  "id": "j8 the return keeps the pairs of the fresh rollout out",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_pair_the_card_did_not_show_sends_it_back_and_moves_nothing"
+  ],
+  "summary": "1 failed, 35 passed in 38.31s"
+ },
+ {
+  "rule": "D1",
+  "id": "j9 the override flies on after its rollout is refused for the card",
+  "file": "src/reachy_ai/tasks/recovery/jobs.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestOverrideFlightJob::test_a_pair_the_card_did_not_show_sends_it_back_and_moves_nothing"
+  ],
+  "summary": "1 failed, 35 passed in 38.15s"
+ },
+ {
+  "rule": "D1",
+  "id": "n1 the job carries nothing the card showed",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_the_job_carries_what_the_card_showed"
+  ],
+  "summary": "1 failed, 42 passed in 57.95s"
+ },
+ {
+  "rule": "D1",
+  "id": "n2 the return to the card is not made",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_a_return_to_the_card_moves_nothing_records_nothing_and_asks_again"
+  ],
+  "summary": "1 failed, 43 passed in 57.88s"
+ },
+ {
+  "rule": "D1",
+  "id": "n3 the second confirm stands after the return",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_a_return_to_the_card_moves_nothing_records_nothing_and_asks_again"
+  ],
+  "summary": "1 failed, 43 passed in 57.92s"
+ },
+ {
+  "rule": "D1",
+  "id": "n4 the card keeps the old prediction after the return",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_a_return_to_the_card_moves_nothing_records_nothing_and_asks_again"
+  ],
+  "summary": "1 failed, 43 passed in 58.02s"
+ },
+ {
+  "rule": "D1",
+  "id": "n5 the record drops the accepted set",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelRecord::test_the_flight_record_keeps_the_accepted_set_and_the_bounds"
+  ],
+  "summary": "1 failed, 45 passed in 58.18s"
+ },
+ {
+  "rule": "D1",
+  "id": "n6 the return is not listed on the card",
+  "file": "web/panel_recovery.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_a_return_to_the_card_moves_nothing_records_nothing_and_asks_again"
+  ],
+  "summary": "1 failed, 43 passed in 58.56s"
+ },
+ {
+  "rule": "D1",
+  "id": "n7 the card does not list the accepted pairs",
+  "file": "web/panel_recovery_page.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_the_page_draws_the_accepted_pairs_and_the_return"
+  ],
+  "summary": "1 failed, 44 passed in 58.01s"
+ },
+ {
+  "rule": "D1",
+  "id": "n8 the page does not say it went back",
+  "file": "web/panel_recovery_page.py",
+  "tests": [
+   "tests/unit/test_rollout_followups.py"
+  ],
+  "killed": true,
+  "failed": [
+   "tests/unit/test_rollout_followups.py::TestPanelCard::test_the_page_draws_the_accepted_pairs_and_the_return"
+  ],
+  "summary": "1 failed, 44 passed in 57.89s"
+ }
+]

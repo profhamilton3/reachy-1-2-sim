@@ -279,6 +279,9 @@ class RecoveryFlight:
         self._budget = float(self._limits.max_attempt_s if time_budget_s is None
                              else time_budget_s)
         self._clock = clock
+        #: The override's rollout-predicted pairs and their bounds (#248b, owner
+        #: decision D1): frozenset of the two bodies -> (max depth m, max force N).
+        self._rollout_bounds: Dict[FrozenSet[str], Tuple[float, float]] = {}
 
     # -- the entry point ---------------------------------------------------
 
@@ -606,9 +609,17 @@ class RecoveryFlight:
             if j is None:
                 continue                                  # not the arm's doing
             was_predicted = _pair(s.body1, s.body2) in predicted
+            pair_key = _pair(s.body1, s.body2)
+            bounds = self._rollout_bounds.get(pair_key) if override else None
             entry = {"leg": leg, "contact": s.to_dict(), "allowed": j.allowed,
-                     "why": j.why, "predicted": was_predicted,
+                     "why": j.why, "predicted": was_predicted or bounds is not None,
                      "max_force_n": _force_of(raw)}
+            if override and (was_predicted or bounds is not None):
+                entry["predicted_by"] = ("model+rollout" if was_predicted and bounds
+                                         else "model" if was_predicted else "rollout")
+            if bounds is not None:
+                entry["rollout_bounds"] = {"max_depth_m": bounds[0],
+                                           "max_force_n": bounds[1]}
             res.contacts.append(entry)
             if self._start_on:
                 body = self._exempt_body(j)
@@ -642,6 +653,17 @@ class RecoveryFlight:
                 continue
             if override and was_predicted:
                 continue                  # recorded, not a stop (§3)
+            if bounds is not None:
+                # Predicted by the ROLLOUT only (#248b, decision D1): accepted while
+                # within its bounds, a stop beyond either.
+                problem = self._rollout_bound_problem(raw, s, bounds)
+                if problem is None:
+                    entry["within_rollout_bounds"] = True
+                    continue
+                entry["within_rollout_bounds"] = False
+                if not stop:
+                    stop = problem
+                continue
             if not stop:
                 stop = ("a contact the rules do not allow: " + j.describe()
                         + " (" + j.why + ")")
@@ -651,6 +673,28 @@ class RecoveryFlight:
                         and st["broken"] is None):
                     st["cleared_at_leg"] = leg          # absent: it has cleared
         return stop
+
+    @staticmethod
+    def _rollout_bound_problem(raw: Any, s: CR.ContactSample,
+                               bounds: Tuple[float, float]) -> Optional[str]:
+        """The stop reason of a rollout-predicted pair past its bounds (its window's
+        deepest penetration over the depth bound, or its normal force over the
+        force bound, or a force the monitor did not report), else None."""
+        depth, force = float(s.deepest_m), _force_of(raw)
+        who = "%s on %s" % (s.body1, s.body2)
+        if depth > bounds[0] + 1e-12:
+            return ("%s, which the rollout predicted, is %.3f mm deep, past the "
+                    "rollout's bound on depth of %.3f mm (rollout depth + %.1f mm)"
+                    % (who, depth * 1000.0, bounds[0] * 1000.0,
+                       D.ROLLOUT_ACCEPT_DEPTH_M * 1000.0))
+        if force is None:
+            return ("%s, which the rollout predicted, has no normal force reported, "
+                    "so the rollout's bound on force cannot be checked" % who)
+        if force > bounds[1] + 1e-12:
+            return ("%s, which the rollout predicted, presses with %.3f N, past the "
+                    "rollout's bound on force of %.3f N (%.2f x the rollout's force)"
+                    % (who, force, bounds[1], D.ROLLOUT_ACCEPT_FORCE_FACTOR))
+        return None
 
     @staticmethod
     def _exempt_body(j: CR.JudgedContact) -> Optional[str]:
@@ -800,7 +844,9 @@ def fly_override(points: Sequence[PathPoint], *, mode: str, arrival_posture: str
                  limits: Optional[C.CraneLimits] = None, retries: int = 5,
                  settle_pass_s: float = 0.8,
                  time_budget_s: Optional[float] = None,
-                 clock: Callable[[], float] = time.monotonic) -> FlightResult:
+                 clock: Callable[[], float] = time.monotonic,
+                 rollout_bounds: Optional[Iterable[Mapping[str, Any]]] = None
+                 ) -> FlightResult:
     """The operator override's flight (§3).
 
     Refuses (raising `guard.RecoveryRefused`, before anything moves) unless
@@ -811,6 +857,12 @@ def fly_override(points: Sequence[PathPoint], *, mode: str, arrival_posture: str
     a contact between a predicted pair is recorded rather than stopping the
     flight.  Any other contact, a tracking departure and stale feedback still
     stop it.
+
+    ``rollout_bounds`` (#248b, owner decision D1): the pairs the fresh rollout
+    predicted, each ``{"bodies": [a, b], "max_depth_m": x, "max_force_n": y}``.  A
+    contact between such a pair (and not a MODEL-predicted one) is recorded while its
+    window's depth and force are within the bounds, and stops the flight beyond
+    either.
     """
     guard.require_learning(mode, backend, identity, env,
                            what="the operator override")
@@ -824,5 +876,10 @@ def fly_override(points: Sequence[PathPoint], *, mode: str, arrival_posture: str
                             settle_pass_s=settle_pass_s,
                             time_budget_s=time_budget_s, clock=clock)
     pred = frozenset(_pair(a, b) for a, b in predicted_contacts)
+    for b in rollout_bounds or ():
+        bodies = b.get("bodies") or ()
+        if len(bodies) == 2 and bodies[0] and bodies[1]:
+            flight._rollout_bounds[_pair(bodies[0], bodies[1])] = (
+                float(b["max_depth_m"]), float(b["max_force_n"]))
     return flight._run(points, arrival_posture, contact_route, candidate_id,
                        override=True, predicted=pred)

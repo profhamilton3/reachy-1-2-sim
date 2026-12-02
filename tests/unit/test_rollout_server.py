@@ -71,6 +71,8 @@ class TestWire:
         {"candidates": [{"id": "a", "legs": [{"pose": {"r_elbow_pitch": 0.0}, "seconds": 0.0}]}]},
         {"candidates": [{"id": "a", "legs": [{"pose": {"r_elbow_pitch": 0.0}, "seconds": 11.0}]}]},
         {"candidates": [{"id": "", "legs": [{"pose": {"r_elbow_pitch": 0.0}, "seconds": 0.5}]}]},
+        {"candidates": [{"id": "a", "legs": [{"seconds": 0.5}]}]},
+        {"candidates": [{"id": "a", "legs": [{"pose": [], "seconds": 0.5}]}]},
         {"candidates": [{"id": "a", "legs": [{"pose": {}, "seconds": 0.5}]}]},
         {"retries": True}, {"retries": 11}, {"retries": -1},
         {"gross_joints": []}, {"gross_joints": ["neck_yaw"]},
@@ -81,6 +83,15 @@ class TestWire:
         bad = dict(self.good(), **change)
         with pytest.raises(ValueError):
             P.validate_rollout(bad)
+
+    def test_a_hold_leg_is_valid_and_an_empty_pose_is_not(self):
+        # #248b (E4): the hold is explicit; an empty pose is refused again as in #254
+        P.validate_rollout(req([{"id": "h", "legs": [{"hold": True, "seconds": 0.08}] * 16}]))
+        with pytest.raises(ValueError):
+            P.validate_rollout(req([{"id": "h", "legs": [{"pose": {}, "seconds": 0.08}]}]))
+        with pytest.raises(ValueError):                   # still known joints
+            P.validate_rollout(req([{"id": "h", "legs": [{"pose": {"neck_yaw": 1.0},
+                                                            "seconds": 0.08}]}]))
 
     def test_the_reply_is_labelled_truth(self):
         rep = P.decode(P.RolloutResult(request_id="r", state_sha256="a" * 64).encode())
@@ -211,6 +222,26 @@ class TestRollout:
         snap, _ = at_rest
         settle(srv, 5)
         assert RL.take_snapshot(srv._sim).state_sha256 != snap.state_sha256
+
+    def test_a_hold_leg_keeps_the_goals_and_its_window_is_a_tenth_of_a_second(self, at_rest):
+        """#248b (E4): a hold leg holds the goals (the D3 noise measurement).  A leg of
+        0.08 s is a 0.1 s window (the goto runs one command period past it); the arm
+        does not move and the resting contacts stay."""
+        import rollout as RL
+        snap, j0 = at_rest
+        out = RL.run_request(snap, req([{"id": "hold", "legs": [{"hold": True, "seconds": 0.08}] * 6}]))
+        c = out["candidates"][0]
+        assert c["complete"] and c["stop"] is None and len(c["legs"]) == 6
+        dt = snap.model.opt.timestep
+        assert [w["steps"] for w in c["legs"]] == [int(round(0.1 / dt))] * 6
+        for w in c["legs"]:
+            assert w["restreams"] == 0
+            for n, v in j0.items():
+                assert abs(w["joints_deg"][n] - c["start"]["joints_deg"][n]) < 0.05, n
+        keys = {(p["body1"], p["body2"]) for p in c["start"]["pairs"]}
+        assert ("r_forearm", "table_top") in keys
+        assert all(("r_forearm", "table_top") in {(p["body1"], p["body2"]) for p in w["pairs"]}
+                   for w in c["legs"])
 
     def test_a_lift_whose_first_leg_presses_the_forearm_harder_is_refused(self, at_rest):
         """#247's A1 evidence: at REST, the first leg presses the REST support pair

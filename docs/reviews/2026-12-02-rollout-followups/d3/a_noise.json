@@ -1,0 +1,296 @@
+[
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 1,
+  "ok": true,
+  "pair": "r_forearm|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 100.0,
+  "start_force_n": 5.020932,
+  "depth_exceed_um": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "depth_step_um": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "force_exceed_n": {
+   "max": 0.0019679999999997477,
+   "median": 0.0007489999999998886,
+   "n": 19,
+   "p95": 0.001900499999999905
+  },
+  "force_step_n": {
+   "max": 0.000620000000000509,
+   "median": 7.49999999998252e-05,
+   "n": 19,
+   "p95": 0.00012950000000069373
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A1",
+  "seed": 5,
+  "ok": true,
+  "pair": "r_gripper_thumb|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 1229.0,
+  "start_force_n": 14.924509,
+  "depth_exceed_um": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "depth_step_um": {
+   "max": 2.0000000000000484,
+   "median": 0.0,
+   "n": 19,
+   "p95": 1.1000000000001258
+  },
+  "force_exceed_n": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "force_step_n": {
+   "max": 0.00343100000000085,
+   "median": 0.0003869999999999152,
+   "n": 19,
+   "p95": 0.0006914000000016118
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "A2",
+  "seed": 5,
+  "ok": false,
+  "error": "probe incomplete: 2 windows, stops [{'detail': 'the rollout reached its 8.0 s simulated bound', 'leg': 0, 'reason': 'sim_bound'}, {'detail': 'the rollout reached its 8.0 s simulated bound', 'leg': 0, 'reason': 'sim_bound'}]"
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 1,
+  "ok": true,
+  "pair": "r_forearm|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 100.0,
+  "start_force_n": 5.019785,
+  "depth_exceed_um": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "depth_step_um": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "force_exceed_n": {
+   "max": 0.0019660000000003564,
+   "median": 0.0007489999999998886,
+   "n": 19,
+   "p95": 0.0018985000000005137
+  },
+  "force_step_n": {
+   "max": 0.0006180000000002295,
+   "median": 7.49999999998252e-05,
+   "n": 19,
+   "p95": 0.00012930000000066575
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A1",
+  "seed": 5,
+  "ok": true,
+  "pair": "r_gripper_thumb|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 1225.0,
+  "start_force_n": 14.906744,
+  "depth_exceed_um": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "depth_step_um": {
+   "max": 1.0000000000001328,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.9999999999999375
+  },
+  "force_exceed_n": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "force_step_n": {
+   "max": 0.0032209999999999184,
+   "median": 0.0003799999999998249,
+   "n": 19,
+   "p95": 0.0006649999999991647
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "A2",
+  "seed": 5,
+  "ok": false,
+  "error": "probe incomplete: 2 windows, stops [{'detail': 'the rollout reached its 8.0 s simulated bound', 'leg': 0, 'reason': 'sim_bound'}, {'detail': 'the rollout reached its 8.0 s simulated bound', 'leg': 0, 'reason': 'sim_bound'}]"
+ },
+ {
+  "mode": "normal",
+  "scenario": "REST",
+  "seed": 0,
+  "ok": true,
+  "pair": "r_forearm|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 144.0,
+  "start_force_n": 5.115578,
+  "depth_exceed_um": {
+   "max": 1.9999999999999944,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.2000000000000023
+  },
+  "depth_step_um": {
+   "max": 10.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 9.100000000000003
+  },
+  "force_exceed_n": {
+   "max": 0.7873229999999998,
+   "median": 0.5623569999999996,
+   "n": 19,
+   "p95": 0.7656878999999996
+  },
+  "force_step_n": {
+   "max": 0.6959939999999998,
+   "median": 0.004589000000000176,
+   "n": 19,
+   "p95": 0.15179550000000083
+  }
+ },
+ {
+  "mode": "normal",
+  "scenario": "REST",
+  "seed": 0,
+  "ok": true,
+  "pair": "r_gripper_thumb|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 140.0,
+  "start_force_n": 4.755852,
+  "depth_exceed_um": {
+   "max": 2.0000000000000213,
+   "median": 0.0,
+   "n": 19,
+   "p95": 2.0000000000000213
+  },
+  "depth_step_um": {
+   "max": 2.0000000000000213,
+   "median": 0.0,
+   "n": 19,
+   "p95": 1.1000000000000254
+  },
+  "force_exceed_n": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "force_step_n": {
+   "max": 1.151608,
+   "median": 0.004128999999999827,
+   "n": 19,
+   "p95": 0.5282284000000009
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "REST",
+  "seed": 0,
+  "ok": true,
+  "pair": "r_forearm|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 144.0,
+  "start_force_n": 5.115593,
+  "depth_exceed_um": {
+   "max": 1.9999999999999944,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.2000000000000023
+  },
+  "depth_step_um": {
+   "max": 10.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 9.100000000000003
+  },
+  "force_exceed_n": {
+   "max": 0.7873090000000005,
+   "median": 0.562354,
+   "n": 19,
+   "p95": 0.7656721000000002
+  },
+  "force_step_n": {
+   "max": 0.6959870000000006,
+   "median": 0.0045880000000000365,
+   "n": 19,
+   "p95": 0.15178850000000083
+  }
+ },
+ {
+  "mode": "learning",
+  "scenario": "REST",
+  "seed": 0,
+  "ok": true,
+  "pair": "r_gripper_thumb|table_top",
+  "windows": 20,
+  "present_in_windows": 20,
+  "start_depth_um": 140.0,
+  "start_force_n": 4.755834,
+  "depth_exceed_um": {
+   "max": 2.0000000000000213,
+   "median": 0.0,
+   "n": 19,
+   "p95": 2.0000000000000213
+  },
+  "depth_step_um": {
+   "max": 2.0000000000000213,
+   "median": 0.0,
+   "n": 19,
+   "p95": 1.1000000000000254
+  },
+  "force_exceed_n": {
+   "max": 0.0,
+   "median": 0.0,
+   "n": 19,
+   "p95": 0.0
+  },
+  "force_step_n": {
+   "max": 1.1516030000000002,
+   "median": 0.0041280000000001316,
+   "n": 19,
+   "p95": 0.5282225000000009
+  }
+ }
+]
