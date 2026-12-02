@@ -116,6 +116,51 @@ Mass is stated once, on the body's inertial. Its inertia tensor is computed from
 
 For software that reads an object as one primitive: the planner's `SceneModel` treats a compound as its solid bounding box, bore and all (conservative for clearance), except that a grasp planner sees the object it is **grasping** through its checked outer envelope (box for the holed blocks, cylinder for the holed cylinders; `native_mujoco/OBJECT_MODEL.md`), and `truth.v1` reports its outer box or cylinder, chosen by `semantic_class`. `truth.v1` has **no hole field**; the design id carries it (third digit of `part<SHF>`).
 
+## Willis's NSF part set (#255)
+
+Owner decisions: Terrance, 2026-12-01 (#255, comment 7336804666; part of reachy-tabletop-ai#84). Ten bodies in `FWDCenterLabSivaPool.yaml`, one of each of ten designs. The set **joins** the PART set: the Pool scene now holds 63 objects, 40 of them manipulable (10 pool pieces, 16 PART, 10 NSF, 4 board pieces). `FWDCenterLabSiva.yaml` and every other scene are unchanged, and their compiled-model hashes are pinned unchanged by `tests/unit/test_nsf_part_set.py`.
+
+### Source
+
+| | |
+|---|---|
+| Author | Willis |
+| File | `docs/input_3D_printer_files/nsf_blocks.stl` |
+| STL SHA-256 | `0bce4cbba5d93a30bebb0b1b25fc0d58a8d766d59a06f2447fa87e71af318029` (2,122,984 bytes) |
+| STL units | **mm** |
+| Dated | 2026-11-30 |
+| Published | **No.** The directory is in `.gitignore` (#217); the file was read only from the main checkout and was not copied. |
+| Used for | The dimensions and volumes below, as recorded in #255. **Nothing in this repository is derived from the STL's triangles**: the two prism meshes are generated from the dimensions (below) and the other eight parts are primitives. |
+| Licence | None recorded. |
+
+### Parts
+
+Ids follow the owner's decision: `NSF-<shape><height in cm>[-H]`, tag `nsf`. Footprint 49 mm; a hole is Ø30 mm, through, vertical. The scene also tags every one `part-set`, `pool`, `manipulable`, `pickable`.
+
+| Id | Shape | Size (m) | Hole | Volume (cm³) | Mass (kg), synthetic | Family colour (**provisional**) | RGBA |
+|---|---|---|---|---|---|---|---|
+| NSF-CYL70 | cylinder | r 0.0245, h 0.070 | — | 131.9 | 0.235 | violet #7D4099 | 0.49, 0.25, 0.60 |
+| NSF-CYL70-H | cylinder | same | Ø0.030 | 82.5 | 0.190 | violet | same |
+| NSF-CYL90 | cylinder | r 0.0245, h 0.090 | — | 169.7 | 0.270 | violet | same |
+| NSF-CYL90-H | cylinder | same | Ø0.030 | 106.1 | 0.215 | violet | same |
+| NSF-BLK70 | block | 0.049 × 0.049 × 0.070 | — | 168.1 | 0.270 | teal #148F94 | 0.08, 0.56, 0.58 |
+| NSF-BLK70-H | block | same | Ø0.030 | 118.6 | 0.225 | teal | same |
+| NSF-BLK90 | block | 0.049 × 0.049 × 0.090 | — | 216.1 | 0.270 | teal | same |
+| NSF-BLK90-H | block | same | Ø0.030 | 152.5 | 0.255 | teal | same |
+| NSF-TRI70 | right-isosceles prism | legs 0.049, h 0.070 | — | 84.0 | 0.195 | magenta #D94080 | 0.85, 0.25, 0.50 |
+| NSF-TRI90 | right-isosceles prism | legs 0.049, h 0.090 | — | 108.0 | 0.215 | magenta | same |
+
+- **Colours are provisional, pending Willis** (owner decision 2026-12-01): one per shape family, chosen to be distinct from the four PART family colours (CIELAB ΔE76 ≥ 25 from each) and from each other (≥ 40); `tests/unit/test_nsf_part_set.py` pins both. Changing them is a one-line edit to `COLOURS` in `scripts/make_nsf_parts.py`.
+- **Mass is synthetic, not measured**, on the PART set's own line (35.4 → 169.2 cm³ onto 0.150 → 0.270 kg, to the nearest 5 g). One part, **NSF-BLK90** (216.1 cm³), is above the line's end: it would be 0.312 kg and is held at the owner's 0.270 kg cap, so equal volume no longer means equal mass above 169.2 cm³ (NSF-BLK70 and NSF-CYL90 only round to 0.270). #256 replaces the scheme.
+- **Friction:** block and prism 0.8, cylinder 0.75 (torsional 0.01, rolling 0.001), as the PART set.
+- **Holed parts are compound primitives** (#212's mechanism). A cylinder's bore is a 16-sided ring of boxes between r 15 mm and r 24.5 mm; a block's is four walls and an inner ring, so the bore is round, not square. Every other ring segment is 0.1 mm short at each end, which keeps the end-face contact count inside the guard (≤ 32 for a holed cylinder, ≤ 8 for a holed block). The hole is tested by ray: Ø30 clear, full height.
+- **The prisms are the only meshes**: `scenes/meshes/nsf_tri70.obj` and `nsf_tri90.obj`, 12 vertices each (about 1 kB), written by `scripts/make_nsf_parts.py` and marked `GENERATED`; a test regenerates them and compares. Origin at the bounding-box centre, metres, z up. Each of the six corners is cut **0.3 mm**: MuJoCo gives a convex mesh with a three-cornered flat end only two contacts against the floor plane, so the plain prism rocked and crept (0.9 mm in 30 s in the pool scene, 11 mm in a bare model); with six corners it gets three contacts and rests (≤ 0.1 mm, like every other part). The cut shrinks the 49 mm legs by 0.21 mm (limit 0.5) and the volume by 0.02 %. On a board (a box) the plain triangle was already stable; `test_no_parked_part_creeps_on_the_floor` keeps the floor case honest.
+- **Parking:** the pool area is y = +1.35 m (blocks and prisms, x = 0.15 … 1.15 m, 0.20 m apart) and y = −1.35 m (cylinders, x = 0.15 … 0.75 m): off the table, outside the arm's reach, clear of every existing object. 337 active contacts when parked, against 239 before and the 350 limit (`tests/unit/test_nsf_part_set.py`).
+- **Variants:** `FWDCenterLabSivaPoolBlack.yaml` lists the ten ids, matte black. `FWDCenterLabSivaPoolRandom.yaml` now repaints every `part-set` object (26: the 16 PART and the 10 NSF) from its unchanged four-colour palette, by the same recorded seed, so the NSF parts take PART colours there. `scripts/make_part_colour_scene.py` is unchanged in use. These three scenes, and the E1 children, therefore change compiled-model hash by design.
+- **Consumers.** `truth.v1` has only box and cylinder, so a prism is reported as its **bounding box** with `semantic_class: prism` (reachy-tabletop-ai#84 should read that field). The planner and awareness model read a prism as its bounding box (clearance is conservative). **The grasp planners refuse a prism** with a stated reason; no grasp has been designed for it. `placement.reshape` refuses to resize a mesh (colour and mass only).
+
+Rendered frames, one stereo pair at `gaze.BOARD_VIEW` and the parked rows: `docs/reviews/2026-12-02-nsf-parts-255/`.
+
 ## Scene representation
 
 `FWDCenterLabMCC.yaml` is the authoritative inherited geometry: can radius 0.033 m, cylinder length 0.122 m. `FWDCenterLabSiva.yaml` and `FWDCenterLabSivaPool.yaml` inherit it. The can centre on the 0.740 m board is 0.801 m; its floor-resting pool centre is 0.061 m. Generated B1/B3 board placements must use the new half-height too.

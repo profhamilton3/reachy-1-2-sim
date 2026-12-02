@@ -1,0 +1,51 @@
+{
+ "camera_fovy_source": "measured calibration (407.0 / 398.8 px)",
+ "head_pose": {
+  "neck_pitch": 64.0,
+  "neck_roll": 0.0,
+  "neck_yaw": 0.0
+ },
+ "left_in_pool": [
+  "NSF-CYL90-H"
+ ],
+ "on_board": {
+  "NSF-BLK70": {
+   "cell": "r1c2",
+   "moved_mm": 0.045
+  },
+  "NSF-BLK70-H": {
+   "cell": "r2c2",
+   "moved_mm": 0.023
+  },
+  "NSF-BLK90": {
+   "cell": "r3c2",
+   "moved_mm": 0.045
+  },
+  "NSF-BLK90-H": {
+   "cell": "r3c3",
+   "moved_mm": 0.023
+  },
+  "NSF-CYL70": {
+   "cell": "r1c1",
+   "moved_mm": 0.037
+  },
+  "NSF-CYL70-H": {
+   "cell": "r2c1",
+   "moved_mm": 0.006
+  },
+  "NSF-CYL90": {
+   "cell": "r3c1",
+   "moved_mm": 0.037
+  },
+  "NSF-TRI70": {
+   "cell": "r1c3",
+   "moved_mm": 0.18
+  },
+  "NSF-TRI90": {
+   "cell": "r2c3",
+   "moved_mm": 0.181
+  }
+ },
+ "scene": "FWDCenterLabSivaPool.yaml",
+ "sim_time_s": 1.5
+}

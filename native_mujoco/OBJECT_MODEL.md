@@ -63,6 +63,14 @@ A pinch closes on outer faces, so for the object **being grasped** the planners 
 
 An envelope only lifts a refusal that was about the kind `compound`. Every other rule applies to the envelope as to a plain object.
 
+## Mesh geometry: generated `.obj` assets (#255)
+
+`geometry: {kind: mesh, path: meshes/<name>.obj}` is for a **convex** solid that primitives cannot make (the NSF triangular prisms). The path is relative to `scenes/` and must stay below it (`scene_io.mesh_vertices`: no `..`, no absolute path, no URL, `.obj` only, at most 4096 vertices, optional `scale`). **The compiler reads the file and writes its vertices into the MJCF** (`<mesh name=… vertex="…"/>`), so the compiled model, which is hashed (`compiled_model_sha256`) and read inside the container, holds no path and does not depend on the working directory. A missing or unsafe mesh fails at compile time naming the object. MuJoCo collides a mesh as its convex hull, so a mesh part must be convex; for a hole use a compound.
+
+- A mesh body gets its mass and centre from the mesh; give the mesh a flat end with **at least four corners**, because MuJoCo's plane-against-mesh contact gives a three-cornered face only two contacts and the part creeps on the floor (the prisms' corner relief, `docs/scene-object-dimensions.md`).
+- Consumers: `truth.v1` reports a mesh as its bounding box and only if `semantic_class` is `prism` (anything else is refused); the planner and awareness read a mesh as its bounding box; the grasp planners refuse it; `placement.reshape` cannot resize it.
+- Assets here are small, generated and marked `GENERATED`, and never copy an input STL (`tests/unit/test_nsf_part_set.py`).
+
 ## Colour randomisation (#212)
 
 A top-level `color_randomization: {tag, seed, palette}` repaints every object carrying `tag`, choosing `sha256("<seed>:<id>")` modulo the palette. `scene_io.load_scene` applies it once, after `extends` is resolved, so all consumers of one file agree. A child may override just `seed`; `scripts/make_part_colour_scene.py` writes such a child per run. The recorder manifest and the dataset manifest store `color_randomization: {tag, seed, colors}` (null otherwise; `scene_io.color_randomization_record`).

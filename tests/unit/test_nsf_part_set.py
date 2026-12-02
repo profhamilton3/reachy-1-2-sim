@@ -196,20 +196,49 @@ class TestTheTenParts:
 
     @pytest.mark.parametrize("oid", ["NSF-TRI70", "NSF-TRI90"])
     def test_the_prism_is_a_right_isosceles_triangle_with_49_mm_legs(self, parts, oid):
+        """A 49 mm right-isosceles triangle, each corner cut by the 0.3 mm contact
+        relief (scripts/make_nsf_parts.py, _relieved_triangle): the legs and the
+        height are within the 0.5 mm table tolerance and the area within 0.2 %."""
         verts = mesh_vertices(parts[oid]["geometry"])
         height = DESIGNS[oid][1]
-        assert len(verts) == 6
+        assert len(verts) == 12                       # a hexagon at each end
         zs = sorted({round(v[2], 7) for v in verts})
         assert zs == pytest.approx([-height / 2, height / 2], abs=1e-7)
-        base = sorted({(round(v[0], 7), round(v[1], 7)) for v in verts})
-        assert len(base) == 3
-        # right angle at the corner shared by two legs, both 49 mm
-        legs = sorted(math.dist(a, b) for i, a in enumerate(base) for b in base[i + 1:])
-        assert legs[0] == pytest.approx(SIDE, abs=1e-6)
-        assert legs[1] == pytest.approx(SIDE, abs=1e-6)
-        assert legs[2] == pytest.approx(SIDE * math.sqrt(2), abs=1e-6)
-        area = SIDE * SIDE / 2
-        assert area * height * 1e6 == pytest.approx(DESIGNS[oid][3], rel=0.01)
+        ring = [(v[0], v[1]) for v in verts if v[2] < 0]
+        assert len(ring) == 6
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        for lo, hi in ((min(xs), max(xs)), (min(ys), max(ys))):
+            assert hi - lo == pytest.approx(SIDE, abs=0.0005)
+            assert hi - lo < SIDE                          # relieved, never oversize
+            assert (hi + lo) / 2 == pytest.approx(0.0, abs=1e-6)      # box-centred
+        # the shoelace area is the triangle's, less three small corner cuts
+        area = 0.5 * abs(sum(ring[i][0] * ring[(i + 1) % 6][1] - ring[(i + 1) % 6][0] * ring[i][1]
+                             for i in range(6)))
+        assert area == pytest.approx(SIDE * SIDE / 2, rel=0.002)
+        assert area < SIDE * SIDE / 2
+        # the top ring is the bottom ring, straight up
+        assert sorted((round(v[0], 7), round(v[1], 7)) for v in verts if v[2] > 0) == \
+            sorted((round(x, 7), round(y, 7)) for x, y in ring)
+
+    @pytest.mark.parametrize("oid", ["NSF-TRI70", "NSF-TRI90"])
+    def test_the_prism_mesh_is_a_closed_outward_solid(self, oid):
+        """Every edge is shared by two faces, run in opposite directions, and the
+        signed volume is positive (outward winding) and the part's volume."""
+        from make_nsf_parts import prism_faces, prism_vertices
+        verts = prism_vertices(DESIGNS[oid][1])
+        faces = prism_faces()
+        edges = {}
+        for f in faces:
+            for i in range(3):
+                e = (f[i], f[(i + 1) % 3])
+                assert e not in edges, f"edge {e} used twice in one direction"
+                edges[e] = True
+        assert all((b, a) in edges for a, b in edges)
+        vol = sum(
+            sum(c * v for c, v in zip(verts[a - 1], _cross(verts[b - 1], verts[c_ - 1])))
+            for a, b, c_ in faces) / 6.0
+        assert vol > 0
+        assert vol * 1e6 == pytest.approx(DESIGNS[oid][3], rel=0.01)
 
     def test_masses_are_the_synthetic_scheme_extended_and_capped(self, parts):
         for oid, (shape, _, _, volume) in DESIGNS.items():
@@ -467,7 +496,9 @@ class TestConsumers:
         x, y, _ = obj.center
         # inside the box (even over the empty half of the triangle), outside it, and on it
         assert A.object_sdf(obj, (x, y, obj.center[2])) < 0
-        assert A.object_sdf(obj, (x + 0.0245 + 0.01, y, obj.center[2])) == pytest.approx(0.01, abs=1e-6)
+        half = obj.size[0] / 2                  # the relieved box, not the nominal 49 mm
+        assert half == pytest.approx(SIDE / 2, abs=0.0005)
+        assert A.object_sdf(obj, (x + half + 0.01, y, obj.center[2])) == pytest.approx(0.01, abs=1e-6)
 
     @pytest.mark.parametrize("oid", ["NSF-TRI70", "NSF-TRI90"])
     def test_the_grasp_planners_refuse_a_prism_with_a_reason(self, oid):
@@ -496,6 +527,10 @@ class TestConsumers:
                          "    pose: {position: [0, 0, 0]}\n")
         with pytest.raises(SceneValidationError):
             validate_scene(scene)
+
+
+def _cross(u, v):
+    return (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
 
 
 # ── The exit gate: every new part rests stably on a board cell ──────────────
@@ -555,6 +590,34 @@ def test_each_part_rests_stably_on_a_board_cell(world, doc, oid):
             other = pair[1 - pair.index(bid)]
             others.add(mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_BODY, other))
     assert others == {"table_top"}, others
+
+
+def test_no_parked_part_creeps_on_the_floor(world, doc):
+    """The pool parts stand on the floor PLANE.  MuJoCo gives a convex mesh with a
+    three-cornered flat end only two contacts against a plane, so the plain prism
+    rocked and crept (0.9 mm in 30 s here; 11 mm in a bare model) and failed every
+    existing flight's "nothing else moved" bar.  The 0.3 mm corner relief
+    (make_nsf_parts._relieved_triangle) fixes it; this keeps it fixed."""
+    import mujoco
+    model, sim = world, _sim(world, doc)
+    ids = [o["id"] for o in doc["objects"] if "manipulable" in o.get("tags", [])]
+    bid = {i: mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, i) for i in ids}
+    start = {i: sim.data.xpos[b].copy() for i, b in bid.items()}
+    dt = model.opt.timestep
+    for _ in range(int(round(20.0 / dt))):
+        sim.apply_pending()
+        sim.control_step(dt)
+        mujoco.mj_step(model, sim.data)
+    moved = {i: 1000 * float(math.dist(sim.data.xpos[b], start[i])) for i, b in bid.items()}
+    worst = max(moved, key=moved.get)
+    assert moved[worst] < 0.2, (worst, moved[worst])                     # mm; was 0.9 and rising
+    for oid in ("NSF-TRI70", "NSF-TRI90"):
+        b = bid[oid]
+        n = sum(1 for k in range(sim.data.ncon)
+                if b in (model.geom_bodyid[sim.data.contact[k].geom1],
+                         model.geom_bodyid[sim.data.contact[k].geom2]))
+        assert n == 3, (oid, n)                                          # plain triangle: 2
+        assert sim.data.xmat[b][8] > math.cos(math.radians(0.2))
 
 
 # ── Step-cost guard: #219's contact budget, extended ────────────────────────
