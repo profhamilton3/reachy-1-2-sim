@@ -53,6 +53,13 @@ for mode in ('normal', 'learning'):
                                error=p.get('error', 'no probe')))
             continue
         sp = p['spread']['pairs']
+        if p['spread']['windows'] < 20 or not all(p.get('complete') or [False]):
+            # the probe did not cover 2.0 s (A2 seed 5: the blocked thumb is more than the tracking
+            # tolerance from its goals, so the rollout's re-stream passes ran into its 8 s bound):
+            # that is not a noise measurement
+            rows_a.append(dict(mode=mode, scenario=d['scenario'], seed=d['seed'], ok=False,
+                               error='probe incomplete: %d windows, stops %s' % (p['spread']['windows'], p.get('stops'))))
+            continue
         noise[(mode, d['scenario'], d['seed'])] = sp
         for pair, rec in sorted(sp.items()):
             rows_a.append(dict(
@@ -62,20 +69,21 @@ for mode in ('normal', 'learning'):
                 depth_exceed_um=dict((k, v * 1e6 if k != 'n' else v) for k, v in rec['deepest_m']['exceed'].items()),
                 depth_step_um=dict((k, v * 1e6 if k != 'n' else v) for k, v in rec['deepest_m']['step'].items()),
                 force_exceed_n=rec['max_force_n']['exceed'], force_step_n=rec['max_force_n']['step']))
-rest_path = os.path.join(NEW, 'noise', 'REST_noise.json')
-if os.path.exists(rest_path):
+for mode in ('normal', 'learning'):
+  rest_path = os.path.join(NEW, 'live_%s' % mode, 'noise', 'REST_noise.json')
+  if os.path.exists(rest_path):
     r = load(rest_path)
     if r.get('ok'):
         for pair, rec in sorted(r['spread']['pairs'].items()):
             rows_a.append(dict(
-                mode='-', scenario='REST', seed=0, ok=True, pair=pair, windows=r['spread']['windows'],
+                mode=mode, scenario='REST', seed=0, ok=True, pair=pair, windows=r['spread']['windows'],
                 present_in_windows=rec['present_in_windows'],
                 start_depth_um=rec['deepest_m']['start'] * 1e6, start_force_n=rec['max_force_n']['start'],
                 depth_exceed_um=dict((k, v * 1e6 if k != 'n' else v) for k, v in rec['deepest_m']['exceed'].items()),
                 depth_step_um=dict((k, v * 1e6 if k != 'n' else v) for k, v in rec['deepest_m']['step'].items()),
                 force_exceed_n=rec['max_force_n']['exceed'], force_step_n=rec['max_force_n']['step']))
         if not r['spread']['pairs']:
-            rows_a.append(dict(mode='-', scenario='REST', seed=0, ok=True, pair='(none)', note='no start contact at REST'))
+            rows_a.append(dict(mode=mode, scenario='REST', seed=0, ok=True, pair='(none)', note='no start contact at REST'))
 json.dump(rows_a, open(os.path.join(OUT, 'a_noise.json'), 'w'), indent=1)
 
 # -- (b) the 78 refusals ----------------------------------------------------------------------
@@ -155,6 +163,10 @@ for f in sorted(glob.glob(os.path.join(REVIEWS, '2026-11-29-recovery', 'followup
                 row['excess'] = dict(end_depth_um=round(row['first_window']['last_depth_um'] - row['start']['last_depth_um'], 3),
                                      end_force_n=round(w0['last_force_n'] - st['start_last_force_n'], 4),
                                      max_force_n=round(w0['max_force_n'] - st['start_max_force_n'], 4))
+            import re as _re
+            m = _re.search(r'reached ([\d.]+) mm deep in leg \d+, deeper than its ([\d.]+) mm', st.get('broken') or '')
+            if m:
+                row['excess']['max_depth_um'] = round((float(m.group(1)) - float(m.group(2))) * 1000.0, 1)
             c_rows.append(row)
 json.dump(c_rows, open(os.path.join(OUT, 'c_flights_247.json'), 'w'), indent=1)
 print('(a) %d noise rows; (b) %d start-contact refusals; (c) %d #247 start-exemption pairs'

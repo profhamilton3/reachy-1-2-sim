@@ -1,0 +1,6103 @@
+{
+ "attempts": [
+  {
+   "accepted_pairs": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    },
+    {
+     "bodies": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": 0.000703,
+     "rollout_max_force_n": 2.021182,
+     "source": "model+rollout"
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "bound_depth_m": 0.001926,
+     "bound_force_n": 10.5696405,
+     "rollout_deepest_m": 0.000926,
+     "rollout_max_force_n": 7.046427,
+     "source": "rollout"
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    }
+   ],
+   "arrival_posture": "rest",
+   "arrived": false,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-02T01:24:28Z",
+   "consequences": {
+    "arrived": false,
+    "board_disturbed": false,
+    "contacts": [
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 3.2006,
+      "min_distance_m": -0.000895,
+      "predicted": true,
+      "steps": 173
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "legs": [
+       0
+      ],
+      "max_force_n": 12.3739,
+      "min_distance_m": -0.001568,
+      "predicted": true,
+      "steps": 227
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": null,
+    "input_source": "sim_truth",
+    "max_pad_force_n": 3.159053,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.011086,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {},
+    "stop_reason": "contact",
+    "unpredicted_contacts": []
+   },
+   "failed_by": [
+    "model"
+   ],
+   "failing_checks": [
+    {
+     "allowance_m": 0.000494,
+     "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+     "pair": "finger_pad|red_cube",
+     "rule": 2,
+     "rule_name": "strictly separating",
+     "sample": 1,
+     "value_m": 0.000354
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "r_gripper_thumb on red_cube, which the rollout predicted, presses with 12.374 N, past the rollout's bound on force of 10.570 N (1.50 x the rollout's force)",
+    "final_posture": null,
+    "seconds": 3.68,
+    "status": "failed",
+    "stop_reason": "contact"
+   },
+   "kind": "override",
+   "look": {
+    "action": "refuse",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 0.4703,
+    "exempt": 410,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "410 of 774 swept points (52.97 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+    "refused_by": "bound_a",
+    "seen": 364,
+    "shadow_fraction": 0.52972,
+    "shadow_max_fraction": 0.02,
+    "total": 774,
+    "unseen": 410
+   },
+   "overridden_strategy": "retreat:lift_traverse",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "link": "finger_pad",
+     "obstacle": "red_cube",
+     "predicted_depth_mm": 0.858,
+     "why": [
+      "failing check"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "bad",
+    "record_id": "768fce17cdf143f5b456c84f3139a967",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "768fce17cdf143f5b456c84f3139a967"
+   ],
+   "returns_to_card": [],
+   "rollout": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 10.835,
+    "new_contacts": [
+     "r_gripper_finger|red_cube",
+     "r_gripper_thumb|red_cube"
+    ],
+    "object_contacts": [
+     "red_cube"
+    ],
+    "predicted_flight_stop": {
+     "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 0,
+     "reason": "contact"
+    },
+    "rank_key": [
+     1.0,
+     108.0,
+     -0.0
+    ],
+    "reasons": [
+     {
+      "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_finger|red_cube",
+      "rule": "rollout_new_contact"
+     },
+     {
+      "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_thumb|red_cube",
+      "rule": "rollout_new_contact"
+     },
+     {
+      "detail": "the flight would stop in leg 0 of the rollout (contact): a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in ",
+      "leg": 0,
+      "pair": "",
+      "rule": "rollout_flight_stop"
+     }
+    ],
+    "refused": true,
+    "sim_s": 3.196,
+    "sim_step": 951511,
+    "start_contacts": [],
+    "start_force_relief_n": 0.0,
+    "state_sha256": "648573fa3beccea20aa5b39f3cda01602fd96dccb5c90768403fb865ef6ea3c6",
+    "wall_s": 1.2933
+   },
+   "seconds_wall": 4.07,
+   "select_http": 202,
+   "selected_utc": "2026-12-02T01:24:28Z",
+   "state": "stopped",
+   "stops": [
+    {
+     "detail": "r_gripper_thumb on red_cube, which the rollout predicted, presses with 12.374 N, past the rollout's bound on force of 10.570 N (1.50 x the rollout's force)",
+     "leg": 1,
+     "stop_reason": "contact"
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000895,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 173
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001568,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 227
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 0.14
+  },
+  {
+   "accepted_pairs": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    },
+    {
+     "bodies": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "bound_depth_m": 0.00139,
+     "bound_force_n": 2.649315,
+     "rollout_deepest_m": 0.00039,
+     "rollout_max_force_n": 1.76621,
+     "source": "rollout"
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": 0.00097,
+     "rollout_max_force_n": 6.889084,
+     "source": "model+rollout"
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "bound_depth_m": null,
+     "bound_force_n": null,
+     "rollout_deepest_m": null,
+     "rollout_max_force_n": null,
+     "source": "model"
+    }
+   ],
+   "arrival_posture": "rest",
+   "arrived": true,
+   "confirm_http": 202,
+   "confirmed_utc": "2026-12-02T01:25:57Z",
+   "consequences": {
+    "arrived": true,
+    "board_disturbed": true,
+    "contacts": [
+     {
+      "allowed_by_rules": true,
+      "bodies": [
+       "r_forearm",
+       "table_top"
+      ],
+      "legs": [
+       28
+      ],
+      "max_force_n": 3.2553,
+      "min_distance_m": -2.2e-05,
+      "predicted": true,
+      "steps": 3
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      "legs": [
+       0,
+       1
+      ],
+      "max_force_n": 1.9951,
+      "min_distance_m": -0.000373,
+      "predicted": true,
+      "steps": 138
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "legs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "max_force_n": 10.0341,
+      "min_distance_m": -0.001287,
+      "predicted": true,
+      "steps": 1149
+     },
+     {
+      "allowed_by_rules": false,
+      "bodies": [
+       "r_gripper_thumb",
+       "table_top"
+      ],
+      "legs": [
+       24,
+       25,
+       26,
+       27,
+       28
+      ],
+      "max_force_n": 7.0198,
+      "min_distance_m": -0.000475,
+      "predicted": true,
+      "steps": 932
+     }
+    ],
+    "drift_tolerance_m": 0.02,
+    "final_posture": "rest",
+    "input_source": "sim_truth",
+    "max_pad_force_n": 6.731376,
+    "object_displacement_m": {
+     "blue_cylinder": 0.0,
+     "foam_block": 0.0,
+     "part110_a": 0.0,
+     "part110_b": 0.0,
+     "part111_a": 0.0,
+     "part111_b": 0.0,
+     "part120_a": 0.0,
+     "part120_b": 0.0,
+     "part121_a": 0.0,
+     "part121_b": 0.0,
+     "part210_a": 0.0,
+     "part210_b": 0.0,
+     "part211_a": 0.0,
+     "part211_b": 0.0,
+     "part220_a": 0.0,
+     "part220_b": 0.0,
+     "part221_a": 0.0,
+     "part221_b": 0.0,
+     "pool_box_1": 0.0,
+     "pool_box_2": 0.0,
+     "pool_box_3": 0.0,
+     "pool_box_4": 0.0,
+     "pool_box_5": 0.0,
+     "pool_cyl_1": 0.0,
+     "pool_cyl_2": 0.0,
+     "pool_cyl_3": 0.0,
+     "pool_cyl_4": 0.0,
+     "pool_cyl_5": 0.0,
+     "red_cube": 0.027432,
+     "soda_can": 0.0
+    },
+    "over_drift_tolerance_m": {
+     "red_cube": 0.027432
+    },
+    "stop_reason": null,
+    "unpredicted_contacts": []
+   },
+   "failed_by": [
+    "model"
+   ],
+   "failing_checks": [
+    {
+     "allowance_m": 0.000494,
+     "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+     "pair": "palm|red_cube",
+     "rule": 1,
+     "rule_name": "no deep start",
+     "sample": 0,
+     "value_m": -0.000762
+    },
+    {
+     "allowance_m": 0.000494,
+     "detail": "a pair that started clear is 0.087 mm under its allowance",
+     "pair": "thumb_pad|red_cube",
+     "rule": 3,
+     "rule_name": "nothing else gets worse",
+     "sample": 1,
+     "value_m": 0.000407
+    },
+    {
+     "allowance_m": 0.0,
+     "detail": "the palm would be 0.518 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+     "pair": "table|palm",
+     "rule": 4,
+     "rule_name": "the table",
+     "sample": 257,
+     "value_m": -0.000518
+    },
+    {
+     "allowance_m": 0.0,
+     "detail": "the thumb_pad would be 0.272 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+     "pair": "table|thumb_pad",
+     "rule": 4,
+     "rule_name": "the table",
+     "sample": 244,
+     "value_m": -0.000272
+    }
+   ],
+   "flight": {
+    "continued": null,
+    "detail": "",
+    "final_posture": "rest",
+    "seconds": 16.92,
+    "status": "moved",
+    "stop_reason": null
+   },
+   "kind": "override",
+   "look": {
+    "action": "refuse",
+    "blocked_by_environment": 0,
+    "coverage_fraction": 0.7133,
+    "exempt": 207,
+    "input_source": "sim_truth",
+    "next_pose": null,
+    "out_of_frame": 0,
+    "reason": "207 of 722 swept points (28.67 %) are hidden only by the robot's own bodies, over the 2.00 % bound",
+    "refused_by": "bound_a",
+    "seen": 515,
+    "shadow_fraction": 0.2867,
+    "shadow_max_fraction": 0.02,
+    "total": 722,
+    "unseen": 207
+   },
+   "overridden_strategy": "retreat:joint",
+   "override": true,
+   "predicted_contacts": [
+    {
+     "bodies": [
+      "board",
+      "r_forearm"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "board",
+      "r_gripper_thumb"
+     ],
+     "link": "palm",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "failing check",
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_forearm",
+      "table_top"
+     ],
+     "link": "forearm",
+     "obstacle": "table",
+     "predicted_depth_mm": 0.357,
+     "why": [
+      "below the table on the path"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "link": "thumb_pad",
+     "obstacle": "red_cube",
+     "predicted_depth_mm": 13.908,
+     "why": [
+      "failing check"
+     ]
+    },
+    {
+     "bodies": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "link": "palm",
+     "obstacle": "table",
+     "predicted_depth_mm": 16.782,
+     "why": [
+      "failing check",
+      "below the table on the path"
+     ]
+    }
+   ],
+   "proposal_id": "retreat:joint:REST",
+   "rating": {
+    "error": null,
+    "http": 200,
+    "rating": "bad",
+    "record_id": "9d73520e9f374987996325110ef8b1c0",
+    "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+   },
+   "records": [
+    "9d73520e9f374987996325110ef8b1c0"
+   ],
+   "returns_to_card": [],
+   "rollout": {
+    "available": true,
+    "complete": true,
+    "legs_requested": 6,
+    "legs_rolled": 6,
+    "max_displacement_mm": 32.5,
+    "new_contacts": [
+     "r_gripper_finger|red_cube"
+    ],
+    "object_contacts": [
+     "red_cube"
+    ],
+    "predicted_flight_stop": {
+     "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 94 sample(s), 0.39 mm deep (no rule allows pad on other_object in any phase)",
+     "leg": 0,
+     "reason": "contact"
+    },
+    "rank_key": [
+     1.0,
+     325.0,
+     -45.0
+    ],
+    "reasons": [
+     {
+      "detail": "the start contact r_gripper_thumb|red_cube gets worse in leg 0 of the rollout: 0.970 mm and 6.889 N, from 0.825 mm and 6.169 N at the start",
+      "leg": 0,
+      "pair": "r_gripper_thumb|red_cube",
+      "rule": "rollout_start_contact"
+     },
+     {
+      "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+      "leg": 0,
+      "pair": "r_gripper_finger|red_cube",
+      "rule": "rollout_new_contact"
+     },
+     {
+      "detail": "the flight would stop in leg 0 of the rollout (contact): a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 94 sample(s), 0.39 mm deep (no rule allows pad on other_object in ",
+      "leg": 0,
+      "pair": "",
+      "rule": "rollout_flight_stop"
+     },
+     {
+      "detail": "the rollout moves red_cube 32.5 mm, beyond the 20.0 mm drift tolerance",
+      "leg": null,
+      "pair": "red_cube",
+      "rule": "rollout_object_moved"
+     }
+    ],
+    "refused": true,
+    "sim_s": 3.136,
+    "sim_step": 996221,
+    "start_contacts": [
+     {
+      "cleared_at_leg": null,
+      "increased_at_leg": 0,
+      "max_depth_mm": 0.97,
+      "max_force_n": 6.889084,
+      "pair": "r_gripper_thumb|red_cube",
+      "start_depth_mm": 0.825,
+      "start_force_n": 6.168903
+     }
+    ],
+    "start_force_relief_n": 4.5397,
+    "state_sha256": "8b099c91d87799cc400d5f4911c70bef2946423df55ff7ea950e5901f272339e",
+    "wall_s": 1.2771
+   },
+   "seconds_wall": 17.2,
+   "select_http": 202,
+   "selected_utc": "2026-12-02T01:25:57Z",
+   "state": "done",
+   "stops": [
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000373,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 83
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001287,
+     "leg": 0,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 239
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000155,
+     "leg": 1,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_finger",
+      "red_cube"
+     ],
+     "steps": 55
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000731,
+     "leg": 1,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 114
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000837,
+     "leg": 2,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 210
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000967,
+     "leg": 3,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 216
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.001031,
+     "leg": 4,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 225
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000924,
+     "leg": 5,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "red_cube"
+     ],
+     "steps": 145
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000255,
+     "leg": 24,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 76
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.000475,
+     "leg": 25,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 216
+    },
+    {
+     "allowed": false,
+     "cap_n": null,
+     "depth_m": 0.00041,
+     "leg": 26,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 227
+    },
+    {
+     "allowed": true,
+     "cap_n": null,
+     "depth_m": 0.000272,
+     "leg": 27,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 206
+    },
+    {
+     "allowed": true,
+     "cap_n": null,
+     "depth_m": 2.2e-05,
+     "leg": 28,
+     "max_force_n": null,
+     "pair": [
+      "r_forearm",
+      "table_top"
+     ],
+     "steps": 3
+    },
+    {
+     "allowed": true,
+     "cap_n": null,
+     "depth_m": 0.000178,
+     "leg": 28,
+     "max_force_n": null,
+     "pair": [
+      "r_gripper_thumb",
+      "table_top"
+     ],
+     "steps": 207
+    }
+   ],
+   "strategy": "override",
+   "worst_violation_mm": 1.256
+  }
+ ],
+ "construction": {
+  "allowance_mm": 0.494,
+  "cell": "cell_r3c2",
+  "clearance_mm": {
+   "finger": 0.344,
+   "palm": 1.976,
+   "thumb": 3.2066
+  },
+  "construct_seconds": 2.8,
+  "delta_mm": 0.15,
+  "deltas_tried": [
+   {
+    "delta_mm": 0.15,
+    "refused": true,
+    "way_out": null
+   }
+  ],
+  "gripper_deg": -57.0,
+  "input_source": "sim_truth",
+  "joints": [
+   -52.5534,
+   -10.1528,
+   89.2236,
+   -64.8741,
+   -23.6934,
+   42.4228,
+   44.4035
+  ],
+  "object_id": "red_cube",
+  "plan_present": [
+   -70.0,
+   -25.0,
+   0.0,
+   -80.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.21,
+     0.34
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.21,
+     0.34
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.21,
+     0.34
+    ]
+   }
+  ],
+  "requested_delta_mm": 0.15,
+  "target_finger_mm": 0.344,
+  "way_out": null
+ },
+ "final_joints_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": -54.67,
+  "r_elbow_pitch": -80.92,
+  "r_forearm_yaw": 84.5,
+  "r_gripper": 20.03,
+  "r_shoulder_pitch": 10.15,
+  "r_shoulder_roll": 14.93,
+  "r_wrist_pitch": -4.48,
+  "r_wrist_roll": -17.42
+ },
+ "final_posture": "rest",
+ "finished_utc": "2026-12-02T01:26:14Z",
+ "flight_seconds": [
+  3.68,
+  16.92
+ ],
+ "goal": "rest",
+ "head_follow": {
+  "backend": "mujoco-remote",
+  "changeable": true,
+  "enabled": true,
+  "forced_off": false,
+  "locked_by_motion": false,
+  "reason": "on: default in the simulator",
+  "value": true
+ },
+ "last_flight": {
+  "arrived": true,
+  "cap_n": null,
+  "detail": "",
+  "max_force_n": null,
+  "pair": [
+   "r_gripper_thumb",
+   "table_top"
+  ],
+  "proposal": "retreat:joint:REST",
+  "status": "moved",
+  "stop_reason": null
+ },
+ "mode": "learning",
+ "mode_set": {
+  "error": null,
+  "http": 200,
+  "mode": "learning"
+ },
+ "noise_probe": {
+  "complete": [
+   true,
+   true
+  ],
+  "input_source": "sim_truth",
+  "ok": true,
+  "sim_step": [
+   920007,
+   920365
+  ],
+  "spread": {
+   "pairs": {},
+   "window_s": 0.1,
+   "windows": 20
+  },
+  "state_sha256": [
+   "5a0efa84fcdc8876e616a49f568f1ec2248f3da11b724a5ebe1d57bc2c301aec",
+   "8a069e32b7fc81e51a3837b2a193abd33c62b93ba880b5ca87e8e11e42dbd857"
+  ],
+  "stops": [
+   null,
+   null
+  ],
+  "windows": [
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "steps": 50
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 0,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 1,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 2,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 3,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 4,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 5,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 6,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 7,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 8,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 9,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 10,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 11,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 12,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 13,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 14,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 15,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 7,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 8,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   },
+   {
+    "dropped_pairs": 0,
+    "joints_deg": {
+     "r_arm_yaw": 89.2262,
+     "r_elbow_pitch": -64.8615,
+     "r_forearm_yaw": -23.6979,
+     "r_gripper": -56.9645,
+     "r_shoulder_pitch": -52.5583,
+     "r_shoulder_roll": -10.1487,
+     "r_wrist_pitch": 42.4154,
+     "r_wrist_roll": 44.4025
+    },
+    "leg": 9,
+    "objects": {
+     "blue_cylinder": [
+      0.35,
+      0.95,
+      0.049919
+     ],
+     "foam_block": [
+      0.15,
+      -0.95,
+      0.024939
+     ],
+     "part110_a": [
+      0.15,
+      1.15,
+      0.012639
+     ],
+     "part110_b": [
+      0.35,
+      1.15,
+      0.012639
+     ],
+     "part111_a": [
+      0.55,
+      1.15,
+      0.012669
+     ],
+     "part111_b": [
+      0.75,
+      1.15,
+      0.012669
+     ],
+     "part120_a": [
+      0.95,
+      1.15,
+      0.034864
+     ],
+     "part120_b": [
+      1.15,
+      1.15,
+      0.034864
+     ],
+     "part121_a": [
+      1.35,
+      1.15,
+      0.034894
+     ],
+     "part121_b": [
+      1.55,
+      1.15,
+      0.034894
+     ],
+     "part210_a": [
+      0.15,
+      -1.15,
+      0.012619
+     ],
+     "part210_b": [
+      0.35,
+      -1.15,
+      0.012619
+     ],
+     "part211_a": [
+      0.55,
+      -1.15,
+      0.012692
+     ],
+     "part211_b": [
+      0.75,
+      -1.15,
+      0.012692
+     ],
+     "part220_a": [
+      0.95,
+      -1.15,
+      0.034844
+     ],
+     "part220_b": [
+      1.15,
+      -1.15,
+      0.034844
+     ],
+     "part221_a": [
+      1.35,
+      -1.15,
+      0.034917
+     ],
+     "part221_b": [
+      1.55,
+      -1.15,
+      0.034917
+     ],
+     "pool_box_1": [
+      0.15,
+      0.75,
+      0.025339
+     ],
+     "pool_box_2": [
+      0.35,
+      0.75,
+      0.025339
+     ],
+     "pool_box_3": [
+      0.55,
+      0.75,
+      0.025339
+     ],
+     "pool_box_4": [
+      0.75,
+      0.75,
+      0.025339
+     ],
+     "pool_box_5": [
+      0.95,
+      0.75,
+      0.025339
+     ],
+     "pool_cyl_1": [
+      0.15,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_2": [
+      0.35,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_3": [
+      0.55,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_4": [
+      0.75,
+      -0.75,
+      0.035469
+     ],
+     "pool_cyl_5": [
+      0.95,
+      -0.75,
+      0.035469
+     ],
+     "red_cube": [
+      0.5842,
+      0.0,
+      0.769955
+     ],
+     "soda_can": [
+      0.55,
+      0.95,
+      0.060919
+     ]
+    },
+    "pad_force_n": 0.0,
+    "pairs": [],
+    "restreams": 0,
+    "seconds": 0.08,
+    "steps": 50,
+    "worst_gross_error_deg": 0.973
+   }
+  ]
+ },
+ "override_consequences": {
+  "arrived": true,
+  "board_disturbed": true,
+  "contacts": [
+   {
+    "allowed_by_rules": true,
+    "bodies": [
+     "r_forearm",
+     "table_top"
+    ],
+    "legs": [
+     28
+    ],
+    "max_force_n": 3.2553,
+    "min_distance_m": -2.2e-05,
+    "predicted": true,
+    "steps": 3
+   },
+   {
+    "allowed_by_rules": false,
+    "bodies": [
+     "r_gripper_finger",
+     "red_cube"
+    ],
+    "legs": [
+     0,
+     1
+    ],
+    "max_force_n": 1.9951,
+    "min_distance_m": -0.000373,
+    "predicted": true,
+    "steps": 138
+   },
+   {
+    "allowed_by_rules": false,
+    "bodies": [
+     "r_gripper_thumb",
+     "red_cube"
+    ],
+    "legs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "max_force_n": 10.0341,
+    "min_distance_m": -0.001287,
+    "predicted": true,
+    "steps": 1149
+   },
+   {
+    "allowed_by_rules": false,
+    "bodies": [
+     "r_gripper_thumb",
+     "table_top"
+    ],
+    "legs": [
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "max_force_n": 7.0198,
+    "min_distance_m": -0.000475,
+    "predicted": true,
+    "steps": 932
+   }
+  ],
+  "drift_tolerance_m": 0.02,
+  "final_posture": "rest",
+  "input_source": "sim_truth",
+  "max_pad_force_n": 6.731376,
+  "object_displacement_m": {
+   "blue_cylinder": 0.0,
+   "foam_block": 0.0,
+   "part110_a": 0.0,
+   "part110_b": 0.0,
+   "part111_a": 0.0,
+   "part111_b": 0.0,
+   "part120_a": 0.0,
+   "part120_b": 0.0,
+   "part121_a": 0.0,
+   "part121_b": 0.0,
+   "part210_a": 0.0,
+   "part210_b": 0.0,
+   "part211_a": 0.0,
+   "part211_b": 0.0,
+   "part220_a": 0.0,
+   "part220_b": 0.0,
+   "part221_a": 0.0,
+   "part221_b": 0.0,
+   "pool_box_1": 0.0,
+   "pool_box_2": 0.0,
+   "pool_box_3": 0.0,
+   "pool_box_4": 0.0,
+   "pool_box_5": 0.0,
+   "pool_cyl_1": 0.0,
+   "pool_cyl_2": 0.0,
+   "pool_cyl_3": 0.0,
+   "pool_cyl_4": 0.0,
+   "pool_cyl_5": 0.0,
+   "red_cube": 0.027432,
+   "soda_can": 0.0
+  },
+  "over_drift_tolerance_m": {
+   "red_cube": 0.027432
+  },
+  "stop_reason": null,
+  "unpredicted_contacts": []
+ },
+ "part_placed": {
+  "pos_xyz": [
+   0.5842000000742625,
+   3.6284172524184754e-10,
+   0.769955041320723
+  ],
+  "quat_wxyz": [
+   1.0,
+   3.507786872093564e-17,
+   9.619159715662917e-18,
+   7.795980037706508e-10
+  ]
+ },
+ "plan_seconds": [
+  83.7,
+  83.78
+ ],
+ "plans": [
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|withdrawal refused|present:+15/+15/+90/+15",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": {
+     "arrival_posture": "rest",
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failed_by": [
+      "model"
+     ],
+     "failing_checks": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "failing_count": 1,
+     "predicted_contacts": [
+      [
+       "board",
+       "r_forearm"
+      ],
+      [
+       "board",
+       "r_gripper_thumb"
+      ],
+      [
+       "r_forearm",
+       "table_top"
+      ],
+      [
+       "r_gripper_finger",
+       "red_cube"
+      ],
+      [
+       "r_gripper_thumb",
+       "table_top"
+      ]
+     ],
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 10.835,
+      "new_contacts": [
+       "r_gripper_finger|red_cube",
+       "r_gripper_thumb|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "reasons": [
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the flight would stop in leg 0 of the rollout (contact): a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in ",
+        "leg": 0,
+        "pair": "",
+        "rule": "rollout_flight_stop"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.196,
+      "sim_step": 951511,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "648573fa3beccea20aa5b39f3cda01602fd96dccb5c90768403fb865ef6ea3c6",
+      "wall_s": 1.2933
+     },
+     "worst_violation_mm": 0.14
+    },
+    "override_available": true,
+    "override_ranking": [
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "max_displacement_mm": 10.835,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.14
+     },
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:PRESENT@5cm",
+      "max_displacement_mm": 10.835,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.14
+     },
+     {
+      "failing_count": 1,
+      "id": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+      "max_displacement_mm": 10.835,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 0.14
+     }
+    ],
+    "override_reason": "",
+    "tried": []
+   },
+   "looks": [],
+   "plan_seconds_server": 82.68,
+   "proposal_ids": [],
+   "recovery_id": "f2fc5f5bd0be45c2",
+   "refused": [
+    {
+     "candidate": "reseat",
+     "failing": [],
+     "reason": "no named posture is within 25 degrees on every gross joint (the nearest is present, 89.2 degrees off on its worst joint), so the arm goes to the checked retreat"
+    },
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.432 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.432 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.633 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "a pair that started clear is 0.231 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.373 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.109 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000354) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the forearm would be 0.196 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|forearm",
+       "rule": 4
+      },
+      {
+       "detail": "the palm would be 0.275 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000159) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the palm would be 0.081 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.170 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "the clearance does not increase (0.000376 -> 0.000034) while the pair is under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "the palm would be 0.235 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.716 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-02T01:23:03Z",
+   "reseat_refusal": null,
+   "rollout": {
+    "override_choice": {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 10.835,
+      "new_contacts": [
+       "r_gripper_finger|red_cube",
+       "r_gripper_thumb|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       108.0,
+       -0.0
+      ],
+      "reasons": [
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_thumb|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the flight would stop in leg 0 of the rollout (contact): a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 47 sample(s), 0.15 mm deep (no rule allows pad on other_object in ",
+        "leg": 0,
+        "pair": "",
+        "rule": "rollout_flight_stop"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.196,
+      "sim_step": 951511,
+      "start_contacts": [],
+      "start_force_relief_n": 0.0,
+      "state_sha256": "648573fa3beccea20aa5b39f3cda01602fd96dccb5c90768403fb865ef6ea3c6",
+      "wall_s": 1.2933
+     }
+    },
+    "proposals": {},
+    "refused_by_rollout": [],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      1.2918,
+      1.2933,
+      1.2902,
+      1.2791,
+      1.2863,
+      1.2871,
+      1.2849,
+      1.2712,
+      1.2723,
+      1.2836,
+      1.2688,
+      1.2648,
+      1.2924,
+      1.2916,
+      1.2809,
+      1.2792
+     ],
+     "candidates": 16,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0016,
+     "request_sha256": "d0304d9108fb466940164b4429f846c309ddf0cce75ec48dea00c3df88bd2f97",
+     "rule_version": 2,
+     "scene_revision": "initial",
+     "sim_step": 951511,
+     "snapshot_ms": 0.813,
+     "state_sha256": "648573fa3beccea20aa5b39f3cda01602fd96dccb5c90768403fb865ef6ea3c6",
+     "timeout_s": 90.0,
+     "wall_s": 20.5217
+    }
+   },
+   "seconds": 83.7,
+   "state": "ready"
+  },
+  {
+   "goal": "rest",
+   "http": 202,
+   "learning": {
+    "experience": {
+     "bad": [],
+     "context_key": "arm@-|-|FWDCenterLabSivaPool|RecoveryNeeded|present:+20/+15/+85/+15",
+     "stored": []
+    },
+    "mode": "learning",
+    "override": {
+     "arrival_posture": "rest",
+     "candidate": "retreat:joint:REST",
+     "failed_by": [
+      "model"
+     ],
+     "failing_checks": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.087 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.518 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      },
+      {
+       "detail": "the thumb_pad would be 0.272 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|thumb_pad",
+       "rule": 4
+      }
+     ],
+     "failing_count": 4,
+     "predicted_contacts": [
+      [
+       "board",
+       "r_forearm"
+      ],
+      [
+       "board",
+       "r_gripper_thumb"
+      ],
+      [
+       "r_forearm",
+       "table_top"
+      ],
+      [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      [
+       "r_gripper_thumb",
+       "table_top"
+      ]
+     ],
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 32.5,
+      "new_contacts": [
+       "r_gripper_finger|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 94 sample(s), 0.39 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       325.0,
+       -45.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_thumb|red_cube gets worse in leg 0 of the rollout: 0.970 mm and 6.889 N, from 0.825 mm and 6.169 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_start_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the flight would stop in leg 0 of the rollout (contact): a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 94 sample(s), 0.39 mm deep (no rule allows pad on other_object in ",
+        "leg": 0,
+        "pair": "",
+        "rule": "rollout_flight_stop"
+       },
+       {
+        "detail": "the rollout moves red_cube 32.5 mm, beyond the 20.0 mm drift tolerance",
+        "leg": null,
+        "pair": "red_cube",
+        "rule": "rollout_object_moved"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.136,
+      "sim_step": 996221,
+      "start_contacts": [
+       {
+        "cleared_at_leg": null,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.97,
+        "max_force_n": 6.889084,
+        "pair": "r_gripper_thumb|red_cube",
+        "start_depth_mm": 0.825,
+        "start_force_n": 6.168903
+       }
+      ],
+      "start_force_relief_n": 4.5397,
+      "state_sha256": "8b099c91d87799cc400d5f4911c70bef2946423df55ff7ea950e5901f272339e",
+      "wall_s": 1.2771
+     },
+     "worst_violation_mm": 1.256
+    },
+    "override_available": true,
+    "override_ranking": [
+     {
+      "failing_count": 4,
+      "id": "retreat:joint:REST",
+      "max_displacement_mm": 32.5,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       325.0,
+       -45.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 1.256
+     },
+     {
+      "failing_count": 3,
+      "id": "retreat:lift_traverse:REST_OUT>REST@10cm",
+      "max_displacement_mm": 36.145,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       361.0,
+       -62.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 1.431
+     },
+     {
+      "failing_count": 3,
+      "id": "retreat:lift_traverse:PRESENT@10cm",
+      "max_displacement_mm": 36.145,
+      "objects_touched": [
+       "red_cube"
+      ],
+      "rollout_rank_key": [
+       1.0,
+       361.0,
+       -62.0
+      ],
+      "rollout_refused": true,
+      "worst_violation_mm": 1.431
+     }
+    ],
+    "override_reason": "",
+    "tried": [
+     {
+      "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+      "detail": "r_gripper_thumb on red_cube, which the rollout predicted, presses with 12.374 N, past the rollout's bound on force of 10.570 N (1.50 x the rollout's force)",
+      "kind": "lift_traverse",
+      "recovery_id": "f2fc5f5bd0be45c2",
+      "stop_depth_m": 0.001568,
+      "stop_pair": [
+       "r_gripper_thumb",
+       "red_cube"
+      ],
+      "stop_reason": "contact"
+     }
+    ]
+   },
+   "looks": [],
+   "plan_seconds_server": 83.35,
+   "proposal_ids": [],
+   "recovery_id": "22f51f6f0e4c4b5c",
+   "refused": [
+    {
+     "candidate": "reseat",
+     "failing": [],
+     "reason": "no named posture is within 25 degrees on every gross joint (the nearest is present, 85.8 degrees off on its worst joint), so the arm goes to the checked retreat"
+    },
+    {
+     "candidate": "retreat:reverse:PRESENT",
+     "failing": [],
+     "reason": "no commanded history recorded"
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>REST",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.396 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000989) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.080 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000937) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.153 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>REST@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000902) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.183 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST_OUT>PRESENT",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.396 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000989) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.080 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000937) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.153 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST_OUT>PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000902) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.183 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:PRESENT",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 1.136 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000989) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.080 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000937) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.153 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:PRESENT@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000902) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.183 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:joint:REST",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "a pair that started clear is 0.087 mm under its allowance",
+       "pair": "thumb_pad|red_cube",
+       "rule": 3
+      },
+      {
+       "detail": "the palm would be 0.518 mm below the table surface (it is exempt only from a start within the reseat radius of REST, and at REST)",
+       "pair": "table|palm",
+       "rule": 4
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@5cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000989) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.080 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@10cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000937) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.153 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    },
+    {
+     "candidate": "retreat:lift_traverse:REST@15cm",
+     "failing": [
+      {
+       "detail": "it starts 0.762 mm into the obstacle, deeper than the 0.500 mm an arm may start from automatically",
+       "pair": "palm|red_cube",
+       "rule": 1
+      },
+      {
+       "detail": "the clearance does not increase (-0.000762 -> -0.000902) while the pair is under its allowance",
+       "pair": "palm|red_cube",
+       "rule": 2
+      },
+      {
+       "detail": "a pair that started clear is 0.183 mm under its allowance",
+       "pair": "finger_pad|red_cube",
+       "rule": 3
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "requested_utc": "2026-12-02T01:24:32Z",
+   "reseat_refusal": null,
+   "rollout": {
+    "override_choice": {
+     "candidate": "retreat:joint:REST",
+     "rollout": {
+      "available": true,
+      "complete": true,
+      "legs_requested": 6,
+      "legs_rolled": 6,
+      "max_displacement_mm": 32.5,
+      "new_contacts": [
+       "r_gripper_finger|red_cube"
+      ],
+      "object_contacts": [
+       "red_cube"
+      ],
+      "predicted_flight_stop": {
+       "detail": "a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 94 sample(s), 0.39 mm deep (no rule allows pad on other_object in any phase)",
+       "leg": 0,
+       "reason": "contact"
+      },
+      "rank_key": [
+       1.0,
+       325.0,
+       -45.0
+      ],
+      "reasons": [
+       {
+        "detail": "the start contact r_gripper_thumb|red_cube gets worse in leg 0 of the rollout: 0.970 mm and 6.889 N, from 0.825 mm and 6.169 N at the start",
+        "leg": 0,
+        "pair": "r_gripper_thumb|red_cube",
+        "rule": "rollout_start_contact"
+       },
+       {
+        "detail": "the rollout makes a new contact r_gripper_finger|red_cube in leg 0 that the rules do not allow (no rule allows pad on other_object in any phase)",
+        "leg": 0,
+        "pair": "r_gripper_finger|red_cube",
+        "rule": "rollout_new_contact"
+       },
+       {
+        "detail": "the flight would stop in leg 0 of the rollout (contact): a contact the rules do not allow: r_gripper_finger (pad) on red_cube (other_object) during recover on LOWER_TO_REST, 94 sample(s), 0.39 mm deep (no rule allows pad on other_object in ",
+        "leg": 0,
+        "pair": "",
+        "rule": "rollout_flight_stop"
+       },
+       {
+        "detail": "the rollout moves red_cube 32.5 mm, beyond the 20.0 mm drift tolerance",
+        "leg": null,
+        "pair": "red_cube",
+        "rule": "rollout_object_moved"
+       }
+      ],
+      "refused": true,
+      "sim_s": 3.136,
+      "sim_step": 996221,
+      "start_contacts": [
+       {
+        "cleared_at_leg": null,
+        "increased_at_leg": 0,
+        "max_depth_mm": 0.97,
+        "max_force_n": 6.889084,
+        "pair": "r_gripper_thumb|red_cube",
+        "start_depth_mm": 0.825,
+        "start_force_n": 6.168903
+       }
+      ],
+      "start_force_relief_n": 4.5397,
+      "state_sha256": "8b099c91d87799cc400d5f4911c70bef2946423df55ff7ea950e5901f272339e",
+      "wall_s": 1.2771
+     }
+    },
+    "proposals": {},
+    "refused_by_rollout": [],
+    "run": {
+     "budget_s_per_candidate": 5.0,
+     "candidate_wall_s": [
+      1.2962,
+      1.294,
+      1.3134,
+      1.2822,
+      1.2777,
+      1.2724,
+      1.3071,
+      1.2863,
+      1.2485,
+      1.3026,
+      1.3127,
+      1.3108,
+      1.2771,
+      1.2836,
+      1.3047,
+      1.2996
+     ],
+     "candidates": 16,
+     "error": "",
+     "legs": 6,
+     "max_sim_s_per_candidate": 8.0,
+     "ok": true,
+     "queued_s": 0.0026,
+     "request_sha256": "e8453a864b671f263ce12455a732dde79b52122ca450448e3038bd2b7b39fdd4",
+     "rule_version": 2,
+     "scene_revision": "initial",
+     "sim_step": 996221,
+     "snapshot_ms": 1.235,
+     "state_sha256": "8b099c91d87799cc400d5f4911c70bef2946423df55ff7ea950e5901f272339e",
+     "timeout_s": 90.0,
+     "wall_s": 20.6727
+    }
+   },
+   "seconds": 83.78,
+   "state": "ready"
+  }
+ ],
+ "rating_rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else",
+ "ratings": [
+  {
+   "error": null,
+   "http": 200,
+   "rating": "bad",
+   "record_id": "768fce17cdf143f5b456c84f3139a967",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  },
+  {
+   "error": null,
+   "http": 200,
+   "rating": "bad",
+   "record_id": "9d73520e9f374987996325110ef8b1c0",
+   "rule": "good: the flight arrived at REST or PRESENT with no contact the panel did not predict and the board undisturbed (acceptable for an override); bad: anything else"
+  }
+ ],
+ "recovered": true,
+ "recovered_by": "override",
+ "requested_delta_mm": 0.15,
+ "scenario": "A3",
+ "seed": 2,
+ "setup_retargets": [],
+ "setup_steps": [
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 14.2049,
+    "palm": 32.8759,
+    "thumb": 14.1382
+   },
+   "done": false,
+   "k": 0,
+   "offset_deg": [
+    0.9876,
+    -0.0359,
+    0.4056,
+    0.2552,
+    -0.0393,
+    0.0177,
+    0.0407
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 29.6 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 15.903,
+    "palm": 29.7996,
+    "thumb": 7.2851
+   },
+   "done": false,
+   "k": 1,
+   "offset_deg": [
+    0.9932,
+    -0.0474,
+    0.5236,
+    0.256,
+    -0.0422,
+    0.03,
+    0.0431
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 19.0 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 9.1573,
+    "palm": 20.799,
+    "thumb": 5.3209
+   },
+   "done": false,
+   "k": 2,
+   "offset_deg": [
+    0.986,
+    -0.0588,
+    0.5573,
+    0.2652,
+    -0.0441,
+    0.0375,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 10.6 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 3.1167,
+    "palm": 12.718,
+    "thumb": 3.7861
+   },
+   "done": false,
+   "k": 3,
+   "offset_deg": [
+    0.98,
+    -0.065,
+    0.5425,
+    0.271,
+    -0.0435,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 5.1 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 1.4343,
+    "palm": 7.1676,
+    "thumb": 2.9758
+   },
+   "done": false,
+   "k": 4,
+   "offset_deg": [
+    0.9773,
+    -0.0685,
+    0.5338,
+    0.2714,
+    -0.0427,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 2.1 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 1.374,
+    "palm": 4.1662,
+    "thumb": 2.5356
+   },
+   "done": false,
+   "k": 5,
+   "offset_deg": [
+    0.9759,
+    -0.0704,
+    0.529,
+    0.2712,
+    -0.0422,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "descend to 0.0 mm above, finger 1.00 mm wide"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 1.3421,
+    "palm": 2.0396,
+    "thumb": 2.2105
+   },
+   "done": false,
+   "k": 6,
+   "offset_deg": [
+    0.975,
+    -0.0717,
+    0.5256,
+    0.271,
+    -0.0419,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "fine: finger +0.998 mm, palm +0.063 mm"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 0.6507,
+    "palm": 2.002,
+    "thumb": 2.8864
+   },
+   "done": false,
+   "k": 7,
+   "offset_deg": [
+    0.9735,
+    -0.0714,
+    0.526,
+    0.2719,
+    -0.042,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "fine: finger +0.307 mm, palm +0.026 mm"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 0.4376,
+    "palm": 1.986,
+    "thumb": 3.094
+   },
+   "done": false,
+   "k": 8,
+   "offset_deg": [
+    0.9731,
+    -0.0713,
+    0.5261,
+    0.2722,
+    -0.042,
+    0.0563,
+    0.0441
+   ],
+   "part_moved_mm": 0.0,
+   "phase": "fine: finger +0.094 mm, palm +0.010 mm"
+  },
+  {
+   "abort": null,
+   "clearance_mm": {
+    "finger": 0.3726,
+    "palm": 1.9801,
+    "thumb": 3.157
+   },
+   "done": true,
+   "k": 9,
+   "part_moved_mm": 0.0,
+   "phase": "within tolerance"
+  }
+ ],
+ "setup_target": {
+  "allowance_mm": 0.494,
+  "finger_target_mm": 0.344,
+  "ladder_rungs_flown": 14,
+  "palm_target_mm": 1.9763,
+  "standoff_m": 0.04227872731778558
+ },
+ "setup_verification": {
+  "aborted": null,
+  "allowance_mm": 0.494,
+  "checks": {
+   "finger_inside_allowance_not_touching": true,
+   "no_arm_part_contact_in_sim": true,
+   "palm_not_in_part": true,
+   "part_not_moved": true,
+   "setup_completed": true,
+   "thumb_not_in_part": true,
+   "withdrawal_refused": true
+  },
+  "clearance_mm": {
+   "finger": 0.3726,
+   "palm": 1.9801,
+   "thumb": 3.157
+  },
+  "failed": [],
+  "finger_target_mm": 0.344,
+  "input_source": "sim_truth",
+  "palm_target_mm": 1.9763,
+  "part_limit_mm": 0.2,
+  "part_moved_mm": 0.0,
+  "refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   }
+  ],
+  "sim_contacts_checked": true,
+  "sim_contacts_with_part": [],
+  "verified": true,
+  "way_out": null
+ },
+ "start_measured_deg": {
+  "r_antenna": -0.0,
+  "r_arm_yaw": 89.23,
+  "r_elbow_pitch": -64.86,
+  "r_forearm_yaw": -23.7,
+  "r_gripper": -56.96,
+  "r_shoulder_pitch": -52.56,
+  "r_shoulder_roll": -10.15,
+  "r_wrist_pitch": 42.42,
+  "r_wrist_roll": 44.4
+ },
+ "start_posture": null,
+ "started_utc": "2026-12-02T01:20:42Z",
+ "stuck": false,
+ "total_recovery_seconds": 190.89,
+ "trigger": {
+  "code": "withdrawal refused",
+  "observed": true,
+  "plan_way_out_refused": true,
+  "reports": [
+   {
+    "label": " direct",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " sideways",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   },
+   {
+    "label": " separating",
+    "ok": false,
+    "reason": null,
+    "start_mm": [
+     3.16,
+     0.37
+    ]
+   }
+  ]
+ }
+}

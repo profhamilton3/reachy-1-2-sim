@@ -1,0 +1,49 @@
+{
+ "label": "A2_pitch+25",
+ "start": "r_shoulder_pitch +25",
+ "goal": "rest",
+ "attempts": [
+  {
+   "n": 1,
+   "present": {
+    "r_shoulder_pitch": 33.86,
+    "r_shoulder_roll": 13.81,
+    "r_arm_yaw": -54.5,
+    "r_elbow_pitch": -84.14,
+    "r_forearm_yaw": 83.66,
+    "r_wrist_pitch": -5.35,
+    "r_wrist_roll": -18.82,
+    "r_gripper": 20.04
+   },
+   "plan_seconds": 49.0,
+   "proposals": [],
+   "refused_at_look": [],
+   "checks_passed": 0,
+   "runner_takes": null,
+   "rollout": {
+    "run": {
+     "candidates": 0,
+     "legs": 6,
+     "budget_s_per_candidate": 5.0,
+     "max_sim_s_per_candidate": 8.0,
+     "rule_version": 2
+    },
+    "refused": [],
+    "proposals": {}
+   }
+  }
+ ],
+ "product_commit_tree": "fix/213-followups working tree",
+ "load_average_at_start": [
+  5.34,
+  4.89,
+  5.18
+ ],
+ "final_posture": null,
+ "recovered": false,
+ "stuck": true,
+ "recovered_by": null,
+ "plans": 1,
+ "plan_seconds_total": 49.0,
+ "flight_sim_seconds_total": 0.0
+}

@@ -1,0 +1,28 @@
+▶ Stopping any existing native server on :8765 …
+▶ Starting native MuJoCo server …
+    scene        : FWDCenterLabSivaPool.yaml
+    calibration  : calibration_measured_2026_08_27.yaml
+    distortion   : off
+    depth        : off
+    segmentation : off
+    effects      : off
+    recording    : off
+    no-slip      : model default
+▶ Waiting for ws://0.0.0.0:8765 …
+  server up (log: <repo>/docs/reviews/2026-12-02-rollout-followups/live_normal/native_server.log)
+▶ Bringing up the Docker container (physics backend, noVNC scene: /opt/scenes/FWDCenterLabSivaPool.yaml) …
+ Network reachy-1-2-sim_default Creating 
+ Network reachy-1-2-sim_default Created 
+ Container reachy-1-2-sim Creating 
+ Container reachy-1-2-sim Created 
+ Container reachy-1-2-sim Starting 
+ Container reachy-1-2-sim Started 
+▶ Restarting the container so the bridge drops its stale joint goals …
+ Container reachy-1-2-sim Restarting 
+ Container reachy-1-2-sim Started 
+
+✓ Sim running with the MuJoCo physics backend.
+    RViz   : http://localhost:6080
+    Camera : http://localhost:8080
+    Demo   : docker compose exec reachy-sim python3 /opt/scripts/demo_pick_place.py
+./scripts/start_sim.sh: line 184: 49815 Terminated: 15          nohup mjpython server.py --scene "$SCENE" --calibration "$CALIB" $DISTORT_ARGS $EXTRA_ARGS $EFFECTS_ARGS $RECORD_ARGS $NOSLIP_ARGS --host 0.0.0.0 --port 8765 --log-level INFO > "$LOG" 2>&1

@@ -1,0 +1,61 @@
+[
+ {
+  "scenario": "A1",
+  "seed": 1,
+  "attempt": 0,
+  "proposal": "retreat:joint:PRESENT",
+  "pair": "r_forearm|table_top",
+  "flight_status": "failed",
+  "stop_reason": "contact",
+  "broken": "r_forearm|table_top presses with 6.454 N at the end of leg 0, not less than the 5.093 N before",
+  "cleared_at_leg": null,
+  "start": {
+   "last_depth_um": 102.0,
+   "last_force_n": 5.093017,
+   "max_force_n": 5.093017
+  },
+  "first_window": {
+   "leg": 0,
+   "last_depth_um": 4.0,
+   "last_force_n": 6.453882,
+   "max_depth_um": 220.0,
+   "max_force_n": 16.559583,
+   "ok": false
+  },
+  "excess": {
+   "end_depth_um": -98.0,
+   "end_force_n": 1.3609,
+   "max_force_n": 11.4666
+  }
+ },
+ {
+  "scenario": "A1",
+  "seed": 5,
+  "attempt": 1,
+  "proposal": "retreat:joint:PRESENT",
+  "pair": "r_gripper_thumb|table_top",
+  "flight_status": "failed",
+  "stop_reason": "contact",
+  "broken": "r_gripper_thumb|table_top reached 1.061 mm deep in leg 0, deeper than its 0.436 mm at the start",
+  "cleared_at_leg": null,
+  "start": {
+   "last_depth_um": 436.0,
+   "last_force_n": 6.774933,
+   "max_force_n": 6.774933
+  },
+  "first_window": {
+   "leg": 0,
+   "last_depth_um": 12.0,
+   "last_force_n": 1.146955,
+   "max_depth_um": 1061.0,
+   "max_force_n": 7.351493,
+   "ok": false
+  },
+  "excess": {
+   "end_depth_um": -424.0,
+   "end_force_n": -5.628,
+   "max_force_n": 0.5766,
+   "max_depth_um": 625.0
+  }
+ }
+]

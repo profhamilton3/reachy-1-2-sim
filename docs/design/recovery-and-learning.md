@@ -181,14 +181,15 @@ The model check (§2.2, §2.3) judges a path in the kinematic model. #247's evid
 - **Where.** The native server, behind the read-only `rollout` message (`docs/remote_protocol.md`). The sim thread copies the model, the data and the actuator controller's state between two steps. A worker thread steps the copy; `mj_step` releases the GIL, so the live loop keeps its rate. The live simulation is never stepped, edited or reset (CLAUDE.md rules 7 and 8). One copy serves every candidate of a plan, so their results compare.
 - **What is flown.** The candidate's first `ROLLOUT_LEGS` (6) flight legs (`flight.split_legs`: ≤ 5° each at 10°/s), with the flight's command profile: the SDK's minimum-jerk `goto` from the joint's last commanded GOAL (the SDK starts a goto from `goal_position`, not the present position) sampled at 100 Hz and applied at the bridge's 20 ms cadence, then the flight's re-stream passes (`TRACK_TOL`, 5 retries). A compliant arm is stiffened in the copy, holding where it is, as the flight's `turn_on` does. Not modelled: the jitter of the SDK and bridge loops, and the pause between legs while the flight reads its monitor.
 - **What is measured.** With `contact_monitor.RuntimeContactMonitor` itself: a start window (`ROLLOUT_HOLD_S`, 0.1 s, goals unchanged) and one window per leg, each with the pairs (`steps`, `deepest_m`, `max_force_n`, `last_*`), the pad force, the tracked objects' positions and the arm's joints.
-- **Refused** (`rollout.py`, rule version 1), when in the rollout:
+- **Refused** (`rollout.py`, rule version 2 since #248b), when in the rollout:
   1. a **start contact** (a pair in the start window) gets worse: in a leg window before it has cleared, its `deepest_m` or `max_force_n` exceeds its start-window maximum;
   2. a **new contact** (not in the start window, or back after clearing) is one the existing rules do not allow, judged by the flight's own judge (`flight.judge_recorded`: `contact_rules` under `Phase.RECOVER` with the posture and the contact route, and the REST re-seat's in-flight allowance with its depth bound and force cap);
   3. a tracked object moves more than `OBJECT_DRIFT_TOL` (0.02 m) from where it was at the end of the start window;
-  4. the rollout did not cover its legs (the simulated bound `ROLLOUT_MAX_SIM_S`, 8 s, or the wall budget `ROLLOUT_BUDGET_S`, 5 s per candidate) or could not run at all.
-- **Recorded, not refused.** The flight's own verdict on the same windows (`predicted_flight_stop`): its first stop by any rule (a retreat's start exemption broken, the pad force cap, the 0.2 mm object-moved limit, a leg that does not converge).
-- **Ranked.** Survivors by the rollout first (fewest movable objects touched, the least displacement of any of them to 0.1 mm, the most start-contact force relieved to 0.1 N), then by the existing order. The override's choices (learning mode) FIRST by the two object terms, then by the current keys (§3). A movable object is a tracked object.
-- **Where it runs.** In the plan, for every candidate that passed the model check (and, in learning mode, every candidate to PRESENT or REST), before the look; a refused one is listed under `refused` with the rollout's checks and stays a choice for the override. In the flight job, again, for the one proposal confirmed, from the state it is about to fly from, after the board re-check and before the motors come on: a refusal there moves nothing. The override and the follow-on `LOWER_TO_REST` are not rolled out before they fly.
+  4. the rollout did not cover its legs (the simulated bound `ROLLOUT_MAX_SIM_S`, 8 s, or the wall budget `ROLLOUT_BUDGET_S`, 5 s per candidate) or could not run at all;
+  5. (rule version 2, owner decision D2 on PR #254, 2026-12-01) **the flight would stop**: the flight's own verdict on the same windows (`predicted_flight_stop`) is a stop by any of its rules (a retreat's start exemption broken, the pad force cap, the 0.2 mm object-moved limit, a leg that does not converge). A flight the rollout predicts will stop is not offered. It applies in both modes; in learning mode the refused candidate stays an override choice, as one failing check, like the other rollout refusals (§3).
+- **Recorded with the verdict.** Every pair the rollout saw (`pairs`: the start window and every leg, each with its deepest penetration and largest force), the objects touched and moved, the predicted flight stop. The pairs are what the override's flight accepts within bounds (§3).
+- **Ranked** (owner decision D4, 2026-12-02). Survivors by the movable objects touched (fewest), then the largest displacement of any of them (the least, to 0.1 mm), then the EXISTING order (§2.3 and the owner's goal order of 2026-11-29), and only then, as the last tie-break, the start-contact force relieved (the most, to 0.1 N): `RolloutVerdict.survivor_key`. The relief therefore no longer lifts a retreat over a re-seat. The override's choices (learning mode) are ranked FIRST by the two object terms, then by the current keys (§3), unchanged. A movable object is a tracked object.
+- **Where it runs.** In the plan, for every candidate that passed the model check (and, in learning mode, every candidate to PRESENT or REST), before the look; a refused one is listed under `refused` with the rollout's checks and stays a choice for the override. In the flight job, again, for the one proposal confirmed, from the state it is about to fly from, after the board re-check and before the motors come on: a refusal there moves nothing. The follow-on `LOWER_TO_REST` is not rolled out. **The override IS rolled out again before it flies** (owner decision D1, #248b), after the board re-check and before the motors come on, from the state it will fly from; its own refusals do not stop it (it is flown despite them), what it changes is what the flight accepts and whether the operator is sent back to the card (§3).
 - **Recorded.** Each proposal, override choice, flight and recovery record carries its rollout (rule version, refused and why, the start contacts and where each cleared or got worse, the new contacts, the objects touched and moved, the predicted flight stop, the simulated and wall times, `state_sha256`). The plan's set carries the run's time, queue time and copy time.
 - **Deterministic.** The same copy and request give the same windows (`state_sha256` hashes the copy's integration state and the controller's state).
 
@@ -199,15 +200,16 @@ The model check (§2.2, §2.3) judges a path in the kinematic model. #247's evid
 **What the panel shows:**
 - the best failing candidate, chosen FIRST by its physics rollout's predicted contact with, and displacement of, movable objects (fewest objects touched, then the least displacement; owner decision 2026-12-01, §2.6), then by the fewest failing checks, then the smallest worst violation;
 - each failing check with its numbers: the pair, the minimum clearance against its allowance, the sample, and which of rules 1–4 failed;
-- the predicted contacts, as links and objects with their predicted depths;
+- the predicted contacts, as links and objects with their predicted depths, and **the pairs the flight will accept** (#248b): the MODEL's predicted pairs and the ROLLOUT's, each with its source (`model`, `rollout`, or `model+rollout`) and, for a rollout-predicted pair, the bounds past which it stops the flight (depth at most its rollout depth + `ROLLOUT_ACCEPT_DEPTH_M`, force at most its rollout force × `ROLLOUT_ACCEPT_FORCE_FACTOR`);
 - the stereo views from the look, with the unseen points marked.
 
 **What the operator does.** A second, explicit confirmation: "move despite the consequence". The first confirm only selects the candidate.
 
-**How it flies.** As §2.5, with one difference: contacts that were **predicted** for this candidate are recorded rather than stopping the flight. Any contact that was not predicted (another link, another object), any tracking departure, and stale feedback still stop it.
+**How it flies.** As §2.5, with one difference: contacts that were **predicted** for this candidate are recorded rather than stopping the flight. Any contact that was not predicted (another link, another object), any tracking departure, and stale feedback still stop it. **What is predicted** (owner decision D1, 2026-12-01, #248b): the MODEL's predicted pairs, accepted as before, plus the ROLLOUT's. Before the override flies, a fresh rollout is run in its flight job from the state it will fly from (as a proposal's is), after the board re-check and before the motors come on. A rollout-predicted pair is accepted only while a window's depth is at most the pair's `deepest_m` in that rollout + `ROLLOUT_ACCEPT_DEPTH_M` (1.0e-3, provisional) and its normal force is at most the pair's `max_force_n` there × `ROLLOUT_ACCEPT_FORCE_FACTOR` (1.5, provisional); beyond either it stops the flight like any other unpredicted contact. A pair both predict stays the model's unbounded acceptance. **If the fresh rollout predicts a pair, or a moved object, that the card did not show at the second confirm, nothing flies**: the job returns to the card with the new prediction, nothing is recorded as an attempt, and the operator confirms again (a new second confirm, with the words). A fresh rollout that cannot run flies nothing either.
 
 **What is recorded:**
 - `override: true`, and the operator's confirm time;
+- the **accepted set** of the flight (#248b): each pair, its source and, for a rollout-predicted one, its bounds and the rollout numbers they were made of; the two acceptance constants; what the card showed; and every return to the card before the flight (the new prediction and the fresh rollout's hash);
 - the failing checks and the predicted consequences;
 - the **measured consequences:**
   - every contact pair the monitor saw, with its steps, maximum normal force and minimum distance;
@@ -567,18 +569,18 @@ second rollout before the motors come on, and the override's new order (the deci
    cleared), judged by the flight's own judge: `contact_rules` under `Phase.RECOVER` with the posture and the
    candidate's route, and, for a REST re-seat, its in-flight allowance (depth bound and force cap). The start
    contacts answer to rule 1 only.
-3. **The flight's other stops are recorded, not refused**: the same windows run through the flight's own per-leg
+3. **The flight's other stops are recorded, not refused** (SUPERSEDED by D2 on PR #254: since rule version 2 they refuse, §2.6 and §9.4): the same windows run through the flight's own per-leg
    check (`predicted_flight_stop`: the retreat's strictly separating start rule, the pad force cap, the 0.2 mm
    object-moved limit, a leg that does not converge). They are not among the three refusals decided. In the live
    check this let one retreat fly whose rollout predicted its leg-0 stop (A1 seed 5).
 4. **Not knowing is not passing**: a rollout that could not run (no link, no capability, an error) or did not
    cover its legs (`ROLLOUT_MAX_SIM_S`, `ROLLOUT_BUDGET_S`) refuses its candidate. A leg that does not converge is
    the flight's own stop: the rollout ends there, complete, and records it (reading 3).
-5. **The survivors are ranked by the rollout first**, then by their existing order (§2.3 and the goal order of
+5. **The survivors are ranked by the rollout first** (REPLACED by D4, §9.4: the existing order now comes before the relief), then by their existing order (§2.3 and the goal order of
    2026-11-29): fewest movable objects touched, the least displacement of any one of them (to 0.1 mm), the most
    start-contact force relieved by the last rolled-out leg (to 0.1 N). This can put a retreat before a re-seat.
    In the live check it did not change which proposal flew first.
-6. **The override's order uses the rollout; its flight does not.** The override's choices are ranked by the
+6. **The override's order uses the rollout; its flight does not.** (REPLACED by D1, §3 and §9.4: the override's flight now accepts the rollout's predicted pairs within bounds.) The override's choices are ranked by the
    rollout's object terms first (the number of movable objects touched, then the largest displacement of one), a
    choice with no rollout after every choice with one, then by the current keys. A candidate refused only by its
    rollout is a choice with one failing check per rollout reason. The override is not rolled out again before it
@@ -594,6 +596,54 @@ second rollout before the motors come on, and the override's new order (the deci
     applied at the bridge's 20 ms, then the flight's re-stream passes. The rollout does not model the jitter of
     those loops or the pause between legs while the flight reads its monitor. In A1 seed 5 the live leg 0 pressed
     the thumb 0.33–0.47 mm deeper than the rollout had it.
+
+### 9.4 What #248b built, and the readings it made (for owner review)
+
+The owner's decisions of 2026-12-01 on PR #254 (comment on #248), as code: the override's in-flight stop set (D1, §3),
+rollout rule 5 (D2, §2.6), the measurement of rule 1's margin (D3, analysis only), and the survivors' order (D4, §2.6).
+The live check, the offline re-run, the mutants and the D3 analysis are in `docs/reviews/2026-12-02-rollout-followups/`.
+Readings 1, 3, 4, 7, 8, 9 and 10 of §9.3 stand as written; reading 6 is replaced by D1, reading 3 by D2 and reading 5 by D4.
+
+**Readings made where the decision was silent (review them):**
+
+1. **A pair both predict stays unbounded.** D1 makes the accepted set the model's pairs plus the rollout's, and bounds
+   "a rollout-predicted pair". A pair in both sets is read as the model's (accepted as before, whatever its depth and
+   force), recorded as `model+rollout`. Applying the rollout's bounds to it would tighten what the model's check
+   already accepted without a decision to do so. If you want the tighter reading it is one line (`rollout.accepted_set`).
+2. **The numbers the bounds are made of.** A pair's rollout depth and force are its MAXIMA over the whole rollout: the
+   start window and every leg window (`RolloutVerdict.pairs`). A live window is compared with them per window: the
+   window's deepest penetration for the pair, and its normal force (the monitor's per-step force summed over the pair's
+   contacts, maximum over the window). A force the monitor does not report cannot be checked and stops the flight
+   (as in the re-seat's force cap). Pair identity is the unordered pair of bodies.
+3. **What "did not show" means.** A pair is shown if it is among the model's predicted pairs or in the rollout the
+   card carried (the plan's, or the last fresh one after a return to the card); a moved object is shown if the card's
+   rollout moved it at least 0.1 mm (the resolution it is displayed at). The test is by IDENTITY: a shown pair with
+   larger numbers is not "new" (its bounds stop the flight if it goes too far), and a shown object that moves farther
+   is not "new" (the override has no object-moved stop, §2.5).
+4. **A fresh rollout that could not run flies nothing** ("not knowing is not passing", reading 4 of §9.3, applied to
+   the override). One that ran but did not cover its legs flies on what it measured and says so in the record
+   (`complete: false`): the operator saw the same incompleteness as a failing check on the card.
+5. **The override is not stopped by its own rollout's refusals** (rules 1 to 5): it is flown despite them, as it is
+   flown despite its model-check failures. The fresh rollout changes only the accepted set and the return to the card.
+6. **A return to the card records no attempt.** Nothing moved, so no trial is written and no rating is asked; the return is
+   listed on the card and in the eventual record (`reconfirms`). The first confirm stands if the choice is still
+   the best after the fresh rollout re-ranks the choices; otherwise the card asks for the first confirm again. The second
+   confirm needs its words again.
+7. **Rule 5 applies in both modes.** D2 says "in normal mode, refuse"; in learning mode the same candidate is refused as
+   a proposal and appears as an override choice with one failing check, as every other rollout refusal does. Every stop
+   reason of the flight's own verdict counts, including a leg that does not converge and the 0.2 mm object-moved stop:
+   a rollout in which a tracked object moves more than 0.2 mm is refused by rule 5 even though rule 3 allows 20 mm.
+   Rule 5 is judged on the same recorded windows as the verdict, so it adds no run of its own.
+8. **D4's last tie-break is nearly inert.** The existing order is a total order (it ends on the candidate id), so the
+   relief only decides between candidates the order cannot tell apart, which does not happen with distinct ids. It is
+   kept as the decided final tie-break and recorded (`start_force_relief_n`); `rank_key` in the summary still lists it
+   third, for the card's override ranking, which is unchanged.
+9. **An empty leg pose is a hold** (protocol, additive): D3(a) needs the goals unchanged for 2.0 s in 0.1 s windows,
+   and the goals are not otherwise readable by a client. A leg of 0.08 s is a window of 0.1 s. A pose naming an
+   unknown joint is still refused. Nothing in the planner or the flight sends one.
+
+**Constants (`recovery_defaults.py`, provisional, pinned in `test_head_follow`):** `ROLLOUT_ACCEPT_DEPTH_M` = 1.0e-3,
+`ROLLOUT_ACCEPT_FORCE_FACTOR` = 1.5.
 
 ## 10. Out of scope
 
