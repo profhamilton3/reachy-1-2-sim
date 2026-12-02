@@ -158,7 +158,9 @@ MUT = [
 if ONLY:
     MUT = [m for m in MUT if any(m[1].startswith(p) for p in ONLY)]
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
-env = {'PYTHONPATH': ROOT + '/src', 'PATH': '/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin', 'HOME': '/tmp'}
+# a mutant that keeps the file's size (1.5 -> 2.0) restored within the same second would leave
+# a stale .pyc that every later mutant then imports: never write bytecode
+env = {'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONPATH': ROOT + '/src', 'PATH': '/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin', 'HOME': '/tmp'}
 results = []
 for rule, mid, fname, tk, old, new in MUT:
     p = ROOT + '/' + fname
