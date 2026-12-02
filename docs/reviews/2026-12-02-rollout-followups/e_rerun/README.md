@@ -3,7 +3,7 @@
 Owner decisions of 2026-12-01 on PR #257 (posted on #248): E1 force factor 2.5, E2 a board warning and no hard bound,
 E3 D3 closed, E4 an explicit hold leg. Code at `80c323b`.
 
-## Status: stopped after step 2
+## Status: stopped after step 2; the owner then chose option 4 (accept) and steps 3-4 were run (see the end)
 
 The owner's instruction for the live re-check: "If A3 still ends with the board disturbed in more than 1 of 5 runs,
 report the per-plan choices and their predicted displacements and stop." A3 ended with the board disturbed in **5 of 5**
@@ -73,3 +73,9 @@ a bound. The warning would have said nothing, though, because the rollout under-
 Differences from the previous run: no noise probe (E3); the stack was started from the image built at `80c323b`; load
 average at start in `live_learning/00_loadavg.txt`. A first launch with a relative output path failed at the native
 server's log (nothing ran) and was repeated with an absolute one.
+
+## Owner's choice: option 4, accept
+
+The board disturbance in A3 is accepted as it is: no change to the warning, the ranking or the bounds (design note
+§9.4, E5). The rest of the work (full host suite, container shards, PR description) followed; its results are in
+`suites.md`.

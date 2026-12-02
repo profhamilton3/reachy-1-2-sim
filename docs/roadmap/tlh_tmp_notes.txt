@@ -1,0 +1,25 @@
+
+1. Breadth: validate more cell pairs live, and add cylinders as a new grasp shape (a small, offline-first step, as we discussed).
+--YES create Issue with details
+
+2. Grasp checks the real robot could make: gripper aperture and load, and camera confirmation. Today’s success checks use simulator truth, which the physical robot won’t have.
+--How can we facilitate this? What components do we already have that can transfer to the robot (NUC) or Workstation app?
+
+3. Learning: the run records and verdicts that now exist are the raw material for adapting from outcomes (level (b) of the autonomy question). Is there more to this?
+
+4. Housekeeping:
+(a) merge the plan document to main so there’s one roadmap; -- YES & proceed.
+
+(b) port the delivery fix and the SDK fix to the tabletop-ai app; --YES: what does that mean for robot functionality? Scope the plan and create an Issue in the appropriate repo.
+
+(c) check the physical gripper’s travel against the simulator’s −68° opening. 
+--YES, Needs a strategy and perhaps code that Siva or a robot local team member can pull and run to capture and analyze.  Create an Issue 
+
+5. Autonomy Target -Open Questions:
+(a) scripted skills with checks, which is where we are now; -- fallback to be kept functional if possible, should be described as such.
+(b) skills that adapt from outcomes;  What does this look like and is this tne next layer or natural progression from (a) - Create an Issue with as much design that is appropriate and flexible to accomodate what already have in (a)
+(c) generalising driven by perception. When you’ve chosen, I’ll set up issues and plans the same way as for #172–#174. -YES, assuming this is the next ultimate goal after, preserving (a) and maybe even (b) if there is value add.
+
+
+
+START WITH 4. HOUSEKEEPING in a,b,c order then consider the rest 1-3, 5
