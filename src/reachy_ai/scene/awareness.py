@@ -198,6 +198,11 @@ def _full_extents(geo: dict) -> Tuple[float, float, float]:
     if kind == "plane":
         sx, sy, _ = geo.get("size", [1.0, 1.0, 0.0])
         return float(sx), float(sy), 0.01
+    if kind == "mesh":
+        # A generated OBJ asset (the NSF prisms, #255): its bounding box, read
+        # from the file; a default 0.1 m box here would be silently wrong.
+        sx, sy, sz = _scene_io().mesh_size(geo)
+        return sx, sy, sz
     if kind == "compound":
         sx, sy, sz = _scene_io().compound_size(geo)
         return sx, sy, sz
@@ -255,8 +260,8 @@ def object_sdf(obj: SceneObject, point: XYZ) -> float:
     local = _rotate((w, -x, -y, -z), rel)          # world -> object frame
     # A compound is its bounding box here, bore and all: a cylinder would leave
     # a square block's corners unguarded, and refusing too much is the safe way
-    # to be wrong.
-    if obj.kind in ("box", "plane", "compound"):
+    # to be wrong.  A mesh (the NSF prisms) is its bounding box likewise.
+    if obj.kind in ("box", "plane", "compound", "mesh"):
         half = (obj.size[0] / 2.0, obj.size[1] / 2.0, obj.size[2] / 2.0)
         return _box_sdf(half, local)
     return _cylinder_sdf(obj.footprint_radius, obj.half_height, local)

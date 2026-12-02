@@ -56,10 +56,23 @@ class TestGeometry:
         assert 'type="cylinder"' in xml and "0.025000" in xml and "0.060000" in xml
 
     def test_mesh_asset(self):
-        doc = {"objects": [{"id": "mug", "geometry": {"kind": "mesh", "path": "assets/mug.obj"},
+        """#255: an .obj under scenes/ is read by the compiler and its vertices put
+        in the MJCF, so the compiled text (hashed, and read in the container) holds
+        no path.  Before, it wrote a cwd-relative file="..." that only resolved
+        when the server ran from the right directory."""
+        doc = {"objects": [{"id": "prism", "geometry": {"kind": "mesh",
+                                                        "path": "meshes/nsf_tri70.obj"},
                             "pose": {"position": [0, 0, 0]}}]}
         asset, _ = compile_scene_body_fragment(doc)
-        assert "<mesh" in asset and "mug.obj" in asset
+        assert "<mesh" in asset and 'vertex="' in asset and "nsf_tri70" not in asset
+        assert "file=" not in asset
+
+    def test_a_mesh_that_is_not_there_fails_at_compile_time_and_says_so(self):
+        """It used to compile and fail later, inside MuJoCo, with no object named."""
+        doc = {"objects": [{"id": "mug", "geometry": {"kind": "mesh", "path": "assets/mug.obj"},
+                            "pose": {"position": [0, 0, 0]}}]}
+        with pytest.raises(SceneCompilerError, match="mug.*mesh asset not found"):
+            compile_scene_body_fragment(doc)
 
     def test_unknown_kind_raises(self):
         with pytest.raises(SceneCompilerError, match="unknown geometry kind"):

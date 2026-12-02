@@ -1,0 +1,5 @@
+chamfer 0 {'creep_mm': 11.181, 'ncon': 2, 'tilt': 0.592, 'xext_mm': 49.0}
+chamfer 0.0003 {'creep_mm': 0.174, 'ncon': 3, 'tilt': 0.005, 'xext_mm': np.float64(48.788)}
+chamfer 0.0005 {'creep_mm': 0.194, 'ncon': 3, 'tilt': 0.014, 'xext_mm': np.float64(48.646)}
+chamfer 0.001 {'creep_mm': 0.24, 'ncon': 3, 'tilt': 0.018, 'xext_mm': np.float64(48.293)}
+chamfer 0.002 {'creep_mm': 0.307, 'ncon': 3, 'tilt': 0.037, 'xext_mm': np.float64(47.586)}
