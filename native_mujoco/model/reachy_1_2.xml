@@ -258,7 +258,7 @@
                       </body>
 
                       <!-- r_tip site — URDF: xyz=0 -0.012 -0.085 from r_gripper_thumb -->
-                      <site name="r_tip" pos="0 -0.012 -0.085" size="0.012"/>
+                      <site name="r_tip" pos="0 -0.012 -0.085" size="0.012" group="4"/>
                     </body>
                   </body>
                 </body>
