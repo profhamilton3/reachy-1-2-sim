@@ -15,17 +15,10 @@ reached without moving the arm (which the capture run does not do) or without sp
 shows layout and the words the code produces; it is not a capture. The pictures are made by
 `scripts/docs/capture_manual_screens.py` (chapter 12).
 
-> **Known issues (current, 2026-12-02)**
+> **Known issues (current, 2026-12-03)**
 >
-> - **Hyphenated object names are not matched.** An object whose name has a hyphen in it is not found by its name, so a
->   command that names it is not understood or asks you to choose. (Bug filed 2026-12-02.) In the Siva pool scene this
->   affects the ten NSF parts (`NSF-BLK70`, `NSF-CYL90-H`, …); the objects named with underscores (`red_cube`,
->   `soda_can`, `part221_a`, `pool_box_1`) are matched.
-> - **"Look at" becomes an arm hover.** There is no built-in phrase for "look at"; with the natural-language mode on, a
->   request such as "look at the red cube" is read as *point to the red cube*, which hovers the gripper over it. It does
->   not turn the head toward it. Check the plan card before you confirm.
-> - **Head follow stops after the wave.** With **head follows arm** on, the head tracks the arm during a motion, but it
->   stops following once a wave has finished.
+> - **"Look at the board" ends at the neck's pitch stop.** The head turns as far down as the neck allows and stops
+>   there, so the view may not be centred on the board. (Issue #273.)
 
 ---
 
@@ -143,6 +136,7 @@ case-insensitive and ignores a final full stop, `!` or `?`.
 | Point at a cell | `point to r2c2`, `point at the r2c2 cell` | Plan: hover the gripper over that cell, hold, come back to the raised pose |
 | Point at a cell, not named | `point to a cell`, `point at a square` | A question: **Which cell should I point to?** with a button for each cell |
 | Point at an object | `point to the soda can` | Plan: hover the gripper above the object. The object must be on the board |
+| Look at something | `look at r3c1`, `look at <object>` (an object or destination in the scene, hyphenated ids included), `look at the board` | Plan card and Confirm, like any plan. The **head only** turns: the arm and gripper do not move, and no head follower runs. Nothing about reach or board occupancy applies; the neck's own limits decide whether the head can face the target. An unknown name gets a question with the known ids as buttons |
 | Lift an object | `lift the red cube`, `pick up the soda can and put it back` | Plan: pick it up, hold it about 5 cm up, put it back (side-on or with the crane, whichever plans with the larger margin) |
 | Place on a cell | `pick and place the red cube on r2c3`, `move the red cube to r2c3` | Plan: pick it up and set it down on that cell |
 | Put or move an object (the older grammar) | `put soda_can on r2c2`, `put the recycle item in the bin`, with `place`, `drop`, `sort` | The object must be on the board. Off the board you get `<object> is not on the board right now, so there is nothing on the table for me to point at. Place it on a cell first.` In this scene there is no bin: `put the recycle item in the bin` asks `This scene has no bin or tray configured … Which cell?` and offers the nine cells as buttons. `move … to r2c3` is read as *place on a cell* |
@@ -204,6 +198,12 @@ for example `<cell> now holds <object>, which is not …`). Just before the arm 
   `<cell> is out of the arm's reach`; `<cell> is not free: <object> is on it`; and, for pointing, `I have measured pointing
   over an empty board and over one object at a time, and there are N on it: …`.
 - If another task is using the arm: `another task is already using the arm`.
+
+A head-only look makes the same kind of card:
+
+![Figure 4b (screenshot). The plan card for "look at r3c1" (cancelled, never confirmed).](manual_images/sim_panel/04b_look_plan_card.png)
+
+*Figure 4b — screenshot.*
 
 ![Figure 5 (wireframe). The three outcomes of Confirm.](manual_images/sim_panel/05_wireframe_confirm_outcomes.png)
 
@@ -281,7 +281,16 @@ plans from the board as it is.
 ## 8. Head follow
 
 **head follows arm** (in the TALK TO REACHY header) makes the head track the arm while it moves, so the stereo views
-keep it in sight. It is **simulator only**.
+keep it in sight. It follows **every job that moves the arm or the gripper**: the wave, pointing, rest and stow, lift
+and place, recovery flights and the learning-mode override, and any arm ability added later. A job that moves neither
+(look at, a question, a refusal) has no follower. There is one follower per job, and the head is **not restored** to
+a previous view when the job ends: it stays where the follower left it.
+
+Two modes: **track** (the head follows the tip continuously) and **hold** (the wave holds the head still when one pose
+keeps the tip in view). At each phase of the job (and each wave apex, and once when the job finishes) the follower
+takes a stereo capture that confirms whether the tip is in both views; those confirmations are a report in the job
+record and never aim anything. At the very end of a rest or stow the tip drops below the neck's reach and the head
+clamps at its limit. It is **simulator only**.
 
 | State | Meaning |
 |---|---|
@@ -298,8 +307,6 @@ boundary as a report (simulator truth), which never aims anything.
 ![Figure 8 (screenshot). The head-follow switch.](manual_images/sim_panel/08_head_follow.png)
 
 *Figure 8 — screenshot.*
-
-*Known issue: head follow stops after the wave (see the box at the top).*
 
 ---
 
@@ -375,6 +382,11 @@ The code was followed. These differences were found:
 3. **The greeting and the "I did not understand that" help text** (`GREETING` and `_HELP` in `panel_planner.py`) mention
    only moving objects between grid cells (`put soda_can on r2c2`). The registry also offers hello, stow, rest, wave,
    point and lift (section 5.1); the panel does not list them in those replies.
+
+4. **The panel's older examples and #270/#272.** Hyphenated ids (`NSF-BLK70`) are now matched, with or without the
+   hyphen, in every command that names an object or destination (#270). "Look at" is its own built-in command, not an
+   arm hover (#272). Older notes that list either as a bug, or that say head follow covers only the wave and
+   pick-and-place or stops after the wave, are out of date: the code follows every arm or gripper job.
 
 ---
 

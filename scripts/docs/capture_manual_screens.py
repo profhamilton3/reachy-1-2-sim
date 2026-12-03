@@ -39,7 +39,7 @@ DEFAULT_OUT = REPO / "docs" / "manual_images" / "sim_panel"
 #: The only buttons this script may press, by accessible name. "Confirm plan" is deliberately absent.
 SAFE_BUTTONS = {"Cancel", "Send"}
 #: The only commands it may type: each is answered by the built-in parser, with no model call.
-SAFE_COMMANDS = ("hello", "wave", "point to a cell", "don't wave", "wave and then stow", "reset the simulation")
+SAFE_COMMANDS = ("hello", "wave", "look at r3c1", "point to a cell", "don't wave", "wave and then stow", "reset the simulation")
 
 BADGE_CSS = """
 .mbadge{position:absolute;z-index:99999;min-width:22px;height:22px;border-radius:11px;background:#e53935;color:#fff;
@@ -191,6 +191,18 @@ def fig_plan_card(page: Page, out: Path) -> None:
     page.wait_for_function("document.getElementById('proposal').hidden", timeout=15000)
 
 
+def fig_look_plan(page: Page, out: Path) -> None:
+    ask(page, "look at r3c1")
+    page.wait_for_function("!document.getElementById('proposal').hidden", timeout=30000)
+    time.sleep(0.5)
+    badges(page, [("#proposal > div:first-child", 1, "right"), ("#proposal .why", 2, "right"),
+                  ("#proposal .acts button:first-child", 3), ("#proposal .acts button:last-child", 4)])
+    shot(page, out, "04b_look_plan_card.png", ["#talk"])
+    clear_badges(page)
+    click_named(page, "#proposal", "Cancel")     # never "Confirm plan"
+    page.wait_for_function("document.getElementById('proposal').hidden", timeout=15000)
+
+
 def fig_recovery(page: Page, out: Path) -> None:
     if page.is_hidden("#recovery"):
         print("  SKIPPED 09_recovery_card: the card is hidden (learning mode unavailable and nothing failed)")
@@ -309,7 +321,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--panel", default="http://localhost:8080")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--only", nargs="*", default=[], help="groups: overview command refusal clarify plan recovery wireframes")
+    parser.add_argument("--only", nargs="*", default=[], help="groups: overview command refusal clarify plan look recovery wireframes")
     parser.add_argument("--headed", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -318,12 +330,12 @@ def main() -> int:
         browser = p.chromium.launch(headless=not args.headed)
         page = browser.new_page(viewport={"width": 1100, "height": 1000}, device_scale_factor=1.5)
         try:
-            live = [k for k in ("overview", "command", "refusal", "plan", "recovery", "clarify") if not want or k in want]
+            live = [k for k in ("overview", "command", "refusal", "plan", "look", "recovery", "clarify") if not want or k in want]
             if live:
                 page.goto(args.panel)
                 settle(page)
                 steps = {"overview": fig_overview, "command": fig_command_box, "refusal": fig_refusal,
-                         "clarify": fig_clarifying_question, "plan": fig_plan_card, "recovery": fig_recovery}
+                         "clarify": fig_clarifying_question, "plan": fig_plan_card, "look": fig_look_plan, "recovery": fig_recovery}
                 for key in live:
                     print(key)
                     steps[key](page, args.out)
