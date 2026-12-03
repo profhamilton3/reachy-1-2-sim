@@ -44,6 +44,7 @@ an answer to be the command.  Anything a later turn needs belongs in
 
 from __future__ import annotations
 
+import logging
 import secrets
 import threading
 import time
@@ -517,6 +518,7 @@ class TaskCoordinator:
         self._by_session: Dict[str, str] = {}          # session -> active task id
         self._by_client_req: Dict[str, str] = {}       # session+crid -> task id
         self._queued = 0
+        self._failure_logged: Dict[str, float] = {}
         self._pool = ThreadPoolExecutor(
             max_workers=max_workers, thread_name_prefix="panel-planner"
         )
@@ -823,14 +825,13 @@ class TaskCoordinator:
                      intent: Optional[IntentState] = None) -> None:
         """Worker thread.  Runs the planner off the request path, then applies
         the result only if it is still wanted."""
+        failure: Optional[BaseException] = None
+        outcome: Optional[PlannerOutcome] = None
         try:
             outcome = self._planner(
                 PlannerRequest(text=text, history=history, intent=intent))
         except Exception as exc:                     # a planner must not kill the pool
-            outcome = PlannerOutcome(
-                kind="unsupported",
-                message=f"The planner failed: {exc.__class__.__name__}.",
-            )
+            failure = exc
         finally:
             with self._lock:
                 self._queued = max(0, self._queued - 1)
@@ -841,7 +842,37 @@ class TaskCoordinator:
                 return                               # superseded, cancelled, or timed out
             if task.state is not TaskState.planning:
                 return
-            self._apply_locked(task, outcome)
+            if failure is None:
+                try:
+                    self._apply_locked(task, outcome)
+                except Exception as exc:             # e.g. executor.available
+                    failure = exc
+            if failure is not None:
+                self._fail_planning_locked(task, failure)
+
+    def _fail_planning_locked(self, task: Task, exc: BaseException) -> None:
+        """Fail the task at once, with the exception shown to the operator.
+
+        An exception here used to be swallowed on the pool worker and reported
+        20 s later as a planner timeout (#262).  The timeout stays for a
+        planner that is really slow; a planner that RAISED is not slow.
+        """
+        detail = f"Planning failed: {exc.__class__.__name__}: {exc}"
+        now = time.monotonic()
+        last = self._failure_logged.get(detail)
+        if last is None or now - last >= _FAILURE_LOG_INTERVAL_S:
+            self._failure_logged[detail] = now
+            if len(self._failure_logged) > 64:
+                self._failure_logged.clear()
+            _log.error("task %s: %s", task.task_id, detail,
+                       exc_info=(type(exc), exc, exc.__traceback__))
+        task.state = TaskState.failed
+        task.detail = detail
+        task.proposal = None
+        task.generation += 1                         # discard any late result
+        task.add_event(ConversationEvent(role="reachy", text=detail))
+        task.touch()
+        self._release_locked(task)
 
     def _run_executor(self, task_id: str, gen: int, proposal: Proposal) -> None:
         """Worker thread: run the motion, then record what actually happened.
@@ -996,6 +1027,12 @@ class _FailedResult:
 
     def __init__(self, detail: str) -> None:
         self.detail = detail
+
+
+_log = logging.getLogger(__name__)
+
+# Seconds between full tracebacks for the same failure (type + message).
+_FAILURE_LOG_INTERVAL_S = 60.0
 
 
 def _failed_result(detail: str) -> _FailedResult:

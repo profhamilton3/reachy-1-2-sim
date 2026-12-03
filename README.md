@@ -38,6 +38,8 @@ docker compose up          # start again (no rebuild)
 docker compose up --build  # rebuild after Dockerfile changes
 ```
 
+**What needs a rebuild:** only `Dockerfile`, `requirements.txt` / `requirements.container.lock`, `entrypoint.sh` and `supervisord.conf`. Python code (`src/`, `web/`, `scripts/`, `ros/`, the server/bridge modules and the `native_mujoco` modules the container imports) and `scenes/` and `notebooks/` are bind-mounted live, so a `git pull` needs no rebuild; restart the container to re-import. See `README_SivaLabLauncher.md` §1.7.
+
 ## Connecting from host Python (optional)
 
 You can also connect to the simulated robot from Python running on your Mac:

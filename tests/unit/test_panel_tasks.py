@@ -296,6 +296,56 @@ def test_a_raising_planner_fails_the_task_not_the_pool():
         coord.shutdown()
 
 
+class _RaisingExecutor:
+    def available(self, proposal=None):
+        raise AttributeError("module 'scene_io' has no attribute 'mesh_size'")
+
+
+def test_an_exception_in_the_apply_step_fails_at_once_with_its_detail(caplog):
+    """#262: executor.available raising inside _apply_locked used to vanish on
+    the pool worker and surface 20 s later as a planner timeout."""
+    import logging
+    coord = TaskCoordinator(always_propose, executor=_RaisingExecutor(),
+                            planning_timeout_s=20.0)
+    try:
+        with caplog.at_level(logging.ERROR):
+            t0 = time.time()
+            task = settle(coord, "s1", coord.submit("s1", "put soda_can on r2c2").task_id)
+        assert time.time() - t0 < 2.0
+        assert task.state is TaskState.failed
+        assert task.detail == ("Planning failed: AttributeError: module 'scene_io' "
+                               "has no attribute 'mesh_size'")
+        assert "did not answer in time" not in task.detail
+        errors = [r for r in caplog.records if r.levelno == logging.ERROR]
+        assert errors and errors[0].exc_info is not None
+        # the session is released: a new task is accepted
+        assert coord.submit("s1", "put red_cube on r1c1")
+    finally:
+        coord.shutdown()
+
+
+def test_a_raising_planner_reports_type_and_message():
+    coord = TaskCoordinator(always_raise)
+    try:
+        task = settle(coord, "s1", coord.submit("s1", "put soda_can on r2c2").task_id)
+        assert task.detail == "Planning failed: RuntimeError: planner exploded"
+    finally:
+        coord.shutdown()
+
+
+def test_repeated_identical_failures_log_the_traceback_once(caplog):
+    import logging
+    coord = TaskCoordinator(always_raise)
+    try:
+        with caplog.at_level(logging.ERROR):
+            for i in range(3):
+                sid = f"s{i}"
+                settle(coord, sid, coord.submit(sid, "put soda_can on r2c2").task_id)
+        assert len([r for r in caplog.records if r.levelno == logging.ERROR]) == 1
+    finally:
+        coord.shutdown()
+
+
 def test_planning_timeout_fails_the_task():
     planner = BlockingPlanner()
     coord = TaskCoordinator(planner, planning_timeout_s=0.05)

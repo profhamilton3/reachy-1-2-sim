@@ -50,6 +50,25 @@ services:
       - ./mujoco_remote_backend.py:/opt/mujoco_remote_backend.py:ro
       - ./kinematic_backend.py:/opt/kinematic_backend.py:ro
       - ./reset_watcher.py:/opt/reset_watcher.py:ro
+      # #262: every other module the Dockerfile COPYs onto the import path, at the
+      # path the container imports it from.  native_mujoco/scene_io.py,
+      # truth_export.py and the rest were baked in and NOT mounted while
+      # src/ and web/ were, so after #259 the live awareness code called
+      # scene_io.mesh_size on a stale copy that lacked it and every plan failed
+      # (reported, misleadingly, as a planner timeout).  The Dockerfile keeps
+      # its COPYs so the image still works on its own.  Read-only: nothing in
+      # the container edits them.
+      - ./joint_state_bridge.py:/opt/joint_state_bridge.py:ro
+      - ./scene_loader.py:/opt/scene_loader.py:ro
+      - ./camera_fixture.py:/opt/camera_fixture.py:ro
+      - ./native_mujoco/scene_io.py:/opt/scene_io.py:ro
+      - ./native_mujoco/placement.py:/opt/placement.py:ro
+      - ./native_mujoco/disposition_contract.py:/opt/disposition_contract.py:ro
+      - ./native_mujoco/disposition_grade.py:/opt/disposition_grade.py:ro
+      - ./native_mujoco/disposition_twin.py:/opt/disposition_twin.py:ro
+      - ./native_mujoco/truth_export.py:/opt/truth_export.py:ro
+      - ./native_mujoco/disposition_spec:/opt/disposition_spec:ro
+      - ./ros:/opt/ros_nodes:ro
       # The robot MJCF, read-only.  `model_sha256` MEANS this file: the panel
       # hashes it to say which robot an episode was recorded against, even
       # though it never loads it (it talks to the simulator over the SDK
