@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" font-family="ui-monospace, Menlo, Consolas, monospace">
+<rect width="980" height="320" fill="#1a1a2e"/>
+<rect x="0" y="0" width="980" height="30" fill="#ffb74d"/>
+<text x="12" y="20" font-size="14" font-weight="700" fill="#1a1a2e">WIREFRAME — not a capture · A plan read from your wording (natural-language mode: needs a model call)</text>
+<rect x="20" y="46" width="940" height="40" rx="5" fill="#0d1b2e" stroke="#2b3a63"/>
+<text x="30" y="66" font-size="12" fill="#e0e0e0">You: could you put your arm away now?</text>
+<rect x="20" y="96" width="940" height="110" rx="5" fill="#10253f" stroke="#2b3a63"/>
+<text x="32" y="122" font-size="12" fill="#e0e0e0">Proposed action: put the arm away: rest it on the board's right margin (read from your wording)</text>
+<text x="32" y="146" font-size="12" fill="#8a95b2">LOWER_TO_REST with my right arm, ending rest  [scene_data]</text>
+<rect x="32" y="162" width="140" height="28" rx="5" fill="#0f3460" stroke="#43638a"/>
+<text x="102.0" y="181" font-size="12" fill="#e0e0e0" text-anchor="middle">Confirm plan</text>
+<rect x="184" y="162" width="80" height="28" rx="5" fill="#0f3460" stroke="#43638a"/>
+<text x="224.0" y="181" font-size="12" fill="#e0e0e0" text-anchor="middle">Cancel</text>
+<circle cx="14" cy="102" r="11" fill="#e53935" stroke="#fff" stroke-width="2"/>
+<text x="14" y="106.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<circle cx="14" cy="128" r="11" fill="#e53935" stroke="#fff" stroke-width="2"/>
+<text x="14" y="132.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="20" y="220" width="940" height="84" rx="5" fill="#1a1a2e" stroke="#43638a" stroke-dasharray="5 4"/>
+<text x="30" y="240" font-size="12" fill="#9aa6c1">1  the summary is the registry&#x27;s sentence for the ability plus &#x27;(read from your wording)&#x27;: the model&#x27;s own words are never shown</text>
+<text x="30" y="257" font-size="12" fill="#9aa6c1">2  the reason is the registry&#x27;s too. Confirm is still required; nothing about what the arm does changes</text>
+<text x="30" y="274" font-size="12" fill="#9aa6c1">A reply below the confidence bar (default 0.75), a timeout (default 6 s) or no key gives &#x27;I did not understand that.&#x27;</text>
+</svg>
