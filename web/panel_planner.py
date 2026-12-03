@@ -122,13 +122,20 @@ def parse_intent(text: str) -> Optional[_Intent]:
     return intent
 
 
+def _id_key(text: str) -> str:
+    """Canonical form for comparing an id with a typed phrase: lower case, each
+    run of spaces, hyphens and underscores one "_".  Applied to BOTH sides so
+    an id with a hyphen ("NSF-BLK90-H") matches however it is typed (#267)."""
+    return re.sub(r"[\s_-]+", "_", text.strip().lower())
+
+
 def _match_object_id(phrase: str, scene: SceneView) -> Optional[str]:
     """Match an object id, tolerating "soda can" for `soda_can`."""
     if not phrase:
         return None
-    key = re.sub(r"[\s-]+", "_", _strip_article(_normalise(phrase)))
+    key = _id_key(_strip_article(_normalise(phrase)))
     for oid in scene.objects:
-        if oid.lower() == key:
+        if _id_key(oid) == key:
             return oid
     return None
 
@@ -136,9 +143,9 @@ def _match_object_id(phrase: str, scene: SceneView) -> Optional[str]:
 def _match_destination_id(phrase: str, scene: SceneView) -> Optional[str]:
     if not phrase:
         return None
-    key = re.sub(r"[\s-]+", "_", _strip_article(_normalise(phrase)))
+    key = _id_key(_strip_article(_normalise(phrase)))
     for did in scene.destinations:
-        if did.lower() == key:
+        if _id_key(did) == key:
             return did
     return None
 

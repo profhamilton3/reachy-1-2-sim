@@ -594,3 +594,102 @@ def test_pointing_at_an_object_survives_an_occupied_cell():
     out = plan(scene, "point at the foam_block")
     assert out.kind == "proposal", out.message
     assert out.proposal.object_id == "foam_block"
+
+
+# ---------------------------------------------------------------------------
+# Ids containing a hyphen (#267)
+# ---------------------------------------------------------------------------
+
+def _scene_ids():
+    """(scene file, object ids, destination ids) for every shipped scene."""
+    import glob
+    import yaml
+    native = os.path.join(os.path.dirname(__file__), "..", "..", "native_mujoco")
+    sys.path.append(native)
+    from scene_io import load_scene
+    out = []
+    for path in sorted(glob.glob(os.path.join(
+            os.path.dirname(__file__), "..", "..", "scenes", "*.yaml"))):
+        try:
+            doc = load_scene(path)
+        except Exception:
+            continue                      # not a scene (calibration, panel)
+        if not isinstance(doc, dict) or not doc.get("objects"):
+            continue
+        out.append((os.path.basename(path), doc))
+    return out
+
+
+def _spellings(oid):
+    return {oid, oid.lower(), oid.lower().replace("-", " ").replace("_", " "),
+            oid.upper(), f"the {oid.lower()}"}
+
+
+def test_every_scene_id_matches_as_written_lower_case_and_with_spaces():
+    from panel_planner import _match_destination_id, _match_object_id
+    scenes = _scene_ids()
+    assert scenes
+    checked = 0
+    for name, doc in scenes:
+        view = scene_view_from_doc(doc, {})
+        for oid in view.objects:
+            for text in _spellings(oid):
+                assert _match_object_id(text, view) == oid, (name, oid, text)
+                checked += 1
+        for did in view.destinations:
+            for text in _spellings(did):
+                assert _match_destination_id(text, view) == did, (name, did, text)
+                checked += 1
+    assert checked
+
+
+def test_the_nsf_hyphen_ids_are_among_those_checked():
+    ids = {o["id"] for _, d in _scene_ids() for o in d["objects"]}
+    assert "NSF-BLK90-H" in ids
+
+
+def hyphen_scene():
+    doc = {"name": "H", "objects": [
+        {"id": "NSF-BLK90-H", "semantic_class": "block", "tags": ["pickable"]},
+        {"id": "NSF-BLK90", "semantic_class": "block", "tags": ["pickable"]},
+        {"id": "Left-Tray", "semantic_class": "tray",
+         "tags": ["tray", "destination", "placement-target"]},
+    ]}
+    cells = {f"r{r}c{c}": _Cell() for r in (1, 2, 3) for c in (1, 2, 3)}
+    return scene_view_from_doc(doc, cells)
+
+
+@pytest.mark.parametrize("text", ["NSF-BLK90-H", "nsf-blk90-h", "nsf blk90 h",
+                                  "nsf_blk90_h", "NSF  BLK90-H"])
+def test_a_hyphen_id_typed_any_way_is_a_proposal_for_that_object(text):
+    out = plan(hyphen_scene(), f"put {text} on r2c2")
+    assert out.kind == "proposal", out.message
+    assert out.proposal.target_id == "NSF-BLK90-H"
+
+
+def test_the_shorter_hyphen_id_is_not_swallowed_by_the_longer():
+    out = plan(hyphen_scene(), "put nsf-blk90 on r2c2")
+    assert out.proposal.target_id == "NSF-BLK90"
+
+
+def test_a_suggestion_button_text_resolves_to_its_object():
+    scene = hyphen_scene()
+    first = plan(scene, "put nsf-blk99-h on r2c2")
+    assert first.kind == "clarification"
+    assert "NSF-BLK90-H" in first.choices
+    out = plan(scene, "put nsf-blk99-h on r2c2", answers=["NSF-BLK90-H"])
+    assert out.kind == "proposal", out.message
+    assert out.proposal.target_id == "NSF-BLK90-H"
+
+
+def test_a_hyphen_destination_resolves_as_typed():
+    from panel_planner import _match_destination_id
+    for text in ("Left-Tray", "left tray", "the left-tray"):
+        assert _match_destination_id(text, hyphen_scene()) == "Left-Tray"
+
+
+@pytest.mark.parametrize("text", ["nsf-blk90-x", "nsf-blk9", "nsf blk90 h2"])
+def test_a_near_miss_still_asks_for_clarification(text):
+    out = plan(hyphen_scene(), f"put {text} on r2c2")
+    assert out.kind == "clarification"
+    assert "do not know an object" in out.message
