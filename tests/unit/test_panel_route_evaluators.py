@@ -107,7 +107,8 @@ def test_the_registry_and_the_evaluators_agree_on_which_abilities_exist():
     verdict — a number with no meaning attached."""
     import panel_abilities  # noqa: E402  (web/ is on the path via the recipes test)
 
-    flown = {name for name, a in panel_abilities.REGISTRY.items() if a.route}
+    flown = {name for name, a in panel_abilities.REGISTRY.items() if a.route and a.moves_arm}
+    # #268: look_at has a head route, not an arm route: no arm evaluator.
     assert flown == set(ABILITY_ROUTES) == set(EVALUATORS)
 
 

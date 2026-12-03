@@ -48,10 +48,13 @@ log = logging.getLogger("reachy12.motion.head_follow")
 BACKEND_ENV = "REACHY_SIM_BACKEND"
 SIM_BACKEND = "mujoco-remote"
 
-#: Abilities head follow applies to: the wave and pick-and-place (the crane,
-#: the side-on grasp and the placement all fly through `lift_object` /
-#: `place_on_cell`).
-FOLLOWED_TASKS = ("wave", "lift_object", "place_on_cell")
+#: WHICH JOBS ARE FOLLOWED (#269, owner decision 2026-12-03): every job that
+#: moves the arm or the gripper, decided from what the job moves and not from a
+#: list of task types, so a new arm or gripper ability is followed without
+#: touching this file.  The parent stamps `job["moves_arm"]` (from the ability's
+#: `moves_arm`; a recovery flight always moves the arm).  A job that moves
+#: neither (look_at, a question, a refusal) has no follower.
+MOVES_KEY = "moves_arm"
 
 #: How often the interpolated neck goal is written between aim updates.  Not a
 #: head-follow tunable (those are in `recovery_defaults`): it only keeps
@@ -90,8 +93,8 @@ def head_follow_allowed(job: Dict[str, Any], env: Optional[Dict[str, str]] = Non
     if not block.get("enabled"):
         why = str(block.get("reason") or "the job did not enable head follow")
         return False, (why if why.startswith("off") else "off: " + why)
-    if job.get("task_type") not in FOLLOWED_TASKS:
-        return False, "off: head follow applies to the wave and pick-and-place only"
+    if job.get(MOVES_KEY) is not True:
+        return False, "off: the job moves neither the arm nor the gripper"
     backend = str(env.get(BACKEND_ENV, "")).strip().lower()
     if backend != SIM_BACKEND:
         return False, ("off: the backend is not the simulator "

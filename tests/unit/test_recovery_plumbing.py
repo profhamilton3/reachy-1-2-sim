@@ -275,6 +275,8 @@ def executor(link, worker, backend="mujoco-remote"):
     ex._motion_lock = threading.Lock()
     ex._motion_epoch = 0
     ex._epoch_lock = threading.Lock()
+    from panel_head_follow import HeadFollowSwitch
+    ex.head_follow = HeadFollowSwitch(env={})      # #269: flights read the switch
     ex._sdk_host, ex._sdk_port = "localhost", 50051
     ex.available = lambda proposal=None: (True, "")
     ex.recovery_context = lambda: {"backend": backend,

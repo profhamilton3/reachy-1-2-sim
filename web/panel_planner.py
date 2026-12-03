@@ -539,6 +539,8 @@ class DeterministicPlanner:
         card, the revalidator and the executor all read that absence as the
         answer it is.
         """
+        if match.name == "look_at":
+            return self._look_proposal(match)
         ability = match.ability
         cell = match.slots.get(SLOT_CELL) or None
         obj = match.slots.get(SLOT_OBJECT) or None
@@ -645,6 +647,63 @@ class DeterministicPlanner:
             summary=summary,
             state_evidence=_ability_evidence(match, scene),
         )
+        return PlannerOutcome(kind="proposal", proposal=proposal)
+
+    def _look_proposal(self, match) -> PlannerOutcome:
+        """A head-only look (#268): at the board, a grid cell, or any object or
+        destination in the scene.  Nothing about reach or the board's occupancy
+        applies: the head looks at what the arm could not touch.  The target is
+        carried as `state_evidence["look"]`; the executor turns it into a point
+        and the neck's own limits decide whether the head can face it."""
+        scene = self._scene_provider()
+        if scene.error:
+            return _unsupported(f"I cannot read the scene right now: {scene.error}")
+        phrase = (match.slots.get(SLOT_OBJECT) or match.slots.get(SLOT_CELL) or "")
+        key = _id_key(_strip_article(_normalise(phrase)))
+        look: Dict[str, Any] = {}
+        cell = oid = None
+        if key in {_id_key(w) for w in abilities.SLOT_LOOK_BOARD_WORDS}:
+            look = {"kind": "board"}
+            summary = "look at the board"
+        elif _CELL_RE.fullmatch(_normalise(phrase).strip()):
+            cell = _match_cell(phrase, scene)
+            if cell not in scene.cells:
+                return _clarify(f"There is no cell called {cell} in this scene. "
+                                "Pick one of these.", sorted(scene.cells), SLOT_CELL)
+            look = {"kind": "cell", "id": cell}
+            summary = f"look at {cell}"
+        else:
+            oid = _match_object_id(phrase, scene)
+            kind = "object"
+            if oid is None:
+                oid = _match_destination_id(phrase, scene)
+                kind = "destination"
+            if oid is None:
+                return _clarify(
+                    f"I do not know anything called \"{phrase}\" to look at. "
+                    "I can look at the board, a cell or one of these.",
+                    sorted(list(scene.objects) + list(scene.destinations)),
+                    SLOT_OBJECT)
+            pos = (scene.objects[oid].position if kind == "object"
+                   else scene.destinations[oid].position)
+            if pos is None:
+                return _unsupported(
+                    f"I cannot see where {oid} is right now, so I do not know "
+                    "where to turn my head.")
+            look = {"kind": kind, "id": oid, "position": list(pos)}
+            summary = f"look at {oid}"
+        match.slots.pop(SLOT_OBJECT, None)
+        ability = match.ability
+        proposal = Proposal(
+            plan_id=uuid.uuid4().hex, plan_version=0, task_type="look_at",
+            arm=match.arm, cell=cell, object_id=oid,
+            route=ability.route, route_version=ability.route_version,
+            brief_reason=("turn my head only; my arm and gripper do not move"),
+            requires_confirmation=ability.requires_confirmation,
+            scene_name=scene.name, summary=summary,
+            state_evidence={"action": "look_at", "look": look,
+                            "scene_revision": scene.scene_revision,
+                            "live": scene.live})
         return PlannerOutcome(kind="proposal", proposal=proposal)
 
     def _promoted_recipe(self, ability, match, scene):
@@ -1002,6 +1061,16 @@ class LiveProposalValidator:
         perfectly happy to hover over.  One rule covering all of them would
         pass silently for every ability it was not written for.
         """
+        if action == "look_at":
+            # A look is not a reach: no reach, occupancy or drift rule applies,
+            # only that the thing looked at is still in the scene.
+            if proposal.cell is not None and proposal.cell not in scene.cells:
+                return False, f"{proposal.cell} is no longer in this scene."
+            oid = proposal.object_id
+            if oid is not None and oid not in scene.objects \
+                    and oid not in scene.destinations:
+                return False, f"{oid} is no longer in this scene."
+            return True, ""
         cell_name = evidence.get("cell") or proposal.cell
         if cell_name is not None:
             cell = scene.cells.get(cell_name)

@@ -350,6 +350,26 @@ def run_recovery_fly(job, conn, *, emit=None, should_abort=None,
         return min((c.distance for c in clear.values()), default=None)
 
     io = _FlyIO(robot, robot.r_arm, scene, monitor or MONITOR, wait_for_motors)
-    return RJ.run_fly(job, io, scene=scene, should_abort=should_abort, emit=phase,
-                      footprint=footprint, route_check=R.check_route,
-                      rollout=ROLLOUT.request)
+    # HEAD FOLLOW (#269): a recovery flight (and the learning-mode override,
+    # which is one) moves the arm, so it is followed like any arm job.  Started
+    # after the guard and the scene load, stopped and joined whatever happens.
+    import head_follower as HF
+    follow, follow_off = HF.start_session(
+        dict(job, task_type="recovery_fly", moves_arm=True), robot, robot.r_arm,
+        emit_confirm=emit_confirm)
+    run_phase = phase
+    if follow is not None:
+        def run_phase(name):
+            phase(name)
+            follow.confirm(str(name))
+    try:
+        out = RJ.run_fly(job, io, scene=scene, should_abort=should_abort,
+                         emit=run_phase, footprint=footprint,
+                         route_check=R.check_route, rollout=ROLLOUT.request)
+        if follow is not None:
+            follow.confirm("finished")
+    finally:
+        record = follow.stop() if follow is not None else follow_off
+    if isinstance(out, dict):
+        out = dict(out, head_follow=record)
+    return out
