@@ -19,6 +19,11 @@ Method: `grep` for `<site`, `site name`, `sitegroup` in `native_mujoco/`, `scene
 
 `before_after_stereo.png`: Pool scene, head aimed at the right tip, arm at `rig_routes.WAVE_A`, left | right; top row r_tip drawn (the old model), bottom row shipped. `render_before_after.py`, `render_before_after.json`. The sphere sits mostly behind the finger; 86 pixels differ. At `gaze.BOARD_VIEW` the right gripper is not in view, so the Pool-scene board_view test passes before and after (a guard test proves the check can see a drawn site).
 
-## Hashes
+## Hashes (updated after the full suite)
 
-No test or code pins the model hash (it is computed at run time: `server.py` `model_sha256`, `summary.py`). Only historical manifests under `docs/reviews/` record the old file hash; they are records and were not touched. Scene hashes do not change (no scene file or compiler output changed).
+The full suite found the pins that change by design; only these were updated:
+- model SHA-256 `da3aeed2...` -> `58786cc2...` (`reachy_1_2.xml`);
+- `tests/unit/test_nsf_part_set.py` `UNCHANGED`: the compiled-MJCF prefixes of the five non-Pool scenes (they embed the robot XML); scene files and the Pool scenes' own pins are untouched;
+- `src/reachy_ai/tasks/recovery/rest_contact_baseline.json`: re-measured with `python3 -m tools.rest_contact_baseline --write`; the measured force is identical (r_forearm mean 5.122891 N), only the model hash and a history entry changed (scene hash unchanged);
+- `test_the_earlier_measurement_is_kept_for_comparison` no longer requires the oldest history entry to carry the current model hash (a history entry keeps the hash it was measured on).
+Historical manifests under `docs/reviews/` are records and were not touched.
