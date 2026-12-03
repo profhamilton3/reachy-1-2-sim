@@ -335,10 +335,24 @@ def run_ability(job: Dict[str, Any], conn: Connection, *,
             follow.stop()
         return _fail(f"I have no runner wired up for {job.get('task_type')}")
 
+    # PHASE CONFIRMATIONS (#269): the wave confirms at its apexes and the crane
+    # at its boundaries (their own hooks above); every other followed job
+    # confirms at each phase it announces, and once more when it finishes, so a
+    # point, a rest or a stow, and any future arm ability, has its stereo pair,
+    # projected tip and phase in the job record.
+    own_boundaries = job.get("task_type") in ("wave", "lift_object", "place_on_cell")
+    run_phase = phase
+    if follow is not None and not own_boundaries:
+        def run_phase(name):
+            phase(name)
+            follow.confirm(str(name))
+
     failure = None
     flown: List[str] = []
     try:
-        flown = runner(arm, should_abort=abort, on_phase=phase)
+        flown = runner(arm, should_abort=abort, on_phase=run_phase)
+        if follow is not None and not own_boundaries:
+            follow.confirm("finished")
     except M.RecoveryNeeded as exc:
         failure = _fail(str(exc), recovery_needed=True)
     except M.RouteError as exc:
@@ -800,7 +814,80 @@ def run_pick_place(job: Dict[str, Any], conn: Connection, *,
     return {"status": "moved"}
 
 
-JOBS = {"ability": run_ability, "pick_place": run_pick_place,
+#: How short a head-only look may be, and (with the neck's speed limit) how
+#: long: the existing head-follow speed limit, never faster (#268).
+LOOK_MIN_DURATION_S = 1.0
+
+
+def run_look_at(job: Dict[str, Any], conn: Connection, *,
+                emit: Phase = None, should_abort: Abort = None,
+                emit_confirm=None) -> Dict[str, Any]:
+    """Turn the head to the job's target.  THE NECK ONLY: it writes
+    neck_roll, neck_pitch and neck_yaw and nothing else, never touches the
+    arm or the gripper, and has no follower (a job that moves neither is not
+    followed; #269).  The gate (`_run_job`) has already passed.  The angles are
+    refused, not clamped, when the target is outside the neck's travel, and the
+    move takes at least LOOK_MIN_DURATION_S and never exceeds the head-follow
+    neck speed."""
+    _ensure_paths()
+    from reachy_ai.motion import gaze
+    from reachy_ai.motion import primitives as P
+    from reachy_ai.tasks import recovery_defaults as D
+
+    phase = emit or (lambda _n: None)
+    target = job.get("target") or {}
+    if target.get("kind") == "board":
+        pose = target.get("neck") or gaze.BOARD_VIEW
+        pitch, yaw = float(pose["neck_pitch"]), float(pose["neck_yaw"])
+    else:
+        xyz = target.get("xyz")
+        if not xyz or len(xyz) != 3:
+            return _fail("the look has no target point")
+        xyz = tuple(float(v) for v in xyz)
+        if not gaze.can_look_at(xyz):
+            return _fail("the target is outside the neck's travel; I will not "
+                         "aim at the limit and call it a look")
+        pitch, yaw = gaze.neck_angles_for(xyz)
+    if not (gaze.PITCH_LIMITS[0] <= pitch <= gaze.PITCH_LIMITS[1]
+            and gaze.YAW_LIMITS[0] <= yaw <= gaze.YAW_LIMITS[1]):
+        return _fail("the look pose is outside the neck's travel")
+    phase("connecting to the head")
+    robot = conn.robot()
+    head = getattr(robot, "head", None) if robot is not None else None
+    if head is None:
+        return _fail("the SDK connection has no head")
+    try:
+        robot.turn_on("head")
+    except Exception as exc:                          # noqa: BLE001
+        print(f"turn_on(head): {exc!r}", file=sys.stderr)
+    for name in HF.NECK_JOINTS:
+        try:
+            getattr(head, name).compliant = False
+        except Exception:                             # noqa: BLE001
+            pass
+    time.sleep(0.1)
+    now = (float(head.neck_pitch.present_position),
+           float(head.neck_yaw.present_position))
+    duration = max(LOOK_MIN_DURATION_S,
+                   max(abs(pitch - now[0]), abs(yaw - now[1]))
+                   / D.HEAD_FOLLOW_SPEED_DEG_S)
+    phase(f"turning the head to {target.get('id')}")
+    P.smooth_move(head, {"neck_roll": 0.0, "neck_pitch": pitch, "neck_yaw": yaw},
+                  duration)
+    time.sleep(0.3)
+    return {"status": "moved",
+            "look_at": {"target": target,
+                        "neck_goal": {"neck_pitch": pitch, "neck_yaw": yaw},
+                        "neck_measured": {n: round(float(getattr(head, n).present_position), 2)
+                                          for n in HF.NECK_JOINTS},
+                        "duration_s": round(duration, 2),
+                        "joints_written": list(HF.NECK_JOINTS)},
+            "head_follow": job.get("head_follow") or {
+                "enabled": False,
+                "reason": "off: the job moves neither the arm nor the gripper"}}
+
+
+JOBS = {"ability": run_ability, "look_at": run_look_at, "pick_place": run_pick_place,
         # #213 (stage B): the recovery jobs.  Each calls the simulator-only guard
         # first; `recovery_fly` reads the contact monitor through the parent.
         "recovery_plan": RJ.run_recovery_plan,

@@ -141,6 +141,8 @@ class DestinationView:
     destination_id: str
     tags: List[str] = field(default_factory=list)
     label: str = ""
+    #: Live world position when a snapshot reports it (look_at needs it, #268).
+    position: Optional[tuple] = None
 
 
 @dataclass
@@ -275,6 +277,11 @@ def apply_snapshot(view: SceneView, snapshot) -> SceneView:
             (c.name for c in view.cells.values() if c.contains(pos)), None
         )
         obj.on_board = obj.cell is not None
+
+    for dest in view.destinations.values():
+        pos = snapshot.objects.get(dest.destination_id)
+        if pos is not None:
+            dest.position = pos
 
     for cell in view.cells.values():
         cell.occupant = next(

@@ -1,0 +1,2397 @@
+{
+ "1: wave": {
+  "detail": "My arm is at present, and the board is as it was.",
+  "evidence": {
+   "command_poll_fixed": true,
+   "final_posture": "present",
+   "head_follow": {
+    "switch": {
+     "enabled": true,
+     "reason": "on: default in the simulator",
+     "values": {
+      "CONFIRM_DEPTH_TOL_M": 0.04,
+      "CONFIRM_WINDOW_M": 0.015,
+      "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+      "HEAD_FOLLOW_RATE_HZ": 5.0,
+      "HEAD_FOLLOW_SPEED_DEG_S": 40.0,
+      "LOOK_BOARD_CELL_MARGIN_M": 0.02,
+      "LOOK_BOARD_READ_MAX_AGE_S": 60.0,
+      "LOOK_MAX_POSES": 4,
+      "LOOK_NECK_OFFSET_DEG": 1.5,
+      "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02,
+      "LOOK_WORKSPACE_HEIGHT_M": 0.302,
+      "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+      "PROMOTION_K": 3,
+      "RECOVER_LEG_MAX_DEG": 5.0,
+      "RECOVER_SPEED_DEG_S": 10.0,
+      "RESEAT_CONTACT_FORCE_FACTOR": 1.5,
+      "RESEAT_LANDING_MARGIN_DEG": 2.0,
+      "RESEAT_RADIUS_DEG": 25.0,
+      "RETREAT_LIFT_STEPS_M": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "RETREAT_RULE_VERSION": 2,
+      "ROLLOUT_ACCEPT_DEPTH_M": 0.001,
+      "ROLLOUT_ACCEPT_FORCE_FACTOR": 2.5,
+      "ROLLOUT_BUDGET_S": 5.0,
+      "ROLLOUT_HOLD_S": 0.1,
+      "ROLLOUT_LEGS": 6,
+      "ROLLOUT_MAX_SIM_S": 8.0,
+      "START_CLUSTER_BIN_DEG": 5.0
+     }
+    },
+    "worker": {
+     "clamped_note": null,
+     "clamped_updates": 0,
+     "confirms": 6,
+     "confirms_dropped": 0,
+     "enabled": true,
+     "errors": [],
+     "joints_written": [
+      "neck_roll",
+      "neck_pitch",
+      "neck_yaw"
+     ],
+     "mode": "hold",
+     "state_at_end": "holding",
+     "stream_hz": 20.0,
+     "thread_joined": true,
+     "updates": 5,
+     "values": {
+      "CONFIRM_DEPTH_TOL_M": 0.04,
+      "CONFIRM_WINDOW_M": 0.015,
+      "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+      "HEAD_FOLLOW_RATE_HZ": 5.0,
+      "HEAD_FOLLOW_SPEED_DEG_S": 40.0,
+      "LOOK_BOARD_CELL_MARGIN_M": 0.02,
+      "LOOK_BOARD_READ_MAX_AGE_S": 60.0,
+      "LOOK_MAX_POSES": 4,
+      "LOOK_NECK_OFFSET_DEG": 1.5,
+      "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02,
+      "LOOK_WORKSPACE_HEIGHT_M": 0.302,
+      "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+      "PROMOTION_K": 3,
+      "RECOVER_LEG_MAX_DEG": 5.0,
+      "RECOVER_SPEED_DEG_S": 10.0,
+      "RESEAT_CONTACT_FORCE_FACTOR": 1.5,
+      "RESEAT_LANDING_MARGIN_DEG": 2.0,
+      "RESEAT_RADIUS_DEG": 25.0,
+      "RETREAT_LIFT_STEPS_M": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "RETREAT_RULE_VERSION": 2,
+      "ROLLOUT_ACCEPT_DEPTH_M": 0.001,
+      "ROLLOUT_ACCEPT_FORCE_FACTOR": 2.5,
+      "ROLLOUT_BUDGET_S": 5.0,
+      "ROLLOUT_HOLD_S": 0.1,
+      "ROLLOUT_LEGS": 6,
+      "ROLLOUT_MAX_SIM_S": 8.0,
+      "START_CLUSTER_BIN_DEG": 5.0
+     },
+     "wave": {
+      "margin_px": 223.7,
+      "mode": "hold",
+      "neck_pitch": -11.9,
+      "neck_yaw": -39.5,
+      "points": [
+       [
+        0.6658517166507507,
+        -0.3519677485560063,
+        1.3273449980330332
+       ],
+       [
+        0.5656401290440851,
+        -0.32667983603740547,
+        1.281104328209682
+       ],
+       [
+        0.6407691792635298,
+        -0.28411139673392394,
+        1.3594854110313614
+       ],
+       [
+        0.5656401290440851,
+        -0.32667983603740547,
+        1.281104328209682
+       ]
+      ],
+      "zoom": "out"
+     },
+     "zoom": {
+      "previous": [
+       "zero",
+       "zero"
+      ],
+      "requested": "out",
+      "restored": [
+       {
+        "how": "homing",
+        "ok": true,
+        "read_back": "zero"
+       },
+       {
+        "how": "homing",
+        "ok": true,
+        "read_back": "zero"
+       }
+      ],
+      "results": [
+       {
+        "how": "setter",
+        "ok": true,
+        "read_back": "out"
+       },
+       {
+        "how": "setter",
+        "ok": true,
+        "read_back": "out"
+       }
+      ],
+      "state": "out"
+     },
+     "zoom_restore_delayed_s": 0.0
+    }
+   },
+   "object_displacement_m": {
+    "NSF-BLK70": 0.0,
+    "NSF-BLK70-H": 0.0,
+    "NSF-BLK90": 0.0,
+    "NSF-BLK90-H": 0.0,
+    "NSF-CYL70": 0.0,
+    "NSF-CYL70-H": 0.0,
+    "NSF-CYL90": 0.0,
+    "NSF-CYL90-H": 0.0,
+    "NSF-TRI70": 1e-05,
+    "NSF-TRI90": 2e-05,
+    "blue_cylinder": 0.0,
+    "foam_block": 0.0,
+    "part110_a": 0.0,
+    "part110_b": 0.0,
+    "part111_a": 0.0,
+    "part111_b": 0.0,
+    "part120_a": 0.0,
+    "part120_b": 0.0,
+    "part121_a": 0.0,
+    "part121_b": 0.0,
+    "part210_a": 0.0,
+    "part210_b": 0.0,
+    "part211_a": 0.0,
+    "part211_b": 0.0,
+    "part220_a": 0.0,
+    "part220_b": 0.0,
+    "part221_a": 0.0,
+    "part221_b": 0.0,
+    "pool_box_1": 0.0,
+    "pool_box_2": 0.0,
+    "pool_box_3": 0.0,
+    "pool_box_4": 0.0,
+    "pool_box_5": 0.0,
+    "pool_cyl_1": 0.0,
+    "pool_cyl_2": 0.0,
+    "pool_cyl_3": 0.0,
+    "pool_cyl_4": 0.0,
+    "pool_cyl_5": 0.0,
+    "red_cube": 0.0,
+    "soda_can": 0.0
+   },
+   "object_drift": {},
+   "phase_confirmations": {
+    "depth_tol_m": 0.04,
+    "dropped": 0,
+    "input_source": "sim_truth",
+    "own_bodies": [
+     "r_wrist2hand"
+    ],
+    "phases": [
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.11,
+       "r_elbow_pitch": -79.7,
+       "r_forearm_yaw": -59.84,
+       "r_gripper": -45.04,
+       "r_shoulder_pitch": -68.94,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 25.03,
+       "r_wrist_roll": -30.0
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.08,
+      "distortion": false,
+      "event": {
+       "apex": "A"
+      },
+      "follow": {
+       "clamped": false,
+       "mode": "hold",
+       "state": "holding"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 20000,
+        "sha256": "f6d91b98ab45803d80da56e2abdd3fc2bb3414cc064700056cecb88032b951e6"
+       },
+       "right": {
+        "bytes": 19305,
+        "sha256": "9d5712742e3ade493ec4d5b04ffd34546723c289a90c6d088a0b75836a1c423d"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -11.7,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.5
+      },
+      "phase": "wave apex",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        327.25,
+        240.75
+       ],
+       "right": [
+        300.71,
+        240.75
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         334.22,
+         241.46
+        ],
+        "right": [
+         282.85,
+         241.43
+        ]
+       },
+       "out": {
+        "left": [
+         327.25,
+         240.75
+        ],
+        "right": [
+         300.71,
+         240.75
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 56760,
+      "sim_time_s": 113.51999999991683,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.67091,
+       -0.35117,
+       1.31733
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.21,
+        -0.32
+       ],
+       "right": [
+        -0.22,
+        -0.32
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 27,
+        "depth_m": 0.5686,
+        "hand_pixels": 86,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 327.04,
+        "v": 240.43,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 20,
+        "depth_m": 0.5686,
+        "hand_pixels": 93,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 300.49,
+        "v": 240.43,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:29.960273Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.14,
+       "r_elbow_pitch": -79.73,
+       "r_forearm_yaw": 59.62,
+       "r_gripper": -44.99,
+       "r_shoulder_pitch": -68.95,
+       "r_shoulder_roll": -24.84,
+       "r_wrist_pitch": -24.93,
+       "r_wrist_roll": 29.89
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.042,
+      "distortion": false,
+      "event": {
+       "apex": "B"
+      },
+      "follow": {
+       "clamped": false,
+       "mode": "hold",
+       "state": "holding"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 20426,
+        "sha256": "834e50b306dddb2bd0624c1a967e58628f838340f07408b8837b91e38f99f0c6"
+       },
+       "right": {
+        "bytes": 19780,
+        "sha256": "10ab6e18e2aa41a68fc35b934f98933f7f0ad5a2654934bf7b89a3f185c2d344"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -11.71,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.51
+      },
+      "phase": "wave apex",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        312.75,
+        226.89
+       ],
+       "right": [
+        282.97,
+        226.89
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         305.78,
+         214.37
+        ],
+        "right": [
+         248.71,
+         214.88
+        ]
+       },
+       "out": {
+        "left": [
+         312.75,
+         226.89
+        ],
+        "right": [
+         282.97,
+         226.89
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 57651,
+      "sim_time_s": 115.30199999991268,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.64598,
+       -0.28303,
+       1.35065
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.24,
+        -0.3
+       ],
+       "right": [
+        -0.25,
+        -0.3
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 127,
+        "depth_m": 0.5067,
+        "hand_pixels": 22,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 312.51,
+        "v": 226.59,
+        "visible_pixels": 149,
+        "window_px": 7
+       },
+       "right": {
+        "clear_pixels": 100,
+        "depth_m": 0.5067,
+        "hand_pixels": 49,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 282.72,
+        "v": 226.59,
+        "visible_pixels": 149,
+        "window_px": 7
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:31.771266Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.11,
+       "r_elbow_pitch": -79.7,
+       "r_forearm_yaw": -59.64,
+       "r_gripper": -45.04,
+       "r_shoulder_pitch": -68.94,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 24.97,
+       "r_wrist_roll": -29.93
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.08,
+      "distortion": false,
+      "event": {
+       "apex": "A"
+      },
+      "follow": {
+       "clamped": false,
+       "mode": "hold",
+       "state": "holding"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 19980,
+        "sha256": "beb66c9873003cd10be078df1646dacfeddecd96f5041ca16318d71af7cd4d9c"
+       },
+       "right": {
+        "bytes": 19312,
+        "sha256": "18d98ce5c33b50f44cf72d6abd18701aa125812186612c698729ffc8fc0b98ac"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -11.71,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.51
+      },
+      "phase": "wave apex",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        327.29,
+        240.72
+       ],
+       "right": [
+        300.75,
+        240.72
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         334.3,
+         241.4
+        ],
+        "right": [
+         282.94,
+         241.37
+        ]
+       },
+       "out": {
+        "left": [
+         327.29,
+         240.72
+        ],
+        "right": [
+         300.75,
+         240.72
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 58575,
+      "sim_time_s": 117.14999999990837,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.67081,
+       -0.35137,
+       1.31749
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.19,
+        -0.34
+       ],
+       "right": [
+        -0.2,
+        -0.34
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 27,
+        "depth_m": 0.5687,
+        "hand_pixels": 86,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 327.1,
+        "v": 240.38,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 20,
+        "depth_m": 0.5687,
+        "hand_pixels": 93,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 300.55,
+        "v": 240.38,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:33.583100Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.14,
+       "r_elbow_pitch": -79.73,
+       "r_forearm_yaw": 59.6,
+       "r_gripper": -44.99,
+       "r_shoulder_pitch": -68.95,
+       "r_shoulder_roll": -24.84,
+       "r_wrist_pitch": -24.92,
+       "r_wrist_roll": 29.88
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.049,
+      "distortion": false,
+      "event": {
+       "apex": "B"
+      },
+      "follow": {
+       "clamped": false,
+       "mode": "hold",
+       "state": "holding"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 20432,
+        "sha256": "592c7d8a23ee20f81ff7f3f046160852a9f056c9e940cdf79b7eef4941dd60e3"
+       },
+       "right": {
+        "bytes": 19784,
+        "sha256": "26e97fb11e1c1a9cdba41bf564ec75ea64fd0d601761258b78df4ad7b8d48ff5"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -11.71,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.51
+      },
+      "phase": "wave apex",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        312.76,
+        226.88
+       ],
+       "right": [
+        282.98,
+        226.88
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         305.8,
+         214.35
+        ],
+        "right": [
+         248.72,
+         214.86
+        ]
+       },
+       "out": {
+        "left": [
+         312.76,
+         226.88
+        ],
+        "right": [
+         282.98,
+         226.88
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 59466,
+      "sim_time_s": 118.93199999990422,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.64596,
+       -0.28304,
+       1.35068
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.24,
+        -0.3
+       ],
+       "right": [
+        -0.26,
+        -0.3
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 126,
+        "depth_m": 0.5067,
+        "hand_pixels": 23,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 312.52,
+        "v": 226.58,
+        "visible_pixels": 149,
+        "window_px": 7
+       },
+       "right": {
+        "clear_pixels": 100,
+        "depth_m": 0.5067,
+        "hand_pixels": 49,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 282.72,
+        "v": 226.58,
+        "visible_pixels": 149,
+        "window_px": 7
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:35.393719Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.11,
+       "r_elbow_pitch": -79.7,
+       "r_forearm_yaw": -59.47,
+       "r_gripper": -45.04,
+       "r_shoulder_pitch": -68.94,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 24.92,
+       "r_wrist_roll": -29.87
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.089,
+      "distortion": false,
+      "event": {
+       "apex": "A"
+      },
+      "follow": {
+       "clamped": false,
+       "mode": "hold",
+       "state": "holding"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 19982,
+        "sha256": "a988d3b1a29f3ab2d522eda76651c7ae7b5cd8fc5f6e873d088c78389badba04"
+       },
+       "right": {
+        "bytes": 19314,
+        "sha256": "6d9b36001ab3a4cb30b0a483ce10914cd2ef345db9e4c2f117964bab15932d79"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -11.71,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.51
+      },
+      "phase": "wave apex",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        327.36,
+        240.67
+       ],
+       "right": [
+        300.82,
+        240.67
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         334.43,
+         241.3
+        ],
+        "right": [
+         283.07,
+         241.28
+        ]
+       },
+       "out": {
+        "left": [
+         327.36,
+         240.67
+        ],
+        "right": [
+         300.82,
+         240.67
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 60390,
+      "sim_time_s": 120.77999999989991,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.67072,
+       -0.35154,
+       1.31763
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.19,
+        -0.34
+       ],
+       "right": [
+        -0.2,
+        -0.34
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 27,
+        "depth_m": 0.5687,
+        "hand_pixels": 86,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 327.17,
+        "v": 240.33,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 20,
+        "depth_m": 0.5687,
+        "hand_pixels": 93,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 300.62,
+        "v": 240.33,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:37.202609Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.14,
+       "r_elbow_pitch": -79.73,
+       "r_forearm_yaw": 59.58,
+       "r_gripper": -44.99,
+       "r_shoulder_pitch": -68.95,
+       "r_shoulder_roll": -24.84,
+       "r_wrist_pitch": -24.92,
+       "r_wrist_roll": 29.88
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.066,
+      "distortion": false,
+      "event": {
+       "apex": "B"
+      },
+      "follow": {
+       "clamped": false,
+       "mode": "hold",
+       "state": "holding"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 20438,
+        "sha256": "c741116f5850e32eb416b2000753e51e9267139af9589947b88ac79b7612c758"
+       },
+       "right": {
+        "bytes": 19781,
+        "sha256": "dd1229334720dfc842f1da7ee431eda610f1a8157aa914e04465f1562071fc1b"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -11.71,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.51
+      },
+      "phase": "wave apex",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        312.76,
+        226.87
+       ],
+       "right": [
+        282.98,
+        226.87
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         305.8,
+         214.34
+        ],
+        "right": [
+         248.72,
+         214.85
+        ]
+       },
+       "out": {
+        "left": [
+         312.76,
+         226.87
+        ],
+        "right": [
+         282.98,
+         226.87
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 61281,
+      "sim_time_s": 122.56199999989576,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.64594,
+       -0.28303,
+       1.35069
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.24,
+        -0.29
+       ],
+       "right": [
+        -0.25,
+        -0.29
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 126,
+        "depth_m": 0.5067,
+        "hand_pixels": 23,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 312.52,
+        "v": 226.58,
+        "visible_pixels": 149,
+        "window_px": 7
+       },
+       "right": {
+        "clear_pixels": 100,
+        "depth_m": 0.5067,
+        "hand_pixels": 49,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 282.73,
+        "v": 226.58,
+        "visible_pixels": 149,
+        "window_px": 7
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:39.009117Z",
+      "zoom_level": "out"
+     }
+    ],
+    "thread_joined": true,
+    "window_m": 0.015
+   },
+   "route": "WAVE",
+   "sim_step_end": 62330,
+   "sim_step_start": 50420,
+   "start_posture": "rest",
+   "waypoints_flown": [
+    "REST_OUT",
+    "PRESENT_SHUT",
+    "PRESENT",
+    "wave x3"
+   ]
+  },
+  "state": "completed",
+  "task_type": "wave"
+ },
+ "2: point at r2c2": {
+  "detail": "I hovered over it \u2014 cell_r2c2 at a 12 cm hover, missed by 0.6 cm, lifted 0 cm. That is a hover, not a calibrated ray. My arm is back at present, and the board is as it was.",
+  "evidence": {
+   "command_poll_fixed": true,
+   "final_posture": "present",
+   "head_follow": {
+    "switch": {
+     "enabled": true,
+     "reason": "on: default in the simulator",
+     "values": {
+      "CONFIRM_DEPTH_TOL_M": 0.04,
+      "CONFIRM_WINDOW_M": 0.015,
+      "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+      "HEAD_FOLLOW_RATE_HZ": 5.0,
+      "HEAD_FOLLOW_SPEED_DEG_S": 40.0,
+      "LOOK_BOARD_CELL_MARGIN_M": 0.02,
+      "LOOK_BOARD_READ_MAX_AGE_S": 60.0,
+      "LOOK_MAX_POSES": 4,
+      "LOOK_NECK_OFFSET_DEG": 1.5,
+      "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02,
+      "LOOK_WORKSPACE_HEIGHT_M": 0.302,
+      "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+      "PROMOTION_K": 3,
+      "RECOVER_LEG_MAX_DEG": 5.0,
+      "RECOVER_SPEED_DEG_S": 10.0,
+      "RESEAT_CONTACT_FORCE_FACTOR": 1.5,
+      "RESEAT_LANDING_MARGIN_DEG": 2.0,
+      "RESEAT_RADIUS_DEG": 25.0,
+      "RETREAT_LIFT_STEPS_M": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "RETREAT_RULE_VERSION": 2,
+      "ROLLOUT_ACCEPT_DEPTH_M": 0.001,
+      "ROLLOUT_ACCEPT_FORCE_FACTOR": 2.5,
+      "ROLLOUT_BUDGET_S": 5.0,
+      "ROLLOUT_HOLD_S": 0.1,
+      "ROLLOUT_LEGS": 6,
+      "ROLLOUT_MAX_SIM_S": 8.0,
+      "START_CLUSTER_BIN_DEG": 5.0
+     }
+    },
+    "worker": {
+     "clamped_note": null,
+     "clamped_updates": 0,
+     "confirms": 2,
+     "confirms_dropped": 0,
+     "enabled": true,
+     "errors": [],
+     "joints_written": [
+      "neck_roll",
+      "neck_pitch",
+      "neck_yaw"
+     ],
+     "mode": "track",
+     "state_at_end": "tracking",
+     "stream_hz": 20.0,
+     "thread_joined": true,
+     "updates": 26,
+     "values": {
+      "CONFIRM_DEPTH_TOL_M": 0.04,
+      "CONFIRM_WINDOW_M": 0.015,
+      "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+      "HEAD_FOLLOW_RATE_HZ": 5.0,
+      "HEAD_FOLLOW_SPEED_DEG_S": 40.0,
+      "LOOK_BOARD_CELL_MARGIN_M": 0.02,
+      "LOOK_BOARD_READ_MAX_AGE_S": 60.0,
+      "LOOK_MAX_POSES": 4,
+      "LOOK_NECK_OFFSET_DEG": 1.5,
+      "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02,
+      "LOOK_WORKSPACE_HEIGHT_M": 0.302,
+      "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+      "PROMOTION_K": 3,
+      "RECOVER_LEG_MAX_DEG": 5.0,
+      "RECOVER_SPEED_DEG_S": 10.0,
+      "RESEAT_CONTACT_FORCE_FACTOR": 1.5,
+      "RESEAT_LANDING_MARGIN_DEG": 2.0,
+      "RESEAT_RADIUS_DEG": 25.0,
+      "RETREAT_LIFT_STEPS_M": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "RETREAT_RULE_VERSION": 2,
+      "ROLLOUT_ACCEPT_DEPTH_M": 0.001,
+      "ROLLOUT_ACCEPT_FORCE_FACTOR": 2.5,
+      "ROLLOUT_BUDGET_S": 5.0,
+      "ROLLOUT_HOLD_S": 0.1,
+      "ROLLOUT_LEGS": 6,
+      "ROLLOUT_MAX_SIM_S": 8.0,
+      "START_CLUSTER_BIN_DEG": 5.0
+     },
+     "wave": null,
+     "zoom": {
+      "previous": [
+       "zero",
+       "zero"
+      ],
+      "requested": "out",
+      "restored": [
+       {
+        "how": "homing",
+        "ok": true,
+        "read_back": "zero"
+       },
+       {
+        "how": "homing",
+        "ok": true,
+        "read_back": "zero"
+       }
+      ],
+      "results": [
+       {
+        "how": "setter",
+        "ok": true,
+        "read_back": "out"
+       },
+       {
+        "how": "setter",
+        "ok": true,
+        "read_back": "out"
+       }
+      ],
+      "state": "out"
+     },
+     "zoom_restore_delayed_s": 0.5
+    }
+   },
+   "object_displacement_m": {
+    "NSF-BLK70": 0.0,
+    "NSF-BLK70-H": 0.0,
+    "NSF-BLK90": 0.0,
+    "NSF-BLK90-H": 0.0,
+    "NSF-CYL70": 0.0,
+    "NSF-CYL70-H": 0.0,
+    "NSF-CYL90": 0.0,
+    "NSF-CYL90-H": 0.0,
+    "NSF-TRI70": 0.0,
+    "NSF-TRI90": 2e-05,
+    "blue_cylinder": 0.0,
+    "foam_block": 0.0,
+    "part110_a": 0.0,
+    "part110_b": 0.0,
+    "part111_a": 0.0,
+    "part111_b": 0.0,
+    "part120_a": 0.0,
+    "part120_b": 0.0,
+    "part121_a": 0.0,
+    "part121_b": 0.0,
+    "part210_a": 0.0,
+    "part210_b": 0.0,
+    "part211_a": 0.0,
+    "part211_b": 0.0,
+    "part220_a": 0.0,
+    "part220_b": 0.0,
+    "part221_a": 0.0,
+    "part221_b": 0.0,
+    "pool_box_1": 0.0,
+    "pool_box_2": 0.0,
+    "pool_box_3": 0.0,
+    "pool_box_4": 0.0,
+    "pool_box_5": 0.0,
+    "pool_cyl_1": 0.0,
+    "pool_cyl_2": 0.0,
+    "pool_cyl_3": 0.0,
+    "pool_cyl_4": 0.0,
+    "pool_cyl_5": 0.0,
+    "red_cube": 0.0,
+    "soda_can": 0.0
+   },
+   "object_drift": {},
+   "phase_confirmations": {
+    "depth_tol_m": 0.04,
+    "dropped": 0,
+    "input_source": "sim_truth",
+    "own_bodies": [
+     "r_wrist2hand"
+    ],
+    "phases": [
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.09,
+       "r_elbow_pitch": -79.72,
+       "r_forearm_yaw": -0.02,
+       "r_gripper": -45.03,
+       "r_shoulder_pitch": -68.96,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 0.07,
+       "r_wrist_roll": -0.04
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.079,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": false,
+       "mode": "track",
+       "state": "tracking"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 17807,
+        "sha256": "3b38af9715d901e7963c3bcdb98b0c99cd7369aedfda07ae4a5668e3894f7f8b"
+       },
+       "right": {
+        "bytes": 17869,
+        "sha256": "1fabb28cb2621ad59b1bdf42826272fe5453f11b706025903cc239bb4800544c"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -22.01,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.38
+      },
+      "phase": "approaching cell_r2c2",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        333.77,
+        246.23
+       ],
+       "right": [
+        305.91,
+        246.23
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         347.0,
+         252.17
+        ],
+        "right": [
+         292.87,
+         251.93
+        ]
+       },
+       "out": {
+        "left": [
+         333.77,
+         246.23
+        ],
+        "right": [
+         305.91,
+         246.23
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 67056,
+      "sim_time_s": 134.11199999991226,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.62416,
+       -0.34561,
+       1.37656
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.3,
+        -0.31
+       ],
+       "right": [
+        -0.3,
+        -0.31
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 94,
+        "depth_m": 0.5419,
+        "hand_pixels": 19,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 333.47,
+        "v": 245.92,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 88,
+        "depth_m": 0.5419,
+        "hand_pixels": 25,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 305.61,
+        "v": 245.92,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:00:50.542195Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.09,
+       "r_elbow_pitch": -79.72,
+       "r_forearm_yaw": -0.02,
+       "r_gripper": -45.03,
+       "r_shoulder_pitch": -68.96,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 0.07,
+       "r_wrist_roll": -0.04
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.103,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": false,
+       "mode": "track",
+       "state": "tracking"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 17785,
+        "sha256": "ac9d67cbfd13ee3095a5fd0b3abbffe3003ba4b0716b06ab67402c175a3808f5"
+       },
+       "right": {
+        "bytes": 17818,
+        "sha256": "de127ff2a49966e63b9906080bdeb0af42775f0774beb8685987c200404e4560"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -21.98,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.35
+      },
+      "phase": "finished",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        333.88,
+        246.14
+       ],
+       "right": [
+        306.03,
+        246.14
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         347.23,
+         252.01
+        ],
+        "right": [
+         293.1,
+         251.77
+        ]
+       },
+       "out": {
+        "left": [
+         333.88,
+         246.14
+        ],
+        "right": [
+         306.03,
+         246.14
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 71874,
+      "sim_time_s": 143.74799999995827,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.62416,
+       -0.34561,
+       1.37656
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.31,
+        -0.31
+       ],
+       "right": [
+        -0.32,
+        -0.31
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 94,
+        "depth_m": 0.5419,
+        "hand_pixels": 19,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 333.57,
+        "v": 245.83,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 88,
+        "depth_m": 0.5419,
+        "hand_pixels": 25,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 305.71,
+        "v": 245.83,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:01:00.160155Z",
+      "zoom_level": "out"
+     }
+    ],
+    "thread_joined": true,
+    "window_m": 0.015
+   },
+   "route": "POINT",
+   "sim_step_end": 72300,
+   "sim_step_start": 64380,
+   "start_posture": "present",
+   "waypoints_flown": [
+    "point: cell_r2c2 at a 12 cm hover",
+    "point: missed by 0.6 cm",
+    "point: lifted 0 cm"
+   ]
+  },
+  "state": "completed",
+  "task_type": "point_cell"
+ },
+ "3: rest your arm": {
+  "detail": "My arm is at rest, and the board is as it was.",
+  "evidence": {
+   "command_poll_fixed": true,
+   "final_posture": "rest",
+   "head_follow": {
+    "switch": {
+     "enabled": true,
+     "reason": "on: default in the simulator",
+     "values": {
+      "CONFIRM_DEPTH_TOL_M": 0.04,
+      "CONFIRM_WINDOW_M": 0.015,
+      "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+      "HEAD_FOLLOW_RATE_HZ": 5.0,
+      "HEAD_FOLLOW_SPEED_DEG_S": 40.0,
+      "LOOK_BOARD_CELL_MARGIN_M": 0.02,
+      "LOOK_BOARD_READ_MAX_AGE_S": 60.0,
+      "LOOK_MAX_POSES": 4,
+      "LOOK_NECK_OFFSET_DEG": 1.5,
+      "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02,
+      "LOOK_WORKSPACE_HEIGHT_M": 0.302,
+      "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+      "PROMOTION_K": 3,
+      "RECOVER_LEG_MAX_DEG": 5.0,
+      "RECOVER_SPEED_DEG_S": 10.0,
+      "RESEAT_CONTACT_FORCE_FACTOR": 1.5,
+      "RESEAT_LANDING_MARGIN_DEG": 2.0,
+      "RESEAT_RADIUS_DEG": 25.0,
+      "RETREAT_LIFT_STEPS_M": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "RETREAT_RULE_VERSION": 2,
+      "ROLLOUT_ACCEPT_DEPTH_M": 0.001,
+      "ROLLOUT_ACCEPT_FORCE_FACTOR": 2.5,
+      "ROLLOUT_BUDGET_S": 5.0,
+      "ROLLOUT_HOLD_S": 0.1,
+      "ROLLOUT_LEGS": 6,
+      "ROLLOUT_MAX_SIM_S": 8.0,
+      "START_CLUSTER_BIN_DEG": 5.0
+     }
+    },
+    "worker": {
+     "clamped_note": "tip outside the gaze's reach",
+     "clamped_updates": 4,
+     "confirms": 5,
+     "confirms_dropped": 0,
+     "enabled": true,
+     "errors": [],
+     "joints_written": [
+      "neck_roll",
+      "neck_pitch",
+      "neck_yaw"
+     ],
+     "mode": "track",
+     "state_at_end": "clamped",
+     "stream_hz": 20.0,
+     "thread_joined": true,
+     "updates": 21,
+     "values": {
+      "CONFIRM_DEPTH_TOL_M": 0.04,
+      "CONFIRM_WINDOW_M": 0.015,
+      "HEAD_FOLLOW_DEADBAND_DEG": 2.0,
+      "HEAD_FOLLOW_RATE_HZ": 5.0,
+      "HEAD_FOLLOW_SPEED_DEG_S": 40.0,
+      "LOOK_BOARD_CELL_MARGIN_M": 0.02,
+      "LOOK_BOARD_READ_MAX_AGE_S": 60.0,
+      "LOOK_MAX_POSES": 4,
+      "LOOK_NECK_OFFSET_DEG": 1.5,
+      "LOOK_ROBOT_SHADOW_MAX_FRACTION": 0.02,
+      "LOOK_WORKSPACE_HEIGHT_M": 0.302,
+      "LOOK_WORKSPACE_KEEPOUT_M": 0.05,
+      "PROMOTION_K": 3,
+      "RECOVER_LEG_MAX_DEG": 5.0,
+      "RECOVER_SPEED_DEG_S": 10.0,
+      "RESEAT_CONTACT_FORCE_FACTOR": 1.5,
+      "RESEAT_LANDING_MARGIN_DEG": 2.0,
+      "RESEAT_RADIUS_DEG": 25.0,
+      "RETREAT_LIFT_STEPS_M": [
+       0.05,
+       0.1,
+       0.15
+      ],
+      "RETREAT_RULE_VERSION": 2,
+      "ROLLOUT_ACCEPT_DEPTH_M": 0.001,
+      "ROLLOUT_ACCEPT_FORCE_FACTOR": 2.5,
+      "ROLLOUT_BUDGET_S": 5.0,
+      "ROLLOUT_HOLD_S": 0.1,
+      "ROLLOUT_LEGS": 6,
+      "ROLLOUT_MAX_SIM_S": 8.0,
+      "START_CLUSTER_BIN_DEG": 5.0
+     },
+     "wave": null,
+     "zoom": {
+      "previous": [
+       "zero",
+       "zero"
+      ],
+      "requested": "out",
+      "restored": [
+       {
+        "how": "homing",
+        "ok": true,
+        "read_back": "zero"
+       },
+       {
+        "how": "homing",
+        "ok": true,
+        "read_back": "zero"
+       }
+      ],
+      "results": [
+       {
+        "how": "setter",
+        "ok": true,
+        "read_back": "out"
+       },
+       {
+        "how": "setter",
+        "ok": true,
+        "read_back": "out"
+       }
+      ],
+      "state": "out"
+     },
+     "zoom_restore_delayed_s": 0.5
+    }
+   },
+   "object_displacement_m": {
+    "NSF-BLK70": 0.0,
+    "NSF-BLK70-H": 0.0,
+    "NSF-BLK90": 0.0,
+    "NSF-BLK90-H": 0.0,
+    "NSF-CYL70": 0.0,
+    "NSF-CYL70-H": 0.0,
+    "NSF-CYL90": 0.0,
+    "NSF-CYL90-H": 0.0,
+    "NSF-TRI70": 2e-05,
+    "NSF-TRI90": 1e-05,
+    "blue_cylinder": 0.0,
+    "foam_block": 0.0,
+    "part110_a": 0.0,
+    "part110_b": 0.0,
+    "part111_a": 0.0,
+    "part111_b": 0.0,
+    "part120_a": 0.0,
+    "part120_b": 0.0,
+    "part121_a": 0.0,
+    "part121_b": 0.0,
+    "part210_a": 0.0,
+    "part210_b": 0.0,
+    "part211_a": 0.0,
+    "part211_b": 0.0,
+    "part220_a": 0.0,
+    "part220_b": 0.0,
+    "part221_a": 0.0,
+    "part221_b": 0.0,
+    "pool_box_1": 0.0,
+    "pool_box_2": 0.0,
+    "pool_box_3": 0.0,
+    "pool_box_4": 0.0,
+    "pool_box_5": 0.0,
+    "pool_cyl_1": 0.0,
+    "pool_cyl_2": 0.0,
+    "pool_cyl_3": 0.0,
+    "pool_cyl_4": 0.0,
+    "pool_cyl_5": 0.0,
+    "red_cube": 0.0,
+    "soda_can": 0.0
+   },
+   "object_drift": {},
+   "phase_confirmations": {
+    "depth_tol_m": 0.04,
+    "dropped": 0,
+    "input_source": "sim_truth",
+    "own_bodies": [
+     "r_wrist2hand"
+    ],
+    "phases": [
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.09,
+       "r_elbow_pitch": -79.72,
+       "r_forearm_yaw": -0.02,
+       "r_gripper": -45.03,
+       "r_shoulder_pitch": -68.96,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 0.07,
+       "r_wrist_roll": -0.04
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.046,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": false,
+       "mode": "track",
+       "state": "off"
+      },
+      "fov_y_deg": 61.0541,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 14543,
+        "sha256": "359d353936e646613da25172346a3781a3aad43b2e59451434f6b56d1cf3951f"
+       },
+       "right": {
+        "bytes": 14536,
+        "sha256": "b99629a749b121a5b8efa5b377683e845a390d1343764eb1fd467edd3623f50e"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -21.98,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.35
+      },
+      "phase": "LOWER_TO_REST",
+      "predicted_for_zoom": "inter",
+      "predicted_px": {
+       "left": [
+        347.23,
+        252.01
+       ],
+       "right": [
+        293.1,
+        251.77
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         347.23,
+         252.01
+        ],
+        "right": [
+         293.1,
+         251.77
+        ]
+       },
+       "out": {
+        "left": [
+         333.88,
+         246.14
+        ],
+        "right": [
+         306.03,
+         246.14
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 75405,
+      "sim_time_s": 150.809999999992,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.62416,
+       -0.34561,
+       1.37656
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.7,
+        -0.62
+       ],
+       "right": [
+        -1.03,
+        -0.38
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 351,
+        "depth_m": 0.5419,
+        "hand_pixels": 90,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 346.53,
+        "v": 251.39,
+        "visible_pixels": 441,
+        "window_px": 12
+       },
+       "right": {
+        "clear_pixels": 320,
+        "depth_m": 0.5419,
+        "hand_pixels": 121,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 292.07,
+        "v": 251.39,
+        "visible_pixels": 441,
+        "window_px": 12
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:01:07.273501Z",
+      "zoom_level": "zero"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.09,
+       "r_elbow_pitch": -79.72,
+       "r_forearm_yaw": -0.02,
+       "r_gripper": -45.03,
+       "r_shoulder_pitch": -68.96,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 0.07,
+       "r_wrist_roll": -0.04
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.132,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": false,
+       "mode": "track",
+       "state": "off"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 17822,
+        "sha256": "cc6e085b69d4c792f60934bb110912725c592f08f3668bccd25515d6ec54dbdc"
+       },
+       "right": {
+        "bytes": 17893,
+        "sha256": "717d0d542485e8ae9baa1a51ee3f7864a43003340351c5a14627a5c88984c3c3"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -21.98,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.35
+      },
+      "phase": "PRESENT_SHUT",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        333.88,
+        246.14
+       ],
+       "right": [
+        306.03,
+        246.14
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         347.23,
+         252.01
+        ],
+        "right": [
+         293.1,
+         251.77
+        ]
+       },
+       "out": {
+        "left": [
+         333.88,
+         246.14
+        ],
+        "right": [
+         306.03,
+         246.14
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 75438,
+      "sim_time_s": 150.8759999999923,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.62416,
+       -0.34561,
+       1.37656
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.37,
+        -0.26
+       ],
+       "right": [
+        -0.38,
+        -0.26
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 110,
+        "depth_m": 0.5419,
+        "hand_pixels": 3,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 333.51,
+        "v": 245.88,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 107,
+        "depth_m": 0.5419,
+        "hand_pixels": 6,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "world",
+        "u": 305.65,
+        "v": 245.88,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:01:07.274078Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": 0.1,
+       "r_elbow_pitch": -79.72,
+       "r_forearm_yaw": -0.02,
+       "r_gripper": 20.0,
+       "r_shoulder_pitch": -68.95,
+       "r_shoulder_roll": -24.83,
+       "r_wrist_pitch": 0.07,
+       "r_wrist_roll": -0.03
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.082,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": false,
+       "mode": "track",
+       "state": "tracking"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 17868,
+        "sha256": "1fada5b61e50e1df11315de889a2f6a503bd748ec3d6253ef76b6f344c3daea9"
+       },
+       "right": {
+        "bytes": 17859,
+        "sha256": "a9b155c1680caae114d5dfe02fb8434c4daa329ba1f4e4cce3ab2807d8a5f9a8"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": -22.02,
+       "neck_roll": 0.19,
+       "neck_yaw": -39.39
+      },
+      "phase": "REST_OUT",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        333.69,
+        246.29
+       ],
+       "right": [
+        305.84,
+        246.29
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         346.86,
+         252.3
+        ],
+        "right": [
+         292.73,
+         252.05
+        ]
+       },
+       "out": {
+        "left": [
+         333.69,
+         246.29
+        ],
+        "right": [
+         305.84,
+         246.29
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 76329,
+      "sim_time_s": 152.6580000000008,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.62423,
+       -0.34554,
+       1.37648
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        -0.3,
+        -0.31
+       ],
+       "right": [
+        -0.31,
+        -0.31
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 11,
+        "depth_m": 0.5419,
+        "hand_pixels": 102,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_finger",
+        "u": 333.39,
+        "v": 245.98,
+        "visible_pixels": 113,
+        "window_px": 6
+       },
+       "right": {
+        "clear_pixels": 11,
+        "depth_m": 0.5419,
+        "hand_pixels": 102,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_finger",
+        "u": 305.53,
+        "v": 245.98,
+        "visible_pixels": 113,
+        "window_px": 6
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:01:09.086917Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": -54.82,
+       "r_elbow_pitch": -80.46,
+       "r_forearm_yaw": 84.51,
+       "r_gripper": 20.05,
+       "r_shoulder_pitch": 0.21,
+       "r_shoulder_roll": -24.28,
+       "r_wrist_pitch": -4.52,
+       "r_wrist_roll": -17.46
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.08,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": false,
+       "mode": "track",
+       "state": "tracking"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 28575,
+        "sha256": "bc71df8aaa3018dac21a9a15599d799e8607d7fb66eaed3c44d4c4ed0d8b3ef5"
+       },
+       "right": {
+        "bytes": 26155,
+        "sha256": "da0fa6e31a13d0eb9049c5dfd15b8c06abc0bcc290eb02e14fd72933980ed32b"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": 47.88,
+       "neck_roll": 0.26,
+       "neck_yaw": -60.83
+      },
+      "phase": "REST",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        333.3,
+        248.93
+       ],
+       "right": [
+        310.37,
+        248.93
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         346.08,
+         257.46
+        ],
+        "right": [
+         301.46,
+         257.11
+        ]
+       },
+       "out": {
+        "left": [
+         333.3,
+         248.93
+        ],
+        "right": [
+         310.37,
+         248.93
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 77979,
+      "sim_time_s": 155.95800000001657,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.41752,
+       -0.58061,
+       0.99356
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        0.46,
+        -1.42
+       ],
+       "right": [
+        0.45,
+        -1.42
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 6,
+        "depth_m": 0.6581,
+        "hand_pixels": 75,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_finger",
+        "u": 333.76,
+        "v": 247.51,
+        "visible_pixels": 81,
+        "window_px": 5
+       },
+       "right": {
+        "clear_pixels": 5,
+        "depth_m": 0.6581,
+        "hand_pixels": 76,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_finger",
+        "u": 310.82,
+        "v": 247.51,
+        "visible_pixels": 81,
+        "window_px": 5
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:01:12.390496Z",
+      "zoom_level": "out"
+     },
+     {
+      "arm_joints_deg": {
+       "r_arm_yaw": -55.11,
+       "r_elbow_pitch": -80.91,
+       "r_forearm_yaw": 84.5,
+       "r_gripper": 20.04,
+       "r_shoulder_pitch": 10.41,
+       "r_shoulder_roll": 14.72,
+       "r_wrist_pitch": -4.49,
+       "r_wrist_roll": -17.42
+      },
+      "capture": "ok",
+      "capture_lag_s": 0.073,
+      "distortion": false,
+      "event": null,
+      "follow": {
+       "clamped": true,
+       "mode": "track",
+       "state": "clamped"
+      },
+      "fov_y_deg": 98.1094,
+      "hidden": false,
+      "images": {
+       "left": {
+        "bytes": 31461,
+        "sha256": "8a229236e436070918b1ddb472c75bec7053c988ba0c6489b37d94143ce418b1"
+       },
+       "right": {
+        "bytes": 29290,
+        "sha256": "f0bdc267216052fc154b992affbea08cdd56637e70136f04675b3e3b7959f3c9"
+       }
+      },
+      "in_both_frames": true,
+      "input_source": "sim_truth",
+      "neck_deg": {
+       "neck_pitch": 64.78,
+       "neck_roll": 0.19,
+       "neck_yaw": -38.58
+      },
+      "phase": "finished",
+      "predicted_for_zoom": "out",
+      "predicted_px": {
+       "left": [
+        329.92,
+        262.11
+       ],
+       "right": [
+        306.38,
+        262.11
+       ]
+      },
+      "predicted_px_all": {
+       "inter": {
+        "left": [
+         339.46,
+         283.23
+        ],
+        "right": [
+         293.78,
+         282.36
+        ]
+       },
+       "out": {
+        "left": [
+         329.92,
+         262.11
+        ],
+        "right": [
+         306.38,
+         262.11
+        ]
+       }
+      },
+      "scene_revision": "initial",
+      "sim_step": 79629,
+      "sim_time_s": 159.25800000003233,
+      "sites_in_grading": false,
+      "tip_world_m": [
+       0.34736,
+       -0.39751,
+       0.7535
+      ],
+      "truth_minus_predicted_px": {
+       "left": [
+        0.64,
+        -0.1
+       ],
+       "right": [
+        0.64,
+        -0.1
+       ]
+      },
+      "truth_px": {
+       "left": {
+        "clear_pixels": 2,
+        "depth_m": 0.6413,
+        "hand_pixels": 79,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 330.56,
+        "v": 262.01,
+        "visible_pixels": 81,
+        "window_px": 5
+       },
+       "right": {
+        "clear_pixels": 1,
+        "depth_m": 0.6413,
+        "hand_pixels": 80,
+        "hidden": false,
+        "in_frame": true,
+        "nearest_occluder": null,
+        "reason": null,
+        "seg_body": "r_gripper_thumb",
+        "u": 307.02,
+        "v": 262.01,
+        "visible_pixels": 81,
+        "window_px": 5
+       }
+      },
+      "worker_wall_utc": "2026-12-03T21:01:15.700462Z",
+      "zoom_level": "out"
+     }
+    ],
+    "thread_joined": true,
+    "window_m": 0.015
+   },
+   "route": "LOWER_TO_REST",
+   "sim_step_end": 80050,
+   "sim_step_start": 74670,
+   "start_posture": "present",
+   "waypoints_flown": [
+    "PRESENT_SHUT",
+    "REST_OUT",
+    "REST"
+   ]
+  },
+  "state": "completed",
+  "task_type": "stow_arm"
+ },
+ "4: look at r3c1": {
+  "detail": "I turned my head to r3c1 (pitch 51.65, yaw 13.56); my arm did not move.",
+  "evidence": {
+   "head_follow": {
+    "enabled": false,
+    "reason": "off: the job moves neither the arm nor the gripper"
+   },
+   "look_at": {
+    "duration_s": 1.31,
+    "joints_written": [
+     "neck_roll",
+     "neck_pitch",
+     "neck_yaw"
+    ],
+    "neck_goal": {
+     "neck_pitch": 50.32216166447652,
+     "neck_yaw": 13.858992458492601
+    },
+    "neck_measured": {
+     "neck_pitch": 51.65,
+     "neck_roll": -0.05,
+     "neck_yaw": 13.56
+    },
+    "target": {
+     "id": "r3c1",
+     "kind": "cell",
+     "xyz": [
+      0.5842,
+      0.1524,
+      0.741
+     ]
+    }
+   },
+   "target": {
+    "id": "r3c1",
+    "kind": "cell",
+    "xyz": [
+     0.5842,
+     0.1524,
+     0.741
+    ]
+   }
+  },
+  "state": "completed",
+  "task_type": "look_at"
+ },
+ "5: look at NSF-BLK90-H": {
+  "detail": "I turned my head to NSF-BLK90-H (pitch 63.53, yaw 45.59); my arm did not move.",
+  "evidence": {
+   "head_follow": {
+    "enabled": false,
+    "reason": "off: the job moves neither the arm nor the gripper"
+   },
+   "look_at": {
+    "duration_s": 1.0,
+    "joints_written": [
+     "neck_roll",
+     "neck_pitch",
+     "neck_yaw"
+    ],
+    "neck_goal": {
+     "neck_pitch": 62.31051571804826,
+     "neck_yaw": 45.9929322655055
+    },
+    "neck_measured": {
+     "neck_pitch": 63.53,
+     "neck_roll": -0.2,
+     "neck_yaw": 45.59
+    },
+    "target": {
+     "id": "NSF-BLK90-H",
+     "kind": "object",
+     "xyz": [
+      0.75,
+      1.35,
+      0.045
+     ]
+    }
+   },
+   "target": {
+    "id": "NSF-BLK90-H",
+    "kind": "object",
+    "xyz": [
+     0.75,
+     1.35,
+     0.045
+    ]
+   }
+  },
+  "state": "completed",
+  "task_type": "look_at"
+ },
+ "6: look at the board": {
+  "detail": "I turned my head to board (pitch 64.78, yaw 0.28); my arm did not move.",
+  "evidence": {
+   "head_follow": {
+    "enabled": false,
+    "reason": "off: the job moves neither the arm nor the gripper"
+   },
+   "look_at": {
+    "duration_s": 1.14,
+    "joints_written": [
+     "neck_roll",
+     "neck_pitch",
+     "neck_yaw"
+    ],
+    "neck_goal": {
+     "neck_pitch": 64.0,
+     "neck_yaw": 0.0
+    },
+    "neck_measured": {
+     "neck_pitch": 64.78,
+     "neck_roll": -0.03,
+     "neck_yaw": 0.28
+    },
+    "target": {
+     "id": "board",
+     "kind": "board",
+     "neck": {
+      "neck_pitch": 64.0,
+      "neck_roll": 0.0,
+      "neck_yaw": 0.0
+     }
+    }
+   },
+   "target": {
+    "id": "board",
+    "kind": "board",
+    "neck": {
+     "neck_pitch": 64.0,
+     "neck_roll": 0.0,
+     "neck_yaw": 0.0
+    }
+   }
+  },
+  "state": "completed",
+  "task_type": "look_at"
+ }
+}

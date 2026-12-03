@@ -85,7 +85,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import panel_provenance as _P
-from head_follower import FOLLOWED_TASKS as HEAD_FOLLOW_TASKS
+import panel_abilities as _ABILITIES
 from panel_episodes import build_recorder
 from panel_head_follow import ConfirmCollector, HeadFollowSwitch
 
@@ -698,9 +698,35 @@ class SimulatorExecutor:
             if (kind in ("recovery_plan", "recovery_fly")
                     and _accepts(self._worker.run, "on_rollout")):
                 extra["on_rollout"] = self._rollout_answer
-            return self._worker.run(msg, on_phase=on_phase,
-                                    should_cancel=should_cancel,
-                                    deadline_s=deadline_s, **extra)
+            # #269: a recovery flight (the learning-mode override is one too)
+            # moves the arm, so it is followed like any arm job: the switch is
+            # read once, the job says it moves the arm, phase confirmations are
+            # collected and recorded.  Planning and the look move no arm.
+            collector = None
+            if kind == "recovery_fly":
+                hf_block = self.head_follow.job_block()
+                msg["moves_arm"] = True
+                msg["head_follow"] = dict(hf_block)
+                if hf_block["enabled"] and _accepts(self._worker.run, "on_confirm"):
+                    collector = ConfirmCollector(self._link,
+                                                 artifact_dir=self._artifact_dir)
+                    collector.start()
+                    extra["on_confirm"] = collector.submit
+            try:
+                out = self._worker.run(msg, on_phase=on_phase,
+                                       should_cancel=should_cancel,
+                                       deadline_s=deadline_s, **extra)
+            finally:
+                confirmations = collector.finish() if collector is not None else None
+            if kind == "recovery_fly" and isinstance(out, dict):
+                out = dict(out)
+                ev = dict(out.get("evidence") or {})
+                ev["head_follow"] = {"switch": hf_block,
+                                     "worker": out.get("head_follow")}
+                if confirmations is not None:
+                    ev["phase_confirmations"] = confirmations
+                out["evidence"] = ev
+            return out
         except Exception as exc:                      # noqa: BLE001 - reported
             log.exception("a recovery job failed")
             return {"status": "failed",
@@ -810,6 +836,8 @@ class SimulatorExecutor:
         _ensure_paths()
         from reachy_ai.motion import rig_routes as R
 
+        if proposal.task_type == "look_at":
+            return self._look_available(proposal)
         if not proposal.route:
             return False, (f"I have no motion for {proposal.task_type} — it is "
                            "recognised, planned and not yet built")
@@ -1011,7 +1039,9 @@ class SimulatorExecutor:
         would put two different judgements under one task_type.  One line to
         add once #91 settles that.
         """
-        if self._recorder is None or proposal.task_type == "pick_place":
+        if self._recorder is None or proposal.task_type in ("pick_place", "look_at"):
+            # look_at is a head-only look, not an arm episode: nothing for the
+            # arm's recipes to learn from (#268).
             return
         try:
             # INSIDE THE WALL.  `record` swallows its own failures, but the
@@ -1042,7 +1072,83 @@ class SimulatorExecutor:
                           proposal.plan_id)
 
     def _execute_locked(self, proposal, should_cancel, on_phase) -> ExecutionResult:
+        if proposal.task_type == "look_at":
+            return self._execute_look_locked(proposal, should_cancel, on_phase)
         return self._execute_ability_locked(proposal, should_cancel, on_phase)
+
+    # -- look_at (#268) ----------------------------------------------------
+
+    def _look_target(self, proposal, scene) -> Tuple[Optional[Dict[str, Any]], str]:
+        """(target, why-not).  The point or pose the head turns to, from the
+        scene as it is NOW: a cell's centre on its surface, an object's or
+        destination's live position, or the board view.  The neck's own travel
+        decides whether the head can face it (`gaze.can_look_at`)."""
+        _ensure_paths()
+        from reachy_ai.motion import gaze
+        look = (proposal.state_evidence or {}).get("look") or {}
+        kind = look.get("kind")
+        if kind == "board":
+            return {"kind": "board", "id": "board",
+                    "neck": dict(gaze.BOARD_VIEW)}, ""
+        if kind == "cell":
+            cell = scene.cells.get(look.get("id") or "")
+            if cell is None:
+                return None, f"{look.get('id')} is not in this scene any more"
+            xyz = (cell.x, cell.y, cell.top_z)
+        elif kind in ("object", "destination"):
+            oid = look.get("id") or ""
+            item = (scene.objects.get(oid) if kind == "object"
+                    else scene.destinations.get(oid))
+            if item is None:
+                return None, f"{oid} is not in this scene any more"
+            if item.position is None:
+                return None, f"I cannot see where {oid} is, so I will not guess"
+            xyz = tuple(item.position)
+        else:
+            return None, "the plan does not say what to look at"
+        if not gaze.can_look_at(xyz):
+            return None, (f"{look.get('id')} is outside what my neck can face "
+                          "(its pitch or yaw would pass the neck's limits)")
+        return {"kind": kind, "id": look.get("id"),
+                "xyz": [round(float(v), 4) for v in xyz]}, ""
+
+    def _look_available(self, proposal) -> Tuple[bool, str]:
+        scene = self._scene_provider()
+        if scene.error:
+            return False, f"I cannot read the scene: {scene.error}"
+        target, why = self._look_target(proposal, scene)
+        return (target is not None), why
+
+    def _execute_look_locked(self, proposal, should_cancel, on_phase):
+        """Turn the head and nothing else.  No lease (the board is not touched),
+        no follower (the arm does not move), and the arm and gripper are not
+        written by the worker's `look_at` job, which only has neck joints."""
+        scene = self._scene_provider()
+        target, why = self._look_target(proposal, scene)
+        if target is None:
+            return ExecutionResult(status="failed", detail=why)
+        if on_phase is not None:
+            on_phase(f"looking at {target['id']}")
+        out = self._worker.run(
+            {"kind": "look_at", "target": target,
+             "head_follow": {"enabled": False,
+                             "reason": "off: the job moves neither the arm nor "
+                                       "the gripper"},
+             "sdk": {"host": self._sdk_host, "port": self._sdk_port}},
+            on_phase=on_phase, should_cancel=should_cancel)
+        evidence = {"look_at": out.get("look_at"), "head_follow": out.get("head_follow"),
+                    "target": target}
+        if out.get("status") != "moved":
+            return ExecutionResult(status=out.get("status", "failed"),
+                                   detail=out.get("detail", "the look failed"),
+                                   evidence=dict(out.get("evidence") or {}, **evidence))
+        neck = (out.get("look_at") or {}).get("neck_measured") or {}
+        return ExecutionResult(
+            status="completed",
+            detail=(f"I turned my head to {target['id']} (pitch "
+                    f"{neck.get('neck_pitch')}, yaw {neck.get('neck_yaw')}); my arm "
+                    "did not move."),
+            evidence=evidence)
 
     # -- abilities ---------------------------------------------------------
 
@@ -1113,7 +1219,10 @@ class SimulatorExecutor:
             # called exactly as before.
             hf_block = self.head_follow.job_block()
             collector = None
-            if (hf_block["enabled"] and proposal.task_type in HEAD_FOLLOW_TASKS
+            # #269: every job that moves the arm or the gripper, decided from
+            # what the ability moves (`Ability.moves_arm`), not from a list.
+            moves_arm = _moves_arm(proposal.task_type)
+            if (hf_block["enabled"] and moves_arm
                     and _accepts(self._worker.run, "on_confirm")):
                 collector = ConfirmCollector(self._link,
                                              artifact_dir=self._artifact_dir)
@@ -1121,7 +1230,8 @@ class SimulatorExecutor:
                 extra["on_confirm"] = collector.submit
             hf_info = {"block": hf_block, "confirmations": None}
             try:
-                out = self._run_worker(proposal, scene, placing, hf_block,
+                out = self._run_worker(proposal, scene, placing,
+                                       dict(hf_block), moves_arm,
                                        on_phase=phase, should_cancel=should_cancel,
                                        extra=extra)
             finally:
@@ -1172,7 +1282,7 @@ class SimulatorExecutor:
         finally:
             self._link.release_control()
 
-    def _run_worker(self, proposal, scene, placing, hf_block, *, on_phase,
+    def _run_worker(self, proposal, scene, placing, hf_block, moves_arm, *, on_phase,
                     should_cancel, extra):
         return self._worker.run(
                 {"kind": "ability",
@@ -1191,6 +1301,7 @@ class SimulatorExecutor:
                  "live": {oid: list(o.position)
                           for oid, o in scene.objects.items()
                           if o.position is not None},
+                 "moves_arm": moves_arm,
                  "head_follow": hf_block,
                  "sdk": {"host": self._sdk_host, "port": self._sdk_port}},
                 on_phase=on_phase, should_cancel=should_cancel, **extra)
@@ -1573,6 +1684,12 @@ def _drag_clause(rep: Dict[str, Any]) -> str:
 
 def _euclid(a, b) -> float:
     return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+
+
+def _moves_arm(task_type: str) -> bool:
+    """Whether a job of this ability moves the arm or the gripper (#269)."""
+    ability = _ABILITIES.REGISTRY.get(task_type)
+    return bool(ability is not None and ability.moves_arm)
 
 
 def _cell_id(cell) -> str:

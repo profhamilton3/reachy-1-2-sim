@@ -183,7 +183,9 @@ def _conn(robot):
 
 
 def _job(task_type="wave", enabled=True, **kw):
-    base = dict(kind="ability", task_type=task_type, route="X",
+    # moves_arm: the parent stamps it from the ability (#269); every job built
+    # here is an arm job unless a test says otherwise.
+    base = dict(kind="ability", task_type=task_type, route="X", moves_arm=True,
                 expected_start_posture="present", scene="TestScene",
                 head_follow={"enabled": enabled, "reason": "on: default in the simulator" if enabled else "off: switched off by the operator",
                              "values": D.values_in_force()})
@@ -229,11 +231,15 @@ class TestGuard:
         ok, why = HFR.head_follow_allowed(_job(), {"REACHY_SIM_BACKEND": backend})
         assert not ok and "not the simulator" in why and "never runs on a robot" in why
 
-    def test_only_the_wave_and_pick_and_place(self):
-        for task in ("wave", "lift_object", "place_on_cell"):
+    def test_every_job_that_moves_the_arm_is_followed_and_only_those(self):
+        # #269 (replaces test_only_the_wave_and_pick_and_place, which pinned
+        # the old FOLLOWED_TASKS list): decided from what the job moves.
+        for task in ("wave", "lift_object", "place_on_cell", "stow_arm",
+                     "rest_forearm", "point_cell", "point_object", "anything_new"):
             assert HFR.head_follow_allowed(_job(task), SIM)[0]
-        for task in ("stow_arm", "rest_forearm", "point_cell", "point_object"):
-            assert not HFR.head_follow_allowed(_job(task), SIM)[0]
+        ok, why = HFR.head_follow_allowed(_job("look_at", moves_arm=False), SIM)
+        assert not ok and "neither the arm nor the gripper" in why
+        assert not HFR.head_follow_allowed(_job("wave", moves_arm=None), SIM)[0]
 
 
 # -- the follower thread ---------------------------------------------------------
@@ -785,11 +791,11 @@ class TestSwitch:
     def test_the_worker_carries_the_switchs_reason_without_doubling_the_prefix(self):
         sw = PHF.HeadFollowSwitch(env=SIM)
         sw.set(False)
-        job = {"task_type": "wave", "head_follow": sw.job_block()}
+        job = {"task_type": "wave", "moves_arm": True, "head_follow": sw.job_block()}
         ok, why = HFR.head_follow_allowed(job, SIM)
         assert not ok and why == "off: switched off by the operator"
         sw.set(True)
-        job = {"task_type": "wave", "head_follow": sw.job_block()}
+        job = {"task_type": "wave", "moves_arm": True, "head_follow": sw.job_block()}
         ok, why = HFR.head_follow_allowed(job, SIM)
         assert ok and why == "on: switched on by the operator"
 
@@ -1234,7 +1240,9 @@ class TestExecutor:
         assert "phase_confirmations" not in out.evidence
         assert not [t for t in threading.enumerate() if t.name == "confirm-capture"]
 
-    def test_other_abilities_are_not_followed(self, executor_env, tmp_path, monkeypatch):
+    def test_a_stow_is_followed_now(self, executor_env, tmp_path, monkeypatch):
+        # #269 (replaces test_other_abilities_are_not_followed, which pinned
+        # the old list: a stow got no follower).
         monkeypatch.setenv("REACHY_SIM_BACKEND", "mujoco-remote")
         worker = _ConfirmingWorker(n=1, result={"status": "moved", "flown": [],
                                                 "final_posture": "rest"})
@@ -1246,7 +1254,8 @@ class TestExecutor:
                         route_version=1, expected_start_posture="present",
                         summary="stow")
         ex.execute(prop)
-        assert worker.on_confirm_seen is None
+        assert worker.on_confirm_seen is not None
+        assert worker.jobs[0]["moves_arm"] is True
 
     def test_the_motion_lock_blocks_the_switch_while_a_job_runs(
             self, executor_env, tmp_path, monkeypatch):

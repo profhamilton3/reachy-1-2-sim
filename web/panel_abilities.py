@@ -98,6 +98,15 @@ class Ability:
     end_posture: str = ""
     requires_confirmation: bool = True
 
+    @property
+    def moves_arm(self) -> bool:
+        """Whether a job of this ability moves the arm or the gripper, and so
+        gets a head follower (#269).  Derived, so a new arm or gripper ability
+        is followed with no list to update: it is a planned move
+        (`needs_motion`) of an arm (`arm_specific`).  A head-only look_at, a
+        greeting and a refusal are not."""
+        return bool(self.needs_motion and self.arm_specific)
+
     def compiled(self) -> List[re.Pattern]:
         return [re.compile(p) for p in self.patterns]
 
@@ -204,7 +213,7 @@ _register(Ability(
 
 _register(Ability(
     name="point_object",
-    summary="hover the gripper above an object",
+    summary="hover the gripper above an object (never for \"look at\": that is look_at)",
     patterns=(
         rf"{_POLITE}point\s+(?:to|at)\s+(?:the\s+)?(?P<object>.+?){_TRAIL}",
     ),
@@ -268,6 +277,28 @@ _register(Ability(
     route="CRANE_PLACE",
     start_postures=("present",),
     end_posture="present",
+))
+
+#: HEAD-ONLY LOOK (#268, owner decision 2026-12-03).  The head turns to a grid
+#: cell, an object or destination, or the whole board; the arm and the gripper
+#: do not move (`arm_specific=False`, so no head follower: it is a job of its
+#: own).  It is a planned move with the usual plan card and Confirm
+#: (`needs_motion`, `requires_confirmation`).  "look at" is this ability and no
+#: other: it is never a hover over the thing (`point_cell`, `point_object`).
+#: The target is one phrase in the object slot ("r3c1", "NSF-BLK90-H", "board");
+#: the planner decides which of the three it is.
+SLOT_LOOK_BOARD_WORDS = ("board", "the board", "grid", "the grid")
+_register(Ability(
+    name="look_at",
+    summary=("turn the head to look at a grid cell, an object or the board "
+             "(the head only; the arm and gripper do not move)"),
+    patterns=(
+        rf"{_POLITE}(?:look|gaze|face|turn\s+(?:your\s+)?head)\s+"
+        rf"(?:at|to|toward|towards)\s+(?:the\s+)?(?:cell\s+)?(?P<object>.+?){_TRAIL}",
+    ),
+    slots=(SLOT_OBJECT,),
+    arm_specific=False,
+    route="HEAD_LOOK",
 ))
 
 #: Order matters: `point_cell` must be tried before `point_object`, whose
