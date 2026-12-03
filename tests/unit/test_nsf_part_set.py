@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import pathlib
 import sys
 
@@ -414,6 +415,7 @@ class TestNoPrinterFiles:
             mesh_vertices({"kind": "mesh", "path": "meshes/nsf_tri70.stl"})
 
     def test_the_compiled_text_holds_the_vertices_and_no_path(self, doc):
+        pytest.importorskip("mujoco")  # objects.py imports mujoco at module level
         from objects import build_scene_model_xml
         xml = build_scene_model_xml(doc)
         assert 'name="NSF-TRI70" vertex="' in xml
@@ -522,7 +524,9 @@ class TestConsumers:
         assert sorted(o.id for o in meshes) == ["NSF-TRI70", "NSF-TRI90"]
         for o in meshes:
             assert pathlib.Path(o.geometry.path).is_file()
-            assert pathlib.Path(o.geometry.path).resolve().is_relative_to(_SCENES.resolve())
+            # Path.is_relative_to needs Python 3.9; the container runs 3.8.
+            assert os.path.commonpath([str(pathlib.Path(o.geometry.path).resolve()),
+                                       str(_SCENES.resolve())]) == str(_SCENES.resolve())
 
     def test_a_mesh_asset_outside_the_scenes_root_fails_validation(self, tmp_path):
         from scene_loader import SceneValidationError

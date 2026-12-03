@@ -478,6 +478,10 @@ class TestPerRunSceneGenerator:
         assert "./scenes:/opt/scenes" in (_ROOT / "docker-compose.yml").read_text()
         if shutil.which("git") is None or not (_ROOT / ".git").exists():
             pytest.skip("no git checkout to ask")
+        if subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "--is-inside-work-tree"],
+                          capture_output=True).returncode != 0:
+            pytest.skip("repo root is not a git work tree (git rev-parse fails, e.g. a "
+                        "worktree's .git file pointing outside a container mount)")
         probe = gen.DEFAULT_OUT_DIR / "FWDCenterLabSivaPoolRandom_seed1.yaml"
         assert subprocess.run(["git", "-C", str(_ROOT), "check-ignore", "-q",
                                str(probe)]).returncode == 0
