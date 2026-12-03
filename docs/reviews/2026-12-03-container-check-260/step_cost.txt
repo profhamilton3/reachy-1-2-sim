@@ -1,0 +1,3 @@
+D as committed (owner D1 + D2)  <- the scene         0.833 ms/step  ncon=338 noslip=10 (budget 2.0 ms)
+D as committed (owner D1 + D2)  <- the scene         0.832 ms/step  ncon=338 noslip=10 (budget 2.0 ms)
+D as committed (owner D1 + D2)  <- the scene         0.832 ms/step  ncon=338 noslip=10 (budget 2.0 ms)
