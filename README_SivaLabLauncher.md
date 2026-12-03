@@ -125,7 +125,7 @@ cd ~/reachy-1-2-sim
 docker compose build          # a few minutes the first time (native arm64 image on Apple Silicon)
 ```
 
-Rebuild only when `Dockerfile`, `requirements.txt`, `entrypoint.sh` or `supervisord.conf` changes. A plain `git pull` of Python code doesn't need a rebuild: `src/`, `web/`, `scripts/`, `scenes/` and the server files are mounted into the container live.
+Rebuild only when `Dockerfile`, `requirements.txt`, `requirements.container.lock`, `entrypoint.sh` or `supervisord.conf` changes (these are baked into the image: dependencies, entrypoint, supervisor config). Everything else is bind-mounted live, read-only where it is a single module, at the path the container imports it from: `src/`, `web/`, `scripts/`, `scenes/`, `ros/`, `notebooks/`, the server and bridge modules (`fake_reachy_server.py`, `joint_state_bridge.py`, the backends, `scene_loader.py`, `camera_fixture.py`, `reset_watcher.py`) and the `native_mujoco` modules the container imports (`scene_io.py`, `placement.py`, `truth_export.py`, `disposition_*.py`, `disposition_spec/`). A plain `git pull` of Python code therefore needs no rebuild; restart the container (`./SivaLabLauncher.sh` does) so running processes re-import it. `tests/unit/test_container_live_mounts.py` fails if a module the Dockerfile COPYs is neither mounted nor listed image-only (#262).
 
 ### 1.8 Make the launcher executable
 
