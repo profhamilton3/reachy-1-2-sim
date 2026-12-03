@@ -548,14 +548,22 @@ def _aimed_data(mujoco, model, pose):
     return d, tip
 
 
+def _model_with_visible_tip(mujoco):
+    """The robot model with `r_tip` put back in the default site group.  Since
+    #243 the shipped model hides it; the site-label tests need a drawn site."""
+    spec = mujoco.MjSpec.from_file(_model_path())
+    spec.site("r_tip").group = 0
+    return spec.compile()
+
+
 class TestSitesAndOcclusion:
     def test_a_visible_sites_pixels_map_to_its_body_in_the_periodic_channel(self):
-        """The `r_tip` sphere renders in the default group; with the periodic
-        segmentation on, its pixels carry the body that owns the site."""
+        """With `r_tip` drawn (it is hidden in the shipped model since #243) and
+        the periodic segmentation on, its pixels carry the body that owns the site."""
         mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available")
         from reachy_ai.motion import rig_routes as R
         from renderer import StereoRenderer, decode_seg
-        m = mujoco.MjModel.from_xml_path(_model_path())
+        m = _model_with_visible_tip(mujoco)
         d, tip = _aimed_data(mujoco, m, R.WAVE_A)
         thumb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "r_gripper_thumb")
         r = StereoRenderer(m, 640, 480, enable_seg=True)
@@ -571,11 +579,11 @@ class TestSitesAndOcclusion:
         # sphere is not in it, so the tip pixel is whatever is physically there
         assert cap.seg is not None and cap.depth is not None
 
-    def test_the_capture_ignores_the_site_but_the_jpeg_keeps_it(self):
+    def test_the_capture_ignores_a_drawn_site_but_the_jpeg_keeps_it(self):
         mujoco = pytest.importorskip("mujoco", reason="native MuJoCo not available")
         from reachy_ai.motion import rig_routes as R
         from renderer import StereoRenderer
-        m = mujoco.MjModel.from_xml_path(_model_path())
+        m = _model_with_visible_tip(mujoco)
         d, tip = _aimed_data(mujoco, m, R.WAVE_A)
         site = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, "r_tip")
         r = StereoRenderer(m, 640, 480)

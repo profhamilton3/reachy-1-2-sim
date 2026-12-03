@@ -71,7 +71,9 @@ def test_the_earlier_measurement_is_kept_for_comparison():
     assert old["reached_by"] == "commanded"
     assert old["pairs"]["r_forearm"]["mean_n"] == pytest.approx(10.929, abs=0.01)
     assert old["pairs"]["r_gripper_thumb"]["mean_n"] == 0.0
-    assert old["model_sha256"] == b.model_sha256
+    # a history entry keeps the hash of the model it was measured on; the model has
+    # changed since (r_tip hidden, #243), so it need not equal the current one
+    assert len(old["model_sha256"]) == 64
     assert "LOWER_TO_REST" in b.method and "PRESENT_SHUT" in b.method
 
 

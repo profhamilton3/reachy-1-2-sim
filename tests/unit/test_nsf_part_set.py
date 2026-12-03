@@ -424,12 +424,12 @@ class TestNoPrinterFiles:
 
 # ── Compiles; existing scenes unchanged ─────────────────────────────────────
 
-#: sha256 of the compiled MJCF text at origin/main 97248ce, measured before this
-#: change.  The Pool scene and its children are not here: they grow by design.
+#: sha256 of the compiled MJCF text (re-pinned 2026-12-03 for #243: r_tip group=4 changes
+#: the robot's text; original pin at origin/main 97248ce).  The Pool scene and its children are not here: they grow by design.
 UNCHANGED = {
-    "FWDCenterLabSiva": "145aadbdaa353876", "FWDCenterLabMCC": "c656cc7d631b6fca",
-    "tabletop_demo": "3fd63a0573225c48", "tabletop.example": "729ac379147da80f",
-    "control_panel": "f5a8168e4ec473c8",
+    "FWDCenterLabSiva": "794d7220398b5661", "FWDCenterLabMCC": "2e8f1bfc3fa74866",
+    "tabletop_demo": "a80254249da15f5c", "tabletop.example": "a536520778a2f906",
+    "control_panel": "2084c2844d7aeddd",
 }
 
 
